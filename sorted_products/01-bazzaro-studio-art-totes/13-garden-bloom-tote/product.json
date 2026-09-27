@@ -1,0 +1,118 @@
+{
+  "id": "BAZ-13",
+  "sku": "GARDEN_BLOOM_TOTE",
+  "slug": "garden-bloom-tote",
+  "name": "Garden Bloom Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "A vibrant English cottage garden in full bloom across cream canvas — like carrying a fresh-cut bouquet wherever you wander.",
+  "details": [
+    "100% cotton canvas",
+    "38 × 40 × 14 cm",
+    "Generous 14 cm base gusset",
+    "Interior drop pouch for valuables",
+    "Multi-color delicate botanical linework",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "38 × 40 × 14 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Garden Botanical"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 82,
+  "rating": 4.8,
+  "reviewCount": 25,
+  "bestFor": [
+    "Flower Markets",
+    "Weekend Walks",
+    "Gift for Her"
+  ],
+  "images": [
+    "/images/products/garden-bloom-tote.jpg",
+    "/images/products/garden-bloom-tote-2.jpg",
+    "/images/products/garden-bloom-tote-3.jpg",
+    "/images/products/garden-bloom-tote-4.jpg",
+    "/images/products/garden-bloom-tote-5.jpg",
+    "/images/products/garden-bloom-tote-6.jpg",
+    "/images/products/garden-bloom-tote-7.jpg"
+  ],
+  "primaryImage": "/images/products/garden-bloom-tote.jpg",
+  "seo": {
+    "title": "Garden Bloom Canvas Tote Bag (₹600) | Cottagecore Floral Tote | BAZZARO",
+    "description": "Carry floral elegance with the Garden Bloom Canvas Tote for ₹600. Lush cottage garden botanical illustrations printed on durable heavyweight canvas. Shop online at BAZZARO.",
+    "keywords": [
+      "garden bloom tote",
+      "cottagecore tote bag",
+      "floral canvas tote bag 600",
+      "botanical shopping bag",
+      "bazzaro floral carry"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/garden-bloom-tote/",
+    "openGraph": {
+      "title": "Garden Bloom Canvas Tote Bag (₹600) | Cottagecore Floral Tote | BAZZARO",
+      "description": "Carry floral elegance with the Garden Bloom Canvas Tote for ₹600. Lush cottage garden botanical illustrations printed on durable heavyweight canvas. Shop online at BAZZARO.",
+      "url": "https://www.bazzaro.com/product/garden-bloom-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/garden-bloom-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Garden Bloom Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Garden Bloom Canvas Tote Bag (₹600) | Cottagecore Floral Tote | BAZZARO",
+      "description": "Carry floral elegance with the Garden Bloom Canvas Tote for ₹600. Lush cottage garden botanical illustrations printed on durable heavyweight canvas. Shop online at BAZZARO.",
+      "images": [
+        "https://www.bazzaro.com/images/products/garden-bloom-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Garden Bloom Tote",
+      "description": "A vibrant English cottage garden in full bloom across cream canvas — like carrying a fresh-cut bouquet wherever you wander.",
+      "image": "https://www.bazzaro.com/images/products/garden-bloom-tote.jpg",
+      "sku": "garden-bloom-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/garden-bloom-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "25"
+      }
+    }
+  }
+}

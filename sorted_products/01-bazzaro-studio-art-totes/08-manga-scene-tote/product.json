@@ -1,0 +1,118 @@
+{
+  "id": "BAZ-08",
+  "sku": "MANGA_SCENE_TOTE",
+  "slug": "manga-scene-tote",
+  "name": "Manga Scene Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "A dynamic manga storyboard panel printed in rich graphic detail across durable cream canvas — carrying visual storytelling everywhere.",
+  "details": [
+    "100% cotton canvas",
+    "36 × 38 × 12 cm",
+    "Reinforced box handles",
+    "Interior phone & sunglasses pocket",
+    "Deep black pigment printing",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "36 × 38 × 12 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Manga Monochrome"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 95,
+  "rating": 4.9,
+  "reviewCount": 38,
+  "bestFor": [
+    "Graphic Novel Fans",
+    "Campus Life",
+    "Everyday Carry"
+  ],
+  "images": [
+    "/images/products/manga-scene-tote.jpg",
+    "/images/products/manga-scene-tote-2.jpg",
+    "/images/products/manga-scene-tote-3.jpg",
+    "/images/products/manga-scene-tote-4.jpg",
+    "/images/products/manga-scene-tote-5.jpg",
+    "/images/products/manga-scene-tote-6.jpg",
+    "/images/products/manga-scene-tote-7.jpg"
+  ],
+  "primaryImage": "/images/products/manga-scene-tote.jpg",
+  "seo": {
+    "title": "Manga Scene Canvas Tote Bag (₹600) | Comic Panel Art Bag | BAZZARO",
+    "description": "Carry dynamic visual storytelling with the Manga Scene Tote Bag by BAZZARO for ₹600. Heavy-duty cotton canvas featuring graphic manga art. Free delivery throughout India.",
+    "keywords": [
+      "manga tote bag",
+      "comic book tote bag",
+      "monochrome canvas tote 600",
+      "graphic tote bag",
+      "anime manga accessories"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/manga-scene-tote/",
+    "openGraph": {
+      "title": "Manga Scene Canvas Tote Bag (₹600) | Comic Panel Art Bag | BAZZARO",
+      "description": "Carry dynamic visual storytelling with the Manga Scene Tote Bag by BAZZARO for ₹600. Heavy-duty cotton canvas featuring graphic manga art. Free delivery throughout India.",
+      "url": "https://www.bazzaro.com/product/manga-scene-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/manga-scene-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Manga Scene Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Manga Scene Canvas Tote Bag (₹600) | Comic Panel Art Bag | BAZZARO",
+      "description": "Carry dynamic visual storytelling with the Manga Scene Tote Bag by BAZZARO for ₹600. Heavy-duty cotton canvas featuring graphic manga art. Free delivery throughout India.",
+      "images": [
+        "https://www.bazzaro.com/images/products/manga-scene-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Manga Scene Tote",
+      "description": "A dynamic manga storyboard panel printed in rich graphic detail across durable cream canvas — carrying visual storytelling everywhere.",
+      "image": "https://www.bazzaro.com/images/products/manga-scene-tote.jpg",
+      "sku": "manga-scene-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/manga-scene-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "38"
+      }
+    }
+  }
+}

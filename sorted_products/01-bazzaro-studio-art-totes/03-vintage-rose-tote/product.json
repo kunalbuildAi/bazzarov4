@@ -1,0 +1,115 @@
+{
+  "id": "BAZ-03",
+  "sku": "VINTAGE_ROSE_TOTE",
+  "slug": "vintage-rose-tote",
+  "name": "Vintage Rose Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "A heritage rose print on heavyweight canvas gives this tote timeless, gallery-wall elegance with generous depth.",
+  "details": [
+    "100% heavyweight cotton canvas",
+    "38 × 40 × 14 cm",
+    "Wide gusset for laptops and notebooks",
+    "Interior dual slip pockets",
+    "Art print by BAZZARO Studio",
+    "Spot clean only"
+  ],
+  "material": "100% heavyweight cotton canvas",
+  "dimensions": "38 × 40 × 14 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Heritage Rose"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 50,
+  "rating": 5,
+  "reviewCount": 31,
+  "bestFor": [
+    "Museum Days",
+    "Coffee Shops",
+    "Creative Work"
+  ],
+  "images": [
+    "/images/products/vintage-rose-tote.jpg",
+    "/images/products/vintage-rose-tote-2.jpg",
+    "/images/products/vintage-rose-tote-3.jpg",
+    "/images/products/vintage-rose-tote-4.jpg"
+  ],
+  "primaryImage": "/images/products/vintage-rose-tote.jpg",
+  "seo": {
+    "title": "Vintage Rose Canvas Tote Bag (₹600) | Heritage Floral Bag | BAZZARO",
+    "description": "Shop the Vintage Rose Canvas Tote by BAZZARO Studio for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.",
+    "keywords": [
+      "vintage rose tote bag",
+      "heritage canvas tote",
+      "printed tote bag india 600",
+      "aesthetic tote bag",
+      "bazzaro canvas tote"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/vintage-rose-tote/",
+    "openGraph": {
+      "title": "Vintage Rose Canvas Tote Bag (₹600) | Heritage Floral Bag | BAZZARO",
+      "description": "Shop the Vintage Rose Canvas Tote by BAZZARO Studio for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.",
+      "url": "https://www.bazzaro.com/product/vintage-rose-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/vintage-rose-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Vintage Rose Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Vintage Rose Canvas Tote Bag (₹600) | Heritage Floral Bag | BAZZARO",
+      "description": "Shop the Vintage Rose Canvas Tote by BAZZARO Studio for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.",
+      "images": [
+        "https://www.bazzaro.com/images/products/vintage-rose-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Vintage Rose Tote",
+      "description": "A heritage rose print on heavyweight canvas gives this tote timeless, gallery-wall elegance with generous depth.",
+      "image": "https://www.bazzaro.com/images/products/vintage-rose-tote.jpg",
+      "sku": "vintage-rose-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% heavyweight cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/vintage-rose-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": "31"
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "BAZ-12",
+  "sku": "CHEMISTRY_NERD_TOTE",
+  "slug": "chemistry-nerd-tote",
+  "name": "Chemistry Nerd Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "Lab-bench molecular structures and chemistry schematics on cream canvas — witty, smart, and designed for STEM minds.",
+  "details": [
+    "100% cotton canvas",
+    "36 × 38 × 12 cm",
+    "Reinforced shoulder drop straps",
+    "Internal organizer slot for pens & notebook",
+    "Crisp molecular chemistry graphic print",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "36 × 38 × 12 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Molecular Blueprint"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 68,
+  "rating": 4.9,
+  "reviewCount": 29,
+  "bestFor": [
+    "STEM Students",
+    "Science Teachers",
+    "Campus Commute"
+  ],
+  "images": [
+    "/images/products/chemistry-nerd-tote.jpg",
+    "/images/products/chemistry-nerd-tote-2.jpg",
+    "/images/products/chemistry-nerd-tote-3.jpg",
+    "/images/products/chemistry-nerd-tote-4.jpg",
+    "/images/products/chemistry-nerd-tote-5.jpg",
+    "/images/products/chemistry-nerd-tote-6.jpg",
+    "/images/products/chemistry-nerd-tote-7.jpg"
+  ],
+  "primaryImage": "/images/products/chemistry-nerd-tote.jpg",
+  "seo": {
+    "title": "Chemistry Nerd Tote Bag (₹600) | Science Molecule Canvas Tote | BAZZARO",
+    "description": "Celebrate science in style with the Chemistry Nerd Canvas Tote Bag at ₹600. Accurate molecular formulas and scientific diagrams on sturdy cotton canvas. Buy at BAZZARO.",
+    "keywords": [
+      "chemistry tote bag 600",
+      "science nerd tote",
+      "molecule canvas tote",
+      "stem gift bag",
+      "bazzaro science tote"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/chemistry-nerd-tote/",
+    "openGraph": {
+      "title": "Chemistry Nerd Tote Bag (₹600) | Science Molecule Canvas Tote | BAZZARO",
+      "description": "Celebrate science in style with the Chemistry Nerd Canvas Tote Bag at ₹600. Accurate molecular formulas and scientific diagrams on sturdy cotton canvas. Buy at BAZZARO.",
+      "url": "https://www.bazzaro.com/product/chemistry-nerd-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/chemistry-nerd-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Chemistry Nerd Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Chemistry Nerd Tote Bag (₹600) | Science Molecule Canvas Tote | BAZZARO",
+      "description": "Celebrate science in style with the Chemistry Nerd Canvas Tote Bag at ₹600. Accurate molecular formulas and scientific diagrams on sturdy cotton canvas. Buy at BAZZARO.",
+      "images": [
+        "https://www.bazzaro.com/images/products/chemistry-nerd-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Chemistry Nerd Tote",
+      "description": "Lab-bench molecular structures and chemistry schematics on cream canvas — witty, smart, and designed for STEM minds.",
+      "image": "https://www.bazzaro.com/images/products/chemistry-nerd-tote.jpg",
+      "sku": "chemistry-nerd-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/chemistry-nerd-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "29"
+      }
+    }
+  }
+}

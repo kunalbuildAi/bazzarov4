@@ -1,0 +1,115 @@
+{
+  "id": "BAZ-04",
+  "sku": "WILDFLOWER_TOTE",
+  "slug": "wildflower-tote",
+  "name": "Wildflower Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "A loose meadow of scattered wildflowers printed across cream canvas — casual, sun-drenched and built for everyday carry.",
+  "details": [
+    "100% cotton canvas",
+    "38 × 40 × 14 cm",
+    "Heavy-gauge cotton webbing handles",
+    "Internal key hook and slip pouch",
+    "Eco-friendly water-based inks",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "38 × 40 × 14 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Meadow Wildflowers"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 72,
+  "rating": 4.8,
+  "reviewCount": 19,
+  "bestFor": [
+    "Park Picnics",
+    "Casual Brunch",
+    "Everyday Commute"
+  ],
+  "images": [
+    "/images/products/wildflower-tote.jpg",
+    "/images/products/wildflower-tote-2.jpg",
+    "/images/products/wildflower-tote-3.jpg",
+    "/images/products/wildflower-tote-4.jpg"
+  ],
+  "primaryImage": "/images/products/wildflower-tote.jpg",
+  "seo": {
+    "title": "Wildflower Canvas Tote Bag (₹600) | Meadow Floral Print | BAZZARO",
+    "description": "Discover the Wildflower Tote from BAZZARO for ₹600. Cheerful wildflower meadow graphics printed on durable natural cotton canvas with wide shoulder drop. Shop online.",
+    "keywords": [
+      "wildflower tote bag",
+      "meadow floral tote",
+      "canvas shopping bag 600",
+      "natural cotton tote",
+      "summer tote bag"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/wildflower-tote/",
+    "openGraph": {
+      "title": "Wildflower Canvas Tote Bag (₹600) | Meadow Floral Print | BAZZARO",
+      "description": "Discover the Wildflower Tote from BAZZARO for ₹600. Cheerful wildflower meadow graphics printed on durable natural cotton canvas with wide shoulder drop. Shop online.",
+      "url": "https://www.bazzaro.com/product/wildflower-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/wildflower-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Wildflower Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Wildflower Canvas Tote Bag (₹600) | Meadow Floral Print | BAZZARO",
+      "description": "Discover the Wildflower Tote from BAZZARO for ₹600. Cheerful wildflower meadow graphics printed on durable natural cotton canvas with wide shoulder drop. Shop online.",
+      "images": [
+        "https://www.bazzaro.com/images/products/wildflower-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Wildflower Tote",
+      "description": "A loose meadow of scattered wildflowers printed across cream canvas — casual, sun-drenched and built for everyday carry.",
+      "image": "https://www.bazzaro.com/images/products/wildflower-tote.jpg",
+      "sku": "wildflower-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/wildflower-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "19"
+      }
+    }
+  }
+}

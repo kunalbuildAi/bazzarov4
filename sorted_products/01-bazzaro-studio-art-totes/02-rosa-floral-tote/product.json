@@ -1,0 +1,115 @@
+{
+  "id": "BAZ-02",
+  "sku": "ROSA_FLORAL_TOTE",
+  "slug": "rosa-floral-tote",
+  "name": "Rosa Floral Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "Roses in muted vintage tones bloom across this roomy cream canvas tote, crafted for effortless daily carry and romantic charm.",
+  "details": [
+    "100% heavyweight cotton canvas",
+    "38 × 40 × 14 cm",
+    "Reinforced shoulder webbing straps",
+    "Interior slip pocket for quick access",
+    "Archival fade-resistant pigment print",
+    "Spot clean only"
+  ],
+  "material": "100% heavyweight cotton canvas",
+  "dimensions": "38 × 40 × 14 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Rosa Vintage"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 64,
+  "rating": 4.8,
+  "reviewCount": 22,
+  "bestFor": [
+    "Weekend Outings",
+    "Floral Lovers",
+    "Book Lovers"
+  ],
+  "images": [
+    "/images/products/rosa-floral-tote.jpg",
+    "/images/products/rosa-floral-tote-2.jpg",
+    "/images/products/rosa-floral-tote-3.jpg",
+    "/images/products/rosa-floral-tote-4.jpg"
+  ],
+  "primaryImage": "/images/products/rosa-floral-tote.jpg",
+  "seo": {
+    "title": "Rosa Floral Canvas Tote Bag (₹600) | Vintage Botanical Tote | BAZZARO",
+    "description": "The Rosa Floral Tote features heritage rose botanical illustration on premium ecru cotton canvas for ₹600. Generous 38x40cm volume. Order online at BAZZARO.",
+    "keywords": [
+      "rosa floral tote",
+      "vintage rose tote bag",
+      "botanical tote bag",
+      "cotton canvas handbag 600",
+      "bazzaro studio tote"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/rosa-floral-tote/",
+    "openGraph": {
+      "title": "Rosa Floral Canvas Tote Bag (₹600) | Vintage Botanical Tote | BAZZARO",
+      "description": "The Rosa Floral Tote features heritage rose botanical illustration on premium ecru cotton canvas for ₹600. Generous 38x40cm volume. Order online at BAZZARO.",
+      "url": "https://www.bazzaro.com/product/rosa-floral-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/rosa-floral-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Rosa Floral Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Rosa Floral Canvas Tote Bag (₹600) | Vintage Botanical Tote | BAZZARO",
+      "description": "The Rosa Floral Tote features heritage rose botanical illustration on premium ecru cotton canvas for ₹600. Generous 38x40cm volume. Order online at BAZZARO.",
+      "images": [
+        "https://www.bazzaro.com/images/products/rosa-floral-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Rosa Floral Tote",
+      "description": "Roses in muted vintage tones bloom across this roomy cream canvas tote, crafted for effortless daily carry and romantic charm.",
+      "image": "https://www.bazzaro.com/images/products/rosa-floral-tote.jpg",
+      "sku": "rosa-floral-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% heavyweight cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/rosa-floral-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "22"
+      }
+    }
+  }
+}

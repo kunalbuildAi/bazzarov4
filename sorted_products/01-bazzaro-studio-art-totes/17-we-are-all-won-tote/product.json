@@ -1,0 +1,118 @@
+{
+  "id": "BAZ-17",
+  "sku": "WE_ARE_ALL_WON_TOTE",
+  "slug": "we-are-all-won-tote",
+  "name": "We Are All One Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "A calligraphic \"We Are All One\" statement over cream canvas — celebrating unity and shared human connection in an effortless silhouette.",
+  "details": [
+    "100% cotton canvas",
+    "36 × 38 × 12 cm",
+    "Comfortable wide cotton handles",
+    "Interior drop pocket",
+    "Handwritten typography screen print",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "36 × 38 × 12 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Unity Script"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 88,
+  "rating": 4.9,
+  "reviewCount": 39,
+  "bestFor": [
+    "Mindful Living",
+    "Daily Errands",
+    "Yoga & Wellness"
+  ],
+  "images": [
+    "/images/products/we-are-all-won-tote.jpg",
+    "/images/products/we-are-all-won-tote-2.jpg",
+    "/images/products/we-are-all-won-tote-3.jpg",
+    "/images/products/we-are-all-won-tote-4.jpg",
+    "/images/products/we-are-all-won-tote-5.jpg",
+    "/images/products/we-are-all-won-tote-6.jpg",
+    "/images/products/we-are-all-won-tote-7.jpg"
+  ],
+  "primaryImage": "/images/products/we-are-all-won-tote.jpg",
+  "seo": {
+    "title": "We Are All One Canvas Tote Bag (₹600) | Unity Slogan Tote | BAZZARO",
+    "description": "Carry a message of unity with the We Are All One Tote for ₹600. Made with premium natural cotton canvas, spacious storage, and mindful hand-lettered print. Free shipping in India.",
+    "keywords": [
+      "we are all one tote 600",
+      "unity slogan tote bag",
+      "mindful canvas tote",
+      "inspirational tote bag",
+      "bazzaro unity bag"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/we-are-all-won-tote/",
+    "openGraph": {
+      "title": "We Are All One Canvas Tote Bag (₹600) | Unity Slogan Tote | BAZZARO",
+      "description": "Carry a message of unity with the We Are All One Tote for ₹600. Made with premium natural cotton canvas, spacious storage, and mindful hand-lettered print. Free shipping in India.",
+      "url": "https://www.bazzaro.com/product/we-are-all-won-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/we-are-all-won-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "We Are All One Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "We Are All One Canvas Tote Bag (₹600) | Unity Slogan Tote | BAZZARO",
+      "description": "Carry a message of unity with the We Are All One Tote for ₹600. Made with premium natural cotton canvas, spacious storage, and mindful hand-lettered print. Free shipping in India.",
+      "images": [
+        "https://www.bazzaro.com/images/products/we-are-all-won-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "We Are All One Tote",
+      "description": "A calligraphic \"We Are All One\" statement over cream canvas — celebrating unity and shared human connection in an effortless silhouette.",
+      "image": "https://www.bazzaro.com/images/products/we-are-all-won-tote.jpg",
+      "sku": "we-are-all-won-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/we-are-all-won-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "39"
+      }
+    }
+  }
+}

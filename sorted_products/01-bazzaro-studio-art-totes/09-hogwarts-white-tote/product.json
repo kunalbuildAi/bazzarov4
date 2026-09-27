@@ -1,0 +1,116 @@
+{
+  "id": "BAZ-09",
+  "sku": "HOGWARTS_WHITE_TOTE",
+  "slug": "hogwarts-white-tote",
+  "name": "White Wizarding Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "Subtle tone-on-tone magical world iconography across cream canvas — designed for fans who prefer understated elegance.",
+  "details": [
+    "100% cotton canvas",
+    "38 × 40 × 14 cm",
+    "Comfortable 26 cm strap drop",
+    "Interior zip pocket",
+    "Subtle monochrome wizarding iconography",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "38 × 40 × 14 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / White Magic"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 80,
+  "rating": 4.8,
+  "reviewCount": 30,
+  "bestFor": [
+    "Bookstore Visits",
+    "Library Runs",
+    "Understated Magic"
+  ],
+  "images": [
+    "/images/products/hogwarts-white-tote.jpg",
+    "/images/products/hogwarts-white-tote-2.jpg",
+    "/images/products/hogwarts-white-tote-3.jpg",
+    "/images/products/hogwarts-white-tote-4.jpg",
+    "/images/products/hogwarts-white-tote-5.jpg"
+  ],
+  "primaryImage": "/images/products/hogwarts-white-tote.jpg",
+  "seo": {
+    "title": "White Wizarding Tote Bag (₹600) | Subtle Magic Fan Canvas Tote | BAZZARO",
+    "description": "Understated and magical: The White Wizarding Tote features subtle mystical linework on natural ecru canvas for ₹600. Spacious, durable, and sophisticated. Order online from BAZZARO.",
+    "keywords": [
+      "wizarding tote bag 600",
+      "magic fan tote",
+      "minimalist wizard tote",
+      "subtle fandom tote bag",
+      "cream canvas tote"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/hogwarts-white-tote/",
+    "openGraph": {
+      "title": "White Wizarding Tote Bag (₹600) | Subtle Magic Fan Canvas Tote | BAZZARO",
+      "description": "Understated and magical: The White Wizarding Tote features subtle mystical linework on natural ecru canvas for ₹600. Spacious, durable, and sophisticated. Order online from BAZZARO.",
+      "url": "https://www.bazzaro.com/product/hogwarts-white-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/hogwarts-white-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "White Wizarding Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "White Wizarding Tote Bag (₹600) | Subtle Magic Fan Canvas Tote | BAZZARO",
+      "description": "Understated and magical: The White Wizarding Tote features subtle mystical linework on natural ecru canvas for ₹600. Spacious, durable, and sophisticated. Order online from BAZZARO.",
+      "images": [
+        "https://www.bazzaro.com/images/products/hogwarts-white-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "White Wizarding Tote",
+      "description": "Subtle tone-on-tone magical world iconography across cream canvas — designed for fans who prefer understated elegance.",
+      "image": "https://www.bazzaro.com/images/products/hogwarts-white-tote.jpg",
+      "sku": "hogwarts-white-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/hogwarts-white-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "30"
+      }
+    }
+  }
+}

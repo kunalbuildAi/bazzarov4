@@ -1,0 +1,117 @@
+{
+  "id": "BAZ-11",
+  "sku": "HOGWARTS_BLUE_TOTE",
+  "slug": "hogwarts-blue-tote",
+  "name": "Blue Wizarding Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "Rich royal blue wizarding-world iconography and celestial motifs across cream canvas — a collector piece for fantasy enthusiasts.",
+  "details": [
+    "100% cotton canvas",
+    "38 × 40 × 14 cm",
+    "Heavy-duty handles with box stitching",
+    "Interior slip pocket",
+    "Vibrant deep blue all-over print",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "38 × 40 × 14 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Royal Blue Magic"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 75,
+  "rating": 5,
+  "reviewCount": 35,
+  "bestFor": [
+    "Fantasy Lovers",
+    "Book Club",
+    "Daily Carry"
+  ],
+  "images": [
+    "/images/products/hogwarts-blue-tote.jpg",
+    "/images/products/hogwarts-blue-tote-2.jpg",
+    "/images/products/hogwarts-blue-tote-3.jpg",
+    "/images/products/hogwarts-blue-tote-4.jpg",
+    "/images/products/hogwarts-blue-tote-5.jpg",
+    "/images/products/hogwarts-blue-tote-6.jpg"
+  ],
+  "primaryImage": "/images/products/hogwarts-blue-tote.jpg",
+  "seo": {
+    "title": "Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO",
+    "description": "The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
+    "keywords": [
+      "blue wizarding tote bag 600",
+      "harry potter aesthetic tote",
+      "celestial magic tote",
+      "blue printed canvas bag",
+      "bazzaro studio"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/hogwarts-blue-tote/",
+    "openGraph": {
+      "title": "Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO",
+      "description": "The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
+      "url": "https://www.bazzaro.com/product/hogwarts-blue-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/hogwarts-blue-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Blue Wizarding Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO",
+      "description": "The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
+      "images": [
+        "https://www.bazzaro.com/images/products/hogwarts-blue-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Blue Wizarding Tote",
+      "description": "Rich royal blue wizarding-world iconography and celestial motifs across cream canvas — a collector piece for fantasy enthusiasts.",
+      "image": "https://www.bazzaro.com/images/products/hogwarts-blue-tote.jpg",
+      "sku": "hogwarts-blue-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/hogwarts-blue-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": "35"
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "BAZ-06",
+  "sku": "PENGUIN_PARADE_TOTE",
+  "slug": "penguin-parade-tote",
+  "name": "Penguin Parade Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "A charming illustrated penguin line-up on cream canvas for a delightful, conversation-starting everyday carry.",
+  "details": [
+    "100% cotton canvas",
+    "36 × 38 × 12 cm",
+    "Reinforced seam construction",
+    "Interior quick-grab phone pocket",
+    "High-contrast non-toxic ink print",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "36 × 38 × 12 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Penguin Monochrome"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 90,
+  "rating": 4.9,
+  "reviewCount": 42,
+  "bestFor": [
+    "Casual Outings",
+    "Animal Lovers",
+    "Gift Giving"
+  ],
+  "images": [
+    "/images/products/penguin-parade-tote.jpg",
+    "/images/products/penguin-parade-tote-2.jpg",
+    "/images/products/penguin-parade-tote-3.jpg"
+  ],
+  "primaryImage": "/images/products/penguin-parade-tote.jpg",
+  "seo": {
+    "title": "Penguin Parade Tote Bag (₹600) | Illustrated Animal Canvas Tote | BAZZARO",
+    "description": "Add charm to your day with the Penguin Parade Tote Bag at ₹600. Screen-printed playful penguins on durable ecru canvas. Lightweight, durable, and spacious. Buy now at BAZZARO.",
+    "keywords": [
+      "penguin tote bag",
+      "animal print tote 600",
+      "cute canvas tote",
+      "illustrated tote bag",
+      "whimsical tote bag"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/penguin-parade-tote/",
+    "openGraph": {
+      "title": "Penguin Parade Tote Bag (₹600) | Illustrated Animal Canvas Tote | BAZZARO",
+      "description": "Add charm to your day with the Penguin Parade Tote Bag at ₹600. Screen-printed playful penguins on durable ecru canvas. Lightweight, durable, and spacious. Buy now at BAZZARO.",
+      "url": "https://www.bazzaro.com/product/penguin-parade-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/penguin-parade-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Penguin Parade Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Penguin Parade Tote Bag (₹600) | Illustrated Animal Canvas Tote | BAZZARO",
+      "description": "Add charm to your day with the Penguin Parade Tote Bag at ₹600. Screen-printed playful penguins on durable ecru canvas. Lightweight, durable, and spacious. Buy now at BAZZARO.",
+      "images": [
+        "https://www.bazzaro.com/images/products/penguin-parade-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Penguin Parade Tote",
+      "description": "A charming illustrated penguin line-up on cream canvas for a delightful, conversation-starting everyday carry.",
+      "image": "https://www.bazzaro.com/images/products/penguin-parade-tote.jpg",
+      "sku": "penguin-parade-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/penguin-parade-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "42"
+      }
+    }
+  }
+}

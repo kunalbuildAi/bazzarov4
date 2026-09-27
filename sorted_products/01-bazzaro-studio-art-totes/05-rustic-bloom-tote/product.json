@@ -1,0 +1,115 @@
+{
+  "id": "BAZ-05",
+  "sku": "RUSTIC_BLOOM_TOTE",
+  "slug": "rustic-bloom-tote",
+  "name": "Rustic Bloom Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "Warm earth-toned florals on cream canvas with a hand-finished rustic feel, evoking ceramic studios and slow living.",
+  "details": [
+    "100% heavyweight cotton canvas",
+    "38 × 40 × 14 cm",
+    "Reinforced bottom gusset",
+    "Internal organizer pockets",
+    "Artisan-crafted print finish",
+    "Spot clean only"
+  ],
+  "material": "100% heavyweight cotton canvas",
+  "dimensions": "38 × 40 × 14 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Terracotta Bloom"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 45,
+  "rating": 4.9,
+  "reviewCount": 16,
+  "bestFor": [
+    "Art Supplies",
+    "Weekend Getaway",
+    "Daily Essentials"
+  ],
+  "images": [
+    "/images/products/rustic-bloom-tote.jpg",
+    "/images/products/rustic-bloom-tote-2.jpg",
+    "/images/products/rustic-bloom-tote-3.jpg",
+    "/images/products/rustic-bloom-tote-4.jpg"
+  ],
+  "primaryImage": "/images/products/rustic-bloom-tote.jpg",
+  "seo": {
+    "title": "Rustic Bloom Canvas Tote Bag (₹600) | Earth Tone Floral | BAZZARO",
+    "description": "Embrace warm earth tones with the Rustic Bloom Canvas Tote at ₹600. Built from heavy cotton canvas with reinforced base. Handcrafted luxury tote from BAZZARO.",
+    "keywords": [
+      "rustic bloom tote",
+      "earth tone floral tote",
+      "heavyweight canvas tote 600",
+      "aesthetic canvas bag",
+      "bazzaro tote"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/rustic-bloom-tote/",
+    "openGraph": {
+      "title": "Rustic Bloom Canvas Tote Bag (₹600) | Earth Tone Floral | BAZZARO",
+      "description": "Embrace warm earth tones with the Rustic Bloom Canvas Tote at ₹600. Built from heavy cotton canvas with reinforced base. Handcrafted luxury tote from BAZZARO.",
+      "url": "https://www.bazzaro.com/product/rustic-bloom-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/rustic-bloom-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Rustic Bloom Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Rustic Bloom Canvas Tote Bag (₹600) | Earth Tone Floral | BAZZARO",
+      "description": "Embrace warm earth tones with the Rustic Bloom Canvas Tote at ₹600. Built from heavy cotton canvas with reinforced base. Handcrafted luxury tote from BAZZARO.",
+      "images": [
+        "https://www.bazzaro.com/images/products/rustic-bloom-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Rustic Bloom Tote",
+      "description": "Warm earth-toned florals on cream canvas with a hand-finished rustic feel, evoking ceramic studios and slow living.",
+      "image": "https://www.bazzaro.com/images/products/rustic-bloom-tote.jpg",
+      "sku": "rustic-bloom-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% heavyweight cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/rustic-bloom-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "16"
+      }
+    }
+  }
+}

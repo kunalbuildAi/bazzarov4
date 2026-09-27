@@ -1,0 +1,118 @@
+{
+  "id": "BAZ-10",
+  "sku": "BE_KIND_TOTE",
+  "slug": "be-kind-tote",
+  "name": "Be Kind Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "A gentle hand-lettered \"Be Kind\" sentiment printed across cream canvas — a positive, feel-good companion for everyday errands.",
+  "details": [
+    "100% cotton canvas",
+    "36 × 38 × 12 cm",
+    "Reinforced shoulder straps",
+    "Interior drop pocket",
+    "Inspirational hand-lettered typography",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "36 × 38 × 12 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Charcoal Script"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 120,
+  "rating": 4.9,
+  "reviewCount": 47,
+  "bestFor": [
+    "Daily Commute",
+    "Weekend Market",
+    "Thoughtful Gifting"
+  ],
+  "images": [
+    "/images/products/be-kind-tote.jpg",
+    "/images/products/be-kind-tote-2.jpg",
+    "/images/products/be-kind-tote-3.jpg",
+    "/images/products/be-kind-tote-4.jpg",
+    "/images/products/be-kind-tote-5.jpg",
+    "/images/products/be-kind-tote-6.jpg",
+    "/images/products/be-kind-tote-7.jpg"
+  ],
+  "primaryImage": "/images/products/be-kind-tote.jpg",
+  "seo": {
+    "title": "Be Kind Canvas Tote Bag (₹600) | Hand Lettered Slogan Tote | BAZZARO",
+    "description": "Spread positivity with the Be Kind Canvas Tote Bag for only ₹600. Pure natural cotton, sturdy double stitching, and timeless script. Order your positive carry at BAZZARO.",
+    "keywords": [
+      "be kind tote bag 600",
+      "inspirational tote bag",
+      "positive slogan tote",
+      "cotton canvas grocery bag",
+      "bazzaro be kind"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/be-kind-tote/",
+    "openGraph": {
+      "title": "Be Kind Canvas Tote Bag (₹600) | Hand Lettered Slogan Tote | BAZZARO",
+      "description": "Spread positivity with the Be Kind Canvas Tote Bag for only ₹600. Pure natural cotton, sturdy double stitching, and timeless script. Order your positive carry at BAZZARO.",
+      "url": "https://www.bazzaro.com/product/be-kind-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/be-kind-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Be Kind Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Be Kind Canvas Tote Bag (₹600) | Hand Lettered Slogan Tote | BAZZARO",
+      "description": "Spread positivity with the Be Kind Canvas Tote Bag for only ₹600. Pure natural cotton, sturdy double stitching, and timeless script. Order your positive carry at BAZZARO.",
+      "images": [
+        "https://www.bazzaro.com/images/products/be-kind-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Be Kind Tote",
+      "description": "A gentle hand-lettered \"Be Kind\" sentiment printed across cream canvas — a positive, feel-good companion for everyday errands.",
+      "image": "https://www.bazzaro.com/images/products/be-kind-tote.jpg",
+      "sku": "be-kind-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/be-kind-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "47"
+      }
+    }
+  }
+}

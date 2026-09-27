@@ -1,0 +1,116 @@
+{
+  "id": "BAZ-01",
+  "sku": "BOTANICAL_BLUSH_TOTE",
+  "slug": "botanical-blush-tote",
+  "name": "Botanical Canvas Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "A soft blush floral print over heavyweight cream cotton canvas — an effortless everyday tote with an editorial art-studio feel.",
+  "details": [
+    "100% heavyweight cotton canvas",
+    "38 × 40 × 14 cm",
+    "Reinforced box-stitched handles (28 cm drop)",
+    "Interior zip compartment and slip pocket",
+    "Exclusive screen-printed botanical illustration",
+    "Spot clean with mild soap"
+  ],
+  "material": "100% heavyweight cotton canvas",
+  "dimensions": "38 × 40 × 14 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Blush Floral"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 85,
+  "rating": 4.9,
+  "reviewCount": 28,
+  "bestFor": [
+    "Daily Errands",
+    "Art Galleries",
+    "Farmers Market"
+  ],
+  "images": [
+    "/images/products/botanical-blush-tote.jpg",
+    "/images/products/botanical-blush-tote-2.jpg",
+    "/images/products/botanical-blush-tote-3.jpg",
+    "/images/products/botanical-blush-tote-4.jpg",
+    "/images/products/botanical-blush-tote-5.jpg"
+  ],
+  "primaryImage": "/images/products/botanical-blush-tote.jpg",
+  "seo": {
+    "title": "Botanical Canvas Tote Bag (₹600) | Handprinted Studio Tote | BAZZARO",
+    "description": "Shop the Botanical Canvas Tote Bag by BAZZARO Studio for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.",
+    "keywords": [
+      "botanical canvas tote",
+      "floral tote bag",
+      "cotton canvas tote bag",
+      "cream tote bag",
+      "designer canvas tote 600 india"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/botanical-blush-tote/",
+    "openGraph": {
+      "title": "Botanical Canvas Tote Bag (₹600) | Handprinted Studio Tote | BAZZARO",
+      "description": "Shop the Botanical Canvas Tote Bag by BAZZARO Studio for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.",
+      "url": "https://www.bazzaro.com/product/botanical-blush-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/botanical-blush-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Botanical Canvas Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Botanical Canvas Tote Bag (₹600) | Handprinted Studio Tote | BAZZARO",
+      "description": "Shop the Botanical Canvas Tote Bag by BAZZARO Studio for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.",
+      "images": [
+        "https://www.bazzaro.com/images/products/botanical-blush-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Botanical Canvas Tote",
+      "description": "A soft blush floral print over heavyweight cream cotton canvas — an effortless everyday tote with an editorial art-studio feel.",
+      "image": "https://www.bazzaro.com/images/products/botanical-blush-tote.jpg",
+      "sku": "botanical-blush-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% heavyweight cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/botanical-blush-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "28"
+      }
+    }
+  }
+}

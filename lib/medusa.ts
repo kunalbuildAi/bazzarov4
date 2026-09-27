@@ -1,0 +1,200 @@
+import type { Product, Collection, Category, Brand } from "@/lib/types";
+
+/**
+ * Medusa storefront client (v2 store API).
+ *
+ * Reads products/collections/categories/brands from a Medusa backend when
+ * NEXT_PUBLIC_MEDUSA_BACKEND_URL + NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY are set.
+ * When unset, callers fall back to the static lib/data/* modules, so the
+ * storefront keeps working with no backend configured.
+ */
+
+const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL;
+const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY;
+
+/** True when a Medusa backend is configured. */
+export const medusaEnabled = Boolean(BACKEND_URL && PUBLISHABLE_KEY);
+
+async function medusaGet<T>(path: string): Promise<T | null> {
+  if (!medusaEnabled) return null;
+  try {
+    const url = new URL(path, BACKEND_URL);
+    const res = await fetch(url, {
+      headers: { "x-publishable-api-key": PUBLISHABLE_KEY! },
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null; // backend down → fall back to static
+  }
+}
+
+/* ---------- raw Medusa payload types ---------- */
+
+interface MedusaCalculatedPrice {
+  calculated_amount: number;
+  currency_code: string;
+  original_amount: number;
+}
+
+interface MedusaVariant {
+  id: string;
+  title: string;
+  calculated_price?: MedusaCalculatedPrice;
+  options?: { Color?: string };
+}
+
+interface MedusaProduct {
+  id: string;
+  title: string;
+  handle: string;
+  description: string | null;
+  status: string;
+  metadata: Record<string, unknown> | null;
+  variants: MedusaVariant[];
+  categories: { handle: string }[];
+  type?: { value: string } | null;
+  collection?: { handle: string } | null;
+}
+
+interface MedusaCollection {
+  id: string;
+  title: string;
+  handle: string;
+  metadata: Record<string, unknown> | null;
+  products?: { handle: string }[];
+}
+
+interface MedusaCategory {
+  id: string;
+  name: string;
+  handle: string;
+  description: string | null;
+  parent_category_id: string | null;
+  category_children?: MedusaCategory[];
+}
+
+interface MedusaProductType {
+  id: string;
+  value: string;
+}
+
+interface MedusaRegion {
+  id: string;
+  name: string;
+  currency_code: string;
+  countries: string[];
+}
+
+/* ---------- helpers ---------- */
+
+let cachedUSRegionId: string | null = null;
+
+async function getUSRegionId(): Promise<string | null> {
+  if (cachedUSRegionId) return cachedUSRegionId;
+  const data = await medusaGet<{ regions: MedusaRegion[] }>("/store/regions");
+  if (!data) return null;
+  const us = data.regions.find((r) => r.currency_code === "inr");
+  if (us) cachedUSRegionId = us.id;
+  return us?.id ?? null;
+}
+
+function priceFor(product: MedusaProduct): { amount: number; compareAt?: number } {
+  const variant = product.variants?.[0];
+  const calc = variant?.calculated_price;
+  if (!calc) return { amount: 0 };
+  return {
+    amount: calc.calculated_amount / 100,
+    compareAt: product.metadata?.compareAtPrice ? Number(product.metadata.compareAtPrice) / 100 : undefined,
+  };
+}
+
+function toProduct(p: MedusaProduct): Product | null {
+  const handle = p.handle || p.id;
+  const price = priceFor(p);
+  const colors =
+    p.variants?.map((v) => v.title).filter(Boolean) || [];
+  const details = Array.isArray(p.metadata?.details)
+    ? (p.metadata.details as string[])
+    : [];
+  const categorySlug = p.categories?.[0]?.handle ?? "";
+  const parent =
+    p.categories?.[1]?.handle ?? p.categories?.[0]?.handle ?? "";
+  // Medusa category model: material (parent) > size (child).
+  const subCategorySlug = p.categories?.length ? parent : "";
+  return {
+    slug: handle,
+    name: p.title,
+    price: price.amount,
+    compareAtPrice: price.compareAt ? price.compareAt / 100 : undefined,
+    currency: "INR",
+    categorySlug: categorySlug,
+    subCategorySlug,
+    brandSlug: (p.type?.value ?? "").toLowerCase().replace(/\s+/g, "-"),
+    description: p.description ?? "",
+    details,
+    sizes: ["One Size"],
+    colors,
+    imageTone: "cream",
+  };
+}
+
+function toCollection(c: MedusaCollection): Collection | null {
+  const products = c.products?.map((p) => p.handle).filter(Boolean) ?? [];
+  return {
+    slug: c.handle,
+    name: c.title,
+    description: (c.metadata?.description as string) ?? "",
+    seoDescription: (c.metadata?.seoDescription as string) ?? "",
+    productSlugs: products,
+  };
+}
+
+/* ---------- exported fetchers ---------- */
+
+export async function fetchMedusaProducts(): Promise<Product[]> {
+  const regionId = await getUSRegionId();
+  const regionParam = regionId ? `region_id=${regionId}&` : "";
+  const data = await medusaGet<{ products: MedusaProduct[] }>(
+    `/store/products?${regionParam}fields=handle,variants.calculated_price,categories.handle,type.value,options`
+  );
+  if (!data) return [];
+  return data.products.map(toProduct).filter((p): p is Product => p !== null);
+}
+
+export async function fetchMedusaCollections(): Promise<Collection[]> {
+  const data = await medusaGet<{ collections: MedusaCollection[] }>("/store/collections?fields=id,title,handle,metadata,products.handle");
+  if (!data) return [];
+  return data.collections.map(toCollection).filter((c): c is Collection => c !== null);
+}
+
+export async function fetchMedusaCategories(): Promise<Category[]> {
+  const data = await medusaGet<{ product_categories: MedusaCategory[] }>("/store/product-categories?include_descendants_tree=true");
+  if (!data) return [];
+  return (data.product_categories ?? [])
+    .filter((c) => !c.parent_category_id)
+    .map((c) => ({
+      slug: c.handle,
+      name: c.name,
+      description: c.description ?? "",
+      seoTitle: c.name,
+      seoDescription: c.description ?? "",
+      subCategories: (c.category_children ?? []).map((ch) => ({
+        slug: ch.handle,
+        name: ch.name,
+        description: ch.description ?? "",
+      })),
+    }));
+}
+
+export async function fetchMedusaBrands(): Promise<Brand[]> {
+  const data = await medusaGet<{ product_types: MedusaProductType[] }>("/store/product-types");
+  if (!data) return [];
+  return data.product_types.map((t) => ({
+    slug: t.value.toLowerCase().replace(/\s+/g, "-"),
+    name: t.value,
+    tagline: "",
+    description: "",
+  }));
+}

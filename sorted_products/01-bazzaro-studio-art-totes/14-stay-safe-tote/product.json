@@ -1,0 +1,116 @@
+{
+  "id": "BAZ-14",
+  "sku": "STAY_SAFE_TOTE",
+  "slug": "stay-safe-tote",
+  "name": "Stay Safe Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "A minimalist protective sigil and thoughtful \"Stay Safe\" motif on cream canvas — quiet reassurance for every daily commute.",
+  "details": [
+    "100% cotton canvas",
+    "36 × 38 × 12 cm",
+    "Reinforced top hem with double stitching",
+    "Interior slip pocket",
+    "Minimalist geometric typography",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "36 × 38 × 12 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Protective Monochrome"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 60,
+  "rating": 4.7,
+  "reviewCount": 18,
+  "bestFor": [
+    "Urban Commute",
+    "Travel Bag",
+    "Everyday Errands"
+  ],
+  "images": [
+    "/images/products/stay-safe-tote.jpg",
+    "/images/products/stay-safe-tote-2.jpg",
+    "/images/products/stay-safe-tote-3.jpg",
+    "/images/products/stay-safe-tote-4.jpg",
+    "/images/products/stay-safe-tote-5.jpg"
+  ],
+  "primaryImage": "/images/products/stay-safe-tote.jpg",
+  "seo": {
+    "title": "Stay Safe Canvas Tote Bag (₹600) | Minimalist Typography Tote | BAZZARO",
+    "description": "The Stay Safe Canvas Tote Bag features understated geometric typography and clean modern lines on natural ecru canvas for ₹600. Lightweight and strong for daily wear.",
+    "keywords": [
+      "stay safe tote bag 600",
+      "minimalist canvas tote",
+      "typography tote bag",
+      "aesthetic cotton bag",
+      "bazzaro canvas"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/stay-safe-tote/",
+    "openGraph": {
+      "title": "Stay Safe Canvas Tote Bag (₹600) | Minimalist Typography Tote | BAZZARO",
+      "description": "The Stay Safe Canvas Tote Bag features understated geometric typography and clean modern lines on natural ecru canvas for ₹600. Lightweight and strong for daily wear.",
+      "url": "https://www.bazzaro.com/product/stay-safe-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/stay-safe-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Stay Safe Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Stay Safe Canvas Tote Bag (₹600) | Minimalist Typography Tote | BAZZARO",
+      "description": "The Stay Safe Canvas Tote Bag features understated geometric typography and clean modern lines on natural ecru canvas for ₹600. Lightweight and strong for daily wear.",
+      "images": [
+        "https://www.bazzaro.com/images/products/stay-safe-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Stay Safe Tote",
+      "description": "A minimalist protective sigil and thoughtful \"Stay Safe\" motif on cream canvas — quiet reassurance for every daily commute.",
+      "image": "https://www.bazzaro.com/images/products/stay-safe-tote.jpg",
+      "sku": "stay-safe-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/stay-safe-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.7",
+        "reviewCount": "18"
+      }
+    }
+  }
+}

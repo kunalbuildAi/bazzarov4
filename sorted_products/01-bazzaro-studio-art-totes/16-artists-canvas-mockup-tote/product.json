@@ -1,0 +1,113 @@
+{
+  "id": "BAZ-16",
+  "sku": "ARTISTS_CANVAS_MOCKUP_TOTE",
+  "slug": "artists-canvas-mockup-tote",
+  "name": "Artist's Canvas Tote",
+  "price": 600,
+  "compareAtPrice": 1200,
+  "currency": "INR",
+  "categorySlug": "canvas",
+  "categoryName": "Canvas",
+  "subCategorySlug": "everyday",
+  "brandSlug": "bazzaro-studio",
+  "brandName": "BAZZARO Studio",
+  "description": "An artist's sketchbook aesthetic on cream canvas — gallery-casual painterly marks designed for creative, intentional everyday carry.",
+  "details": [
+    "100% cotton canvas",
+    "38 × 40 × 14 cm",
+    "Reinforced bottom gusset",
+    "Interior brush & pencil pocket",
+    "Painterly atelier texture print",
+    "Spot clean only"
+  ],
+  "material": "100% cotton canvas",
+  "dimensions": "38 × 40 × 14 cm",
+  "sizes": [
+    "One Size"
+  ],
+  "colors": [
+    "Ecru / Sketchbook Marks"
+  ],
+  "imageTone": "cream",
+  "isNew": true,
+  "isSale": true,
+  "stock": 55,
+  "rating": 4.9,
+  "reviewCount": 21,
+  "bestFor": [
+    "Sketching Trips",
+    "Creative Offices",
+    "Studio Days"
+  ],
+  "images": [
+    "/images/products/artists-canvas-mockup-tote.jpg",
+    "/images/products/artists-canvas-mockup-tote-2.jpg"
+  ],
+  "primaryImage": "/images/products/artists-canvas-mockup-tote.jpg",
+  "seo": {
+    "title": "Artist's Canvas Tote Bag (₹600) | Painterly Sketchbook Tote | BAZZARO",
+    "description": "Designed for creators and art enthusiasts: The Artist's Canvas Tote Bag features expressive painterly motifs on natural cotton canvas for ₹600. Practical interior pockets.",
+    "keywords": [
+      "artists canvas tote bag",
+      "painterly tote bag 600",
+      "sketchbook tote",
+      "creative canvas tote",
+      "bazzaro studio"
+    ],
+    "canonicalUrl": "https://www.bazzaro.com/product/artists-canvas-mockup-tote/",
+    "openGraph": {
+      "title": "Artist's Canvas Tote Bag (₹600) | Painterly Sketchbook Tote | BAZZARO",
+      "description": "Designed for creators and art enthusiasts: The Artist's Canvas Tote Bag features expressive painterly motifs on natural cotton canvas for ₹600. Practical interior pockets.",
+      "url": "https://www.bazzaro.com/product/artists-canvas-mockup-tote/",
+      "siteName": "BAZZARO",
+      "images": [
+        {
+          "url": "https://www.bazzaro.com/images/products/artists-canvas-mockup-tote.jpg",
+          "width": 1200,
+          "height": 630,
+          "alt": "Artist's Canvas Tote"
+        }
+      ],
+      "type": "website",
+      "locale": "en_IN"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "Artist's Canvas Tote Bag (₹600) | Painterly Sketchbook Tote | BAZZARO",
+      "description": "Designed for creators and art enthusiasts: The Artist's Canvas Tote Bag features expressive painterly motifs on natural cotton canvas for ₹600. Practical interior pockets.",
+      "images": [
+        "https://www.bazzaro.com/images/products/artists-canvas-mockup-tote.jpg"
+      ]
+    },
+    "schemaJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Artist's Canvas Tote",
+      "description": "An artist's sketchbook aesthetic on cream canvas — gallery-casual painterly marks designed for creative, intentional everyday carry.",
+      "image": "https://www.bazzaro.com/images/products/artists-canvas-mockup-tote.jpg",
+      "sku": "artists-canvas-mockup-tote",
+      "brand": {
+        "@type": "Brand",
+        "name": "BAZZARO Studio"
+      },
+      "category": "Canvas",
+      "material": "100% cotton canvas",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.bazzaro.com/product/artists-canvas-mockup-tote/",
+        "priceCurrency": "INR",
+        "price": 600,
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "BAZZARO"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "21"
+      }
+    }
+  }
+}
