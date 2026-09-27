@@ -10,7 +10,8 @@ import {
   ZoomIn,
   ZoomOut,
   Sparkles,
-  Move,
+  Rows,
+  Square,
 } from "lucide-react";
 import { Product } from "@/lib/types";
 import { cn } from "@/lib/cn";
@@ -25,39 +26,26 @@ export function ProductGallery({
   const shots = images.length
     ? images.map((src, i) => ({
         src,
-        label: `${product.name} — ${i === 0 ? "front view" : `angle ${i + 1}`}`,
+        label: `${product.name} — view ${i + 1}`,
+        indexStr: String(i + 1).padStart(2, "0"),
       }))
     : [
-        { src: null, label: `${product.name} — studio front` },
-        { src: null, label: `${product.name} — detail 2` },
-        { src: null, label: `${product.name} — detail 3` },
-        { src: null, label: `${product.name} — detail 4` },
+        { src: null, label: `${product.name} — studio front`, indexStr: "01" },
+        { src: null, label: `${product.name} — detail 2`, indexStr: "02" },
+        { src: null, label: `${product.name} — detail 3`, indexStr: "03" },
       ];
 
-  const [active, setActive] = useState(0);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [viewMode, setViewMode] = useState<"scroll" | "single">("scroll");
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
   const [lightboxZoom, setLightboxZoom] = useState(1);
-  const [isHoverZooming, setIsHoverZooming] = useState(false);
-  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
 
-  // Touch gesture state for mobile swiping
-  const touchStartX = useRef<number | null>(null);
-  const touchEndX = useRef<number | null>(null);
-  const mainStageRef = useRef<HTMLDivElement>(null);
+  // Mobile carousel scroll tracker
+  const mobileSliderRef = useRef<HTMLDivElement>(null);
 
-  const canPrev = active > 0;
-  const canNext = active < shots.length - 1;
-
-  const go = useCallback(
-    (delta: number) => {
-      setActive((i) => Math.min(Math.max(0, i + delta), shots.length - 1));
-      setIsHoverZooming(false);
-    },
-    [shots.length]
-  );
-
-  const openLightboxAt = (index: number) => {
-    setActive(index);
+  const openLightbox = (index: number) => {
+    setLightboxIndex(index);
     setLightboxZoom(1);
     setLightboxOpen(true);
   };
@@ -76,13 +64,13 @@ export function ProductGallery({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") go(-1);
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "+" || e.key === "=") {
-        setLightboxZoom((z) => Math.min(z + 0.5, 3));
+      if (e.key === "ArrowLeft") {
+        setLightboxIndex((i) => Math.max(0, i - 1));
+        setLightboxZoom(1);
       }
-      if (e.key === "-") {
-        setLightboxZoom((z) => Math.max(z - 0.5, 1));
+      if (e.key === "ArrowRight") {
+        setLightboxIndex((i) => Math.min(shots.length - 1, i + 1));
+        setLightboxZoom(1);
       }
     };
 
@@ -91,252 +79,329 @@ export function ProductGallery({
       document.body.style.overflow = originalOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [lightboxOpen, closeLightbox, go]);
+  }, [lightboxOpen, closeLightbox, shots.length]);
 
-  // Mouse move handler for interactive canvas magnification lens
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!mainStageRef.current) return;
-    const rect = mainStageRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-    setZoomOrigin({ x, y });
-  };
-
-  // Touch handlers for mobile swipe
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchEnd = () => {
-    if (!touchStartX.current || !touchEndX.current) return;
-    const distance = touchStartX.current - touchEndX.current;
-    const minSwipeDistance = 45;
-    if (distance > minSwipeDistance && canNext) {
-      go(1);
-    } else if (distance < -minSwipeDistance && canPrev) {
-      go(-1);
+  // Handle mobile horizontal scroll snapping updates
+  const handleMobileScroll = () => {
+    if (!mobileSliderRef.current) return;
+    const { scrollLeft, clientWidth } = mobileSliderRef.current;
+    if (clientWidth === 0) return;
+    const newIndex = Math.round(scrollLeft / clientWidth);
+    if (newIndex !== activeSlide && newIndex >= 0 && newIndex < shots.length) {
+      setActiveSlide(newIndex);
     }
-    touchStartX.current = null;
-    touchEndX.current = null;
+  };
+
+  const scrollMobileTo = (index: number) => {
+    if (!mobileSliderRef.current) return;
+    mobileSliderRef.current.scrollTo({
+      left: index * mobileSliderRef.current.clientWidth,
+      behavior: "smooth",
+    });
+    setActiveSlide(index);
   };
 
   return (
-    <div className="flex flex-col gap-3 md:gap-4">
-      {/* Main Atelier Hero Stage: Full-bleed Bag Photography (No White Margins) */}
-      <div className="relative w-full flex flex-col">
-        <div
-          ref={mainStageRef}
-          id="gallery-main-view"
-          tabIndex={0}
-          aria-label={`${shots[active].label} — Click to expand full screen, hover to zoom canvas`}
-          className={cn(
-            "group relative w-full aspect-[2/3] rounded-brand overflow-hidden select-none",
-            "bg-ink/5 border border-ink/10 shadow-[0_6px_30px_rgba(20,18,15,0.06)]",
-            "flex items-center justify-center cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-red"
-          )}
-          onClick={() => openLightboxAt(active)}
-          onMouseMove={handleMouseMove}
-          onMouseEnter={() => setIsHoverZooming(true)}
-          onMouseLeave={() => setIsHoverZooming(false)}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-        >
-          {/* Top Left Floating Studio Badge */}
-          <div className="absolute top-4 left-4 z-10 pointer-events-none">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-[9px] uppercase tracking-[0.2em] text-ink/80 font-medium shadow-sm">
-              <Sparkles size={11} className="text-red" />
-              <span>Studio Art Edition</span>
+    <div className="w-full">
+      {/* ========================================================
+          1. DESKTOP VIEW (lg+): Zara Signature Continuous Editorial Stack
+          ======================================================== */}
+      <div className="hidden lg:flex flex-col gap-5">
+        {/* Zara View Switcher (Continuous Scroll vs Single View) */}
+        <div className="flex items-center justify-between pb-1 text-ink/60">
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-mono tracking-widest uppercase text-ink/50">
+              Editorial Gallery
+            </span>
+            <span className="text-[10px] font-mono text-ink/30">/</span>
+            <span className="text-[10px] font-mono tracking-widest uppercase text-ink/70">
+              {shots.length} Images
             </span>
           </div>
 
-          {/* Top Right Fullscreen Button */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              openLightboxAt(active);
-            }}
-            aria-label="Expand image to fullscreen lightbox"
-            className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream/90 hover:bg-cream text-ink hover:text-red backdrop-blur-md border border-ink/10 shadow-sm transition-all duration-200 hover:scale-105 active:scale-95"
-          >
-            <Maximize2 size={12} strokeWidth={1.75} />
-            <span className="text-[10px] uppercase tracking-[0.16em] font-medium hidden sm:inline">
-              Expand
-            </span>
-          </button>
-
-          {/* Active Product Image with Interactive Hover Magnification — Full-bleed Edge to Edge */}
-          <div
-            style={{ viewTransitionName: `product-${product.slug}` }}
-            className="relative w-full h-full overflow-hidden"
-          >
-            {shots[active].src ? (
-              <div
-                className="relative w-full h-full transition-transform duration-200 ease-out"
-                style={{
-                  transform: isHoverZooming ? "scale(1.75)" : "scale(1)",
-                  transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-                  willChange: "transform",
-                }}
-              >
-                <Image
-                  src={shots[active].src!}
-                  alt={shots[active].label}
-                  fill
-                  priority
-                  unoptimized
-                  sizes="(max-width: 768px) 100vw, 60vw"
-                  className="object-cover pointer-events-none"
-                />
-              </div>
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center text-ink/40 gap-2">
-                <span className="font-display text-2xl">{product.name}</span>
-                <span className="text-xs uppercase tracking-widest">
-                  Studio Artwork Stand-in
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Floating Navigation Controls (Left/Right Frosted Circles) */}
-          {canPrev && (
+          <div className="flex items-center rounded-full border border-ink/10 bg-cream/80 p-0.5 backdrop-blur-sm shadow-xs">
             <button
               type="button"
-              aria-label="Previous product image"
-              onClick={(e) => {
-                e.stopPropagation();
-                go(-1);
-              }}
-              className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-10 size-11 rounded-full bg-cream/90 hover:bg-cream text-ink hover:text-red backdrop-blur-md shadow-md border border-ink/10 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 opacity-0 group-hover:opacity-100 focus:opacity-100"
+              onClick={() => setViewMode("scroll")}
+              title="Continuous editorial scroll (Zara style)"
+              className={cn(
+                "flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider transition-all",
+                viewMode === "scroll"
+                  ? "bg-ink text-cream shadow-xs font-semibold"
+                  : "text-ink/60 hover:text-ink"
+              )}
             >
-              <ChevronLeft size={20} strokeWidth={1.5} />
+              <Rows size={11} />
+              <span>Scroll</span>
             </button>
-          )}
-
-          {canNext && (
             <button
               type="button"
-              aria-label="Next product image"
-              onClick={(e) => {
-                e.stopPropagation();
-                go(1);
-              }}
-              className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-10 size-11 rounded-full bg-cream/90 hover:bg-cream text-ink hover:text-red backdrop-blur-md shadow-md border border-ink/10 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 opacity-0 group-hover:opacity-100 focus:opacity-100"
+              onClick={() => setViewMode("single")}
+              title="Single focus image"
+              className={cn(
+                "flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider transition-all",
+                viewMode === "single"
+                  ? "bg-ink text-cream shadow-xs font-semibold"
+                  : "text-ink/60 hover:text-ink"
+              )}
             >
-              <ChevronRight size={20} strokeWidth={1.5} />
+              <Square size={11} />
+              <span>Slide</span>
             </button>
-          )}
-
-          {/* Floating Bottom Bar: Counter Capsule + Hover Hint */}
-          <div className="absolute bottom-4 inset-x-4 z-10 flex items-center justify-between pointer-events-none">
-            {/* View Counter Capsule */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-[10px] uppercase tracking-[0.18em] text-ink/75 font-mono shadow-sm">
-              <span className="font-bold text-ink">{String(active + 1).padStart(2, "0")}</span>
-              <span className="text-ink/30">/</span>
-              <span>{String(shots.length).padStart(2, "0")}</span>
-            </div>
-
-            {/* Hover Canvas Inspection Cue (Desktop) */}
-            <div className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream/80 backdrop-blur-md border border-ink/10 text-[10px] uppercase tracking-[0.14em] text-ink/60 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
-              <ZoomIn size={12} strokeWidth={1.75} className="text-red" />
-              <span>Hover to inspect canvas</span>
-            </div>
           </div>
         </div>
 
-        {/* Clean Horizontal Thumbnail Filmstrip Beneath Main Image */}
-        {shots.length > 1 && (
-          <div className="flex items-center justify-between gap-4 pt-1">
-            <div
-              role="tablist"
-              aria-label="Product thumbnail gallery"
-              className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto scrollbar-none py-1"
-            >
-              {shots.map((shot, i) => {
-                const isSelected = active === i;
-                return (
+        {/* MODE A: Continuous Editorial Scroll (Zara Signature) */}
+        {viewMode === "scroll" ? (
+          <div className="flex flex-col gap-6">
+            {shots.map((shot, i) => (
+              <div
+                key={`scroll-${shot.label}-${i}`}
+                className="group relative w-full aspect-[2/3] rounded-brand overflow-hidden bg-ink/5 border border-ink/10 shadow-[0_6px_30px_rgba(20,18,15,0.04)] cursor-zoom-in select-none"
+                onClick={() => openLightbox(i)}
+              >
+                {/* Floating Micro Meta */}
+                <div className="absolute top-4 inset-x-4 z-10 flex items-center justify-between pointer-events-none">
+                  {i === 0 ? (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-[9px] uppercase tracking-[0.2em] text-ink/80 font-medium shadow-xs">
+                      <Sparkles size={11} className="text-red" />
+                      <span>Studio Art Edition</span>
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-mono tracking-widest text-ink/50 bg-cream/80 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-ink/10">
+                      {shot.indexStr} / {String(shots.length).padStart(2, "0")}
+                    </span>
+                  )}
+
                   <button
-                    key={`thumb-${shot.label}-${i}`}
                     type="button"
-                    role="tab"
-                    id={`gallery-thumb-${i}`}
-                    aria-selected={isSelected}
-                    aria-controls="gallery-main-view"
-                    aria-label={`View shot ${i + 1} of ${shots.length}: ${shot.label}`}
-                    onClick={() => {
-                      setActive(i);
-                      setIsHoverZooming(false);
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openLightbox(i);
                     }}
-                    className={cn(
-                      "group relative shrink-0 aspect-[2/3] w-14 sm:w-16 md:w-20 rounded-sm overflow-hidden",
-                      "border transition-all duration-200 text-left bg-ink/5",
-                      isSelected
-                        ? "border-2 border-ink shadow-md opacity-100 scale-[1.03]"
-                        : "border border-ink/20 opacity-55 hover:opacity-100 hover:border-ink/50"
-                    )}
+                    aria-label={`Expand shot ${i + 1}`}
+                    className="size-8 rounded-full bg-cream/90 hover:bg-cream text-ink hover:text-red backdrop-blur-md border border-ink/10 flex items-center justify-center shadow-xs transition-all duration-200 group-hover:scale-105 pointer-events-auto"
                   >
-                    {shot.src ? (
-                      <Image
-                        src={shot.src}
-                        alt={shot.label}
-                        fill
-                        unoptimized
-                        sizes="80px"
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-ink/5 text-[9px] uppercase tracking-wider text-ink/40">
-                        {i + 1}
-                      </div>
-                    )}
+                    <Maximize2 size={13} strokeWidth={1.75} />
                   </button>
-                );
-              })}
+                </div>
+
+                {/* Full-bleed Photo with subtle luxury hover scale */}
+                {shot.src ? (
+                  <Image
+                    src={shot.src}
+                    alt={shot.label}
+                    fill
+                    priority={i === 0}
+                    unoptimized
+                    sizes="60vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center text-ink/40 gap-2">
+                    <span className="font-display text-2xl">{product.name}</span>
+                    <span className="text-xs uppercase tracking-widest">
+                      Studio Artwork Stand-in
+                    </span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          /* MODE B: Single Focus Slide (Zara Minimal Slider with Segmented Progress) */
+          <div className="flex flex-col gap-4">
+            <div className="group relative w-full aspect-[2/3] rounded-brand overflow-hidden bg-ink/5 border border-ink/10 shadow-[0_6px_30px_rgba(20,18,15,0.06)] select-none">
+              {/* Full-bleed Photo */}
+              {shots[activeSlide].src ? (
+                <div
+                  className="relative w-full h-full cursor-zoom-in"
+                  onClick={() => openLightbox(activeSlide)}
+                >
+                  <Image
+                    src={shots[activeSlide].src!}
+                    alt={shots[activeSlide].label}
+                    fill
+                    priority
+                    unoptimized
+                    sizes="60vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                </div>
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center text-ink/40 gap-2">
+                  <span className="font-display text-2xl">{product.name}</span>
+                </div>
+              )}
+
+              {/* Navigation Arrows */}
+              {activeSlide > 0 && (
+                <button
+                  type="button"
+                  aria-label="Previous image"
+                  onClick={() => setActiveSlide((s) => Math.max(0, s - 1))}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 size-11 rounded-full bg-cream/90 hover:bg-cream text-ink hover:text-red backdrop-blur-md shadow-md border border-ink/10 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
+                >
+                  <ChevronLeft size={20} strokeWidth={1.5} />
+                </button>
+              )}
+
+              {activeSlide < shots.length - 1 && (
+                <button
+                  type="button"
+                  aria-label="Next image"
+                  onClick={() => setActiveSlide((s) => Math.min(shots.length - 1, s + 1))}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 size-11 rounded-full bg-cream/90 hover:bg-cream text-ink hover:text-red backdrop-blur-md shadow-md border border-ink/10 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
+                >
+                  <ChevronRight size={20} strokeWidth={1.5} />
+                </button>
+              )}
+
+              {/* Top Right Expand */}
+              <button
+                type="button"
+                onClick={() => openLightbox(activeSlide)}
+                aria-label="Expand image"
+                className="absolute top-4 right-4 size-9 rounded-full bg-cream/90 hover:bg-cream text-ink hover:text-red backdrop-blur-md border border-ink/10 flex items-center justify-center shadow-xs transition-all duration-200 hover:scale-105"
+              >
+                <Maximize2 size={13} strokeWidth={1.75} />
+              </button>
             </div>
 
-            <span className="shrink-0 text-[10px] font-mono tracking-widest text-ink/50 uppercase">
-              {String(active + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}
-            </span>
+            {/* Zara Minimal Segmented Progress Bar */}
+            <div className="flex items-center justify-between gap-4 pt-1">
+              <div className="flex items-center gap-2 flex-1">
+                {shots.map((_, i) => (
+                  <button
+                    key={`dash-${i}`}
+                    type="button"
+                    aria-label={`Jump to shot ${i + 1}`}
+                    onClick={() => setActiveSlide(i)}
+                    className={cn(
+                      "h-1 rounded-full transition-all duration-300 flex-1",
+                      activeSlide === i
+                        ? "bg-ink"
+                        : "bg-ink/15 hover:bg-ink/35"
+                    )}
+                  />
+                ))}
+              </div>
+
+              <span className="text-[10px] font-mono tracking-widest text-ink/60 uppercase shrink-0">
+                {String(activeSlide + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}
+              </span>
+            </div>
           </div>
         )}
       </div>
 
-      {/* High-Resolution Fullscreen Atelier Lightbox */}
+      {/* ========================================================
+          2. MOBILE VIEW (<lg): Zara Full-Bleed Swipe Carousel with Segmented Dash
+          ======================================================== */}
+      <div className="flex lg:hidden flex-col gap-3">
+        {/* Full-bleed Horizontal Swipe Reel */}
+        <div
+          ref={mobileSliderRef}
+          onScroll={handleMobileScroll}
+          className="relative w-full aspect-[2/3] rounded-brand overflow-hidden flex snap-x snap-mandatory overflow-x-auto scrollbar-none bg-ink/5 border border-ink/10 shadow-[0_4px_20px_rgba(20,18,15,0.06)]"
+        >
+          {shots.map((shot, i) => (
+            <div
+              key={`mob-slide-${i}`}
+              className="relative min-w-full h-full snap-center cursor-zoom-in"
+              onClick={() => openLightbox(i)}
+            >
+              {shot.src ? (
+                <Image
+                  src={shot.src}
+                  alt={shot.label}
+                  fill
+                  priority={i === 0}
+                  unoptimized
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center text-ink/40 gap-2">
+                  <span className="font-display text-2xl">{product.name}</span>
+                </div>
+              )}
+            </div>
+          ))}
+
+          {/* Top Overlays */}
+          <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between pointer-events-none">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-[9px] uppercase tracking-[0.16em] text-ink/80 font-medium">
+              Studio Edition
+            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                openLightbox(activeSlide);
+              }}
+              aria-label="Expand image"
+              className="size-8 rounded-full bg-cream/90 text-ink backdrop-blur-md border border-ink/10 flex items-center justify-center pointer-events-auto"
+            >
+              <Maximize2 size={12} />
+            </button>
+          </div>
+        </div>
+
+        {/* Zara Signature Segmented Dash Progress Bar */}
+        <div className="flex items-center justify-between gap-4 px-1 pt-1">
+          <div className="flex items-center gap-1.5 flex-1">
+            {shots.map((_, i) => (
+              <button
+                key={`mob-dash-${i}`}
+                type="button"
+                aria-label={`Go to slide ${i + 1}`}
+                onClick={() => scrollMobileTo(i)}
+                className={cn(
+                  "h-1 rounded-full transition-all duration-300 flex-1",
+                  activeSlide === i ? "bg-ink" : "bg-ink/20"
+                )}
+              />
+            ))}
+          </div>
+
+          <span className="text-[10px] font-mono tracking-widest text-ink/60 uppercase shrink-0">
+            {String(activeSlide + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}
+          </span>
+        </div>
+      </div>
+
+      {/* ========================================================
+          3. FULLSCREEN HIGH-RES LIGHTBOX
+          ======================================================== */}
       {lightboxOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="High-resolution atelier image inspection"
-          className="fixed inset-0 z-[120] flex flex-col bg-[#0E0D0C]/95 backdrop-blur-2xl text-cream animate-in fade-in duration-200"
+          aria-label="High-resolution image viewer"
+          className="fixed inset-0 z-[120] flex flex-col bg-[#0E0D0C]/95 backdrop-blur-2xl text-cream animate-in fade-in duration-200 select-none"
           onClick={closeLightbox}
         >
-          {/* Header Controls Bar */}
+          {/* Header Bar */}
           <div
             className="flex items-center justify-between px-6 py-4 border-b border-cream/10 shrink-0"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
-              <span className="font-display text-xl tracking-wide">{product.name}</span>
+              <span className="font-display text-lg tracking-wide">{product.name}</span>
               <span className="text-[11px] font-mono tracking-widest text-cream/50 uppercase">
-                [{String(active + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}]
+                [{String(lightboxIndex + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}]
               </span>
             </div>
 
             <div className="flex items-center gap-3">
-              {/* Zoom In/Out Buttons */}
               <div className="flex items-center rounded-full border border-cream/20 bg-cream/5 p-0.5">
                 <button
                   type="button"
                   onClick={() => setLightboxZoom((z) => Math.max(1, z - 0.5))}
                   disabled={lightboxZoom <= 1}
                   aria-label="Zoom out"
-                  className="p-1.5 rounded-full text-cream/70 hover:text-cream disabled:opacity-30 disabled:hover:text-cream/70 transition-colors"
+                  className="p-1.5 rounded-full text-cream/70 hover:text-cream disabled:opacity-30 transition-colors"
                 >
                   <ZoomOut size={15} />
                 </button>
@@ -348,13 +413,12 @@ export function ProductGallery({
                   onClick={() => setLightboxZoom((z) => Math.min(3, z + 0.5))}
                   disabled={lightboxZoom >= 3}
                   aria-label="Zoom in"
-                  className="p-1.5 rounded-full text-cream/70 hover:text-cream disabled:opacity-30 disabled:hover:text-cream/70 transition-colors"
+                  className="p-1.5 rounded-full text-cream/70 hover:text-cream disabled:opacity-30 transition-colors"
                 >
                   <ZoomIn size={15} />
                 </button>
               </div>
 
-              {/* Close Button */}
               <button
                 type="button"
                 onClick={closeLightbox}
@@ -368,51 +432,44 @@ export function ProductGallery({
 
           {/* Main Inspection Stage */}
           <div
-            className="relative flex-1 flex items-center justify-center p-4 md:p-10 overflow-hidden select-none"
+            className="relative flex-1 flex items-center justify-center p-4 md:p-10 overflow-hidden"
             onClick={(e) => {
               if (e.target === e.currentTarget) closeLightbox();
             }}
           >
-            {shots[active].src ? (
+            {shots[lightboxIndex].src && (
               <div
                 className={cn(
                   "relative max-h-[82vh] max-w-[85vw] transition-transform duration-200 ease-out",
                   lightboxZoom > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
                 )}
-                style={{
-                  transform: `scale(${lightboxZoom})`,
-                }}
+                style={{ transform: `scale(${lightboxZoom})` }}
                 onClick={(e) => {
                   e.stopPropagation();
                   setLightboxZoom((z) => (z > 1 ? 1 : 2));
                 }}
               >
                 <Image
-                  src={shots[active].src!}
-                  alt={shots[active].label}
+                  src={shots[lightboxIndex].src!}
+                  alt={shots[lightboxIndex].label}
                   width={1400}
-                  height={1750}
+                  height={2100}
                   unoptimized
                   priority
                   className="max-h-[82vh] w-auto object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
                 />
               </div>
-            ) : (
-              <div className="w-full max-w-md aspect-[3/4] bg-cream/5 border border-cream/20 flex items-center justify-center">
-                <span className="text-xs uppercase tracking-widest text-cream/60">
-                  {shots[active].label}
-                </span>
-              </div>
             )}
 
-            {/* Navigation Arrows in Lightbox */}
-            {canPrev && (
+            {/* Left / Right Navigation */}
+            {lightboxIndex > 0 && (
               <button
                 type="button"
                 aria-label="Previous image"
                 onClick={(e) => {
                   e.stopPropagation();
-                  go(-1);
+                  setLightboxIndex((i) => Math.max(0, i - 1));
+                  setLightboxZoom(1);
                 }}
                 className="absolute left-6 top-1/2 -translate-y-1/2 size-12 rounded-full bg-cream/10 hover:bg-cream/25 flex items-center justify-center text-cream transition-colors backdrop-blur-md border border-cream/10"
               >
@@ -420,13 +477,14 @@ export function ProductGallery({
               </button>
             )}
 
-            {canNext && (
+            {lightboxIndex < shots.length - 1 && (
               <button
                 type="button"
                 aria-label="Next image"
                 onClick={(e) => {
                   e.stopPropagation();
-                  go(1);
+                  setLightboxIndex((i) => Math.min(shots.length - 1, i + 1));
+                  setLightboxZoom(1);
                 }}
                 className="absolute right-6 top-1/2 -translate-y-1/2 size-12 rounded-full bg-cream/10 hover:bg-cream/25 flex items-center justify-center text-cream transition-colors backdrop-blur-md border border-cream/10"
               >
@@ -435,43 +493,24 @@ export function ProductGallery({
             )}
           </div>
 
-          {/* Bottom Thumbnails Filmstrip in Lightbox */}
-          {shots.length > 1 && (
-            <div
-              className="flex justify-center gap-2.5 py-4 border-t border-cream/10 px-4 bg-[#0E0D0C]/80 overflow-x-auto shrink-0"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {shots.map((shot, i) => (
-                <button
-                  key={`lb-thumb-${i}`}
-                  type="button"
-                  aria-label={`Jump to image ${i + 1}`}
-                  onClick={() => {
-                    setActive(i);
-                    setLightboxZoom(1);
-                  }}
-                  className={cn(
-                    "relative size-14 rounded overflow-hidden border transition-all duration-200 shrink-0 bg-cream/5 p-1",
-                    active === i
-                      ? "border-cream ring-2 ring-cream/80 scale-105 opacity-100"
-                      : "border-cream/20 opacity-50 hover:opacity-100"
-                  )}
-                >
-                  {shot.src ? (
-                    <Image
-                      src={shot.src}
-                      alt={shot.label}
-                      fill
-                      unoptimized
-                      className="object-contain p-0.5"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-cream/10" />
-                  )}
-                </button>
-              ))}
-            </div>
-          )}
+          {/* Minimal Bottom Segment Indicator */}
+          <div className="flex justify-center items-center gap-2 py-4 border-t border-cream/10 px-4 bg-[#0E0D0C]/80 shrink-0">
+            {shots.map((_, i) => (
+              <button
+                key={`lb-dot-${i}`}
+                type="button"
+                aria-label={`Jump to image ${i + 1}`}
+                onClick={() => {
+                  setLightboxIndex(i);
+                  setLightboxZoom(1);
+                }}
+                className={cn(
+                  "h-1 rounded-full transition-all duration-200",
+                  lightboxIndex === i ? "w-8 bg-cream" : "w-3 bg-cream/25 hover:bg-cream/50"
+                )}
+              />
+            ))}
+          </div>
         </div>
       )}
     </div>
