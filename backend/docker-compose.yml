@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bazzaro-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: medusa_user
+      POSTGRES_PASSWORD: medusa_secure_password_2026
+      POSTGRES_DB: medusa_bazzaro
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medusa_user -d medusa_bazzaro"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: bazzaro-redis
+    restart: always
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  medusa:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: bazzaro-medusa
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "9000:9000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://medusa_user:medusa_secure_password_2026@postgres:5432/medusa_bazzaro
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: super_jwt_secret_key_bazzaro_studio_987654321
+      COOKIE_SECRET: super_cookie_secret_key_bazzaro_studio_123456789
+      STORE_CORS: http://localhost:3000,https://bazzarov4.vercel.app,http://${VPS_IP_OR_DOMAIN}:3000
+      ADMIN_CORS: http://localhost:9000,http://${VPS_IP_OR_DOMAIN}:9000,https://${VPS_IP_OR_DOMAIN}:9000
+      AUTH_CORS: http://localhost:3000,https://bazzarov4.vercel.app,http://${VPS_IP_OR_DOMAIN}:9000
+      MEDUSA_BACKEND_URL: http://${VPS_IP_OR_DOMAIN}:9000
+
+volumes:
+  postgres_data:
+  redis_data:
