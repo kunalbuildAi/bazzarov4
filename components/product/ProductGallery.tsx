@@ -149,22 +149,22 @@ export function ProductGallery({
                   setIsHoverZooming(false);
                 }}
                 className={cn(
-                  "group relative shrink-0 aspect-[4/5] w-18 lg:w-22 rounded-brand overflow-hidden",
-                  "bg-[#FAF8F5] border transition-all duration-200 text-left",
+                  "group relative shrink-0 aspect-[2/3] w-16 lg:w-20 rounded-sm overflow-hidden",
+                  "border transition-all duration-200 text-left bg-ink/5",
                   isSelected
                     ? "border-ink ring-2 ring-ink ring-offset-2 ring-offset-cream opacity-100 shadow-md scale-[1.02]"
                     : "border-ink/15 opacity-60 hover:opacity-100 hover:border-ink/40"
                 )}
               >
                 {shot.src ? (
-                  <div className="relative w-full h-full p-1.5 flex items-center justify-center">
+                  <div className="relative w-full h-full">
                     <Image
                       src={shot.src}
                       alt={shot.label}
                       fill
                       unoptimized
-                      sizes="88px"
-                      className="object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+                      sizes="80px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
                 ) : (
@@ -173,7 +173,7 @@ export function ProductGallery({
                   </div>
                 )}
                 {/* Index number badge */}
-                <span className="absolute bottom-1 right-1 text-[9px] font-mono leading-none px-1 py-0.5 rounded bg-cream/90 text-ink/75 backdrop-blur-sm border border-ink/5">
+                <span className="absolute bottom-1 right-1 text-[9px] font-mono leading-none px-1 py-0.5 rounded bg-ink/70 text-cream backdrop-blur-sm">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </button>
@@ -182,7 +182,7 @@ export function ProductGallery({
         </div>
       )}
 
-      {/* Main Atelier Hero Stage */}
+      {/* Main Atelier Hero Stage: Full-bleed Bag Photography (No White Margins) */}
       <div className="relative flex-1 w-full flex flex-col">
         <div
           ref={mainStageRef}
@@ -190,8 +190,8 @@ export function ProductGallery({
           tabIndex={0}
           aria-label={`${shots[active].label} — Click to expand full screen, hover to zoom canvas`}
           className={cn(
-            "group relative w-full aspect-[4/5] md:aspect-[5/6] lg:aspect-[4/5] rounded-brand overflow-hidden select-none",
-            "bg-[#FAF8F5] border border-ink/10 shadow-[0_6px_30px_rgba(20,18,15,0.035)]",
+            "group relative w-full aspect-[2/3] rounded-brand overflow-hidden select-none",
+            "bg-ink/5 border border-ink/10 shadow-[0_6px_30px_rgba(20,18,15,0.06)]",
             "flex items-center justify-center cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-red"
           )}
           onClick={() => openLightboxAt(active)}
@@ -202,16 +202,6 @@ export function ProductGallery({
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
-          {/* Subtle Ambient Atelier Paper Grid/Texture */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-40 mix-blend-multiply"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 50% 50%, rgba(20,18,15,0.02) 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
-            }}
-          />
-
           {/* Top Left Floating Studio Badge */}
           <div className="absolute top-4 left-4 z-10 pointer-events-none">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-[9px] uppercase tracking-[0.2em] text-ink/80 font-medium shadow-sm">
@@ -236,14 +226,14 @@ export function ProductGallery({
             </span>
           </button>
 
-          {/* Active Product Image with Interactive Hover Magnification */}
+          {/* Active Product Image with Interactive Hover Magnification — Full-bleed Edge to Edge */}
           <div
             style={{ viewTransitionName: `product-${product.slug}` }}
-            className="relative w-full h-full flex items-center justify-center p-6 sm:p-8 md:p-10 lg:p-12"
+            className="relative w-full h-full overflow-hidden"
           >
             {shots[active].src ? (
               <div
-                className="relative w-full h-full flex items-center justify-center transition-transform duration-200 ease-out"
+                className="relative w-full h-full transition-transform duration-200 ease-out"
                 style={{
                   transform: isHoverZooming ? "scale(1.75)" : "scale(1)",
                   transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
@@ -257,7 +247,7 @@ export function ProductGallery({
                   priority
                   unoptimized
                   sizes="(max-width: 768px) 100vw, 60vw"
-                  className="object-contain filter drop-shadow-[0_12px_24px_rgba(20,18,15,0.08)] pointer-events-none"
+                  className="object-cover pointer-events-none"
                 />
               </div>
             ) : (
