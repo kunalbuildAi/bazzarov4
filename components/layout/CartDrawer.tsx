@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { Heart, Minus, Plus, X } from "lucide-react";
+import { Heart, Minus, Plus, X, Sparkles } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { formatPrice } from "@/lib/format";
 import { getProduct } from "@/lib/data/products";
@@ -304,13 +304,22 @@ export function CartDrawer({
                 {formatPrice(subtotal)}
               </span>
             </div>
-            <p className="text-[11px] text-ink/60 mb-4">
+            <p className="text-[11px] text-ink/60 mb-3">
               Shipping and taxes calculated at checkout.
             </p>
+
+            {/* 5% Online Discount Promo Badge */}
+            <div className="flex items-center gap-2 p-2.5 rounded-brand bg-red/5 border border-red/15 mb-3.5 text-red text-xs">
+              <Sparkles size={14} className="shrink-0" />
+              <span className="leading-tight">
+                Pay <strong>Online</strong> at checkout & get <strong>flat 5% extra OFF</strong>!
+              </span>
+            </div>
+
             <Link
               href="/checkout/"
               onClick={onClose}
-              className="block w-full text-center bg-ink text-cream text-[11px] uppercase tracking-widest-plus rounded-brand px-8 py-4 hover:bg-red transition-colors"
+              className="block w-full text-center bg-ink text-cream text-[11px] uppercase tracking-widest-plus rounded-brand px-8 py-4 hover:bg-red transition-colors font-semibold"
             >
               Checkout
             </Link>

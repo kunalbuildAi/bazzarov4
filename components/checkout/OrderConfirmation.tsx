@@ -86,13 +86,27 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
             ))}
           </ul>
 
-          <div className="flex justify-between items-baseline border-t border-ink/15 mt-2 pt-4">
-            <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">
-              Total
-            </span>
-            <span className="font-display text-xl">
-              {formatPrice(order.total, order.currency)}
-            </span>
+          <div className="border-t border-ink/15 mt-2 pt-3 space-y-1.5">
+            {order.discount && order.discount > 0 ? (
+              <div className="flex justify-between items-baseline text-sm text-red font-medium">
+                <span>Online Payment Discount (5% OFF)</span>
+                <span>-{formatPrice(order.discount, order.currency)}</span>
+              </div>
+            ) : null}
+            <div className="flex justify-between items-baseline text-xs text-ink/60">
+              <span>Payment Method</span>
+              <span className="font-semibold text-ink">
+                {order.paymentMethod === "online" ? "Online Payment (5% OFF Applied)" : "Cash on Delivery"}
+              </span>
+            </div>
+            <div className="flex justify-between items-baseline pt-2 border-t border-ink/10">
+              <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">
+                Total Paid
+              </span>
+              <span className="font-display text-xl">
+                {formatPrice(order.total, order.currency)}
+              </span>
+            </div>
           </div>
         </div>
 

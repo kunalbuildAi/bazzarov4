@@ -19,6 +19,8 @@ export interface Order {
   items: OrderItem[];
   trackingNumber?: string;
   eta?: string;
+  paymentMethod?: "online" | "cod";
+  discount?: number;
 }
 
 export const mockOrders: Order[] = [

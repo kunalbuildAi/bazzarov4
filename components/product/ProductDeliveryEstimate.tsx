@@ -124,6 +124,9 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
 
       {/* Trust & Presentation perks */}
       <div className="pt-2 border-t border-ink/10 flex flex-wrap items-center justify-between gap-y-1.5 text-[11px] text-ink/70">
+        <span className="inline-flex items-center gap-1.5 text-red font-medium">
+          <Sparkles className="size-3 text-red" /> Extra 5% OFF on Online Pay
+        </span>
         <span className="inline-flex items-center gap-1.5">
           <Sparkles className="size-3 text-ink/50" /> Includes linen dust bag
         </span>
