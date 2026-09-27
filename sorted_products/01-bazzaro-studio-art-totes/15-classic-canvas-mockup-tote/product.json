@@ -10,7 +10,7 @@
   "categoryName": "Canvas",
   "subCategorySlug": "everyday",
   "brandSlug": "bazzaro-studio",
-  "brandName": "BAZZARO Studio",
+  "brandName": "BAZZARO",
   "description": "The definitive studio canvas tote with an artistic print treatment — a clean, dependable daily bag celebrating classic craftsmanship.",
   "details": [
     "100% cotton canvas",
@@ -56,7 +56,7 @@
   "primaryImage": "/images/products/classic-canvas-mockup-tote.jpg",
   "seo": {
     "title": "Classic Canvas Print Tote Bag (₹600) | Studio Edition Everyday Carry | BAZZARO",
-    "description": "Shop the Classic Canvas Print Tote by BAZZARO Studio for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
+    "description": "Shop the Classic Canvas Print Tote by BAZZARO for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
     "keywords": [
       "classic canvas print tote",
       "everyday canvas tote 600",
@@ -67,7 +67,7 @@
     "canonicalUrl": "https://www.bazzaro.com/product/classic-canvas-mockup-tote/",
     "openGraph": {
       "title": "Classic Canvas Print Tote Bag (₹600) | Studio Edition Everyday Carry | BAZZARO",
-      "description": "Shop the Classic Canvas Print Tote by BAZZARO Studio for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
+      "description": "Shop the Classic Canvas Print Tote by BAZZARO for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
       "url": "https://www.bazzaro.com/product/classic-canvas-mockup-tote/",
       "siteName": "BAZZARO",
       "images": [
@@ -84,7 +84,7 @@
     "twitter": {
       "card": "summary_large_image",
       "title": "Classic Canvas Print Tote Bag (₹600) | Studio Edition Everyday Carry | BAZZARO",
-      "description": "Shop the Classic Canvas Print Tote by BAZZARO Studio for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
+      "description": "Shop the Classic Canvas Print Tote by BAZZARO for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
       "images": [
         "https://www.bazzaro.com/images/products/classic-canvas-mockup-tote.jpg"
       ]
@@ -98,7 +98,7 @@
       "sku": "classic-canvas-mockup-tote",
       "brand": {
         "@type": "Brand",
-        "name": "BAZZARO Studio"
+        "name": "BAZZARO"
       },
       "category": "Canvas",
       "material": "100% cotton canvas",

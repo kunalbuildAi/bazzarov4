@@ -25,13 +25,13 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bazzaro.com"
   ),
   title: {
-    default: "BAZZARO Studio | Art You Carry · Canvas Totes (₹600)",
-    template: "%s | BAZZARO Studio",
+    default: "BAZZARO | Art You Carry · Canvas Totes (₹600)",
+    template: "%s | BAZZARO",
   },
   description:
-    "BAZZARO Studio — 100% heavyweight cotton canvas art-print totes. Screenprinted botanical, anime, and graphic editions at ₹600 flat with pan-India delivery.",
+    "BAZZARO — 100% heavyweight cotton canvas art-print totes. Screenprinted botanical, anime, and graphic editions at ₹600 flat with pan-India delivery.",
   openGraph: {
-    siteName: "BAZZARO Studio",
+    siteName: "BAZZARO",
     type: "website",
   },
 };

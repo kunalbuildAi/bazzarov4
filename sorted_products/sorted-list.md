@@ -10,23 +10,23 @@ Currency: **INR (₹)**
 
 | # | SKU | Product Name | Category | Brand | Price (INR) | Compare Price | Dimensions | Primary Image |
 | :- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `BOTANICAL_BLUSH_TOTE` | [Botanical Canvas Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/01-botanical-blush-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/botanical-blush-tote.jpg) |
-| 2 | `ROSA_FLORAL_TOTE` | [Rosa Floral Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/02-rosa-floral-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/rosa-floral-tote.jpg) |
-| 3 | `VINTAGE_ROSE_TOTE` | [Vintage Rose Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/03-vintage-rose-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/vintage-rose-tote.jpg) |
-| 4 | `WILDFLOWER_TOTE` | [Wildflower Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/04-wildflower-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/wildflower-tote.jpg) |
-| 5 | `RUSTIC_BLOOM_TOTE` | [Rustic Bloom Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/05-rustic-bloom-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/rustic-bloom-tote.jpg) |
-| 6 | `PENGUIN_PARADE_TOTE` | [Penguin Parade Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/06-penguin-parade-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/penguin-parade-tote.jpg) |
-| 7 | `ANIME_ART_TOTE` | [Anime Art Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/07-anime-art-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/anime-art-tote.jpg) |
-| 8 | `MANGA_SCENE_TOTE` | [Manga Scene Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/08-manga-scene-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/manga-scene-tote.jpg) |
-| 9 | `HOGWARTS_WHITE_TOTE` | [White Wizarding Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/09-hogwarts-white-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/hogwarts-white-tote.jpg) |
-| 10 | `BE_KIND_TOTE` | [Be Kind Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/10-be-kind-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/be-kind-tote.jpg) |
-| 11 | `HOGWARTS_BLUE_TOTE` | [Blue Wizarding Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/11-hogwarts-blue-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/hogwarts-blue-tote.jpg) |
-| 12 | `CHEMISTRY_NERD_TOTE` | [Chemistry Nerd Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/12-chemistry-nerd-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/chemistry-nerd-tote.jpg) |
-| 13 | `GARDEN_BLOOM_TOTE` | [Garden Bloom Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/13-garden-bloom-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/garden-bloom-tote.jpg) |
-| 14 | `STAY_SAFE_TOTE` | [Stay Safe Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/14-stay-safe-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/stay-safe-tote.jpg) |
-| 15 | `CLASSIC_CANVAS_MOCKUP_TOTE` | [Classic Canvas Print Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/15-classic-canvas-mockup-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/classic-canvas-mockup-tote.jpg) |
-| 16 | `ARTISTS_CANVAS_MOCKUP_TOTE` | [Artist's Canvas Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/16-artists-canvas-mockup-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/artists-canvas-mockup-tote.jpg) |
-| 17 | `WE_ARE_ALL_WON_TOTE` | [We Are All One Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/17-we-are-all-won-tote/product.json) | Canvas (Everyday) | BAZZARO Studio | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/we-are-all-won-tote.jpg) |
+| 1 | `BOTANICAL_BLUSH_TOTE` | [Botanical Canvas Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/01-botanical-blush-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/botanical-blush-tote.jpg) |
+| 2 | `ROSA_FLORAL_TOTE` | [Rosa Floral Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/02-rosa-floral-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/rosa-floral-tote.jpg) |
+| 3 | `VINTAGE_ROSE_TOTE` | [Vintage Rose Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/03-vintage-rose-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/vintage-rose-tote.jpg) |
+| 4 | `WILDFLOWER_TOTE` | [Wildflower Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/04-wildflower-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/wildflower-tote.jpg) |
+| 5 | `RUSTIC_BLOOM_TOTE` | [Rustic Bloom Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/05-rustic-bloom-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/rustic-bloom-tote.jpg) |
+| 6 | `PENGUIN_PARADE_TOTE` | [Penguin Parade Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/06-penguin-parade-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/penguin-parade-tote.jpg) |
+| 7 | `ANIME_ART_TOTE` | [Anime Art Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/07-anime-art-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/anime-art-tote.jpg) |
+| 8 | `MANGA_SCENE_TOTE` | [Manga Scene Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/08-manga-scene-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/manga-scene-tote.jpg) |
+| 9 | `HOGWARTS_WHITE_TOTE` | [White Wizarding Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/09-hogwarts-white-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/hogwarts-white-tote.jpg) |
+| 10 | `BE_KIND_TOTE` | [Be Kind Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/10-be-kind-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/be-kind-tote.jpg) |
+| 11 | `HOGWARTS_BLUE_TOTE` | [Blue Wizarding Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/11-hogwarts-blue-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/hogwarts-blue-tote.jpg) |
+| 12 | `CHEMISTRY_NERD_TOTE` | [Chemistry Nerd Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/12-chemistry-nerd-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/chemistry-nerd-tote.jpg) |
+| 13 | `GARDEN_BLOOM_TOTE` | [Garden Bloom Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/13-garden-bloom-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/garden-bloom-tote.jpg) |
+| 14 | `STAY_SAFE_TOTE` | [Stay Safe Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/14-stay-safe-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/stay-safe-tote.jpg) |
+| 15 | `CLASSIC_CANVAS_MOCKUP_TOTE` | [Classic Canvas Print Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/15-classic-canvas-mockup-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/classic-canvas-mockup-tote.jpg) |
+| 16 | `ARTISTS_CANVAS_MOCKUP_TOTE` | [Artist's Canvas Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/16-artists-canvas-mockup-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 38 × 40 × 14 cm | [Image](/images/products/artists-canvas-mockup-tote.jpg) |
+| 17 | `WE_ARE_ALL_WON_TOTE` | [We Are All One Tote](file:///C:/Users/ks209/Documents/kawaki clients/bazzaro/sorted_products/01-bazzaro-studio-art-totes/17-we-are-all-won-tote/product.json) | Canvas (Everyday) | BAZZARO | ₹600 | ₹1,200 | 36 × 38 × 12 cm | [Image](/images/products/we-are-all-won-tote.jpg) |
 
 ---
 
@@ -34,7 +34,7 @@ Currency: **INR (₹)**
 
 ### 1. Botanical Canvas Tote (`botanical-blush-tote`)
 - **SKU**: `BOTANICAL_BLUSH_TOTE` | **ID**: `BAZ-01`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% heavyweight cotton canvas
@@ -53,7 +53,7 @@ Currency: **INR (₹)**
 
 #### SEO & Meta Information
 - **SEO Title**: `Botanical Canvas Tote Bag (₹600) | Handprinted Studio Tote | BAZZARO`
-- **Meta Description**: Shop the Botanical Canvas Tote Bag by BAZZARO Studio for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.
+- **Meta Description**: Shop the Botanical Canvas Tote Bag by BAZZARO for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.
 - **Keywords**: `botanical canvas tote, floral tote bag, cotton canvas tote bag, cream tote bag, designer canvas tote 600 india`
 - **Canonical URL**: `https://www.bazzaro.com/product/botanical-blush-tote/`
 - **OpenGraph**: Title: *Botanical Canvas Tote Bag (₹600) | Handprinted Studio Tote | BAZZARO* | Image: `https://www.bazzaro.com/images/products/botanical-blush-tote.jpg`
@@ -68,7 +68,7 @@ Currency: **INR (₹)**
 
 ### 2. Rosa Floral Tote (`rosa-floral-tote`)
 - **SKU**: `ROSA_FLORAL_TOTE` | **ID**: `BAZ-02`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% heavyweight cotton canvas
@@ -88,7 +88,7 @@ Currency: **INR (₹)**
 #### SEO & Meta Information
 - **SEO Title**: `Rosa Floral Canvas Tote Bag (₹600) | Vintage Botanical Tote | BAZZARO`
 - **Meta Description**: The Rosa Floral Tote features heritage rose botanical illustration on premium ecru cotton canvas for ₹600. Generous 38x40cm volume. Order online at BAZZARO.
-- **Keywords**: `rosa floral tote, vintage rose tote bag, botanical tote bag, cotton canvas handbag 600, bazzaro studio tote`
+- **Keywords**: `rosa floral tote, vintage rose tote bag, botanical tote bag, cotton canvas handbag 600, bazzaro tote`
 - **Canonical URL**: `https://www.bazzaro.com/product/rosa-floral-tote/`
 - **OpenGraph**: Title: *Rosa Floral Canvas Tote Bag (₹600) | Vintage Botanical Tote | BAZZARO* | Image: `https://www.bazzaro.com/images/products/rosa-floral-tote.jpg`
 - **Product Gallery Images**:
@@ -101,7 +101,7 @@ Currency: **INR (₹)**
 
 ### 3. Vintage Rose Tote (`vintage-rose-tote`)
 - **SKU**: `VINTAGE_ROSE_TOTE` | **ID**: `BAZ-03`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% heavyweight cotton canvas
@@ -115,12 +115,12 @@ Currency: **INR (₹)**
   - 38 × 40 × 14 cm
   - Wide gusset for laptops and notebooks
   - Interior dual slip pockets
-  - Art print by BAZZARO Studio
+  - Art print by BAZZARO
   - Spot clean only
 
 #### SEO & Meta Information
 - **SEO Title**: `Vintage Rose Canvas Tote Bag (₹600) | Heritage Floral Bag | BAZZARO`
-- **Meta Description**: Shop the Vintage Rose Canvas Tote by BAZZARO Studio for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.
+- **Meta Description**: Shop the Vintage Rose Canvas Tote by BAZZARO for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.
 - **Keywords**: `vintage rose tote bag, heritage canvas tote, printed tote bag india 600, aesthetic tote bag, bazzaro canvas tote`
 - **Canonical URL**: `https://www.bazzaro.com/product/vintage-rose-tote/`
 - **OpenGraph**: Title: *Vintage Rose Canvas Tote Bag (₹600) | Heritage Floral Bag | BAZZARO* | Image: `https://www.bazzaro.com/images/products/vintage-rose-tote.jpg`
@@ -134,7 +134,7 @@ Currency: **INR (₹)**
 
 ### 4. Wildflower Tote (`wildflower-tote`)
 - **SKU**: `WILDFLOWER_TOTE` | **ID**: `BAZ-04`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -167,7 +167,7 @@ Currency: **INR (₹)**
 
 ### 5. Rustic Bloom Tote (`rustic-bloom-tote`)
 - **SKU**: `RUSTIC_BLOOM_TOTE` | **ID**: `BAZ-05`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% heavyweight cotton canvas
@@ -200,7 +200,7 @@ Currency: **INR (₹)**
 
 ### 6. Penguin Parade Tote (`penguin-parade-tote`)
 - **SKU**: `PENGUIN_PARADE_TOTE` | **ID**: `BAZ-06`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -232,7 +232,7 @@ Currency: **INR (₹)**
 
 ### 7. Anime Art Tote (`anime-art-tote`)
 - **SKU**: `ANIME_ART_TOTE` | **ID**: `BAZ-07`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -251,7 +251,7 @@ Currency: **INR (₹)**
 
 #### SEO & Meta Information
 - **SEO Title**: `Anime Art Canvas Tote Bag (₹600) | Japanese Illustration Carry | BAZZARO`
-- **Meta Description**: Shop the exclusive Anime Art Canvas Tote by BAZZARO Studio for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.
+- **Meta Description**: Shop the exclusive Anime Art Canvas Tote by BAZZARO for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.
 - **Keywords**: `anime tote bag 600, manga canvas tote, japanese anime tote bag, aesthetic anime merchandise, bazzaro anime bag`
 - **Canonical URL**: `https://www.bazzaro.com/product/anime-art-tote/`
 - **OpenGraph**: Title: *Anime Art Canvas Tote Bag (₹600) | Japanese Illustration Carry | BAZZARO* | Image: `https://www.bazzaro.com/images/products/anime-art-tote.jpg`
@@ -268,7 +268,7 @@ Currency: **INR (₹)**
 
 ### 8. Manga Scene Tote (`manga-scene-tote`)
 - **SKU**: `MANGA_SCENE_TOTE` | **ID**: `BAZ-08`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -304,7 +304,7 @@ Currency: **INR (₹)**
 
 ### 9. White Wizarding Tote (`hogwarts-white-tote`)
 - **SKU**: `HOGWARTS_WHITE_TOTE` | **ID**: `BAZ-09`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -338,7 +338,7 @@ Currency: **INR (₹)**
 
 ### 10. Be Kind Tote (`be-kind-tote`)
 - **SKU**: `BE_KIND_TOTE` | **ID**: `BAZ-10`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -374,7 +374,7 @@ Currency: **INR (₹)**
 
 ### 11. Blue Wizarding Tote (`hogwarts-blue-tote`)
 - **SKU**: `HOGWARTS_BLUE_TOTE` | **ID**: `BAZ-11`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -393,8 +393,8 @@ Currency: **INR (₹)**
 
 #### SEO & Meta Information
 - **SEO Title**: `Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO`
-- **Meta Description**: The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.
-- **Keywords**: `blue wizarding tote bag 600, harry potter aesthetic tote, celestial magic tote, blue printed canvas bag, bazzaro studio`
+- **Meta Description**: The Blue Wizarding Tote by BAZZARO features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.
+- **Keywords**: `blue wizarding tote bag 600, harry potter aesthetic tote, celestial magic tote, blue printed canvas bag, bazzaro`
 - **Canonical URL**: `https://www.bazzaro.com/product/hogwarts-blue-tote/`
 - **OpenGraph**: Title: *Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO* | Image: `https://www.bazzaro.com/images/products/hogwarts-blue-tote.jpg`
 - **Product Gallery Images**:
@@ -409,7 +409,7 @@ Currency: **INR (₹)**
 
 ### 12. Chemistry Nerd Tote (`chemistry-nerd-tote`)
 - **SKU**: `CHEMISTRY_NERD_TOTE` | **ID**: `BAZ-12`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -445,7 +445,7 @@ Currency: **INR (₹)**
 
 ### 13. Garden Bloom Tote (`garden-bloom-tote`)
 - **SKU**: `GARDEN_BLOOM_TOTE` | **ID**: `BAZ-13`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -481,7 +481,7 @@ Currency: **INR (₹)**
 
 ### 14. Stay Safe Tote (`stay-safe-tote`)
 - **SKU**: `STAY_SAFE_TOTE` | **ID**: `BAZ-14`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -515,7 +515,7 @@ Currency: **INR (₹)**
 
 ### 15. Classic Canvas Print Tote (`classic-canvas-mockup-tote`)
 - **SKU**: `CLASSIC_CANVAS_MOCKUP_TOTE` | **ID**: `BAZ-15`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -534,7 +534,7 @@ Currency: **INR (₹)**
 
 #### SEO & Meta Information
 - **SEO Title**: `Classic Canvas Print Tote Bag (₹600) | Studio Edition Everyday Carry | BAZZARO`
-- **Meta Description**: Shop the Classic Canvas Print Tote by BAZZARO Studio for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.
+- **Meta Description**: Shop the Classic Canvas Print Tote by BAZZARO for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.
 - **Keywords**: `classic canvas print tote, everyday canvas tote 600, studio edition tote bag, heavy cotton tote, bazzaro bags`
 - **Canonical URL**: `https://www.bazzaro.com/product/classic-canvas-mockup-tote/`
 - **OpenGraph**: Title: *Classic Canvas Print Tote Bag (₹600) | Studio Edition Everyday Carry | BAZZARO* | Image: `https://www.bazzaro.com/images/products/classic-canvas-mockup-tote.jpg`
@@ -556,7 +556,7 @@ Currency: **INR (₹)**
 
 ### 16. Artist's Canvas Tote (`artists-canvas-mockup-tote`)
 - **SKU**: `ARTISTS_CANVAS_MOCKUP_TOTE` | **ID**: `BAZ-16`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas
@@ -576,7 +576,7 @@ Currency: **INR (₹)**
 #### SEO & Meta Information
 - **SEO Title**: `Artist's Canvas Tote Bag (₹600) | Painterly Sketchbook Tote | BAZZARO`
 - **Meta Description**: Designed for creators and art enthusiasts: The Artist's Canvas Tote Bag features expressive painterly motifs on natural cotton canvas for ₹600. Practical interior pockets.
-- **Keywords**: `artists canvas tote bag, painterly tote bag 600, sketchbook tote, creative canvas tote, bazzaro studio`
+- **Keywords**: `artists canvas tote bag, painterly tote bag 600, sketchbook tote, creative canvas tote, bazzaro`
 - **Canonical URL**: `https://www.bazzaro.com/product/artists-canvas-mockup-tote/`
 - **OpenGraph**: Title: *Artist's Canvas Tote Bag (₹600) | Painterly Sketchbook Tote | BAZZARO* | Image: `https://www.bazzaro.com/images/products/artists-canvas-mockup-tote.jpg`
 - **Product Gallery Images**:
@@ -587,7 +587,7 @@ Currency: **INR (₹)**
 
 ### 17. We Are All One Tote (`we-are-all-won-tote`)
 - **SKU**: `WE_ARE_ALL_WON_TOTE` | **ID**: `BAZ-17`
-- **Brand**: BAZZARO Studio
+- **Brand**: BAZZARO
 - **Category**: Canvas > Everyday
 - **Price**: **₹600** *(Compare at ₹1,200)*
 - **Material**: 100% cotton canvas

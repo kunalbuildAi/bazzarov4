@@ -18,7 +18,7 @@ export default function LocationsPage() {
       <SectionHeading
         eyebrow="Visit us"
         title="Store Locations"
-        description="BAZZARO Studio ateliers and creative partner spaces across India."
+        description="BAZZARO partner spaces and creative stockists across India."
         className="mt-6 mb-10"
       />
 

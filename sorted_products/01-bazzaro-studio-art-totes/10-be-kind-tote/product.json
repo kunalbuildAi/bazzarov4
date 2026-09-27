@@ -10,7 +10,7 @@
   "categoryName": "Canvas",
   "subCategorySlug": "everyday",
   "brandSlug": "bazzaro-studio",
-  "brandName": "BAZZARO Studio",
+  "brandName": "BAZZARO",
   "description": "A gentle hand-lettered \"Be Kind\" sentiment printed across cream canvas — a positive, feel-good companion for everyday errands.",
   "details": [
     "100% cotton canvas",
@@ -93,7 +93,7 @@
       "sku": "be-kind-tote",
       "brand": {
         "@type": "Brand",
-        "name": "BAZZARO Studio"
+        "name": "BAZZARO"
       },
       "category": "Canvas",
       "material": "100% cotton canvas",

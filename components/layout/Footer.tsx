@@ -46,7 +46,7 @@ export async function Footer() {
 
           <div className="grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-8 p-8 md:p-12 border-b border-ink/15">
             <div className="col-span-2 md:col-span-2">
-              <span className="font-display text-2xl">BAZZARO STUDIO</span>
+              <span className="font-display text-2xl">BAZZARO</span>
               <p className="mt-2 text-xs text-ink/60">
                 100% heavyweight cotton canvas art-print totes. Every tote ₹600 flat with pan-India dispatch.
               </p>

@@ -4,10 +4,10 @@ import { medusaEnabled, fetchMedusaBrands } from "@/lib/medusa";
 export const brands: Brand[] = [
   {
     slug: "bazzaro-studio",
-    name: "BAZZARO Studio",
-    tagline: "The in-house art line. One product, done properly.",
+    name: "BAZZARO",
+    tagline: "Art you carry. One product, done properly.",
     description:
-      "Our own studio atelier — focused entirely on the canvas tote bag: heavyweight 100% cotton canvas, reinforced seams, and timeless screen-printed illustrations at direct ₹600 value.",
+      "Our own in-house line — focused entirely on the canvas tote bag: heavyweight 100% cotton canvas, reinforced seams, and timeless screen-printed illustrations at direct ₹600 value.",
   },
 ];
 

@@ -16,7 +16,7 @@ const CATEGORIES = {
 };
 
 const BRANDS = {
-  'bazzaro-studio': { name: 'BAZZARO Studio', tagline: 'Art-print and studio editions on heavy cotton canvas' },
+  'bazzaro-studio': { name: 'BAZZARO', tagline: 'Art-print and studio editions on heavy cotton canvas' },
   'north-atelier': { name: 'North Atelier', tagline: 'Sculpted leather goods with architectural precision' },
   'terra-weave': { name: 'Terra & Weave', tagline: 'Low-impact raw fibres woven by heritage craft communities' },
   'voyage-technical': { name: 'Voyage Technical', tagline: 'High-performance carry engineered for transit and erratic weather' }
@@ -46,7 +46,7 @@ const STUDIO_SOURCE_MAP = {
 // All 49 products with full specifications, verified pricing, and high-impact SEO metadata
 const PRODUCTS_RAW = [
   // ==========================================
-  // Group 1: BAZZARO Studio Art Totes (17)
+  // Group 1: BAZZARO Art Totes (17)
   // ==========================================
   {
     group: '01-bazzaro-studio-art-totes',
@@ -79,7 +79,7 @@ const PRODUCTS_RAW = [
     reviewCount: 28,
     bestFor: ['Daily Errands', 'Art Galleries', 'Farmers Market'],
     seoTitle: 'Botanical Canvas Tote Bag | Handprinted Studio Tote | BAZZARO',
-    metaDescription: 'Shop the Botanical Canvas Tote Bag by BAZZARO Studio. Made with 100% heavyweight cream cotton canvas featuring gentle botanical blush artwork. Free shipping in India.',
+    metaDescription: 'Shop the Botanical Canvas Tote Bag by BAZZARO. Made with 100% heavyweight cream cotton canvas featuring gentle botanical blush artwork. Free shipping in India.',
     keywords: ['botanical canvas tote', 'floral tote bag', 'cotton canvas tote bag', 'cream tote bag', 'designer canvas tote india']
   },
   {
@@ -114,7 +114,7 @@ const PRODUCTS_RAW = [
     bestFor: ['Weekend Outings', 'Floral Lovers', 'Book Lovers'],
     seoTitle: 'Rosa Floral Canvas Tote Bag | Vintage Botanical Tote | BAZZARO',
     metaDescription: 'The Rosa Floral Tote features heritage rose botanical illustration on premium ecru cotton canvas. Generous 38x40cm volume with reinforced handles. Order online at BAZZARO.',
-    keywords: ['rosa floral tote', 'vintage rose tote bag', 'botanical tote bag', 'cotton canvas handbag', 'bazzaro studio tote']
+    keywords: ['rosa floral tote', 'vintage rose tote bag', 'botanical tote bag', 'cotton canvas handbag', 'bazzaro tote']
   },
   {
     group: '01-bazzaro-studio-art-totes',
@@ -132,7 +132,7 @@ const PRODUCTS_RAW = [
       '38 × 40 × 14 cm',
       'Wide gusset for laptops and notebooks',
       'Interior dual slip pockets',
-      'Art print by BAZZARO Studio',
+      'Art print by BAZZARO',
       'Spot clean only'
     ],
     material: '100% heavyweight cotton canvas',
@@ -147,7 +147,7 @@ const PRODUCTS_RAW = [
     reviewCount: 31,
     bestFor: ['Museum Days', 'Coffee Shops', 'Creative Work'],
     seoTitle: 'Vintage Rose Canvas Tote Bag | Heritage Floral Bag | BAZZARO',
-    metaDescription: 'Shop the Vintage Rose Canvas Tote by BAZZARO Studio. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.',
+    metaDescription: 'Shop the Vintage Rose Canvas Tote by BAZZARO. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.',
     keywords: ['vintage rose tote bag', 'heritage canvas tote', 'printed tote bag india', 'aesthetic tote bag', 'bazzaro canvas tote']
   },
   {
@@ -283,7 +283,7 @@ const PRODUCTS_RAW = [
     reviewCount: 54,
     bestFor: ['Anime Fans', 'College Campus', 'Creative Studios'],
     seoTitle: 'Anime Art Canvas Tote Bag | Japanese Illustration Carry | BAZZARO',
-    metaDescription: 'Shop the exclusive Anime Art Canvas Tote by BAZZARO Studio. Striking Japanese anime linework on premium cotton canvas. High durability and room for your tech essentials.',
+    metaDescription: 'Shop the exclusive Anime Art Canvas Tote by BAZZARO. Striking Japanese anime linework on premium cotton canvas. High durability and room for your tech essentials.',
     keywords: ['anime tote bag', 'manga canvas tote', 'japanese anime tote bag', 'aesthetic anime merchandise', 'bazzaro anime bag']
   },
   {
@@ -419,8 +419,8 @@ const PRODUCTS_RAW = [
     reviewCount: 35,
     bestFor: ['Fantasy Lovers', 'Book Club', 'Daily Carry'],
     seoTitle: 'Blue Wizarding Canvas Tote Bag | Celestial Magic Tote | BAZZARO',
-    metaDescription: 'The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas. High capacity, durable, and stylish.',
-    keywords: ['blue wizarding tote bag', 'harry potter aesthetic tote', 'celestial magic tote', 'blue printed canvas bag', 'bazzaro studio']
+    metaDescription: 'The Blue Wizarding Tote by BAZZARO features rich blue celestial and magic crest artwork on natural cotton canvas. High capacity, durable, and stylish.',
+    keywords: ['blue wizarding tote bag', 'harry potter aesthetic tote', 'celestial magic tote', 'blue printed canvas bag', 'bazzaro']
   },
   {
     group: '01-bazzaro-studio-art-totes',
@@ -555,7 +555,7 @@ const PRODUCTS_RAW = [
     reviewCount: 33,
     bestFor: ['Work & Study', 'Shopping', 'Everyday Use'],
     seoTitle: 'Classic Canvas Print Tote Bag | Studio Edition Everyday Carry | BAZZARO',
-    metaDescription: 'Shop the Classic Canvas Print Tote by BAZZARO Studio. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.',
+    metaDescription: 'Shop the Classic Canvas Print Tote by BAZZARO. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.',
     keywords: ['classic canvas print tote', 'everyday canvas tote', 'studio edition tote bag', 'heavy cotton tote', 'bazzaro bags']
   },
   {
@@ -590,7 +590,7 @@ const PRODUCTS_RAW = [
     bestFor: ['Sketching Trips', 'Creative Offices', 'Studio Days'],
     seoTitle: "Artist's Canvas Tote Bag | Painterly Sketchbook Tote | BAZZARO",
     metaDescription: "Designed for creators and art enthusiasts: The Artist's Canvas Tote Bag features expressive painterly motifs on natural cotton canvas with practical interior pockets.",
-    keywords: ['artists canvas tote bag', 'painterly tote bag', 'sketchbook tote', 'creative canvas tote', 'bazzaro studio']
+    keywords: ['artists canvas tote bag', 'painterly tote bag', 'sketchbook tote', 'creative canvas tote', 'bazzaro']
   },
   {
     group: '01-bazzaro-studio-art-totes',
@@ -1829,7 +1829,7 @@ Currency: **INR (₹)**
 
 | Collection / Category | Product Count | Price Range (INR) | Material Profile |
 | :--- | :--- | :--- | :--- |
-| **01. BAZZARO Studio Art Totes** | 17 | ₹2,799 - ₹3,199 | 100% Heavyweight Cotton Canvas with Screenprinted Artwork |
+| **01. BAZZARO Art Totes** | 17 | ₹2,799 - ₹3,199 | 100% Heavyweight Cotton Canvas with Screenprinted Artwork |
 | **02. Canvas Collection** | 8 | ₹2,299 - ₹5,499 | Heavyweight 16oz Cotton Canvas with Leather/Webbing Trim |
 | **03. Leather Atelier** | 8 | ₹6,499 - ₹14,999 | Full-Grain Italian Calfskin & Pebbled Leather |
 | **04. Jute & Eco Collection** | 8 | ₹1,999 - ₹4,499 | Hand-Woven Golden Jute & 100% Recycled Cotton |

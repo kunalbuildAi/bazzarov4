@@ -10,7 +10,7 @@
   "categoryName": "Canvas",
   "subCategorySlug": "everyday",
   "brandSlug": "bazzaro-studio",
-  "brandName": "BAZZARO Studio",
+  "brandName": "BAZZARO",
   "description": "A charming illustrated penguin line-up on cream canvas for a delightful, conversation-starting everyday carry.",
   "details": [
     "100% cotton canvas",
@@ -89,7 +89,7 @@
       "sku": "penguin-parade-tote",
       "brand": {
         "@type": "Brand",
-        "name": "BAZZARO Studio"
+        "name": "BAZZARO"
       },
       "category": "Canvas",
       "material": "100% cotton canvas",

@@ -10,7 +10,7 @@
   "categoryName": "Canvas",
   "subCategorySlug": "everyday",
   "brandSlug": "bazzaro-studio",
-  "brandName": "BAZZARO Studio",
+  "brandName": "BAZZARO",
   "description": "A calligraphic \"We Are All One\" statement over cream canvas — celebrating unity and shared human connection in an effortless silhouette.",
   "details": [
     "100% cotton canvas",
@@ -93,7 +93,7 @@
       "sku": "we-are-all-won-tote",
       "brand": {
         "@type": "Brand",
-        "name": "BAZZARO Studio"
+        "name": "BAZZARO"
       },
       "category": "Canvas",
       "material": "100% cotton canvas",

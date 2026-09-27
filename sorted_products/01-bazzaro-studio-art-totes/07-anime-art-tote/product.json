@@ -10,7 +10,7 @@
   "categoryName": "Canvas",
   "subCategorySlug": "everyday",
   "brandSlug": "bazzaro-studio",
-  "brandName": "BAZZARO Studio",
+  "brandName": "BAZZARO",
   "description": "A striking illustrated anime scene in sharp monochrome linework across cream canvas — statement art for your daily journey.",
   "details": [
     "100% cotton canvas",
@@ -51,7 +51,7 @@
   "primaryImage": "/images/products/anime-art-tote.jpg",
   "seo": {
     "title": "Anime Art Canvas Tote Bag (₹600) | Japanese Illustration Carry | BAZZARO",
-    "description": "Shop the exclusive Anime Art Canvas Tote by BAZZARO Studio for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
+    "description": "Shop the exclusive Anime Art Canvas Tote by BAZZARO for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
     "keywords": [
       "anime tote bag 600",
       "manga canvas tote",
@@ -62,7 +62,7 @@
     "canonicalUrl": "https://www.bazzaro.com/product/anime-art-tote/",
     "openGraph": {
       "title": "Anime Art Canvas Tote Bag (₹600) | Japanese Illustration Carry | BAZZARO",
-      "description": "Shop the exclusive Anime Art Canvas Tote by BAZZARO Studio for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
+      "description": "Shop the exclusive Anime Art Canvas Tote by BAZZARO for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
       "url": "https://www.bazzaro.com/product/anime-art-tote/",
       "siteName": "BAZZARO",
       "images": [
@@ -79,7 +79,7 @@
     "twitter": {
       "card": "summary_large_image",
       "title": "Anime Art Canvas Tote Bag (₹600) | Japanese Illustration Carry | BAZZARO",
-      "description": "Shop the exclusive Anime Art Canvas Tote by BAZZARO Studio for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
+      "description": "Shop the exclusive Anime Art Canvas Tote by BAZZARO for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
       "images": [
         "https://www.bazzaro.com/images/products/anime-art-tote.jpg"
       ]
@@ -93,7 +93,7 @@
       "sku": "anime-art-tote",
       "brand": {
         "@type": "Brand",
-        "name": "BAZZARO Studio"
+        "name": "BAZZARO"
       },
       "category": "Canvas",
       "material": "100% cotton canvas",

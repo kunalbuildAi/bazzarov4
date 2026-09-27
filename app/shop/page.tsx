@@ -16,7 +16,7 @@ import { formatPrice } from "@/lib/format";
 export const metadata: Metadata = {
   title: "Shop All Art Totes (₹600)",
   description:
-    "Shop the full BAZZARO Studio canvas art tote collection — 100% heavyweight cotton canvas screenprinted totes at ₹600 flat.",
+    "Shop the full BAZZARO canvas art tote collection — 100% heavyweight cotton canvas screenprinted totes at ₹600 flat.",
 };
 
 type Sort = "featured" | "price-asc" | "price-desc" | "newest";

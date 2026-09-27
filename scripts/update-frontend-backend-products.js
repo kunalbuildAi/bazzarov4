@@ -180,7 +180,7 @@ const MATERIALS = [
 ];
 
 const BRANDS = [
-  { slug: "bazzaro-studio", name: "BAZZARO Studio" },
+  { slug: "bazzaro-studio", name: "BAZZARO" },
   { slug: "north-atelier", name: "North Atelier" },
   { slug: "terra-weave", name: "Terra & Weave" },
   { slug: "voyage-technical", name: "Voyage Technical" },
@@ -210,7 +210,7 @@ const COLLECTIONS = [
   {
     slug: "new-in",
     name: "New In",
-    description: "The latest BAZZARO Studio art totes and seasonal drops.",
+    description: "The latest BAZZARO art totes and seasonal drops.",
     productSlugs: ${JSON.stringify(products.filter(p => p.isNew).map(p => p.slug))}
   },
   {

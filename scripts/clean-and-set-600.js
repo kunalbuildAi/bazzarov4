@@ -41,7 +41,7 @@ const REAL_PRODUCTS = [
     bestFor: ['Daily Errands', 'Art Galleries', 'Farmers Market'],
     sourceDir: path.join(NEW_FOLDER, 'design 1'),
     seoTitle: 'Botanical Canvas Tote Bag (₹600) | Handprinted Studio Tote | BAZZARO',
-    metaDescription: 'Shop the Botanical Canvas Tote Bag by BAZZARO Studio for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.',
+    metaDescription: 'Shop the Botanical Canvas Tote Bag by BAZZARO for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.',
     keywords: ['botanical canvas tote', 'floral tote bag', 'cotton canvas tote bag', 'cream tote bag', 'designer canvas tote 600 india']
   },
   {
@@ -77,7 +77,7 @@ const REAL_PRODUCTS = [
     sourceDir: path.join(NEW_FOLDER, 'design 2 (3)'),
     seoTitle: 'Rosa Floral Canvas Tote Bag (₹600) | Vintage Botanical Tote | BAZZARO',
     metaDescription: 'The Rosa Floral Tote features heritage rose botanical illustration on premium ecru cotton canvas for ₹600. Generous 38x40cm volume. Order online at BAZZARO.',
-    keywords: ['rosa floral tote', 'vintage rose tote bag', 'botanical tote bag', 'cotton canvas handbag 600', 'bazzaro studio tote']
+    keywords: ['rosa floral tote', 'vintage rose tote bag', 'botanical tote bag', 'cotton canvas handbag 600', 'bazzaro tote']
   },
   {
     index: 3,
@@ -95,7 +95,7 @@ const REAL_PRODUCTS = [
       '38 × 40 × 14 cm',
       'Wide gusset for laptops and notebooks',
       'Interior dual slip pockets',
-      'Art print by BAZZARO Studio',
+      'Art print by BAZZARO',
       'Spot clean only'
     ],
     material: '100% heavyweight cotton canvas',
@@ -111,7 +111,7 @@ const REAL_PRODUCTS = [
     bestFor: ['Museum Days', 'Coffee Shops', 'Creative Work'],
     sourceDir: path.join(NEW_FOLDER, 'design 3'),
     seoTitle: 'Vintage Rose Canvas Tote Bag (₹600) | Heritage Floral Bag | BAZZARO',
-    metaDescription: 'Shop the Vintage Rose Canvas Tote by BAZZARO Studio for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.',
+    metaDescription: 'Shop the Vintage Rose Canvas Tote by BAZZARO for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.',
     keywords: ['vintage rose tote bag', 'heritage canvas tote', 'printed tote bag india 600', 'aesthetic tote bag', 'bazzaro canvas tote']
   },
   {
@@ -251,7 +251,7 @@ const REAL_PRODUCTS = [
     bestFor: ['Anime Fans', 'College Campus', 'Creative Studios'],
     sourceDir: path.join(OLD_TOTES, 'ani 1'),
     seoTitle: 'Anime Art Canvas Tote Bag (₹600) | Japanese Illustration Carry | BAZZARO',
-    metaDescription: 'Shop the exclusive Anime Art Canvas Tote by BAZZARO Studio for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.',
+    metaDescription: 'Shop the exclusive Anime Art Canvas Tote by BAZZARO for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.',
     keywords: ['anime tote bag 600', 'manga canvas tote', 'japanese anime tote bag', 'aesthetic anime merchandise', 'bazzaro anime bag']
   },
   {
@@ -391,8 +391,8 @@ const REAL_PRODUCTS = [
     bestFor: ['Fantasy Lovers', 'Book Club', 'Daily Carry'],
     sourceDir: path.join(OLD_TOTES, 'blue aop harry potter tote bag'),
     seoTitle: 'Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO',
-    metaDescription: 'The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.',
-    keywords: ['blue wizarding tote bag 600', 'harry potter aesthetic tote', 'celestial magic tote', 'blue printed canvas bag', 'bazzaro studio']
+    metaDescription: 'The Blue Wizarding Tote by BAZZARO features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.',
+    keywords: ['blue wizarding tote bag 600', 'harry potter aesthetic tote', 'celestial magic tote', 'blue printed canvas bag', 'bazzaro']
   },
   {
     index: 12,
@@ -531,7 +531,7 @@ const REAL_PRODUCTS = [
     bestFor: ['Work & Study', 'Shopping', 'Everyday Use'],
     sourceDir: path.join(OLD_TOTES, 'tote bag mockups'),
     seoTitle: 'Classic Canvas Print Tote Bag (₹600) | Studio Edition Everyday Carry | BAZZARO',
-    metaDescription: 'Shop the Classic Canvas Print Tote by BAZZARO Studio for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.',
+    metaDescription: 'Shop the Classic Canvas Print Tote by BAZZARO for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.',
     keywords: ['classic canvas print tote', 'everyday canvas tote 600', 'studio edition tote bag', 'heavy cotton tote', 'bazzaro bags']
   },
   {
@@ -567,7 +567,7 @@ const REAL_PRODUCTS = [
     sourceDir: path.join(OLD_TOTES, 'tote bag mockups (1)'),
     seoTitle: "Artist's Canvas Tote Bag (₹600) | Painterly Sketchbook Tote | BAZZARO",
     metaDescription: "Designed for creators and art enthusiasts: The Artist's Canvas Tote Bag features expressive painterly motifs on natural cotton canvas for ₹600. Practical interior pockets.",
-    keywords: ['artists canvas tote bag', 'painterly tote bag 600', 'sketchbook tote', 'creative canvas tote', 'bazzaro studio']
+    keywords: ['artists canvas tote bag', 'painterly tote bag 600', 'sketchbook tote', 'creative canvas tote', 'bazzaro']
   },
   {
     index: 17,
@@ -687,7 +687,7 @@ function cleanAndRebuildSortedProducts() {
       categoryName: 'Canvas',
       subCategorySlug: p.subCategorySlug,
       brandSlug: p.brandSlug,
-      brandName: 'BAZZARO Studio',
+      brandName: 'BAZZARO',
       description: p.description,
       details: p.details,
       material: p.material,
@@ -739,7 +739,7 @@ function cleanAndRebuildSortedProducts() {
           sku: p.slug,
           brand: {
             '@type': 'Brand',
-            name: 'BAZZARO Studio'
+            name: 'BAZZARO'
           },
           category: 'Canvas',
           material: p.material,
@@ -944,14 +944,14 @@ export const collections: Collection[] = [
     slug: "new-in",
     name: "New In",
     description: "The latest studio design canvas totes — updated weekly with new screen-printed editions.",
-    seoDescription: "Shop the newest art-print canvas tote bags at BAZZARO Studio for ₹600.",
+    seoDescription: "Shop the newest art-print canvas tote bags at BAZZARO for ₹600.",
     productSlugs: ${JSON.stringify(realSlugs)},
   },
   {
     slug: "best-sellers",
     name: "Best Sellers",
     description: "Our most coveted illustrated canvas totes, loved across thousands of daily carries.",
-    seoDescription: "Shop bestselling canvas art tote bags at BAZZARO Studio for ₹600.",
+    seoDescription: "Shop bestselling canvas art tote bags at BAZZARO for ₹600.",
     productSlugs: ${JSON.stringify([
       'botanical-blush-tote',
       'penguin-parade-tote',
@@ -974,7 +974,7 @@ export const collections: Collection[] = [
     slug: "new-arrivals",
     name: "New Arrivals",
     description: "Fresh graphic designs and botanical studies on cream heavyweight canvas.",
-    seoDescription: "Explore the latest arrival canvas totes at BAZZARO Studio.",
+    seoDescription: "Explore the latest arrival canvas totes at BAZZARO.",
     productSlugs: ${JSON.stringify([
       'botanical-blush-tote',
       'rosa-floral-tote',
@@ -990,13 +990,13 @@ export const collections: Collection[] = [
     slug: "tote-bags",
     name: "Tote Bags",
     description: "Timeless everyday carry across heavyweight cotton duck canvas.",
-    seoDescription: "Shop handcrafted canvas tote bags at BAZZARO Studio for ₹600.",
+    seoDescription: "Shop handcrafted canvas tote bags at BAZZARO for ₹600.",
     productSlugs: ${JSON.stringify(realSlugs)},
   },
   {
     slug: "signature",
     name: "Signature",
-    description: "The definitive BAZZARO Studio art totes that define our visual aesthetic.",
+    description: "The definitive BAZZARO art totes that define our visual aesthetic.",
     seoDescription: "Shop the Signature canvas tote collection at BAZZARO.",
     productSlugs: ${JSON.stringify([
       'botanical-blush-tote',
@@ -1097,7 +1097,7 @@ const MATERIALS = [
 ];
 
 const BRANDS = [
-  { slug: "bazzaro-studio", name: "BAZZARO Studio" },
+  { slug: "bazzaro-studio", name: "BAZZARO" },
 ];
 
 function sizeSlug(size: string) {
@@ -1124,7 +1124,7 @@ const COLLECTIONS = [
   {
     slug: "new-in",
     name: "New In",
-    description: "The latest BAZZARO Studio art totes.",
+    description: "The latest BAZZARO art totes.",
     productSlugs: ${JSON.stringify(realSlugs)}
   },
   {

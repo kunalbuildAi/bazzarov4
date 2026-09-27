@@ -74,9 +74,9 @@ const faqs = [
     category: "Materials & care",
     items: [
       {
-        question: "What material are BAZZARO Studio totes made from?",
+        question: "What material are BAZZARO totes made from?",
         answer:
-          "All BAZZARO Studio totes are crafted from 100% heavyweight cotton canvas (16oz duck canvas). They feature heavy-duty reinforced box-X cross-stitching, wide shoulder drop handles, and fade-resistant screenprinted artwork.",
+          "All BAZZARO totes are crafted from 100% heavyweight cotton canvas (16oz duck canvas). They feature heavy-duty reinforced box-X cross-stitching, wide shoulder drop handles, and fade-resistant screenprinted artwork.",
       },
       {
         question: "Why is every tote bag priced at ₹600?",

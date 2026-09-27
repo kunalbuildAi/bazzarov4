@@ -9,7 +9,7 @@ import { getCollectionsAsync } from "@/lib/data/collections";
 import { productImage } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Curated Collections (₹600) | BAZZARO Studio",
+  title: "Curated Collections (₹600) | BAZZARO",
   description: "Seasonal and curated edits from BAZZARO, updated throughout the year.",
 };
 

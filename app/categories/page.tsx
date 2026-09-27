@@ -10,9 +10,9 @@ import { getProductsByCategoryAsync } from "@/lib/data/products";
 import { productImage } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Shop by Art Theme (₹600) | BAZZARO Studio",
+  title: "Shop by Art Theme (₹600) | BAZZARO",
   description:
-    "Browse all BAZZARO Studio art tote collections — Canvas Totes, Botanical & Floral, Anime & Manga, and Graphic Prints. Heavyweight 100% cotton canvas at ₹600.",
+    "Browse all BAZZARO art tote collections — Canvas Totes, Botanical & Floral, Anime & Manga, and Graphic Prints. Heavyweight 100% cotton canvas at ₹600.",
 };
 
 const categoryCampaignImages: Record<string, string> = {

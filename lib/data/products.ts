@@ -42,7 +42,7 @@ export const products: Product[] = [
       "Farmers Market"
     ],
     "seoTitle": "Botanical Canvas Tote Bag (₹600) | Handprinted Studio Tote | BAZZARO",
-    "seoDescription": "Shop the Botanical Canvas Tote Bag by BAZZARO Studio for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.",
+    "seoDescription": "Shop the Botanical Canvas Tote Bag by BAZZARO for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.",
     "keywords": [
       "botanical canvas tote",
       "floral tote bag",
@@ -95,7 +95,7 @@ export const products: Product[] = [
       "vintage rose tote bag",
       "botanical tote bag",
       "cotton canvas handbag 600",
-      "bazzaro studio tote"
+      "bazzaro tote"
     ]
   },
   {
@@ -113,7 +113,7 @@ export const products: Product[] = [
       "38 × 40 × 14 cm",
       "Wide gusset for laptops and notebooks",
       "Interior dual slip pockets",
-      "Art print by BAZZARO Studio",
+      "Art print by BAZZARO",
       "Spot clean only"
     ],
     "material": "100% heavyweight cotton canvas",
@@ -136,7 +136,7 @@ export const products: Product[] = [
       "Creative Work"
     ],
     "seoTitle": "Vintage Rose Canvas Tote Bag (₹600) | Heritage Floral Bag | BAZZARO",
-    "seoDescription": "Shop the Vintage Rose Canvas Tote by BAZZARO Studio for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.",
+    "seoDescription": "Shop the Vintage Rose Canvas Tote by BAZZARO for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.",
     "keywords": [
       "vintage rose tote bag",
       "heritage canvas tote",
@@ -324,7 +324,7 @@ export const products: Product[] = [
       "Creative Studios"
     ],
     "seoTitle": "Anime Art Canvas Tote Bag (₹600) | Japanese Illustration Carry | BAZZARO",
-    "seoDescription": "Shop the exclusive Anime Art Canvas Tote by BAZZARO Studio for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
+    "seoDescription": "Shop the exclusive Anime Art Canvas Tote by BAZZARO for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
     "keywords": [
       "anime tote bag 600",
       "manga canvas tote",
@@ -512,13 +512,13 @@ export const products: Product[] = [
       "Daily Carry"
     ],
     "seoTitle": "Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO",
-    "seoDescription": "The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
+    "seoDescription": "The Blue Wizarding Tote by BAZZARO features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
     "keywords": [
       "blue wizarding tote bag 600",
       "harry potter aesthetic tote",
       "celestial magic tote",
       "blue printed canvas bag",
-      "bazzaro studio"
+      "bazzaro"
     ]
   },
   {
@@ -700,7 +700,7 @@ export const products: Product[] = [
       "Everyday Use"
     ],
     "seoTitle": "Classic Canvas Print Tote Bag (₹600) | Studio Edition Everyday Carry | BAZZARO",
-    "seoDescription": "Shop the Classic Canvas Print Tote by BAZZARO Studio for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
+    "seoDescription": "Shop the Classic Canvas Print Tote by BAZZARO for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
     "keywords": [
       "classic canvas print tote",
       "everyday canvas tote 600",
@@ -753,7 +753,7 @@ export const products: Product[] = [
       "painterly tote bag 600",
       "sketchbook tote",
       "creative canvas tote",
-      "bazzaro studio"
+      "bazzaro"
     ]
   },
   {

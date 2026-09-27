@@ -10,7 +10,7 @@
   "categoryName": "Canvas",
   "subCategorySlug": "everyday",
   "brandSlug": "bazzaro-studio",
-  "brandName": "BAZZARO Studio",
+  "brandName": "BAZZARO",
   "description": "An artist's sketchbook aesthetic on cream canvas — gallery-casual painterly marks designed for creative, intentional everyday carry.",
   "details": [
     "100% cotton canvas",
@@ -52,7 +52,7 @@
       "painterly tote bag 600",
       "sketchbook tote",
       "creative canvas tote",
-      "bazzaro studio"
+      "bazzaro"
     ],
     "canonicalUrl": "https://www.bazzaro.com/product/artists-canvas-mockup-tote/",
     "openGraph": {
@@ -88,7 +88,7 @@
       "sku": "artists-canvas-mockup-tote",
       "brand": {
         "@type": "Brand",
-        "name": "BAZZARO Studio"
+        "name": "BAZZARO"
       },
       "category": "Canvas",
       "material": "100% cotton canvas",

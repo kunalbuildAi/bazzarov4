@@ -10,7 +10,7 @@
   "categoryName": "Canvas",
   "subCategorySlug": "everyday",
   "brandSlug": "bazzaro-studio",
-  "brandName": "BAZZARO Studio",
+  "brandName": "BAZZARO",
   "description": "Roses in muted vintage tones bloom across this roomy cream canvas tote, crafted for effortless daily carry and romantic charm.",
   "details": [
     "100% heavyweight cotton canvas",
@@ -54,7 +54,7 @@
       "vintage rose tote bag",
       "botanical tote bag",
       "cotton canvas handbag 600",
-      "bazzaro studio tote"
+      "bazzaro tote"
     ],
     "canonicalUrl": "https://www.bazzaro.com/product/rosa-floral-tote/",
     "openGraph": {
@@ -90,7 +90,7 @@
       "sku": "rosa-floral-tote",
       "brand": {
         "@type": "Brand",
-        "name": "BAZZARO Studio"
+        "name": "BAZZARO"
       },
       "category": "Canvas",
       "material": "100% heavyweight cotton canvas",

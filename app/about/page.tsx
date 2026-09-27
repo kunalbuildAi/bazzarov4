@@ -12,7 +12,7 @@ export default function AboutPage() {
   return (
     <div>
       <PlaceholderImage
-        label="BAZZARO Studio"
+        label="BAZZARO"
         tone="black"
         aspect="wide"
         rounded={false}
@@ -28,10 +28,10 @@ export default function AboutPage() {
 
         <div className="mt-8 space-y-6 text-[15px] leading-relaxed text-ink/80">
           <p>
-            BAZZARO was founded on a simple conviction: everyday utility bags should be durable, beautiful, and accessible. Instead of mass-produced synthetic totes destined for landfills, we craft heavyweight 100% cotton canvas totes screenprinted with studio artwork.
+            BAZZARO was founded on a simple conviction: everyday utility bags should be durable, beautiful, and accessible. Instead of mass-produced synthetic totes destined for landfills, we craft heavyweight 100% cotton canvas totes screenprinted with artwork.
           </p>
           <p>
-            Our in-house design studio — BAZZARO Studio — collaborates with independent illustrators to create distinctive botanical studies, dynamic anime panels, and mindful graphic statements. Every piece is screenprinted in small batches using non-toxic, eco-conscious pigments.
+            Our design team at BAZZARO collaborates with independent illustrators to create distinctive botanical studies, dynamic anime panels, and mindful graphic statements. Every piece is screenprinted in small batches using non-toxic, eco-conscious pigments.
           </p>
           <p>
             We believe honest pricing is part of great design. By delivering directly to you with zero retail markups or middleman fees, every tote bag is ₹600 flat (compare at ₹1,200). Generous 38 × 40 cm volume, reinforced box-X stitching, and comfortable shoulder straps designed for real life.
@@ -48,13 +48,13 @@ export default function AboutPage() {
           <div>
             <span className="font-display text-3xl">₹600</span>
             <p className="text-[11px] uppercase tracking-widest-plus text-ink/60 mt-2">
-              Direct Studio Pricing
+              Direct Pricing
             </p>
           </div>
           <div>
             <span className="font-display text-3xl">17</span>
             <p className="text-[11px] uppercase tracking-widest-plus text-ink/60 mt-2">
-              Studio Art Editions
+              Art Editions
             </p>
           </div>
         </div>

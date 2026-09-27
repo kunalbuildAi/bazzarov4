@@ -9,7 +9,7 @@ import { getBrandsAsync } from "@/lib/data/brands";
 import { productImage } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Brands | BAZZARO Studio",
+  title: "Brands | BAZZARO",
   description: "Discover the brands stocked at BAZZARO, including our in-house label.",
 };
 
@@ -24,7 +24,7 @@ export default async function BrandsPage() {
       <SectionHeading
         eyebrow="Directory"
         title="Brands"
-        description="A small, considered edit of labels — featuring our in-house BAZZARO Studio."
+        description="A small, considered edit of labels — featuring our in-house BAZZARO collection."
         className="mt-6 mb-10"
       />
 

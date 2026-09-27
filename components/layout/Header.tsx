@@ -332,7 +332,7 @@ export function Header({
         </nav>
 
         <div className="px-6 py-6 border-t border-line text-sm text-ink/60 shrink-0">
-          <p className="font-display text-ink">BAZZARO Studio</p>
+          <p className="font-display text-ink">BAZZARO</p>
           <p className="mt-1 text-xs">Every Tote ₹600 · Pan-India Dispatch</p>
           <p className="mt-1 text-xs">hello@bazzaro.com</p>
         </div>

@@ -10,7 +10,7 @@
   "categoryName": "Canvas",
   "subCategorySlug": "everyday",
   "brandSlug": "bazzaro-studio",
-  "brandName": "BAZZARO Studio",
+  "brandName": "BAZZARO",
   "description": "Rich royal blue wizarding-world iconography and celestial motifs across cream canvas — a collector piece for fantasy enthusiasts.",
   "details": [
     "100% cotton canvas",
@@ -50,18 +50,18 @@
   "primaryImage": "/images/products/hogwarts-blue-tote.jpg",
   "seo": {
     "title": "Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO",
-    "description": "The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
+    "description": "The Blue Wizarding Tote by BAZZARO features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
     "keywords": [
       "blue wizarding tote bag 600",
       "harry potter aesthetic tote",
       "celestial magic tote",
       "blue printed canvas bag",
-      "bazzaro studio"
+      "bazzaro"
     ],
     "canonicalUrl": "https://www.bazzaro.com/product/hogwarts-blue-tote/",
     "openGraph": {
       "title": "Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO",
-      "description": "The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
+      "description": "The Blue Wizarding Tote by BAZZARO features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
       "url": "https://www.bazzaro.com/product/hogwarts-blue-tote/",
       "siteName": "BAZZARO",
       "images": [
@@ -78,7 +78,7 @@
     "twitter": {
       "card": "summary_large_image",
       "title": "Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO",
-      "description": "The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
+      "description": "The Blue Wizarding Tote by BAZZARO features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
       "images": [
         "https://www.bazzaro.com/images/products/hogwarts-blue-tote.jpg"
       ]
@@ -92,7 +92,7 @@
       "sku": "hogwarts-blue-tote",
       "brand": {
         "@type": "Brand",
-        "name": "BAZZARO Studio"
+        "name": "BAZZARO"
       },
       "category": "Canvas",
       "material": "100% cotton canvas",

@@ -29,7 +29,7 @@ const MATERIALS = [
 ];
 
 const BRANDS = [
-  { slug: "bazzaro-studio", name: "BAZZARO Studio" },
+  { slug: "bazzaro-studio", name: "BAZZARO" },
 ];
 
 function sizeSlug(size: string) {
@@ -75,7 +75,7 @@ const PRODUCTS: RawProduct[] = [
       "material": "100% heavyweight cotton canvas",
       "dimensions": "38 × 40 × 14 cm",
       "seo_title": "Botanical Canvas Tote Bag (₹600) | Handprinted Studio Tote | BAZZARO",
-      "seo_description": "Shop the Botanical Canvas Tote Bag by BAZZARO Studio for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.",
+      "seo_description": "Shop the Botanical Canvas Tote Bag by BAZZARO for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.",
       "keywords": "botanical canvas tote, floral tote bag, cotton canvas tote bag, cream tote bag, designer canvas tote 600 india",
       "canonical_url": "https://www.bazzaro.com/product/botanical-blush-tote/",
       "details": [
@@ -113,7 +113,7 @@ const PRODUCTS: RawProduct[] = [
       "dimensions": "38 × 40 × 14 cm",
       "seo_title": "Rosa Floral Canvas Tote Bag (₹600) | Vintage Botanical Tote | BAZZARO",
       "seo_description": "The Rosa Floral Tote features heritage rose botanical illustration on premium ecru cotton canvas for ₹600. Generous 38x40cm volume. Order online at BAZZARO.",
-      "keywords": "rosa floral tote, vintage rose tote bag, botanical tote bag, cotton canvas handbag 600, bazzaro studio tote",
+      "keywords": "rosa floral tote, vintage rose tote bag, botanical tote bag, cotton canvas handbag 600, bazzaro tote",
       "canonical_url": "https://www.bazzaro.com/product/rosa-floral-tote/",
       "details": [
         "100% heavyweight cotton canvas",
@@ -142,14 +142,14 @@ const PRODUCTS: RawProduct[] = [
       "38 × 40 × 14 cm",
       "Wide gusset for laptops and notebooks",
       "Interior dual slip pockets",
-      "Art print by BAZZARO Studio",
+      "Art print by BAZZARO",
       "Spot clean only"
     ],
     "metadata": {
       "material": "100% heavyweight cotton canvas",
       "dimensions": "38 × 40 × 14 cm",
       "seo_title": "Vintage Rose Canvas Tote Bag (₹600) | Heritage Floral Bag | BAZZARO",
-      "seo_description": "Shop the Vintage Rose Canvas Tote by BAZZARO Studio for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.",
+      "seo_description": "Shop the Vintage Rose Canvas Tote by BAZZARO for ₹600. Archival rose print on heavy cotton duck with spacious interior. Handcrafted finish with pan-India delivery.",
       "keywords": "vintage rose tote bag, heritage canvas tote, printed tote bag india 600, aesthetic tote bag, bazzaro canvas tote",
       "canonical_url": "https://www.bazzaro.com/product/vintage-rose-tote/",
       "details": [
@@ -157,7 +157,7 @@ const PRODUCTS: RawProduct[] = [
         "38 × 40 × 14 cm",
         "Wide gusset for laptops and notebooks",
         "Interior dual slip pockets",
-        "Art print by BAZZARO Studio",
+        "Art print by BAZZARO",
         "Spot clean only"
       ]
     }
@@ -297,7 +297,7 @@ const PRODUCTS: RawProduct[] = [
       "material": "100% cotton canvas",
       "dimensions": "36 × 38 × 12 cm",
       "seo_title": "Anime Art Canvas Tote Bag (₹600) | Japanese Illustration Carry | BAZZARO",
-      "seo_description": "Shop the exclusive Anime Art Canvas Tote by BAZZARO Studio for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
+      "seo_description": "Shop the exclusive Anime Art Canvas Tote by BAZZARO for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
       "keywords": "anime tote bag 600, manga canvas tote, japanese anime tote bag, aesthetic anime merchandise, bazzaro anime bag",
       "canonical_url": "https://www.bazzaro.com/product/anime-art-tote/",
       "details": [
@@ -445,8 +445,8 @@ const PRODUCTS: RawProduct[] = [
       "material": "100% cotton canvas",
       "dimensions": "38 × 40 × 14 cm",
       "seo_title": "Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO",
-      "seo_description": "The Blue Wizarding Tote by BAZZARO Studio features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
-      "keywords": "blue wizarding tote bag 600, harry potter aesthetic tote, celestial magic tote, blue printed canvas bag, bazzaro studio",
+      "seo_description": "The Blue Wizarding Tote by BAZZARO features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
+      "keywords": "blue wizarding tote bag 600, harry potter aesthetic tote, celestial magic tote, blue printed canvas bag, bazzaro",
       "canonical_url": "https://www.bazzaro.com/product/hogwarts-blue-tote/",
       "details": [
         "100% cotton canvas",
@@ -593,7 +593,7 @@ const PRODUCTS: RawProduct[] = [
       "material": "100% cotton canvas",
       "dimensions": "38 × 40 × 14 cm",
       "seo_title": "Classic Canvas Print Tote Bag (₹600) | Studio Edition Everyday Carry | BAZZARO",
-      "seo_description": "Shop the Classic Canvas Print Tote by BAZZARO Studio for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
+      "seo_description": "Shop the Classic Canvas Print Tote by BAZZARO for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
       "keywords": "classic canvas print tote, everyday canvas tote 600, studio edition tote bag, heavy cotton tote, bazzaro bags",
       "canonical_url": "https://www.bazzaro.com/product/classic-canvas-mockup-tote/",
       "details": [
@@ -631,7 +631,7 @@ const PRODUCTS: RawProduct[] = [
       "dimensions": "38 × 40 × 14 cm",
       "seo_title": "Artist's Canvas Tote Bag (₹600) | Painterly Sketchbook Tote | BAZZARO",
       "seo_description": "Designed for creators and art enthusiasts: The Artist's Canvas Tote Bag features expressive painterly motifs on natural cotton canvas for ₹600. Practical interior pockets.",
-      "keywords": "artists canvas tote bag, painterly tote bag 600, sketchbook tote, creative canvas tote, bazzaro studio",
+      "keywords": "artists canvas tote bag, painterly tote bag 600, sketchbook tote, creative canvas tote, bazzaro",
       "canonical_url": "https://www.bazzaro.com/product/artists-canvas-mockup-tote/",
       "details": [
         "100% cotton canvas",
@@ -686,7 +686,7 @@ const COLLECTIONS = [
   {
     slug: "new-in",
     name: "New In",
-    description: "The latest BAZZARO Studio art totes.",
+    description: "The latest BAZZARO art totes.",
     productSlugs: ["botanical-blush-tote","rosa-floral-tote","vintage-rose-tote","wildflower-tote","rustic-bloom-tote","penguin-parade-tote","anime-art-tote","manga-scene-tote","hogwarts-white-tote","be-kind-tote","hogwarts-blue-tote","chemistry-nerd-tote","garden-bloom-tote","stay-safe-tote","classic-canvas-mockup-tote","artists-canvas-mockup-tote","we-are-all-won-tote"]
   },
   {
