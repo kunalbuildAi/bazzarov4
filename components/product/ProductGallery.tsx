@@ -125,65 +125,9 @@ export function ProductGallery({
   };
 
   return (
-    <div className="flex flex-col-reverse lg:flex-row gap-4 lg:gap-6 items-start">
-      {/* Thumbnail Filmstrip: Vertical on Desktop, Horizontal on Mobile */}
-      {shots.length > 1 && (
-        <div
-          role="tablist"
-          aria-label="Product thumbnail gallery"
-          className="flex lg:flex-col gap-2.5 lg:gap-3 overflow-x-auto lg:overflow-y-auto w-full lg:w-22 shrink-0 py-1 scrollbar-none"
-        >
-          {shots.map((shot, i) => {
-            const isSelected = active === i;
-            return (
-              <button
-                key={`thumb-${shot.label}-${i}`}
-                type="button"
-                role="tab"
-                id={`gallery-thumb-${i}`}
-                aria-selected={isSelected}
-                aria-controls="gallery-main-view"
-                aria-label={`View shot ${i + 1} of ${shots.length}: ${shot.label}`}
-                onClick={() => {
-                  setActive(i);
-                  setIsHoverZooming(false);
-                }}
-                className={cn(
-                  "group relative shrink-0 aspect-[2/3] w-16 lg:w-20 rounded-sm overflow-hidden",
-                  "border transition-all duration-200 text-left bg-ink/5",
-                  isSelected
-                    ? "border-ink ring-2 ring-ink ring-offset-2 ring-offset-cream opacity-100 shadow-md scale-[1.02]"
-                    : "border-ink/15 opacity-60 hover:opacity-100 hover:border-ink/40"
-                )}
-              >
-                {shot.src ? (
-                  <div className="relative w-full h-full">
-                    <Image
-                      src={shot.src}
-                      alt={shot.label}
-                      fill
-                      unoptimized
-                      sizes="80px"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-ink/5 text-[9px] uppercase tracking-wider text-ink/40">
-                    Shot {i + 1}
-                  </div>
-                )}
-                {/* Index number badge */}
-                <span className="absolute bottom-1 right-1 text-[9px] font-mono leading-none px-1 py-0.5 rounded bg-ink/70 text-cream backdrop-blur-sm">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
+    <div className="flex flex-col gap-3 md:gap-4">
       {/* Main Atelier Hero Stage: Full-bleed Bag Photography (No White Margins) */}
-      <div className="relative flex-1 w-full flex flex-col">
+      <div className="relative w-full flex flex-col">
         <div
           ref={mainStageRef}
           id="gallery-main-view"
@@ -306,21 +250,59 @@ export function ProductGallery({
           </div>
         </div>
 
-        {/* Mobile Swipe / Drag Visual Dot Indicators */}
+        {/* Clean Horizontal Thumbnail Filmstrip Beneath Main Image */}
         {shots.length > 1 && (
-          <div className="flex lg:hidden items-center justify-center gap-1.5 mt-3">
-            {shots.map((_, i) => (
-              <button
-                key={`dot-${i}`}
-                type="button"
-                aria-label={`Jump to image ${i + 1}`}
-                onClick={() => setActive(i)}
-                className={cn(
-                  "h-1 rounded-full transition-all duration-300",
-                  active === i ? "w-6 bg-ink" : "w-1.5 bg-ink/20 hover:bg-ink/40"
-                )}
-              />
-            ))}
+          <div className="flex items-center justify-between gap-4 pt-1">
+            <div
+              role="tablist"
+              aria-label="Product thumbnail gallery"
+              className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto scrollbar-none py-1"
+            >
+              {shots.map((shot, i) => {
+                const isSelected = active === i;
+                return (
+                  <button
+                    key={`thumb-${shot.label}-${i}`}
+                    type="button"
+                    role="tab"
+                    id={`gallery-thumb-${i}`}
+                    aria-selected={isSelected}
+                    aria-controls="gallery-main-view"
+                    aria-label={`View shot ${i + 1} of ${shots.length}: ${shot.label}`}
+                    onClick={() => {
+                      setActive(i);
+                      setIsHoverZooming(false);
+                    }}
+                    className={cn(
+                      "group relative shrink-0 aspect-[2/3] w-14 sm:w-16 md:w-20 rounded-sm overflow-hidden",
+                      "border transition-all duration-200 text-left bg-ink/5",
+                      isSelected
+                        ? "border-2 border-ink shadow-md opacity-100 scale-[1.03]"
+                        : "border border-ink/20 opacity-55 hover:opacity-100 hover:border-ink/50"
+                    )}
+                  >
+                    {shot.src ? (
+                      <Image
+                        src={shot.src}
+                        alt={shot.label}
+                        fill
+                        unoptimized
+                        sizes="80px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-ink/5 text-[9px] uppercase tracking-wider text-ink/40">
+                        {i + 1}
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="shrink-0 text-[10px] font-mono tracking-widest text-ink/50 uppercase">
+              {String(active + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}
+            </span>
           </div>
         )}
       </div>
