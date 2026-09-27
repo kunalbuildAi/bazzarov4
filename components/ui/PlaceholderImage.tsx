@@ -13,6 +13,8 @@ interface PlaceholderImageProps {
   material?: string;
   /** Dimensions line, for the stand-in graphic. */
   dimensions?: string;
+  fit?: "cover" | "contain";
+  imgClassName?: string;
   className?: string;
 }
 
@@ -32,6 +34,8 @@ export function PlaceholderImage({
   src,
   material,
   dimensions,
+  fit = "cover",
+  imgClassName,
   className,
 }: PlaceholderImageProps) {
   const isBlack = tone === "black";
@@ -54,7 +58,7 @@ export function PlaceholderImage({
           unoptimized
           priority={priority}
           sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
+          className={cn(fit === "contain" ? "object-contain" : "object-cover", imgClassName)}
         />
       ) : (
         // On-brand stand-in: a bag silhouette line-drawn over the material name.
