@@ -3,6 +3,7 @@ import { getCategoriesAsync } from "@/lib/data/categories";
 import { Container } from "@/components/layout/Container";
 import { NewsletterSection } from "@/components/layout/NewsletterSection";
 import { Reveal } from "@/components/motion/Reveal";
+import { Logo } from "@/components/ui/Logo";
 
 export async function Footer() {
   const categories = await getCategoriesAsync();
@@ -46,7 +47,10 @@ export async function Footer() {
 
           <div className="grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-8 p-8 md:p-12 border-b border-ink/15">
             <div className="col-span-2 md:col-span-2">
-              <span className="font-display text-2xl">BAZZARO</span>
+              <div className="flex items-center gap-2.5">
+                <Logo variant="mark" size="sm" />
+                <span className="font-display text-2xl tracking-tight">BAZZARO</span>
+              </div>
               <p className="mt-2 text-xs text-ink/60">
                 100% heavyweight cotton canvas art-print totes. Every tote ₹600 flat with pan-India dispatch.
               </p>
