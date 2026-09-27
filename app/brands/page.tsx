@@ -6,21 +6,25 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { Reveal } from "@/components/motion/Reveal";
 import { getBrandsAsync } from "@/lib/data/brands";
+import { productImage } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Brands",
+  title: "Brands | BAZZARO Studio",
   description: "Discover the brands stocked at BAZZARO, including our in-house label.",
 };
 
 export default async function BrandsPage() {
   const brands = await getBrandsAsync();
+  const defaultBrandImg =
+    productImage("botanical-blush-tote") ?? "/images/products/botanical-blush-tote.jpg";
+
   return (
     <Container className="py-10 md:py-16">
       <Breadcrumbs items={[{ label: "Brands" }]} />
       <SectionHeading
         eyebrow="Directory"
         title="Brands"
-        description="A small, considered edit of labels — including our own."
+        description="A small, considered edit of labels — featuring our in-house BAZZARO Studio."
         className="mt-6 mb-10"
       />
 
@@ -32,6 +36,7 @@ export default async function BrandsPage() {
                 label={brand.name}
                 tone={i % 2 === 0 ? "cream" : "black"}
                 aspect="square"
+                src={defaultBrandImg}
                 className="w-32 shrink-0 transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div>
