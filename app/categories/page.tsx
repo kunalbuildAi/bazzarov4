@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     "Browse all BAZZARO Studio art tote collections — Canvas Totes, Botanical & Floral, Anime & Manga, and Graphic Prints. Heavyweight 100% cotton canvas at ₹600.",
 };
 
-const categoryFallbacks: Record<string, string> = {
-  canvas: "/images/products/vintage-rose-tote.jpg",
-  "botanical-floral": "/images/products/botanical-blush-tote.jpg",
-  "anime-manga": "/images/products/anime-art-tote.jpg",
-  "graphic-prints": "/images/products/penguin-parade-tote.jpg",
+const categoryCampaignImages: Record<string, string> = {
+  canvas: "/images/categories/cat-canvas.jpg",
+  "botanical-floral": "/images/categories/cat-botanical.jpg",
+  "anime-manga": "/images/categories/cat-anime.jpg",
+  "graphic-prints": "/images/categories/cat-graphic.jpg",
 };
 
 export default async function CategoriesPage() {
@@ -29,9 +29,9 @@ export default async function CategoriesPage() {
   const categoryData = await Promise.all(
     categories.map(async (cat) => {
       const prods = await getProductsByCategoryAsync(cat.slug);
-      const firstImg = prods[0] ? productImage(prods[0].slug) : null;
       const imageSrc =
-        firstImg ?? categoryFallbacks[cat.slug] ?? "/images/products/botanical-blush-tote.jpg";
+        categoryCampaignImages[cat.slug] ??
+        (prods[0] ? productImage(prods[0].slug) : "/images/categories/cat-canvas.jpg");
       return {
         ...cat,
         imageSrc,
