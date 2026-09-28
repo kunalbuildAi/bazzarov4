@@ -10,6 +10,7 @@ import { formatPrice } from "@/lib/format";
 import { saveOrder } from "@/lib/lastOrder";
 import type { Order } from "@/lib/data/orders";
 import { cn } from "@/lib/cn";
+import { createMedusaOrder } from "@/lib/medusa";
 
 type Status = "form" | "submitting";
 
@@ -51,9 +52,33 @@ export default function CheckoutPage() {
     if (status === "submitting") return;
     setError("");
     setStatus("submitting");
-    await new Promise((r) => setTimeout(r, 700));
 
-    const orderId = `BAZ-2026-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+    // Attempt to place order through live Medusa backend
+    let orderId = `BAZ-2026-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+    try {
+      const medusaOrder = await createMedusaOrder({
+        email: form.email,
+        name: form.name,
+        address: form.address,
+        city: form.city,
+        postcode: form.postcode,
+        paymentMethod,
+        items: cart.map((item) => ({
+          productSlug: item.productSlug,
+          qty: item.qty,
+          color: item.color,
+          size: item.size,
+        })),
+      });
+
+      if (medusaOrder) {
+        orderId = medusaOrder.displayId
+          ? `BAZ-#${medusaOrder.displayId}`
+          : medusaOrder.id;
+      }
+    } catch (err) {
+      console.error("Medusa order placement error:", err);
+    }
     const order: Order = {
       id: orderId,
       placedAt: new Date().toISOString(),
