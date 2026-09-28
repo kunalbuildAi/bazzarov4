@@ -45,16 +45,21 @@ const StoreContext = createContext<StoreValue | null>(null);
 
 function createPersistedStore<T>(key: string, fallback: T) {
   let cache: T = fallback;
+  let isHydrated = false;
   const listeners = new Set<() => void>();
 
   function hydrate() {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || isHydrated) return;
+    isHydrated = true;
     try {
       const raw = window.localStorage.getItem(key);
-      cache = raw ? (JSON.parse(raw) as T) : fallback;
+      if (raw) {
+        cache = JSON.parse(raw) as T;
+      }
     } catch {
       cache = fallback;
     }
+    listeners.forEach((l) => l());
   }
 
   function getSnapshot(): T {
@@ -63,6 +68,13 @@ function createPersistedStore<T>(key: string, fallback: T) {
 
   function subscribe(listener: () => void): () => void {
     listeners.add(listener);
+    if (!isHydrated) {
+      if (typeof queueMicrotask === "function") {
+        queueMicrotask(hydrate);
+      } else {
+        setTimeout(hydrate, 0);
+      }
+    }
     return () => listeners.delete(listener);
   }
 
@@ -82,7 +94,6 @@ function createPersistedStore<T>(key: string, fallback: T) {
     listeners.forEach((l) => l());
   }
 
-  hydrate();
   return { getSnapshot, subscribe, set };
 }
 
