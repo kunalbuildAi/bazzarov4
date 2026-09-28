@@ -267,7 +267,7 @@ export async function createMedusaOrder(
     }
 
     // 3. Set shipping address & email
-    const nameParts = params.name.trim().split(/\s+/);
+    const nameParts = (params.name || "").trim().split(/\s+/);
     const firstName = nameParts[0] || "Customer";
     const lastName = nameParts.slice(1).join(" ") || "Shopper";
 

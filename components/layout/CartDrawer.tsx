@@ -192,8 +192,8 @@ export function CartDrawer({
                             className="object-cover"
                           />
                         ) : (
-                          <div className="absolute inset-0 flex items-center justify-center text-[10px] uppercase tracking-widest text-ink/50">
-                            {item.name.split(" ").slice(0, 2).join(" ")}
+                          <div className="absolute inset-0 flex items-center justify-center text-[10px] uppercase tracking-widest text-ink/50 text-center px-1">
+                            {(item.name || item.productSlug || "Item").split(" ").slice(0, 2).join(" ")}
                           </div>
                         )}
                       </div>
@@ -204,10 +204,10 @@ export function CartDrawer({
                             onClick={onClose}
                             className="text-sm text-ink hover:text-red transition-colors"
                           >
-                            {item.name}
+                            {item.name || "Product"}
                           </Link>
                           <button
-                            aria-label={`Remove ${item.name} from bag`}
+                            aria-label={`Remove ${item.name || "item"} from bag`}
                             onClick={() => removeFromCart(item.key)}
                             className="text-ink/40 hover:text-red transition-colors"
                           >

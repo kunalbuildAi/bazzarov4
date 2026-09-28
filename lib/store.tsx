@@ -54,7 +54,19 @@ function createPersistedStore<T>(key: string, fallback: T) {
     try {
       const raw = window.localStorage.getItem(key);
       if (raw) {
-        cache = JSON.parse(raw) as T;
+        let parsed = JSON.parse(raw);
+        if (key === "bazzaro-cart-v1" && Array.isArray(parsed)) {
+          parsed = parsed
+            .filter((item: any) => item && typeof item === "object")
+            .map((item: any) => ({
+              ...item,
+              productSlug: item.productSlug || "product",
+              name: item.name || item.productSlug || "Item",
+              price: typeof item.price === "number" ? item.price : 0,
+              qty: typeof item.qty === "number" && item.qty > 0 ? item.qty : 1,
+            }));
+        }
+        cache = parsed as T;
       }
     } catch {
       cache = fallback;
@@ -137,13 +149,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const addToCart = useCallback((item: Omit<CartItem, "key" | "qty">) => {
+    const safeName = item.name || item.productSlug || "Item";
     const key = [item.productSlug, item.size ?? "", item.color ?? ""].join(":");
     cartStore.set(
       cartStore.getSnapshot().some((c) => c.key === key)
         ? cartStore
             .getSnapshot()
             .map((c) => (c.key === key ? { ...c, qty: c.qty + 1 } : c))
-        : [...cartStore.getSnapshot(), { ...item, key, qty: 1 }]
+        : [...cartStore.getSnapshot(), { ...item, name: safeName, key, qty: 1 }]
     );
   }, []);
 

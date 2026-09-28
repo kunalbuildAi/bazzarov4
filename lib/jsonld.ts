@@ -36,7 +36,7 @@ export function productJsonLd({
     mpn: `BAZ-${product.slug.toUpperCase()}`,
     brand: {
       "@type": "Brand",
-      name: product.brandSlug
+      name: (product.brandSlug || "bazzaro")
         .split("-")
         .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
         .join(" "),

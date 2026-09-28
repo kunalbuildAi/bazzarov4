@@ -67,7 +67,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
   }, []);
 
   // Deterministic batch number from product slug for realistic atelier scarcity
-  const stockSeed = product.slug.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  const stockSeed = (product.slug || "").split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
   const remainingStock = (stockSeed % 4) + 2; // 2 to 5 units left
 
   return (

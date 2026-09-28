@@ -337,7 +337,7 @@ export default async function ProductPage({
         imageSrcBySlug={recentImageSrcBySlug}
       />
       <TrackView slug={product.slug} />
-      <StickyAddBar product={product} />
+      <StickyAddBar product={product} image={galleryImages[0]} />
     </Container>
   );
 }

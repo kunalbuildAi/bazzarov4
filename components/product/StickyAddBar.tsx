@@ -5,7 +5,7 @@ import { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { useStore } from "@/lib/store";
 
-export function StickyAddBar({ product }: { product: Product }) {
+export function StickyAddBar({ product, image }: { product: Product; image?: string }) {
   const [visible, setVisible] = useState(false);
   const { addToCart, openCart } = useStore();
 
@@ -25,6 +25,7 @@ export function StickyAddBar({ product }: { product: Product }) {
       name: product.name,
       price: product.price,
       currency: product.currency,
+      imageSrc: image,
       size: product.sizes[0],
       color: product.colors[0],
     });
