@@ -28,17 +28,21 @@ export function ShoppableLookbook({
   className?: string;
 }) {
   const [pulseSlug, setPulseSlug] = useState<string | null>(null);
-  const { addToCart } = useStore();
+  const { addToCart, openCart } = useStore();
 
   function handleClick(slug: string) {
     addToCart({
       productSlug: slug,
-      name: slug,
-      price: 0,
+      name: slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+      price: 600,
       currency: "INR",
+      imageSrc: `/images/products/${slug}.jpg`,
+      size: "One Size",
+      color: "Standard",
     });
 
     setPulseSlug(slug);
+    openCart();
     window.setTimeout(() => setPulseSlug(null), 1200);
   }
 
