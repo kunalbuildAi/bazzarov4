@@ -61,8 +61,8 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
   },
   {
     id: "gifting",
-    label: "Festive Gifting",
-    href: "/#corporate-gifting",
+    label: "Corporate Gifting",
+    href: "/corporate-gifting",
     imageSrc: "/images/gifting_diwali.jpg",
     tag: "Diwali",
   },
@@ -99,7 +99,7 @@ interface HeroSlide {
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: "joaillerie",
-    badge: "THE SS26 EDIT · SHOP THE LOOK",
+    badge: "BEYOND ORDINARY · THE SS26 EDIT",
     titleLight: "Everyday Vermeil.",
     titleItalic: "Liquid Sculpted.",
     description:
@@ -128,7 +128,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "totes",
-    badge: "ARCHIVAL CARRY · 18OZ DUCK CANVAS",
+    badge: "BEYOND ORDINARY · ARCHIVAL CARRY (18OZ)",
     titleLight: "Art You Carry.",
     titleItalic: "Built For Life.",
     description:
@@ -150,13 +150,13 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "gifting",
-    badge: "BESPOKE SUITES · PAN-INDIA FULFILLMENT",
+    badge: "BEYOND ORDINARY · BESPOKE GIFTING SUITE",
     titleLight: "Artisanal Gifting.",
     titleItalic: "Quiet Celebration.",
     description:
       "Rigid presentation coffrets, gold wax seals, personalized monogramming, and insured direct courier dispatch for cherished relationships.",
-    primaryCta: { label: "Corporate Gifting", href: "/#corporate-gifting" },
-    secondaryCta: { label: "Request Quotation", href: "/contact/" },
+    primaryCta: { label: "Corporate Gifting", href: "/corporate-gifting" },
+    secondaryCta: { label: "Request Quotation", href: "/corporate-gifting#quote-builder" },
     imageSrc: "/images/gifting_diwali.jpg",
     imageAlt: "BAZZARO Luxury Festive Gifting Presentation Box",
     editionTag: "Keepsake Velvet Coffret · Bespoke Wax Seal Included",

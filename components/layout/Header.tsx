@@ -14,7 +14,7 @@ const primaryLinks = [
   { label: "New In", href: "/collection/new-in/" },
   { label: "Jewellery", href: "/collection/solis-joaillerie/" },
   { label: "Tote Bags", href: "/collection/archival-carry/" },
-  { label: "Collections", href: "/collections/" },
+  { label: "Corporate Gifting", href: "/corporate-gifting" },
   { label: "The Atelier", href: "/about/" },
 ];
 
@@ -97,10 +97,31 @@ export function Header({
 
   // Header surface styling:
   // Always luminous frosted ivory surface with dark brand mark (Salty-style clean modern header).
+  const [showAnnouncement, setShowAnnouncement] = useState(true);
   const isLightBar = true;
 
   return (
     <>
+      {/* Slim Announcement Strip (bazzaro_design_v2.md Section 5.1) */}
+      {showAnnouncement && (
+        <div className="w-full bg-[#2B211B] text-[#FFF9EF] py-2 px-4 text-center relative text-[10px] sm:text-[11px] font-sans tracking-widest uppercase flex items-center justify-center border-b border-[#3D2E24] z-50">
+          <div className="flex items-center gap-2">
+            <span className="text-[#C7AA7A]">✦</span>
+            <span>Complimentary Insured Air Delivery Across India on Orders Above ₹999</span>
+            <span className="hidden md:inline text-white/30">•</span>
+            <span className="hidden md:inline text-[#FFF9EF]/80">18K Vermeil &amp; Handcrafted Carry</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowAnnouncement(false)}
+            aria-label="Dismiss announcement"
+            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-xs p-1 cursor-pointer"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
       <header
         className={`w-full transition-all duration-300 z-40 ${
           isLightBar

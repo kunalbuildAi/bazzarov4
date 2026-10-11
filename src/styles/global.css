@@ -18,6 +18,8 @@
   --muted: #75685D;
   --sand: #D8C4AA;
   --line: #DCCDBB;
+  --success: #48624A;
+  --error: #9C3F36;
   --cocoa-deep: #1a120e;
   --cocoa-rich: #34261f;
   --cocoa-surface: #2e211a;
@@ -58,6 +60,8 @@
   --color-muted: var(--muted);
   --color-sand: var(--sand);
   --color-line: var(--line);
+  --color-success: var(--success);
+  --color-error: var(--error);
   --color-cocoa-deep: var(--cocoa-deep);
   --color-cocoa-rich: var(--cocoa-rich);
   --color-cocoa-surface: var(--cocoa-surface);
