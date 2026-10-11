@@ -140,8 +140,8 @@ export function Header({
             </button>
           </div>
 
-          {/* Center Brand Mark for Small Screens and Scrolled State */}
-          <div className={`flex items-center justify-center ${!isLightBar ? "md:hidden" : ""}`}>
+          {/* Center Brand Mark for Scrolled State and Inner Pages */}
+          <div className={`flex items-center justify-center ${!isLightBar ? "hidden" : ""}`}>
             <Link href="/" className="inline-block group py-0.5" aria-label="bazzaro home">
               <Image
                 src={isLightBar ? "/images/bazzaro_logo_dark_v2.png" : "/images/bazzaro_logo_ivory_v2.png"}

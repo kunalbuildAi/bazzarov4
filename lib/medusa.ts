@@ -9,8 +9,14 @@ import type { Product, Collection, Category, Brand } from "@/lib/types";
  * storefront keeps working with no backend configured.
  */
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL;
-const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY;
+const BACKEND_URL =
+  typeof process !== "undefined" && process?.env
+    ? process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
+    : undefined;
+const PUBLISHABLE_KEY =
+  typeof process !== "undefined" && process?.env
+    ? process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
+    : undefined;
 
 /** True when a Medusa backend is configured. */
 export const medusaEnabled = Boolean(BACKEND_URL && PUBLISHABLE_KEY);

@@ -1,6 +1,8 @@
 import { Product } from "@/lib/types";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bazzaro.com";
+const SITE =
+  (typeof process !== "undefined" && process?.env?.NEXT_PUBLIC_SITE_URL) ||
+  "https://www.bazzaro.com";
 
 export interface ProductJsonLdInput {
   product: Product;
