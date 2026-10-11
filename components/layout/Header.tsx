@@ -110,7 +110,7 @@ export function Header({
       >
         <div className="w-full px-6 sm:px-10 lg:px-16 py-5 md:py-6 flex items-center justify-between">
           {/* Navigation Left: Primary Departments */}
-          <nav aria-label="Collections" className="hidden md:flex items-center space-x-7 lg:space-x-9">
+          <nav aria-label="Collections" className="hidden md:flex items-center space-x-6 lg:space-x-8 flex-1">
             {primaryLinks.map((item) => (
               <Link
                 key={item.href}
@@ -127,7 +127,7 @@ export function Header({
           </nav>
 
           {/* Mobile Menu Button (Minimalist Micro) */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center flex-1">
             <button
               type="button"
               aria-label="Toggle navigation menu"
@@ -140,13 +140,13 @@ export function Header({
             </button>
           </div>
 
-          {/* Center Brand Mark for Scrolled State and Inner Pages */}
-          <div className={`flex items-center justify-center ${!isLightBar ? "hidden" : ""}`}>
-            <Link href="/" className="inline-block group py-0.5" aria-label="bazzaro home">
+          {/* Center Brand Mark (Always Visible) */}
+          <div className="flex items-center justify-center flex-shrink-0">
+            <Link href="/" className="inline-block group py-1" aria-label="bazzaro home">
               <Image
                 src={isLightBar ? "/images/bazzaro_logo_dark_v2.png" : "/images/bazzaro_logo_ivory_v2.png"}
                 alt="bazzaro — UNIQUELY YOU"
-                width={140}
+                width={150}
                 height={50}
                 priority
                 className="h-7 sm:h-8 lg:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
@@ -155,7 +155,7 @@ export function Header({
           </div>
 
           {/* Navigation Right: Utilities & Cart */}
-          <div className="flex items-center space-x-5 sm:space-x-7 lg:space-x-8">
+          <div className="flex items-center justify-end space-x-5 sm:space-x-7 lg:space-x-8 flex-1">
             <button
               type="button"
               className={`micro-label font-light hidden sm:inline-flex items-center gap-1 transition-opacity ${

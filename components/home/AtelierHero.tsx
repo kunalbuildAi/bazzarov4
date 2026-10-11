@@ -134,21 +134,10 @@ export function AtelierHero() {
         <div className="relative flex-1 flex flex-col-reverse lg:flex-row w-full h-full">
           {/* Left Editorial Brand & Story Field (42% - 44%) */}
           <div className="relative z-20 w-full lg:w-[44%] xl:w-[42%] flex flex-col justify-between px-6 sm:px-10 lg:pl-16 lg:pr-10 py-10 lg:py-12 bg-brand-caramel text-brand-ivory border-r border-ivory-15/60">
-            {/* Top Brand & Category Switcher */}
-            <div className="space-y-4">
-              <div className="w-52 sm:w-60 md:w-64 select-none">
-                <Image
-                  alt="BAZZARO — UNIQUELY YOU"
-                  className="w-full h-auto object-contain drop-shadow-sm"
-                  priority
-                  src="/images/bazzaro_logo_ivory_v2.png"
-                  width={260}
-                  height={93}
-                />
-              </div>
-
+            {/* Top Department Switcher */}
+            <div className="pt-1">
               {/* 3 Department Switcher Pills */}
-              <div className="flex items-center gap-2 pt-2" role="tablist">
+              <div className="flex items-center gap-2" role="tablist">
                 {HERO_TABS.map((tab, idx) => {
                   const isActive = idx === activeTab;
                   return (
