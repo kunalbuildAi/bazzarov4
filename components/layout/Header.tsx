@@ -8,6 +8,7 @@ import { useStore } from "@/lib/store";
 import { CartDrawer, DrawerMode } from "@/components/layout/CartDrawer";
 import { SearchOverlay } from "@/components/ui/SearchOverlay";
 import { Product } from "@/lib/types";
+import { Search, Heart, ShoppingBag } from "lucide-react";
 
 const primaryLinks = [
   { label: "New In", href: "/collection/new-in/" },
@@ -108,14 +109,14 @@ export function Header({
             : "relative bg-brand-caramel text-brand-ivory border-b border-ivory-15"
         }`}
       >
-        <div className="w-full px-6 sm:px-10 lg:px-16 py-5 md:py-6 flex items-center justify-between">
+        <div className="w-full px-4 sm:px-8 lg:px-14 py-4 md:py-5 flex items-center justify-between relative">
           {/* Navigation Left: Primary Departments */}
-          <nav aria-label="Collections" className="hidden md:flex items-center space-x-6 lg:space-x-8 flex-1">
+          <nav aria-label="Collections" className="hidden md:flex items-center space-x-5 lg:space-x-8 flex-1 min-w-0">
             {primaryLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`micro-label font-normal transition-colors duration-200 ${
+                className={`micro-label font-normal transition-colors duration-200 whitespace-nowrap ${
                   isLightBar
                     ? "text-[#2B211B]/80 hover:text-brand-cocoa"
                     : "text-brand-ivory hover:text-white"
@@ -127,12 +128,12 @@ export function Header({
           </nav>
 
           {/* Mobile Menu Button (Minimalist Micro) */}
-          <div className="md:hidden flex items-center flex-1">
+          <div className="md:hidden flex items-center z-10">
             <button
               type="button"
               aria-label="Toggle navigation menu"
               onClick={() => setMenuOpen(true)}
-              className={`micro-label tracking-widest cursor-pointer focus:outline-none transition-colors ${
+              className={`micro-label tracking-widest cursor-pointer focus:outline-none transition-colors py-1 ${
                 isLightBar ? "text-[#2B211B]" : "text-brand-ivory"
               }`}
             >
@@ -140,22 +141,22 @@ export function Header({
             </button>
           </div>
 
-          {/* Center Brand Mark (Always Visible) */}
-          <div className="flex items-center justify-center flex-shrink-0">
+          {/* Center Brand Mark (Always Visible & Centered with Zero Collision) */}
+          <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 md:static md:translate-x-0 md:translate-y-0 flex items-center justify-center flex-shrink-0 px-3 z-0 pointer-events-auto">
             <Link href="/" className="inline-block group py-1" aria-label="bazzaro home">
               <Image
                 src={isLightBar ? "/images/bazzaro_logo_dark_v2.png" : "/images/bazzaro_logo_ivory_v2.png"}
                 alt="bazzaro — UNIQUELY YOU"
-                width={150}
-                height={50}
+                width={140}
+                height={46}
                 priority
-                className="h-7 sm:h-8 lg:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-6 sm:h-7 md:h-8 lg:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
           </div>
 
           {/* Navigation Right: Utilities & Cart */}
-          <div className="flex items-center justify-end space-x-5 sm:space-x-7 lg:space-x-8 flex-1">
+          <div className="flex items-center justify-end space-x-3.5 sm:space-x-5 lg:space-x-7 flex-1 min-w-0 z-10">
             <button
               type="button"
               className={`micro-label font-light hidden sm:inline-flex items-center gap-1 transition-opacity ${
@@ -173,13 +174,15 @@ export function Header({
                 <button
                   type="button"
                   onClick={openSearch}
-                  className={`micro-label font-normal transition-colors duration-200 ${
+                  aria-label="Search collection"
+                  className={`micro-label font-normal transition-colors duration-200 flex items-center gap-1.5 py-1 ${
                     isLightBar
                       ? "text-[#2B211B]/80 hover:text-brand-cocoa"
                       : "text-brand-ivory hover:text-white"
                   }`}
                 >
-                  Search
+                  <Search size={17} strokeWidth={1.5} className="md:hidden" />
+                  <span className="hidden md:inline">Search</span>
                 </button>
               )}
             />
@@ -188,28 +191,46 @@ export function Header({
             <button
               type="button"
               onClick={() => openCart("wishlist")}
-              className={`micro-label font-normal transition-colors duration-200 flex items-center gap-1.5 ${
+              aria-label={`Wishlist (${wishlist.length})`}
+              className={`micro-label font-normal transition-colors duration-200 flex items-center gap-1.5 py-1 ${
                 isLightBar
                   ? "text-[#2B211B]/80 hover:text-brand-cocoa"
                   : "text-brand-ivory hover:text-white"
               }`}
             >
-              <span>Wishlist</span>
-              <span className="opacity-75">({wishlist.length})</span>
+              <span className="md:hidden relative flex items-center">
+                <Heart size={17} strokeWidth={1.5} />
+                {wishlist.length > 0 && (
+                  <span className="absolute -top-1 -right-1.5 text-[8px] font-mono leading-none px-1 py-0.5 rounded-full bg-champagne text-brand-espresso font-semibold">
+                    {wishlist.length}
+                  </span>
+                )}
+              </span>
+              <span className="hidden md:inline-flex items-center gap-1.5">
+                <span>Wishlist</span>
+                <span className="opacity-75">({wishlist.length})</span>
+              </span>
             </button>
 
             {/* Bag Trigger */}
             <button
               type="button"
               onClick={() => openCart("cart")}
-              className={`micro-label font-normal transition-colors duration-200 flex items-center gap-1.5 ${
+              aria-label={`Shopping Bag (${cartCount})`}
+              className={`micro-label font-normal transition-colors duration-200 flex items-center gap-1.5 py-1 ${
                 isLightBar
                   ? "text-[#2B211B]/90 hover:text-brand-cocoa font-medium"
                   : "text-brand-ivory hover:text-white"
               }`}
             >
-              <span>Bag</span>
-              <span className="opacity-90">({cartCount})</span>
+              <span className="md:hidden flex items-center gap-1">
+                <ShoppingBag size={17} strokeWidth={1.5} />
+                <span className="text-[11px] font-mono opacity-90">({cartCount})</span>
+              </span>
+              <span className="hidden md:inline-flex items-center gap-1.5">
+                <span>Bag</span>
+                <span className="opacity-90">({cartCount})</span>
+              </span>
             </button>
           </div>
         </div>
