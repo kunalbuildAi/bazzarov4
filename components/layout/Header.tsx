@@ -96,9 +96,8 @@ export function Header({
   }, [menuOpen]);
 
   // Header surface styling:
-  // On home top (!scrolled): seamlessly blends with the caramel hero field.
-  // On home scrolled or on any inner page: frosted luminous ivory surface.
-  const isLightBar = !isHome || scrolled;
+  // Always luminous frosted ivory surface with dark brand mark (Salty-style clean modern header).
+  const isLightBar = true;
 
   return (
     <>
