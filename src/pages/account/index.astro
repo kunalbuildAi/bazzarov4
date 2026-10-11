@@ -1,0 +1,11 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import { AccountProfilePageView } from "@/components/pages/AccountProfilePageView";
+---
+
+<Layout
+  title="Atelier Profile — BAZZARO"
+  description="Manage your personal collection, tracked express dispatches, and private atelier preferences."
+>
+  <AccountProfilePageView client:load />
+</Layout>

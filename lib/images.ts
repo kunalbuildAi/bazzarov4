@@ -21,19 +21,26 @@ const EXTS = [".jpg", ".jpeg", ".webp", ".png"] as const;
 const imageCache = new Map<string, string[]>();
 
 function findFile(slug: string): string | null {
-  for (const ext of EXTS) {
-    const file = path.join(PRODUCT_IMG_DIR, `${slug}${ext}`);
-    if (fs.existsSync(file)) {
-      try {
-        const stats = fs.statSync(file);
-        // Stand-in generated SVGs converted to JPG are ~25KB. Real studio photos are >35KB.
-        if (stats.size > 35000) {
-          return `/images/products/${slug}${ext}`;
+  if (typeof window !== "undefined" || !fs || typeof fs.existsSync !== "function") {
+    return `/images/products/${slug}.jpg`;
+  }
+  try {
+    for (const ext of EXTS) {
+      const file = path.join(PRODUCT_IMG_DIR, `${slug}${ext}`);
+      if (fs.existsSync(file)) {
+        try {
+          const stats = fs.statSync(file);
+          // Stand-in generated SVGs converted to JPG are ~25KB. Real studio photos are >35KB.
+          if (stats.size > 35000) {
+            return `/images/products/${slug}${ext}`;
+          }
+        } catch {
+          // fallback
         }
-      } catch {
-        // fallback
       }
     }
+  } catch {
+    return `/images/products/${slug}.jpg`;
   }
   return null;
 }

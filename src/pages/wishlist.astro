@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Container } from "@/components/layout/Container";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { WishlistGrid } from "@/components/wishlist/WishlistGrid";
+import { getProductsAsync } from "@/lib/data/products";
+import { Sparkles } from "lucide-react";
+
+const products = await getProductsAsync();
+---
+
+<Layout
+  title="Atelier Vault & Saved Pieces — BAZZARO"
+  description="View and manage your curated selection of fine jewellery and archival canvas carry."
+>
+  <div class="bg-canvas min-h-screen text-ink">
+    <section class="relative overflow-hidden border-b border-line bg-surface/40 pt-10 pb-12 md:pt-16 md:pb-16">
+      <Container>
+        <Breadcrumbs items={[{ label: "Atelier Vault" }]} />
+
+        <div class="mt-8 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
+            <Sparkles size={11} className="text-caramel" />
+            <span>Personal Selection</span>
+          </div>
+          <h1 class="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+            The Private Vault
+          </h1>
+          <p class="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+            Your curated wishlist of fine vermeil talismans, sculptural cuffs, and heavyweight canvas carry.
+          </p>
+        </div>
+      </Container>
+    </section>
+
+    <Container className="py-12 md:py-16">
+      <WishlistGrid client:load products={products} />
+    </Container>
+  </div>
+</Layout>

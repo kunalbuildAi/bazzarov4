@@ -1,0 +1,14 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { BrandsPageView } from "@/components/pages/BrandsPageView";
+import { getBrandsAsync } from "@/lib/data/brands";
+
+const brands = await getBrandsAsync();
+---
+
+<Layout
+  title="Atelier Maisons & Lines — BAZZARO"
+  description="Explore the specialized maisons and craft divisions of BAZZARO."
+>
+  <BrandsPageView brands={brands} />
+</Layout>

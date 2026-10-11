@@ -1,0 +1,37 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { CategoriesPageView } from "@/components/pages/CategoriesPageView";
+import { getCategoriesAsync } from "@/lib/data/categories";
+import { getProductsByCategoryAsync } from "@/lib/data/products";
+import { productImage } from "@/lib/images";
+
+const categoryCampaignImages: Record<string, string> = {
+  canvas: "/images/shop_totes.jpg",
+  "botanical-floral": "/images/shop_earrings.jpg",
+  "anime-manga": "/images/shop_rings.jpg",
+  "graphic-prints": "/images/shop_pendants.jpg",
+};
+
+const categories = await getCategoriesAsync();
+
+const categoryData = await Promise.all(
+  categories.map(async (cat) => {
+    const prods = await getProductsByCategoryAsync(cat.slug);
+    const imageSrc =
+      categoryCampaignImages[cat.slug] ??
+      (prods[0] ? productImage(prods[0].slug) : "/images/shop_totes.jpg");
+    return {
+      ...cat,
+      imageSrc: imageSrc ?? "/images/shop_totes.jpg",
+      productCount: prods.length,
+    };
+  })
+);
+---
+
+<Layout
+  title="Atelier Directory | BAZZARO"
+  description="Explore our studio departments — Fine Liquid Vermeil Jewellery, Sculptural Rings, Everyday Pendants, and Structured Organic Canvas & Leather Totes."
+>
+  <CategoriesPageView categoryData={categoryData} />
+</Layout>

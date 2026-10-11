@@ -234,6 +234,78 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
 export function useStore(): StoreValue {
   const ctx = useContext(StoreContext);
-  if (!ctx) throw new Error("useStore must be used within StoreProvider");
-  return ctx;
+
+  const cart = useSyncExternalStore(cartStore.subscribe, cartStore.getSnapshot, () => []);
+  const wishlist = useSyncExternalStore(wishlistStore.subscribe, wishlistStore.getSnapshot, () => []);
+  const cartRequest = useSyncExternalStore(
+    cartDrawerRequest.subscribe,
+    cartDrawerRequest.getSnapshot,
+    () => 0
+  );
+
+  const addToCart = useCallback((item: Omit<CartItem, "key" | "qty">) => {
+    const key = `${item.productSlug}:${item.size ?? "std"}:${item.color ?? "def"}`;
+    const current = cartStore.getSnapshot();
+    const existingIndex = current.findIndex((c) => c.key === key);
+    if (existingIndex >= 0) {
+      const next = [...current];
+      next[existingIndex] = {
+        ...next[existingIndex],
+        qty: next[existingIndex].qty + 1,
+      };
+      cartStore.set(next);
+    } else {
+      cartStore.set([...current, { ...item, key, qty: 1 }]);
+    }
+    cartDrawerRequest.emit();
+  }, []);
+
+  const removeFromCart = useCallback((key: string) => {
+    cartStore.set(cartStore.getSnapshot().filter((c) => c.key !== key));
+  }, []);
+
+  const setQty = useCallback((key: string, qty: number) => {
+    if (qty <= 0) {
+      cartStore.set(cartStore.getSnapshot().filter((c) => c.key !== key));
+    } else {
+      cartStore.set(
+        cartStore.getSnapshot().map((c) => (c.key === key ? { ...c, qty } : c))
+      );
+    }
+  }, []);
+
+  const clearCart = useCallback(() => cartStore.set([]), []);
+
+  const toggleWishlist = useCallback((slug: string) => {
+    wishlistStore.set(
+      wishlistStore.getSnapshot().includes(slug)
+        ? wishlistStore.getSnapshot().filter((s) => s !== slug)
+        : [...wishlistStore.getSnapshot(), slug]
+    );
+  }, []);
+
+  const isWishlisted = useCallback((slug: string) => wishlist.includes(slug), [wishlist]);
+  const cartCount = useMemo(() => cart.reduce((n, c) => n + c.qty, 0), [cart]);
+  const subtotal = useMemo(
+    () => cart.reduce((n, c) => n + c.qty * c.price, 0),
+    [cart]
+  );
+  const openCart = useCallback(() => cartDrawerRequest.emit(), []);
+
+  if (ctx) return ctx;
+
+  return {
+    cart,
+    wishlist,
+    addToCart,
+    removeFromCart,
+    setQty,
+    clearCart,
+    toggleWishlist,
+    isWishlisted,
+    cartCount,
+    subtotal,
+    openCart,
+    cartRequest,
+  };
 }

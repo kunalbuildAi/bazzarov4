@@ -1,0 +1,11 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import { AccountAddressesPageView } from "@/components/pages/AccountAddressesPageView";
+---
+
+<Layout
+  title="Delivery Addresses — BAZZARO"
+  description="Manage verified delivery addresses for insured priority air dispatch."
+>
+  <AccountAddressesPageView client:load />
+</Layout>

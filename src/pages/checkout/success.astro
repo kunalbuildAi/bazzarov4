@@ -1,0 +1,11 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import { CheckoutSuccessPageView } from "@/components/pages/CheckoutSuccessPageView";
+---
+
+<Layout
+  title="Commission Confirmed — BAZZARO"
+  description="Your BAZZARO order has been confirmed. View order details and transit status."
+>
+  <CheckoutSuccessPageView client:load />
+</Layout>

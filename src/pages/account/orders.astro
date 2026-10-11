@@ -1,0 +1,11 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import { AccountOrdersPageView } from "@/components/pages/AccountOrdersPageView";
+---
+
+<Layout
+  title="Dispatches & Orders — BAZZARO"
+  description="Tracked express dispatches, order invoices, and acquisition history."
+>
+  <AccountOrdersPageView client:load />
+</Layout>

@@ -1,0 +1,180 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { LookbookPageView } from "@/components/pages/LookbookPageView";
+import { getProductsAsync } from "@/lib/data/products";
+import type { LookbookScene, LookbookItem } from "@/components/lookbook/LookbookInteractive";
+
+const RAW_SCENES = [
+  {
+    id: "scene-solis-vermeil",
+    sceneNumber: "SCENE 01",
+    label: "The Molten Solis",
+    season: "Permanent Joaillerie",
+    location: "Studio Saint-Germain, Paris",
+    image: "/images/hero_model_2k.jpg",
+    tone: "cream" as const,
+    headline: "Liquid 18K vermeil talismans, sun-drenched skin, and sculptural forms.",
+    description:
+      "Captured in the warm afternoon glow of Saint-Germain. Sculpted lost-wax casting in solid 925 sterling silver layered with 2.5 microns of molten 18K gold. Designed to catch light dynamically as you move.",
+    stylingTip:
+      "Layer the Solis Amulet against an open collar linen shirt or pair the sculptural cuff with minimalist black cashmere.",
+    materials: [
+      "18K Gold Vermeil (2.5 µm thick)",
+      "Recycled 925 Sterling Silver Core",
+      "Hand-finished Satin Lustre",
+      "Hypoallergenic & Nickel-free",
+    ],
+    palette: [
+      { name: "Liquid Vermeil", hex: "#C7AA7A" },
+      { name: "Warm Parchment", hex: "#F4EBDD" },
+      { name: "Caramel Bronze", hex: "#A9855F" },
+      { name: "Deep Ink", hex: "#2B211B" },
+    ],
+    hotspots: [
+      { slug: "solis-amulet", x: 48, y: 52 },
+      { slug: "solis-cuff", x: 28, y: 68 },
+      { slug: "sculpted-drop-earrings", x: 72, y: 45 },
+    ],
+  },
+  {
+    id: "scene-archival-carry",
+    sceneNumber: "SCENE 02",
+    label: "Carry Different",
+    season: "Archival 18oz Edition",
+    location: "Jaipur Textile & Metallurgy Foundry",
+    image: "/images/tote_hero.jpg",
+    tone: "black" as const,
+    headline: "Architectural carry objects crafted in 18oz unbleached organic canvas.",
+    description:
+      "A radical departure from flimsy throwaway cotton bags. Heavy unbleached duck canvas over 500 GSM, reinforced with double box-cross saddle stitching, interior brass zipper security, and balanced strap drops.",
+    stylingTip:
+      "Pairs effortlessly with tailored trench coats, raw Japanese denim, or relaxed monochrome tailoring.",
+    materials: [
+      "18oz GOTS-Certified Duck Canvas",
+      "Solid Antiqued Brass Hardware",
+      "Concealed 16-Inch Laptop Sleeve",
+      "Water-based Botanical Pigments",
+    ],
+    palette: [
+      { name: "Raw Ecru", hex: "#EAE0CF" },
+      { name: "Espresso Ink", hex: "#2B211B" },
+      { name: "Cocoa Leather", hex: "#806044" },
+      { name: "Solid Brass", hex: "#B89758" },
+    ],
+    hotspots: [
+      { slug: "archival-everyday-tote", x: 42, y: 46 },
+      { slug: "botanical-blush-tote", x: 62, y: 70 },
+      { slug: "rosa-floral-tote", x: 25, y: 60 },
+    ],
+  },
+  {
+    id: "scene-nocturne-moment",
+    sceneNumber: "SCENE 03",
+    label: "The Cinematic Evening",
+    season: "Nocturne & Grand Soirée",
+    location: "Palais Royal Arcades & Salon",
+    image: "/images/moment_poster.jpg",
+    tone: "cream" as const,
+    headline: "High drama, brutalist geometry, and captivating evening radiance.",
+    description:
+      "When the twilight dims, gold comes alive. Sculptural molten earrings that graze the shoulder and weighty signet rings created to command attention without uttering a word.",
+    stylingTip:
+      "Wear as a singular focal statement with dramatic backless evening wear or sharp structured tuxedos.",
+    materials: [
+      "Lost-Wax Hand-carved Moulds",
+      "Bezel-set Natural Gemstones",
+      "Laser-hallmarked 925 Guarantee",
+      "Microfiber Preservation Pouch",
+    ],
+    palette: [
+      { name: "Champagne Gold", hex: "#D4AF37" },
+      { name: "Nocturne Espresso", hex: "#1F1713" },
+      { name: "Caramel Patina", hex: "#A9855F" },
+      { name: "Oatmeal Linen", hex: "#E8DEC8" },
+    ],
+    hotspots: [
+      { slug: "contour-hoops", x: 50, y: 40 },
+      { slug: "orbit-ring", x: 30, y: 65 },
+      { slug: "form-ring", x: 70, y: 55 },
+    ],
+  },
+  {
+    id: "scene-gifting-monograph",
+    sceneNumber: "SCENE 04",
+    label: "Bespoke Gifting Suites",
+    season: "Atelier Gifting Monograph",
+    location: "BAZZARO Private Salon, Mumbai",
+    image: "/images/gifting_diwali.jpg",
+    tone: "black" as const,
+    headline: "Personalized wax seals, hot-stamped gold foil, and linen keepsake boxes.",
+    description:
+      "From bespoke wedding favours to Fortune 500 festive tokens. Each suite is presented in rigid linen-embossed keepsake boxes with custom wax seals and certificates of hallmark authenticity.",
+    stylingTip:
+      "Inquire with our Gifting Directorate for custom monogramming, engraved talismans, and bulk luxury suites.",
+    materials: [
+      "Rigid Linen-Embossed Presentation Box",
+      "Hand-poured Wax Seal with Ribbon",
+      "Foil-stamped Serigraph Cards",
+      "Tamper-proof Courier Envelopes",
+    ],
+    palette: [
+      { name: "Gold Foil", hex: "#C7AA7A" },
+      { name: "Festive Crimson", hex: "#631A24" },
+      { name: "Ivory Parchment", hex: "#FFFDF8" },
+      { name: "Cocoa Deep", hex: "#1A120E" },
+    ],
+    hotspots: [
+      { slug: "solis-amulet", x: 45, y: 48 },
+      { slug: "sculpted-drop-earrings", x: 25, y: 62 },
+      { slug: "archival-everyday-tote", x: 75, y: 55 },
+    ],
+  },
+];
+
+const allProducts = await getProductsAsync();
+const productMap = new Map(allProducts.map((p) => [p.slug, p]));
+
+const scenes: LookbookScene[] = RAW_SCENES.map((rawScene) => {
+  const items: LookbookItem[] = rawScene.hotspots.map((h) => {
+    const prod = productMap.get(h.slug);
+    return {
+      slug: h.slug,
+      name: prod?.name || h.slug.replace(/-/g, " "),
+      price: prod?.price ?? 2450,
+      compareAtPrice: prod?.compareAtPrice ?? 3800,
+      currency: prod?.currency || "INR",
+      imageSrc: `/images/products/${h.slug}.jpg`,
+      category: prod?.categorySlug,
+      material: prod?.material,
+      rating: prod?.rating ?? 4.9,
+      reviewCount: prod?.reviewCount ?? 28,
+      stock: prod?.stock ?? 50,
+      x: h.x,
+      y: h.y,
+    };
+  });
+
+  return {
+    id: rawScene.id,
+    sceneNumber: rawScene.sceneNumber,
+    label: rawScene.label,
+    season: rawScene.season,
+    location: rawScene.location,
+    image: rawScene.image,
+    tone: rawScene.tone,
+    headline: rawScene.headline,
+    description: rawScene.description,
+    stylingTip: rawScene.stylingTip,
+    materials: rawScene.materials,
+    palette: rawScene.palette,
+    items,
+  };
+});
+---
+
+<Layout
+  title="Visual Lookbook — The Haute Monograph | BAZZARO"
+  description="Explore the BAZZARO Monograph. High jewellery vermeil silhouettes and archival 18oz canvas carry captured on location in Paris and Jaipur."
+>
+  <LookbookPageView client:load scenes={scenes} />
+</Layout>

@@ -1,0 +1,61 @@
+---
+import "../styles/global.css";
+import { StoreAppShell } from "@/components/layout/StoreAppShell";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { getProductsAsync } from "@/lib/data/products";
+import { productImage } from "@/lib/images";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = "BAZZARO — Beyond Ordinary | Fine Jewellery & Atelier Objects",
+  description = "Jewellery & objects for everyday expression. Sculpted in liquid vermeil, crafted with stillness and tactile warmth. Curated in Mumbai & Paris.",
+  ogImage = "/og-image.jpg",
+} = Astro.props;
+
+const products = await getProductsAsync();
+const featured = products
+  .filter((p) => p.isNew)
+  .slice(0, 4)
+  .map((p) => ({ product: p, imageSrc: productImage(p.slug) }));
+
+const orgJson = organizationJsonLd();
+const siteJson = websiteJsonLd();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+
+    <!-- Google Fonts: Bodoni Moda, Cormorant Garamond, Manrope, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Manrope:wght@300..800&family=Montserrat:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgJson)} />
+    <script type="application/ld+json" set:html={JSON.stringify(siteJson)} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-canvas text-ink font-sans selection:bg-brand-caramel selection:text-brand-ivory overflow-x-clip">
+    <StoreAppShell client:load featured={featured}>
+      <slot />
+    </StoreAppShell>
+  </body>
+</html>

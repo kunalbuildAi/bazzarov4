@@ -1,0 +1,11 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import { NotFoundPageView } from "@/components/pages/NotFoundPageView";
+---
+
+<Layout
+  title="The Piece is Unfound — BAZZARO"
+  description="The chapter or piece you are searching for does not reside in this atelier wing."
+>
+  <NotFoundPageView client:load />
+</Layout>

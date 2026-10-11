@@ -1,0 +1,22 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import { guides, getGuide } from "@/lib/data/guides";
+import { GuideDetailPageView } from "@/components/pages/GuideDetailPageView";
+
+export function getStaticPaths() {
+  return guides.map((g) => ({
+    params: { topic: g.slug },
+    props: { guide: g },
+  }));
+}
+
+const { topic } = Astro.params;
+const { guide } = Astro.props;
+---
+
+<Layout
+  title={`${guide.title} — L'Atelier Journal | BAZZARO`}
+  description={guide.excerpt}
+>
+  <GuideDetailPageView guide={guide} client:load />
+</Layout>

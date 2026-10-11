@@ -1,0 +1,14 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import { getProductsAsync } from "@/lib/data/products";
+import { SearchPageView } from "@/components/pages/SearchPageView";
+
+const products = await getProductsAsync();
+---
+
+<Layout
+  title="Search the Atelier — BAZZARO"
+  description="Search the BAZZARO collections by metal purity, gemstone, canvas weight, or silhouette."
+>
+  <SearchPageView initialProducts={products} client:load />
+</Layout>

@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { BrandDetailPageView } from "@/components/pages/BrandDetailPageView";
+import { getBrandsAsync, getBrandAsync } from "@/lib/data/brands";
+import {
+  getProductsByBrandAsync,
+  getProductsAsync,
+} from "@/lib/data/products";
+
+export async function getStaticPaths() {
+  const brands = await getBrandsAsync();
+  return brands.map((b) => ({
+    params: { brandName: b.slug },
+  }));
+}
+
+const { brandName } = Astro.params;
+const brand = await getBrandAsync(brandName!);
+
+if (!brand) {
+  return Astro.redirect("/404");
+}
+
+let brandProducts = await getProductsByBrandAsync(brand.slug);
+if (brandProducts.length === 0) {
+  brandProducts = await getProductsAsync();
+}
+---
+
+<Layout
+  title={`${brand.name} — BAZZARO`}
+  description={`${brand.tagline} Discover the dedicated collection at BAZZARO.`}
+>
+  <BrandDetailPageView brand={brand} brandProducts={brandProducts} />
+</Layout>

@@ -1,0 +1,12 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { LocationsPageView } from "@/components/pages/LocationsPageView";
+import { locations } from "@/lib/data/locations";
+---
+
+<Layout
+  title="Atelier Salons & Locations — BAZZARO"
+  description="Visit the BAZZARO private salons, flagship spaces, and partner galleries across India."
+>
+  <LocationsPageView locations={locations} />
+</Layout>

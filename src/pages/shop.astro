@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { ShopPageView } from "@/components/shop/ShopPageView";
+import { getCategoriesAsync } from "@/lib/data/categories";
+import { getProductsAsync } from "@/lib/data/products";
+
+const [categories, products] = await Promise.all([
+  getCategoriesAsync(),
+  getProductsAsync(),
+]);
+---
+
+<Layout
+  title="Shop All Objects (₹600) | BAZZARO"
+  description="Shop the full BAZZARO canvas art tote collection — 100% heavyweight cotton canvas screenprinted totes at ₹600 flat."
+>
+  <ShopPageView client:load categories={categories} products={products} />
+</Layout>

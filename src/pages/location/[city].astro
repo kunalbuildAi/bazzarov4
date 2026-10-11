@@ -1,0 +1,22 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import { locations, getLocation } from "@/lib/data/locations";
+import { LocationDetailPageView } from "@/components/pages/LocationDetailPageView";
+
+export function getStaticPaths() {
+  return locations.map((loc) => ({
+    params: { city: loc.slug },
+    props: { location: loc },
+  }));
+}
+
+const { city } = Astro.params;
+const { location } = Astro.props;
+---
+
+<Layout
+  title={`${location.city} — BAZZARO Atelier Salon`}
+  description={`Private appointments, bespoke sizing, and gallery viewings at ${location.city}, ${location.country}.`}
+>
+  <LocationDetailPageView location={location} client:load />
+</Layout>

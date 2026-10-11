@@ -1,0 +1,44 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { CollectionDetailPageView } from "@/components/pages/CollectionDetailPageView";
+import {
+  getCollectionsAsync,
+  getCollectionAsync,
+} from "@/lib/data/collections";
+import { getProductsAsync } from "@/lib/data/products";
+
+export async function getStaticPaths() {
+  const collections = await getCollectionsAsync();
+  return collections.map((c) => ({
+    params: { collectionName: c.slug },
+  }));
+}
+
+const { collectionName } = Astro.params;
+const collection = await getCollectionAsync(collectionName!);
+
+if (!collection) {
+  return Astro.redirect("/404");
+}
+
+const allProducts = await getProductsAsync();
+const collectionProducts = allProducts.filter((p) =>
+  collection.productSlugs.includes(p.slug)
+);
+
+const allCollections = await getCollectionsAsync();
+const otherCollections = allCollections
+  .filter((c) => c.slug !== collection.slug)
+  .slice(0, 3);
+---
+
+<Layout
+  title={`${collection.name} — BAZZARO Atelier`}
+  description={collection.seoDescription || collection.description}
+>
+  <CollectionDetailPageView
+    collection={collection}
+    collectionProducts={collectionProducts}
+    otherCollections={otherCollections}
+  />
+</Layout>

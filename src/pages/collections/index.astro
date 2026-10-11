@@ -1,0 +1,14 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { CollectionsPageView } from "@/components/pages/CollectionsPageView";
+import { getCollectionsAsync } from "@/lib/data/collections";
+
+const collections = await getCollectionsAsync();
+---
+
+<Layout
+  title="The Atelier Portfolios & Collections — BAZZARO"
+  description="Curated fine jewellery vermeil series, numbered lost-wax castings, and archival 18oz canvas carry. Explore the BAZZARO collections."
+>
+  <CollectionsPageView collections={collections} />
+</Layout>

@@ -1,0 +1,101 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { ProductPageView } from "@/components/product/ProductPageView";
+import {
+  getProductsAsync,
+  getProductAsync,
+  getProductsByCategoryAsync,
+} from "@/lib/data/products";
+import { getCategory, getSubCategory } from "@/lib/data/categories";
+import { getBrand } from "@/lib/data/brands";
+import { collections } from "@/lib/data/collections";
+import { productImages } from "@/lib/images";
+import { deriveBestFor } from "@/lib/bestFor";
+import { reviewsFor, seedRating } from "@/lib/data/reviews";
+
+export async function getStaticPaths() {
+  const list = await getProductsAsync();
+  return list.map((p) => ({
+    params: { productName: p.slug },
+  }));
+}
+
+const { productName } = Astro.params;
+const product = await getProductAsync(productName!);
+
+if (!product) {
+  return Astro.redirect("/404");
+}
+
+const category = getCategory(product.categorySlug);
+const subCategory = getSubCategory(
+  product.categorySlug,
+  product.subCategorySlug
+);
+const brand = getBrand(product.brandSlug);
+const related = (
+  await getProductsByCategoryAsync(
+    product.categorySlug,
+    product.subCategorySlug
+  )
+).filter((p) => p.slug !== product.slug);
+const galleryImages = productImages(product.slug);
+const allProducts = await getProductsAsync();
+const recentImageSrcBySlug = Object.fromEntries(
+  allProducts.map((p) => [p.slug, productImages(p.slug)[0] ?? null])
+);
+const dimensions =
+  product.details.find((d) => /×/.test(d)) ?? subCategory?.description ?? null;
+const sizing = product.sizes.length > 1 ? product.sizes.join(" / ") : "One size";
+const productCollections = collections.filter((c) =>
+  c.productSlugs.includes(product.slug)
+);
+const bestFor =
+  product.bestFor?.length ? product.bestFor : deriveBestFor(product);
+const productReviews = reviewsFor(product.slug);
+const seed = seedRating(product.slug);
+const rating = product.rating ?? seed.rating;
+const reviewCount =
+  product.reviewCount ?? (productReviews.length || seed.reviewCount);
+const breadcrumbItems = [
+  { label: "Categories", href: "/categories/" },
+  ...(category
+    ? [{ label: category.name, href: `/category/${category.slug}/` }]
+    : []),
+  ...(subCategory
+    ? [
+        {
+          label: subCategory.name,
+          href: `/category/${product.categorySlug}/${product.subCategorySlug}/`,
+        },
+      ]
+    : []),
+  { label: product.name, href: `/product/${product.slug}/` },
+];
+---
+
+<Layout
+  title={product.seoTitle || `${product.name} | BAZZARO`}
+  description={product.seoDescription || product.description}
+  ogImage={galleryImages[0]}
+>
+  <ProductPageView
+    client:load
+    product={product}
+    category={category}
+    subCategory={subCategory}
+    brand={brand}
+    related={related}
+    galleryImages={galleryImages}
+    allProducts={allProducts}
+    recentImageSrcBySlug={recentImageSrcBySlug}
+    dimensions={dimensions}
+    sizing={sizing}
+    productCollections={productCollections}
+    bestFor={bestFor}
+    productReviews={productReviews}
+    rating={rating}
+    reviewCount={reviewCount}
+    breadcrumbItems={breadcrumbItems}
+  />
+</Layout>

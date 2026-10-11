@@ -1,0 +1,35 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { CategoryDetailPageView } from "@/components/pages/CategoryDetailPageView";
+import {
+  getCategoriesAsync,
+  getCategoryAsync,
+} from "@/lib/data/categories";
+import { getProductsByCategoryAsync } from "@/lib/data/products";
+
+export async function getStaticPaths() {
+  const categories = await getCategoriesAsync();
+  return categories.map((c) => ({
+    params: { category: c.slug },
+  }));
+}
+
+const { category: categorySlug } = Astro.params;
+const category = await getCategoryAsync(categorySlug!);
+
+if (!category) {
+  return Astro.redirect("/404");
+}
+
+const productList = await getProductsByCategoryAsync(category.slug);
+---
+
+<Layout
+  title={`${category.name} | BAZZARO Atelier`}
+  description={category.seoDescription || category.description}
+>
+  <CategoryDetailPageView
+    category={category}
+    productList={productList}
+  />
+</Layout>

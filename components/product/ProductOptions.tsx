@@ -16,7 +16,7 @@ export function ProductOptions({
   /** Resolved product image URL (server passes this down). */
   image?: string;
 }) {
-  const [size, setSize] = useState<string | null>(null);
+  const [size, setSize] = useState<string | null>(product.sizes.length > 0 ? product.sizes[0] : null);
   const [color, setColor] = useState(product.colors[0]);
   const [added, setAdded] = useState(false);
   const { addToCart, openCart, cartCount } = useStore();
