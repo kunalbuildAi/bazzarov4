@@ -446,7 +446,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                 <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
                   <div>
                     <h3 className="font-display text-xl md:text-2xl text-ink leading-snug">
-                      "{scene.headline}"
+                      &ldquo;{scene.headline}&rdquo;
                     </h3>
                     <p className="text-sm text-ink/75 mt-3 leading-relaxed">
                       {scene.description}

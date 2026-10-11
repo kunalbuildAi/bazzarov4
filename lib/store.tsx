@@ -57,11 +57,11 @@ function createPersistedStore<T>(key: string, fallback: T) {
         let parsed = JSON.parse(raw);
         if (key === "bazzaro-cart-v1" && Array.isArray(parsed)) {
           parsed = parsed
-            .filter((item: any) => item && typeof item === "object")
-            .map((item: any) => ({
+            .filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object")
+            .map((item) => ({
               ...item,
-              productSlug: item.productSlug || "product",
-              name: item.name || item.productSlug || "Item",
+              productSlug: (item.productSlug as string) || "product",
+              name: (item.name as string) || (item.productSlug as string) || "Item",
               price: typeof item.price === "number" ? item.price : 0,
               qty: typeof item.qty === "number" && item.qty > 0 ? item.qty : 1,
             }));

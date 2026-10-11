@@ -1,33 +1,36 @@
 const ITEMS = [
-  "New Season",
-  "Handcrafted Totes",
-  "Est. 1998",
-  "One Bag, Done Properly",
+  "100% Heavyweight Cotton Canvas",
+  "Screenprinted Studio Art",
+  "Every Tote ₹600 Flat",
+  "Reinforced Box-X Drop",
+  "Zero-Plastic Kraft Packaging",
+  "Pan-India Tracked Delivery",
 ];
 
 export function MarqueeBand() {
-  const line = ITEMS.join(" — ") + " — ";
+  const line = ITEMS.join("   ✦   ") + "   ✦   ";
 
   return (
     <div
-      className="border-y border-line bg-ink text-cream py-4 overflow-hidden"
+      className="border-y border-line bg-ink text-cream py-3.5 overflow-hidden select-none"
       role="marquee"
       aria-label={ITEMS.join(", ")}
     >
       <div className="marquee-track">
         <span
-          className="font-display text-xl md:text-2xl tracking-[0.02em] pr-6 shrink-0"
+          className="font-display text-sm md:text-base tracking-[0.14em] uppercase pr-10 shrink-0 font-normal text-cream/90"
           aria-hidden="true"
         >
-          {line.repeat(4)}
+          {line.repeat(3)}
         </span>
         <span
-          className="font-display text-xl md:text-2xl tracking-[0.02em] pr-6 shrink-0"
+          className="font-display text-sm md:text-base tracking-[0.14em] uppercase pr-10 shrink-0 font-normal text-cream/90"
           aria-hidden="true"
         >
-          {line.repeat(4)}
+          {line.repeat(3)}
         </span>
       </div>
     </div>
   );
 }
+

@@ -53,14 +53,13 @@ export function FeaturedCollections() {
         <Link
           key={col.title}
           href={col.href}
-          className="group relative flex flex-col overflow-hidden border border-ink/15 bg-cream-dark/20 rounded-sm transition-all duration-500 hover:border-ink hover:shadow-xl"
+          className="group relative flex flex-col overflow-hidden border border-ink/15 bg-cream hover:border-ink rounded-brand transition-all duration-500 hover:shadow-xl"
         >
           <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-ink">
             <Image
               src={col.image}
               alt={`${col.title} - ${col.description}`}
               fill
-              unoptimized
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />

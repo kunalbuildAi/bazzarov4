@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Category } from "@/lib/types";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/utils";
 
 export interface ActiveFilters {
   category?: string;
@@ -23,9 +23,10 @@ export function FilterSidebar({
   active: ActiveFilters;
   basePath?: string;
 }) {
-  const allSizes = ["One Size (38 × 40 cm)"];
-  const allBrands = ["bazzaro-studio"];
-  const allColors = ["Natural Cream", "Ecru / Floral", "Ecru / Anime", "Ecru / Graphic"];
+  const allBrands = [
+    { slug: "bazzaro-joaillerie", name: "BAZZARO Joaillerie" },
+    { slug: "bazzaro-studio", name: "BAZZARO Studio" },
+  ];
 
   function hrefFor(updates: Partial<ActiveFilters>): string {
     const merged = { ...active, ...updates };
@@ -58,103 +59,81 @@ export function FilterSidebar({
     active.fresh;
 
   return (
-    <aside aria-label="Filters" className="w-full">
+    <aside aria-label="Filters" className="w-full hidden lg:block">
       {hasFilters && (
-        <Link
-          href={clearHref()}
-          className="text-[11px] uppercase tracking-widest-plus text-red hover:underline block mb-6"
-        >
-          Clear all filters
-        </Link>
+        <div className="mb-6 pb-4 border-b border-line/60 flex items-center justify-between">
+          <span className="micro-label text-cocoa font-semibold">Active Filter</span>
+          <Link
+            href={clearHref()}
+            className="text-[11px] uppercase tracking-widest text-caramel hover:text-espresso transition-colors"
+          >
+            Clear all
+          </Link>
+        </div>
       )}
 
-      <FilterGroup label="Category">
+      <FilterGroup label="Categories">
         <Link
           href={hrefFor({ category: undefined })}
           className={cn(
-            "block py-1 text-[13px] hover:text-red transition-colors",
-            !active.category ? "text-ink font-medium" : "text-ink/70"
+            "flex items-center justify-between py-1.5 text-xs transition-colors",
+            !active.category ? "text-espresso font-semibold" : "text-ink/70 hover:text-espresso"
           )}
         >
-          All
+          <span>All Objects</span>
+          {!active.category && <span className="h-1.5 w-1.5 rounded-full bg-caramel" />}
         </Link>
         {categories.map((c) => (
           <Link
             key={c.slug}
             href={hrefFor({ category: c.slug })}
             className={cn(
-              "block py-1 text-[13px] hover:text-red transition-colors",
-              active.category === c.slug ? "text-ink font-medium" : "text-ink/70"
+              "flex items-center justify-between py-1.5 text-xs transition-colors",
+              active.category === c.slug ? "text-espresso font-semibold" : "text-ink/70 hover:text-espresso"
             )}
           >
-            {c.name}
+            <span>{c.name}</span>
+            {active.category === c.slug && <span className="h-1.5 w-1.5 rounded-full bg-caramel" />}
           </Link>
         ))}
       </FilterGroup>
 
-      <FilterGroup label="Size">
-        {allSizes.map((size) => (
-          <Link
-            key={size}
-            href={hrefFor({ size: active.size === size ? undefined : size })}
-            className={cn(
-              "block py-1 text-[13px] hover:text-red transition-colors",
-              active.size === size ? "text-ink font-medium" : "text-ink/70"
-            )}
-          >
-            {size}
-          </Link>
-        ))}
-      </FilterGroup>
-
-      <FilterGroup label="Color">
-        {allColors.map((color) => (
-          <Link
-            key={color}
-            href={hrefFor({ color: active.color === color ? undefined : color })}
-            className={cn(
-              "block py-1 text-[13px] hover:text-red transition-colors",
-              active.color === color ? "text-ink font-medium" : "text-ink/70"
-            )}
-          >
-            {color}
-          </Link>
-        ))}
-      </FilterGroup>
-
-      <FilterGroup label="Brand">
+      <FilterGroup label="Atelier Line">
         {allBrands.map((brand) => (
           <Link
-            key={brand}
-            href={hrefFor({ brand: active.brand === brand ? undefined : brand })}
+            key={brand.slug}
+            href={hrefFor({ brand: active.brand === brand.slug ? undefined : brand.slug })}
             className={cn(
-              "block py-1 text-[13px] hover:text-red transition-colors capitalize",
-              active.brand === brand ? "text-ink font-medium" : "text-ink/70"
+              "flex items-center justify-between py-1.5 text-xs transition-colors",
+              active.brand === brand.slug ? "text-espresso font-semibold" : "text-ink/70 hover:text-espresso"
             )}
           >
-            {brand.replace(/-/g, " ")}
+            <span>{brand.name}</span>
+            {active.brand === brand.slug && <span className="h-1.5 w-1.5 rounded-full bg-caramel" />}
           </Link>
         ))}
       </FilterGroup>
 
-      <FilterGroup label="Condition">
-        <Link
-          href={hrefFor({ sale: active.sale ? undefined : true })}
-          className={cn(
-            "block py-1 text-[13px] hover:text-red transition-colors",
-            active.sale ? "text-ink font-medium" : "text-ink/70"
-          )}
-        >
-          On Sale
-        </Link>
+      <FilterGroup label="Curations">
         <Link
           href={hrefFor({ fresh: active.fresh ? undefined : true })}
           className={cn(
-            "block py-1 text-[13px] hover:text-red transition-colors",
-            active.fresh ? "text-ink font-medium" : "text-ink/70"
+            "flex items-center justify-between py-1.5 text-xs transition-colors",
+            active.fresh ? "text-espresso font-semibold" : "text-ink/70 hover:text-espresso"
           )}
         >
-          New arrivals
+          <span>New Studio Editions</span>
+          {active.fresh && <span className="h-1.5 w-1.5 rounded-full bg-caramel" />}
+        </Link>
+        <Link
+          href={hrefFor({ sale: active.sale ? undefined : true })}
+          className={cn(
+            "flex items-center justify-between py-1.5 text-xs transition-colors",
+            active.sale ? "text-espresso font-semibold" : "text-ink/70 hover:text-espresso"
+          )}
+        >
+          <span>Atelier Archive Specials</span>
+          {active.sale && <span className="h-1.5 w-1.5 rounded-full bg-caramel" />}
         </Link>
       </FilterGroup>
     </aside>
@@ -170,10 +149,10 @@ function FilterGroup({
 }) {
   return (
     <div className="mb-8">
-      <h3 className="text-[11px] uppercase tracking-widest-plus text-ink/60 mb-3">
+      <h3 className="micro-label text-ink/50 mb-3 tracking-widest-plus">
         {label}
       </h3>
-      <div>{children}</div>
+      <div className="space-y-0.5">{children}</div>
     </div>
   );
 }

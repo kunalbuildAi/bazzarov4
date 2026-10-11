@@ -8,6 +8,20 @@ interface DeliveryEstimateProps {
   product: Product;
 }
 
+function getInitialDeliveryRange(): string {
+  const now = new Date();
+  const minDate = new Date(now);
+  minDate.setDate(now.getDate() + 3);
+  const maxDate = new Date(now);
+  maxDate.setDate(now.getDate() + 5);
+  const options: Intl.DateTimeFormatOptions = {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  };
+  return `${minDate.toLocaleDateString("en-US", options)} – ${maxDate.toLocaleDateString("en-US", options)}`;
+}
+
 export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
   // Format dispatch countdown (e.g. 4 hrs 23 mins)
   const [timeLeft, setTimeLeft] = useState<{ hours: number; minutes: number }>({
@@ -16,32 +30,9 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
   });
 
   // Calculate dynamic delivery range (3-5 business days from now)
-  const [deliveryRange, setDeliveryRange] = useState<string>("");
+  const [deliveryRange, setDeliveryRange] = useState<string>(getInitialDeliveryRange);
 
   useEffect(() => {
-    // Delivery dates calculation
-    const now = new Date();
-    const minDays = 3;
-    const maxDays = 5;
-
-    const minDate = new Date(now);
-    minDate.setDate(now.getDate() + minDays);
-
-    const maxDate = new Date(now);
-    maxDate.setDate(now.getDate() + maxDays);
-
-    const options: Intl.DateTimeFormatOptions = {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-    };
-
-    setDeliveryRange(
-      `${minDate.toLocaleDateString("en-US", options)} – ${maxDate.toLocaleDateString(
-        "en-US",
-        options
-      )}`
-    );
 
     // Live countdown to standard 5:00 PM dispatch cutoff
     const updateCountdown = () => {

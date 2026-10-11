@@ -18,7 +18,13 @@ interface Result {
   imageSrc: string | null;
 }
 
-export function SearchOverlay() {
+export function SearchOverlay({
+  trigger,
+  className,
+}: {
+  trigger?: (open: () => void) => React.ReactNode;
+  className?: string;
+} = {}) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [items, setItems] = useState<Result[]>([]);
@@ -55,10 +61,7 @@ export function SearchOverlay() {
 
   // Debounced fetch
   useEffect(() => {
-    if (!q.trim()) {
-      setItems([]);
-      return;
-    }
+    if (!q.trim()) return;
     const handle = setTimeout(async () => {
       setLoading(true);
       try {
@@ -90,14 +93,18 @@ export function SearchOverlay() {
 
   return (
     <>
-      <button
-        type="button"
-        aria-label="Search"
-        onClick={() => setOpen(true)}
-        className="hidden sm:flex items-center justify-center text-ink/60 hover:text-red transition-colors"
-      >
-        <Search size={19} strokeWidth={1.5} />
-      </button>
+      {trigger ? (
+        trigger(() => setOpen(true))
+      ) : (
+        <button
+          type="button"
+          aria-label="Search"
+          onClick={() => setOpen(true)}
+          className={cn("hidden sm:flex items-center justify-center text-ink/70 hover:text-brand-cocoa transition-colors", className)}
+        >
+          <Search size={19} strokeWidth={1.5} />
+        </button>
+      )}
 
       {open && (
         <div
@@ -118,7 +125,10 @@ export function SearchOverlay() {
                 ref={inputRef}
                 type="search"
                 value={q}
-                onChange={(e) => setQ(e.target.value)}
+                onChange={(e) => {
+                  setQ(e.target.value);
+                  if (!e.target.value.trim()) setItems([]);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") submit();
                 }}

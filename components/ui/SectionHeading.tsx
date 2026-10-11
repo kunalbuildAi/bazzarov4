@@ -22,13 +22,20 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <span className="text-[11px] uppercase tracking-widest-plus text-red">
-          {eyebrow}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-brand-caramel text-xs">✦</span>
+          <span className="micro-label text-brand-cocoa font-medium tracking-[0.25em]">
+            {eyebrow}
+          </span>
+        </div>
       )}
-      <h2 className="font-display text-4xl md:text-6xl leading-[1.05]">{title}</h2>
+      <h2 className="serif-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-ink tracking-tight leading-[1.05]">
+        {title}
+      </h2>
       {description && (
-        <p className="text-sm text-ink/60 max-w-xl">{description}</p>
+        <p className="text-sm sm:text-base text-muted font-light max-w-2xl leading-relaxed">
+          {description}
+        </p>
       )}
     </div>
   );

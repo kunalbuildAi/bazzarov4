@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Plus, Check } from "lucide-react";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { useStore } from "@/lib/store";
@@ -49,11 +50,12 @@ export function ShoppableLookbook({
   return (
     <div className={cn("relative aspect-[4/5] md:aspect-[16/10]", className)}>
       {image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={image}
           alt={label}
-          className="absolute inset-0 w-full h-full object-cover"
+          fill
+          sizes="(max-width: 768px) 100vw, 80vw"
+          className="object-cover"
         />
       ) : (
         <PlaceholderImage label={label} tone={tone} aspect="landscape" rounded={false} />

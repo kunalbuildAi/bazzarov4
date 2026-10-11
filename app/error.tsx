@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { Sparkles, RotateCcw, ArrowRight } from "lucide-react";
 
 export default function GlobalError({
   error,
@@ -11,38 +12,43 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Surface to console so devtools picks it up; wire to telemetry in production.
     console.error("[bazzaro] route error:", error);
   }, [error]);
 
   return (
-    <div className="mx-auto max-w-[640px] py-24 px-6 text-center">
-      <span className="text-[11px] uppercase tracking-widest-plus text-red">
-        Error 500
-      </span>
-      <h1 className="font-display text-3xl md:text-5xl mt-4">Something went wrong</h1>
-      <p className="text-sm text-ink/60 mt-4">
-        We hit an unexpected problem loading this page. Please try again.
-      </p>
-      {error.digest && (
-        <p className="text-[11px] text-ink/40 mt-2 font-mono">
-          Reference: {error.digest}
+    <div className="bg-canvas min-h-[70vh] flex items-center justify-center py-20 px-4 text-ink">
+      <div className="bg-surface rounded-2xl p-10 sm:p-14 border border-line shadow-card text-center max-w-lg mx-auto">
+        <span className="foil-stamp text-xs">ATELIER NOTICE</span>
+        <h1 className="serif-display text-3xl sm:text-4xl mt-3 text-ink">
+          An Interruption Occurred
+        </h1>
+        <p className="font-editorial-serif text-lg text-ink/75 mt-3 leading-relaxed">
+          We encountered an unexpected anomaly while preparing this atelier view. Please refresh or return to the salon.
         </p>
-      )}
-      <div className="flex flex-wrap gap-3 justify-center mt-8">
-        <button
-          type="button"
-          onClick={reset}
-          className="bg-ink text-cream text-[11px] uppercase tracking-widest-plus rounded-brand px-8 py-3.5 hover:bg-red transition-colors"
-        >
-          Try again
-        </button>
-        <Link
-          href="/"
-          className="border border-ink text-[11px] uppercase tracking-widest-plus rounded-brand px-8 py-3.5 hover:bg-ink hover:text-cream transition-colors"
-        >
-          Back to home
-        </Link>
+
+        {error.digest && (
+          <p className="text-[10px] text-cocoa/60 mt-3 font-mono">
+            Digest Ref: {error.digest}
+          </p>
+        )}
+
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <button
+            type="button"
+            onClick={reset}
+            className="px-8 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all duration-300 font-medium inline-flex items-center gap-2 cursor-pointer"
+          >
+            <RotateCcw size={13} />
+            <span>Re-attempt View</span>
+          </button>
+          <Link
+            href="/"
+            className="px-8 py-3.5 rounded-full border border-line bg-surface text-ink text-xs uppercase tracking-widest-plus hover:border-caramel transition-colors inline-flex items-center gap-2"
+          >
+            <span>Return to Maison</span>
+            <ArrowRight size={13} />
+          </Link>
+        </div>
       </div>
     </div>
   );

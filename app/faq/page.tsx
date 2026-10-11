@@ -1,151 +1,189 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Sparkles, HelpCircle, ArrowUpRight, ShieldCheck, Gem, Package, RotateCcw } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "FAQ",
-  description: "Answers to common questions about orders, shipping, returns and materials at BAZZARO.",
+  title: "FAQ & Atelier Compendium — BAZZARO",
+  description:
+    "Everything you need to know regarding 18K vermeil jewellery care, archival canvas maintenance, insured shipping, bespoke gifting, and hallmark authenticity.",
 };
 
-const faqs = [
+const FAQ_SECTIONS = [
   {
-    category: "Orders",
+    category: "Fine Jewellery & 18K Vermeil",
+    icon: Gem,
     items: [
       {
-        question: "How long does shipping take?",
-        answer:
-          "Standard shipping takes 3–5 business days within the US and 5–10 business days internationally. Express shipping is available at checkout for 1–2 business day delivery domestically.",
+        q: "What is 18K Gold Vermeil and how does it differ from regular gold plating?",
+        a: "Gold vermeil is a regulated luxury standard. While ordinary fashion jewellery consists of flash-plated brass with only 0.1–0.2 microns of gold, BAZZARO vermeil features a core of solid 925 recycled sterling silver layered with a generous 2.5 microns of genuine 18-karat gold. It offers the heirloom weight, hypoallergenic safety, and lasting radiance of fine gold at accessible atelier pricing.",
       },
       {
-        question: "Can I edit or cancel my order after placing it?",
-        answer:
-          "Orders can be edited or cancelled within 30 minutes of placement — reach us via the contact page and we'll do our best. Once the order has shipped it's no longer editable but you can return on arrival under our standard policy.",
+        q: "Are BAZZARO pieces hallmarked and certified?",
+        a: "Yes. Every piece of joaillerie is laser-hallmarked with our official Maison seal and '925' purity mark confirming certified sterling silver core integrity. Each order includes a serialized Certificate of Authenticity specifying metal purity and gemstone provenance.",
       },
       {
-        question: "Will I be charged sales tax or VAT?",
-        answer:
-          "Yes — sales tax is calculated at checkout based on your shipping address and the destination country's rules. International orders are typically DDU (duties unpaid); EU and UK orders ship DDP with VAT included.",
+        q: "How do I determine my ring or cuff size?",
+        a: "We provide an accurate printable sizing guide and millimeter measurements on every product dossier. Our open cuffs (such as the Solis Cuff) are gently malleable to fit wrists from 14cm to 19cm comfortably. For personalized sizing advice, consult our WhatsApp Concierge.",
+      },
+      {
+        q: "How should I care for and clean my vermeil pieces?",
+        a: "To preserve your piece's molten luster, avoid direct contact with alcohol-based perfumes, chlorinated pools, and abrasive cleansers. Gently buff with the complimentary microfiber atelier polishing cloth provided in every box. Store individually in your linen keepsake pouch when not worn.",
+      },
+      {
+        q: "Do you offer a replating or restoration concierge?",
+        a: "Yes. We stand behind our creations for life. If after years of continuous wear you wish to restore the liquid 18K gold vermeil coat, our Jaipur atelier provides an archival dip-replating service at modest atelier cost.",
       },
     ],
   },
   {
-    category: "Shipping",
+    category: "Archival 18oz Canvas Carry",
+    icon: Package,
     items: [
       {
-        question: "Do you ship internationally?",
-        answer:
-          "Yes, we ship to over 40 countries. Duties and taxes are calculated at checkout so there are no surprise charges on delivery.",
+        q: "What makes BAZZARO canvas totes distinct from common canvas bags?",
+        a: "Our totes are engineered as architectural carrying objects. We utilize 18oz unbleached GOTS-certified organic cotton duck canvas (over 500 GSM), reinforced with heavy box-cross structural saddle stitching, custom antiqued solid brass hardware, and concealed interior zip pockets tailored for a 16-inch laptop.",
       },
       {
-        question: "What does shipping cost?",
-        answer:
-          "Standard shipping is free over ₹2,999 across India. Below that threshold it's ₹149. Express delivery is available at checkout.",
+        q: "How should I clean and maintain my archival canvas tote?",
+        a: "Because we use water-based non-toxic botanical pigments and natural unbleached fibers, spot cleaning with cool water and mild organic soap is recommended. Never tumble dry. Allow the bag to air dry naturally to retain its structured silhouette.",
       },
       {
-        question: "Can I change my shipping address after ordering?",
-        answer:
-          "Within 30 minutes of placement, yes — contact us. After that, we cannot redirect shipments in transit; the carrier will return-to-sender and we'll reship to the corrected address.",
+        q: "Does the canvas soften and develop a patina?",
+        a: "Yes. Heavy unbleached cotton is like raw selvedge denim: it breaks in gracefully according to your carrying posture while preserving its structural strength for decades.",
       },
     ],
   },
   {
-    category: "Returns & exchanges",
+    category: "Corporate & Bespoke Gifting",
+    icon: Sparkles,
     items: [
       {
-        question: "What is your returns policy?",
-        answer:
-          "Unused totes with tags attached can be returned within 30 days of delivery for a full refund or exchange. Returns are 100% complimentary.",
-      },
-
-      {
-        question: "Can I return an online order in store?",
-        answer:
-          "Yes — bring your order confirmation email and the tote with tags attached to any BAZZARO store. Check our locations page for store hours.",
+        q: "Can we order bespoke gifting suites for Diwali, weddings, or corporate milestones?",
+        a: "Absolutely. Our Gifting Directorate curates signature suites combining vermeil objet, personalized wax-sealed greeting scrolls, and custom debossed archival totes. We cater to orders ranging from 25 to 5,000+ units.",
       },
       {
-        question: "What if my tote arrives damaged?",
-        answer:
-          "Email a photo to hello@bazzaro.com within 7 days of delivery and we'll arrange a free replacement or refund. Faulty items are exempt from the standard returns window.",
+        q: "Are company monograms and custom foils available?",
+        a: "Yes. For corporate commissions, we offer custom hot-stamped gold foil logos on our linen boxes and custom embroidery or screenprinting on tote silhouettes. Contact gifting@bazzaro.com for our editorial lookbook and tiers.",
       },
     ],
   },
   {
-    category: "Materials & care",
+    category: "Insured Transit & Deliveries",
+    icon: ShieldCheck,
     items: [
       {
-        question: "What material are BAZZARO totes made from?",
-        answer:
-          "All BAZZARO totes are crafted from 100% heavyweight cotton canvas (16oz duck canvas). They feature heavy-duty reinforced box-X cross-stitching, wide shoulder drop handles, and fade-resistant screenprinted artwork.",
+        q: "What are your delivery timelines and courier partners?",
+        a: "Orders are prepared within 24 hours at our fulfillment salon and dispatched via insured air express (Blue Dart / DHL Express). Pan-India delivery takes 2–4 business days. International deliveries to over 40 countries take 4–7 business days.",
       },
       {
-        question: "Why is every tote bag priced at ₹600?",
-        answer:
-          "We manufacture and print in small batches directly in our studio and ship straight to you. By removing retail intermediaries and boutique luxury markups, we offer premium quality totes (compare at ₹1,200) for a transparent ₹600 flat price.",
+        q: "Is shipping insured against loss or damage?",
+        a: "100% of BAZZARO dispatches are fully insured in transit until signed for at your address. Each order is delivered in tamper-evident, sealed exterior mailers containing our signature presentation box.",
       },
       {
-        question: "How do I wash and care for my canvas art tote?",
-        answer:
-          "Turn the tote inside out before washing to safeguard the screenprinted studio artwork. Gentle hand wash or machine wash cold with mild eco-detergent. Hang or lay flat to air dry. Never tumble dry.",
-      },
-      {
-        question: "Are the inks and materials eco-friendly?",
-        answer:
-          "Yes. Our canvas is 100% natural biodegradable cotton, and all screenprints are made using non-toxic water-based pigments. We pack every order in zero-plastic recyclable packaging.",
+        q: "What are the shipping fees?",
+        a: "We offer complimentary insured express shipping across India on all orders over ₹2,999. For orders below, a flat dispatch fee of ₹149 applies.",
       },
     ],
   },
   {
-    category: "Account & orders",
+    category: "Returns & Exchanges",
+    icon: RotateCcw,
     items: [
       {
-        question: "Do I need an account to order?",
-        answer:
-          "No — guest checkout is supported. Creating an account lets you see order history, save addresses, and sync your wishlist across devices.",
+        q: "What is the BAZZARO returns policy?",
+        a: "We offer a 14-day return or exchange policy for unworn jewellery and unused totes in their original presentation packaging with safety security tags intact. Custom monogrammed items and pierced earrings are final sale due to hygiene standards.",
       },
       {
-        question: "How do I track an order?",
-        answer:
-          "Once your order ships you'll get an email with a tracking number. You can also see status updates in your account under Orders.",
-      },
-      {
-        question: "I never received my confirmation email. What now?",
-        answer:
-          "Check spam first. If it's not there after 15 minutes, contact us with the email address used at checkout — we'll resend.",
+        q: "How do I initiate a return?",
+        a: "Reach out to concierge@bazzaro.com or message our WhatsApp desk with your order number. We will arrange a complimentary insured courier pickup directly from your doorstep.",
       },
     ],
   },
 ];
 
-export default function FaqPage() {
+export default function FAQPage() {
   return (
-    <Container className="py-10 md:py-16 max-w-[800px]">
-      <Breadcrumbs items={[{ label: "FAQ" }]} />
-      <SectionHeading
-        eyebrow="Support"
-        title="Frequently Asked Questions"
-        description="Can't find what you're looking for? Get in touch with us directly."
-        className="mt-6 mb-10"
-      />
+    <div className="bg-canvas min-h-screen text-ink">
+      {/* Header */}
+      <section className="relative overflow-hidden border-b border-line bg-surface/40 pt-10 pb-12 md:pt-16 md:pb-16">
+        <Container>
+          <Breadcrumbs items={[{ label: "Atelier Compendium & FAQ" }]} />
 
-      {faqs.map((group) => (
-        <section key={group.category} className="mb-12 last:mb-0">
-          <h2 className="font-display text-xl mb-4">{group.category}</h2>
-          <div className="divide-y divide-line border-t border-line">
-            {group.items.map((faq) => (
-              <details key={faq.question} className="group py-5">
-                <summary className="flex items-center justify-between cursor-pointer list-none">
-                  <span className="text-[15px]">{faq.question}</span>
-                  <span className="text-ink/60 group-open:rotate-45 transition-transform text-xl leading-none">
-                    +
-                  </span>
-                </summary>
-                <p className="text-sm text-ink/60 mt-3 leading-relaxed">{faq.answer}</p>
-              </details>
-            ))}
+          <div className="mt-8 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
+              <Sparkles size={11} className="text-caramel" />
+              <span>Questions &amp; Specifications</span>
+            </div>
+            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+              The Compendium
+            </h1>
+            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+              Clear answers on metallurgical standards, vermeil preservation, bespoke gifting suites, and worldwide insured transit.
+            </p>
           </div>
-        </section>
-      ))}
-    </Container>
+        </Container>
+      </section>
+
+      {/* FAQ Grid */}
+      <section className="py-14 md:py-20">
+        <Container>
+          <div className="space-y-16">
+            {FAQ_SECTIONS.map((sec) => {
+              const Icon = sec.icon;
+              return (
+                <div key={sec.category} className="space-y-6">
+                  <div className="flex items-center gap-3 border-b border-line pb-4">
+                    <div className="w-8 h-8 rounded-full bg-caramel/15 border border-caramel/25 flex items-center justify-center text-cocoa">
+                      <Icon size={16} />
+                    </div>
+                    <h2 className="serif-display text-2xl sm:text-3xl text-ink">
+                      {sec.category}
+                    </h2>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    {sec.items.map((item) => (
+                      <div
+                        key={item.q}
+                        className="bg-surface rounded-2xl p-6 sm:p-7 border border-line shadow-card hover:border-caramel/30 transition-all flex flex-col justify-between"
+                      >
+                        <div>
+                          <h3 className="font-sans font-semibold text-base text-ink leading-snug">
+                            {item.q}
+                          </h3>
+                          <p className="font-sans text-xs sm:text-sm text-ink/75 mt-3 leading-relaxed">
+                            {item.a}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Bottom Help Banner */}
+          <div className="mt-20 bg-espresso text-ivory rounded-2xl p-8 sm:p-12 text-center border border-white/10 shadow-card">
+            <span className="micro-label text-champagne">STILL SEEKING GUIDANCE?</span>
+            <h3 className="serif-display text-2xl sm:text-4xl mt-3">Speak With an Atelier Liaison</h3>
+            <p className="font-editorial-serif text-lg text-ivory/75 mt-2 max-w-xl mx-auto">
+              Our specialists in Mumbai &amp; Paris are available to walk you through ring sizes, gemstone specifications, or corporate orders.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href="/contact/"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-caramel text-ivory text-xs uppercase tracking-widest-plus hover:bg-champagne hover:text-espresso transition-all"
+              >
+                Contact Concierge
+                <ArrowUpRight size={14} />
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }

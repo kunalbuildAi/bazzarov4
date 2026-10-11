@@ -1,70 +1,103 @@
-import { ShieldCheck, Sparkles, Leaf, RefreshCw, Globe, Award } from "lucide-react";
+import { ShieldCheck, Sparkles, Leaf, Globe, Award, CheckCircle2 } from "lucide-react";
 
 interface TrustPillar {
   icon: typeof ShieldCheck;
+  tag: string;
   title: string;
+  specification: string;
   description: string;
 }
 
 const PILLARS: TrustPillar[] = [
   {
     icon: Award,
-    title: "100% Heavyweight Cotton Canvas",
+    tag: "Material Architecture",
+    title: "16oz Heavyweight Canvas",
+    specification: "100% Unbleached Cotton Duck",
     description:
-      "Crafted from premium 16oz natural cotton duck canvas — rugged, tactile, and built to carry heavy daily loads without stretching.",
+      "Woven from dense natural cotton fibers that create a structured, tactile carry. Stands upright, resists abrasive friction, and softens with age without losing its silhouette.",
   },
   {
     icon: Sparkles,
-    title: "₹600 Flat Direct Studio Value",
+    tag: "Studio Economics",
+    title: "₹600 Direct Studio Value",
+    specification: "Compare at ₹1,200 Traditional Retail",
     description:
-      "Every single art tote is priced at ₹600 (compare at ₹1,200). Direct from our print studio with zero middleman or boutique markups.",
+      "Crafted in our own atelier and shipped directly to your door. By eliminating wholesale distributors, department store margins, and showroom rents, we keep every art tote at ₹600 flat.",
   },
   {
     icon: ShieldCheck,
-    title: "Reinforced Box-X Construction",
+    tag: "Ergonomics & Durability",
+    title: "Reinforced Box-X Seams",
+    specification: "28 cm Shoulder Drop · 4-Point Stitching",
     description:
-      "Stress points are reinforced with heavy-duty box-X cross-stitching and wide 28cm drop handles designed for effortless shoulder carry.",
+      "Handle stress points are locked down with quadruple-pass box-X cross-stitching. Generous 28 cm drop length slides effortlessly over oversized coats and knitwear.",
   },
   {
     icon: Leaf,
-    title: "Screenprinted With Non-Toxic Inks",
+    tag: "Artisan Printmaking",
+    title: "Non-Toxic Screenprint Inks",
+    specification: "Archival Water-Based Pigments",
     description:
-      "High-definition, fade-resistant screen prints using eco-conscious water-based pigments that soften and stay vibrant through countless washes.",
+      "Every botanical study, anime panel, and graphic illustration is pressed with zero-lead, eco-conscious pigments that bond directly with the canvas weave and endure wash cycles.",
   },
   {
     icon: Globe,
-    title: "Zero Single-Use Plastic",
+    tag: "Circular Charter",
+    title: "Zero Single-Use Plastics",
+    specification: "Recycled Kraft Packaging · Pan-India Dispatch",
     description:
-      "All orders are packaged in 100% biodegradable unbleached kraft paper and dispatched with real-time tracking across India.",
+      "From packing tables to your doorstep, your tote arrives in 100% biodegradable kraft packaging sealed with water-activated gummed paper tape.",
   },
 ];
 
 export function WhyBazzaro() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
       {PILLARS.map((item, idx) => (
         <div
           key={item.title}
-          className={`relative p-8 border border-ink/15 bg-cream-dark/20 rounded-sm space-y-4 transition-all duration-300 hover:border-ink hover:bg-cream-dark/40 ${
-            idx === 4 ? "sm:col-span-2 lg:col-span-1" : ""
+          className={`group relative flex flex-col justify-between p-7 lg:p-8 border border-ink/15 bg-cream hover:border-ink rounded-brand transition-all duration-300 hover:shadow-lg ${
+            idx === 4 ? "md:col-span-2 lg:col-span-1" : ""
           }`}
         >
-          <div className="flex items-center justify-between">
-            <span className="flex size-12 items-center justify-center rounded-full bg-ink text-cream">
-              <item.icon size={22} strokeWidth={1.5} />
+          {/* Top header row */}
+          <div>
+            <div className="flex items-center justify-between gap-4 mb-5">
+              <span className="flex size-11 items-center justify-center rounded-full bg-ink text-cream transition-colors duration-300 group-hover:bg-red">
+                <item.icon size={20} strokeWidth={1.75} />
+              </span>
+              <span className="text-[10px] uppercase font-mono tracking-widest text-ink/40 font-medium">
+                Pillar · 0{idx + 1}
+              </span>
+            </div>
+
+            <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-red block">
+              {item.tag}
             </span>
-            <span className="font-mono text-[11px] text-ink/40">0{idx + 1}</span>
+
+            <h3 className="font-display text-2xl text-ink tracking-tight mt-1.5 group-hover:text-red transition-colors">
+              {item.title}
+            </h3>
+
+            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-cream-dark/60 border border-ink/10 px-3 py-1 text-[10px] font-mono text-ink/80 font-medium">
+              <CheckCircle2 size={11} className="text-red shrink-0" />
+              <span>{item.specification}</span>
+            </div>
+
+            <p className="mt-4 text-xs sm:text-[13px] text-ink/75 leading-relaxed">
+              {item.description}
+            </p>
           </div>
 
-          <h3 className="font-display text-xl sm:text-2xl text-ink tracking-tight pt-2">
-            {item.title}
-          </h3>
-
-          <p className="text-sm text-ink/70 leading-relaxed">
-            {item.description}
-          </p>
+          {/* Bottom subtle rule */}
+          <div className="mt-6 pt-3.5 border-t border-ink/10 flex items-center justify-between text-[10px] text-ink/50 uppercase tracking-widest font-mono">
+            <span>BAZZARO ATELIER</span>
+            <span>GUARANTEED QUALITY</span>
+          </div>
         </div>
       ))}
     </div>
   );
 }
+

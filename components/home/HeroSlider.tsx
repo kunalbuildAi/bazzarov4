@@ -282,7 +282,6 @@ export function HeroSlider() {
                   alt={slide.imageAlt}
                   fill
                   priority={idx === 0}
-                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 55vw"
                   className={cn(
                     "object-cover transition-transform duration-[7000ms] ease-out",
@@ -337,21 +336,20 @@ export function HeroSlider() {
         </div>
       </div>
 
-      {/* Trust & Guarantee Banner */}
-      <div className="grid border-t border-ink/15 text-[10px] font-medium uppercase tracking-[0.18em] text-ink/70 sm:grid-cols-3 bg-cream">
-        <div className="flex items-center gap-3 border-b border-ink/15 px-6 py-4 sm:border-b-0 sm:border-r sm:px-10">
-          <span className="h-1 w-1 rounded-full bg-ink/40" />
-          <span>Thoughtful materials</span>
-        </div>
-        <div className="flex items-center gap-3 border-b border-ink/15 px-6 py-4 sm:border-b-0 sm:border-r sm:px-10">
-          <span className="h-1 w-1 rounded-full bg-ink/40" />
-          <span>Made for years, not seasons</span>
+      {/* Trust & Guarantee Banner — Signature BAZZARO Pillars */}
+      <div className="grid border-t border-ink/15 text-[11px] font-medium uppercase tracking-[0.18em] text-ink/75 sm:grid-cols-3 bg-cream/70 divide-y sm:divide-y-0 sm:divide-x divide-ink/15">
+        <div className="flex items-center gap-3 px-6 py-4 sm:px-10">
+          <span className="h-1.5 w-1.5 rounded-full bg-red" />
+          <span>100% Heavyweight Cotton Canvas</span>
         </div>
         <div className="flex items-center gap-3 px-6 py-4 sm:px-10">
-          <span className="h-1 w-1 rounded-full bg-ink/40" />
-          <span>Complimentary delivery over ₹2,999</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-red" />
+          <span>Every Studio Edition ₹600 Flat</span>
         </div>
-
+        <div className="flex items-center gap-3 px-6 py-4 sm:px-10">
+          <span className="h-1.5 w-1.5 rounded-full bg-red" />
+          <span>Tracked Pan-India Dispatch</span>
+        </div>
       </div>
 
       {/* Progress animation keyframe */}

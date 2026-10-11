@@ -55,7 +55,7 @@ export async function generateMetadata({
   const description = product.seoDescription || product.description;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: product.keywords,
     alternates: {
@@ -149,187 +149,203 @@ export default async function ProductPage({
   ];
 
   return (
-    <Container className="py-6 md:py-10">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd({ product, image: galleryImages })),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbJsonLd(breadcrumbItems)),
-        }}
-      />
-      <Breadcrumbs items={breadcrumbItems.slice(0, -1)} />
+    <div className="w-full bg-canvas text-ink py-8 md:py-12">
+      <Container>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(productJsonLd({ product, image: galleryImages })),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbJsonLd(breadcrumbItems)),
+          }}
+        />
+        <Breadcrumbs items={breadcrumbItems.slice(0, -1)} />
 
-      <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] gap-10 lg:gap-20 mt-7 md:mt-10">
-        <ProductGallery product={product} images={galleryImages} />
+        <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] gap-10 lg:gap-16 mt-6 md:mt-8">
+          <ProductGallery product={product} images={galleryImages} />
 
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <div className="border-y border-ink/15 py-5 md:py-6">
-            <div className="flex items-start justify-between gap-5">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-ink/55">
-                  {brand ? brand.name : category?.name ?? "Bazzaro"}
-                </p>
-                <h1 className="mt-2 font-display text-[clamp(2.7rem,4vw,4.5rem)] leading-[0.9] tracking-[-0.055em]">
-                  {product.name}
-                </h1>
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            <div className="border-y border-line/70 py-6">
+              <div className="flex items-start justify-between gap-5">
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-brand-caramel text-xs">✦</span>
+                    <p className="micro-label text-brand-cocoa font-medium tracking-[0.22em]">
+                      {brand ? brand.name : category?.name ?? "Bazzaro Atelier"}
+                    </p>
+                  </div>
+                  <h1 className="font-serif-display text-[clamp(2.4rem,3.8vw,4rem)] leading-[0.95] tracking-tight text-ink font-normal">
+                    {product.name}
+                  </h1>
+                </div>
+                <WishlistButton
+                  slug={product.slug}
+                  className="shrink-0 border border-line bg-surface hover:border-brand-cocoa transition-colors"
+                />
               </div>
-              <WishlistButton
-                slug={product.slug}
-                className="shrink-0 border border-ink/15 bg-transparent hover:bg-ink/5"
-              />
-            </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className={product.isSale ? "font-display text-2xl text-red" : "font-display text-2xl text-ink"}>
-                {formatPrice(product.price, product.currency)}
-              </span>
-              {product.compareAtPrice && (
-                <span className="text-sm text-ink/45 line-through">{formatPrice(product.compareAtPrice, product.currency)}</span>
-              )}
-              <RatingRow rating={rating} reviewCount={reviewCount} className="ml-auto" />
-            </div>
-
-
-            {(product.isNew || product.isSale) && (
-              <div className="flex gap-2 mt-4">
-                {product.isNew && <Badge>New</Badge>}
-                {product.isSale && <Badge variant="red">Sale</Badge>}
-              </div>
-            )}
-          </div>
-
-          <div className="py-6 md:py-7">
-            <p className="max-w-xl text-[15px] leading-7 text-ink/75">
-              {product.description}
-            </p>
-
-            {bestFor.length > 0 && (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {bestFor.slice(0, 3).map((item) => (
-                  <span key={item} className="border border-ink/15 px-3 py-1.5 text-[10px] uppercase tracking-[0.13em] text-ink/60">
-                    {item}
+              <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                <span className="font-serif text-3xl text-ink font-medium tracking-tight">
+                  {formatPrice(product.price, product.currency)}
+                </span>
+                {product.compareAtPrice && (
+                  <span className="font-serif text-sm text-muted/60 line-through">
+                    {formatPrice(product.compareAtPrice, product.currency)}
                   </span>
-                ))}
+                )}
+                <RatingRow rating={rating} reviewCount={reviewCount} className="ml-auto" />
+              </div>
+
+              {(product.isNew || product.isSale) && (
+                <div className="flex gap-2 mt-4">
+                  {product.isNew && (
+                    <span className="micro-label bg-surface px-2.5 py-1 text-[9px] text-ink border border-line shadow-xs">
+                      New Drop
+                    </span>
+                  )}
+                  {product.isSale && (
+                    <span className="micro-label bg-brand-caramel px-2.5 py-1 text-[9px] text-ivory border border-brand-caramel shadow-xs">
+                      Atelier Special
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="py-6 md:py-7">
+              <p className="max-w-xl text-sm sm:text-base leading-relaxed text-muted font-light">
+                {product.description}
+              </p>
+
+              {bestFor.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {bestFor.slice(0, 3).map((item) => (
+                    <span key={item} className="border border-line/80 bg-surface/60 px-3 py-1.5 micro-label text-[10px] text-muted">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Atelier Scarcity & Dynamic Delivery Estimate */}
+            <ProductDeliveryEstimate product={product} />
+
+            <div className="border-t border-line/70">
+              <ProductOptions key={product.slug} product={product} image={galleryImages[0]} />
+            </div>
+
+            {!isInStock(product) && (
+              <div className="mt-4">
+                <NotifyMe productSlug={product.slug} productName={product.name} />
               </div>
             )}
-          </div>
 
-          {/* Atelier Scarcity & Dynamic Delivery Estimate */}
-          <ProductDeliveryEstimate product={product} />
+            {/* Pairs Well With / Accessories Cross-Sell */}
+            <ProductAddons product={product} />
 
-          <div className="border-t border-ink/15">
-            {/* key remounts state per product (App Router reuses the page instance) */}
-            <ProductOptions key={product.slug} product={product} image={galleryImages[0]} />
-          </div>
+            {product.sizes.length > 1 && <SizeGuideMount product={product} />}
 
-          {!isInStock(product) && (
-            <div className="mt-4">
-              <NotifyMe productSlug={product.slug} productName={product.name} />
+            <div className="mt-5 border-y border-line/70 py-4">
+              <TrustStrip />
             </div>
-          )}
 
-          {/* Pairs Well With / Accessories Cross-Sell */}
-          <ProductAddons product={product} />
+            <div className="grid grid-cols-3 gap-4 py-5 border-b border-line/50">
+              <Fact label="Material" value={category?.name ?? product.categorySlug} />
+              <Fact label="Dimensions" value={dimensions ?? "—"} />
+              <Fact label="Sizing" value={sizing} />
+            </div>
 
-          {product.sizes.length > 1 && <SizeGuideMount product={product} />}
-
-
-          <div className="mt-5 border-y border-ink/15 py-4">
-            <TrustStrip />
-          </div>
-
-          <div className="grid grid-cols-3 gap-4 py-5">
-            <Fact label="Material" value={category?.name ?? product.categorySlug} />
-            <Fact label="Dimensions" value={dimensions ?? "—"} />
-            <Fact label="Sizing" value={sizing} />
-          </div>
-
-          {productCollections.length > 0 && (
-            <p className="border-t border-ink/15 pt-5 text-[10px] uppercase tracking-[0.16em] text-ink/60">
-              Part of{" "}
-              <Link
-                href={`/collection/${productCollections[0].slug}/`}
-                className="text-ink hover:text-red transition-colors"
-              >
-                {productCollections[0].name}
-              </Link>
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] gap-10 lg:gap-20 mt-12 md:mt-16">
-        <div className="border-t border-ink/15 pt-5">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-ink/50">The details</p>
-          <p className="mt-4 max-w-xl font-display text-2xl leading-[1.05] tracking-[-0.035em] md:text-3xl">
-            Chosen for how it moves through a real day, not just how it looks on a shelf.
-          </p>
-        </div>
-        <PdpSections product={product} />
-      </div>
-
-      {/* The maker card */}
-      {brand && (
-        <div className="mt-16 md:mt-20">
-          <Reveal>
-            <div className="rounded-brand border border-ink/15 p-6 md:p-10">
-              <span className="text-[11px] uppercase tracking-widest-plus text-red">
-                The maker
-              </span>
-              <p className="font-display text-2xl md:text-3xl mt-2">{brand.tagline}</p>
-              <p className="text-sm text-ink/70 mt-3 max-w-[640px] leading-relaxed">
-                {brand.description}
+            {productCollections.length > 0 && (
+              <p className="pt-4 micro-label text-muted">
+                Part of{" "}
+                <Link
+                  href={`/collection/${productCollections[0].slug}/`}
+                  className="text-brand-cocoa underline hover:text-ink transition-colors ml-1"
+                >
+                  {productCollections[0].name}
+                </Link>
               </p>
+            )}
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] gap-10 lg:gap-16 mt-16 md:mt-20">
+          <div className="border-t border-line/70 pt-6">
+            <p className="micro-label text-brand-cocoa">The Details</p>
+            <p className="mt-3 max-w-xl font-editorial-serif text-2xl md:text-3xl text-ink leading-snug font-normal">
+              Chosen for how it moves through a real day, not just how it looks on a shelf.
+            </p>
+          </div>
+          <PdpSections product={product} />
+        </div>
+
+        {/* The maker card */}
+        {brand && (
+          <div className="mt-16 md:mt-20">
+            <Reveal>
+              <div className="border border-line bg-surface p-6 md:p-10 shadow-xs">
+                <span className="micro-label text-brand-cocoa">
+                  The Atelier Maker
+                </span>
+                <p className="serif-display text-2xl md:text-3xl mt-2 text-ink">{brand.tagline}</p>
+                <p className="text-sm text-muted font-light mt-3 max-w-[640px] leading-relaxed">
+                  {brand.description}
+                </p>
+                <Link
+                  href={`/brand/${brand.slug}/`}
+                  className="link-underline mt-5 inline-block micro-label text-brand-cocoa hover:text-ink transition-colors"
+                >
+                  Shop {brand.name} →
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        )}
+
+        <ReviewList reviews={productReviews} />
+
+        {/* Explore category / style */}
+        {(category || subCategory) && (
+          <div className="flex flex-wrap gap-x-8 gap-y-3 mt-12 pt-8 border-t border-line/60">
+            {category && (
               <Link
-                href={`/brand/${brand.slug}/`}
-                className="link-underline mt-5 inline-block text-[11px] uppercase tracking-widest-plus hover:text-red transition-colors"
+                href={`/category/${category.slug}/`}
+                className="micro-label text-muted hover:text-brand-cocoa transition-colors"
               >
-                Shop {brand.name}
+                Explore all {category.name} →
               </Link>
-            </div>
-          </Reveal>
-        </div>
-      )}
+            )}
+            {subCategory && (
+              <Link
+                href={`/category/${product.categorySlug}/${product.subCategorySlug}/`}
+                className="micro-label text-muted hover:text-brand-cocoa transition-colors"
+              >
+                All {subCategory.name} →
+              </Link>
+            )}
+          </div>
+        )}
 
-      <ReviewList reviews={productReviews} />
-
-      {/* Explore category / style */}
-      {(category || subCategory) && (
-        <div className="flex flex-wrap gap-x-8 gap-y-3 mt-12 pt-8 border-t border-ink/15">
-          {category && (
-            <Link
-              href={`/category/${category.slug}/`}
-              className="link-underline text-[11px] uppercase tracking-widest-plus hover:text-red transition-colors"
-            >
-              Shop all {category.name}
-            </Link>
-          )}
-          {subCategory && (
-            <Link
-              href={`/category/${product.categorySlug}/${product.subCategorySlug}/`}
-              className="link-underline text-[11px] uppercase tracking-widest-plus hover:text-red transition-colors"
-            >
-              All {subCategory.name} totes
-            </Link>
-          )}
-        </div>
-      )}
-
-      {related.length > 0 && (
-        <div className="mt-16 md:mt-20">
-          <Reveal>
-            <h2 className="font-display text-3xl mb-8">You may also like</h2>
-          </Reveal>
-          <Reveal delay={100}>
-            <ProductGrid products={related.slice(0, 4)} />
-          </Reveal>
-        </div>
-      )}
+        {related.length > 0 && (
+          <div className="mt-16 md:mt-24">
+            <Reveal>
+              <div className="flex items-center gap-2 mb-6">
+                <span className="text-brand-caramel text-xs">✦</span>
+                <h2 className="serif-display text-2xl sm:text-3xl text-ink font-light tracking-wide">
+                  COMPLEMENTARY OBJECTS
+                </h2>
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <ProductGrid products={related.slice(0, 4)} />
+            </Reveal>
+          </div>
+        )}
 
       <RecentlyViewed
         products={allProducts}
@@ -339,5 +355,6 @@ export default async function ProductPage({
       <TrackView slug={product.slug} />
       <StickyAddBar product={product} image={galleryImages[0]} />
     </Container>
+  </div>
   );
 }

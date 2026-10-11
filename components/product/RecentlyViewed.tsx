@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Product } from "@/lib/types";
 import { ProductGrid } from "@/components/ui/ProductGrid";
 import { readRecentViews } from "@/lib/recentlyViewed";
@@ -15,12 +15,14 @@ export function RecentlyViewed({
   /** Server-resolved image URLs, so this client component never imports node:fs. */
   imageSrcBySlug?: Record<string, string | null>;
 }) {
-  const [slugs] = useState<string[] | null>(() => {
-    // Lazy-init from localStorage on the client; SSR returns null (no storage).
-    return typeof window === "undefined" ? null : readRecentViews();
-  });
+  const [slugs, setSlugs] = useState<string[]>([]);
 
-  if (!slugs) return null;
+  useEffect(() => {
+    setSlugs(readRecentViews());
+  }, []);
+
+  if (!slugs.length) return null;
+
   const items = slugs
     .filter((s) => s !== currentSlug)
     .map((s) => products.find((p) => p.slug === s))
@@ -31,7 +33,12 @@ export function RecentlyViewed({
 
   return (
     <div className="mt-16 md:mt-20">
-      <h2 className="font-display text-3xl mb-8">Recently viewed</h2>
+      <div className="flex items-center gap-2 mb-6">
+        <span className="text-caramel text-xs">✦</span>
+        <h2 className="serif-display text-2xl sm:text-3xl text-ink font-light tracking-wide">
+          RECENTLY EXAMINED
+        </h2>
+      </div>
       <ProductGrid products={items} imageSrcBySlug={imageSrcBySlug} />
     </div>
   );

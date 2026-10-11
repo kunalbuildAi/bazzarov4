@@ -177,7 +177,7 @@ export function CartDrawer({
                 onClose={onClose}
               />
             ) : (
-              <div className="flex-1 overflow-y-auto px-6 py-6">
+              <div className="flex-1 overflow-y-auto px-6 py-6" data-lenis-prevent>
                 <ul className="space-y-6">
                   {cart.map((item) => (
                     <li key={item.key} className="flex gap-4">
@@ -264,7 +264,7 @@ export function CartDrawer({
                 onClose={onClose}
               />
             ) : (
-              <div className="flex-1 overflow-y-auto px-6 py-6">
+              <div className="flex-1 overflow-y-auto px-6 py-6" data-lenis-prevent>
                 <ul className="space-y-5">
                   {wishlistItems.map((product) => (
                     <li key={product.slug} className="flex items-center gap-4">

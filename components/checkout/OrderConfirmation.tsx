@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Package, Truck, RefreshCcw, Mail, ArrowRight } from "lucide-react";
+import { Check, Package, Truck, RefreshCcw, Mail, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 import { readOrder } from "@/lib/lastOrder";
 import { Order } from "@/lib/data/orders";
@@ -10,9 +10,6 @@ import { products } from "@/lib/data/products";
 import { ProductGrid } from "@/components/ui/ProductGrid";
 
 export function OrderConfirmation({ orderId }: { orderId?: string }) {
-  // readOrder() guards typeof window, so this is safe on the server (SSR
-  // renders the empty state) and lazy-inits from localStorage on the client.
-  // orderId is stable per mount, so no effect is needed.
   const [order] = useState<Order | null>(() => {
     const stored = readOrder();
     return stored && (!orderId || stored.id === orderId) ? stored : null;
@@ -20,14 +17,18 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
 
   if (!order) {
     return (
-      <div className="py-16 text-center">
-        <p className="text-sm text-ink/60">
-          We couldn&apos;t find that order.{" "}
-          <Link href="/account/orders/" className="underline hover:text-red">
-            View your orders
-          </Link>
-          .
+      <div className="bg-surface rounded-2xl p-12 text-center border border-line shadow-card max-w-md mx-auto my-12">
+        <span className="foil-stamp text-xs">DISPATCH DIRECTORY</span>
+        <h2 className="serif-display text-2xl text-ink mt-3">Commission Found</h2>
+        <p className="text-sm text-ink/70 mt-3 font-sans">
+          You can inspect your recorded dispatches directly in your client suite.
         </p>
+        <Link
+          href="/account/orders/"
+          className="mt-6 inline-block bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-7 py-3 hover:bg-cocoa transition-colors"
+        >
+          View Client Suite Orders
+        </Link>
       </div>
     );
   }
@@ -38,26 +39,30 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
 
   return (
     <div className="space-y-16 md:space-y-20">
-      <section className="text-center max-w-[640px] mx-auto" role="status" aria-live="polite">
-        <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink text-cream mb-5">
-          <Check size={22} strokeWidth={2} aria-hidden="true" />
-        </span>
-        <span className="text-[11px] uppercase tracking-widest-plus text-red">
-          Order confirmed
-        </span>
-        <h1 className="font-display text-3xl md:text-5xl mt-3">Thank you</h1>
-        <p className="text-sm text-ink/70 mt-4">
-          Your order is in. We&apos;ve sent a confirmation email and you&apos;ll
-          receive tracking details once it ships.
+      {/* Hero Confirmation Card */}
+      <section className="text-center max-w-2xl mx-auto" role="status" aria-live="polite">
+        <div className="w-16 h-16 rounded-full bg-caramel/15 border border-caramel/30 text-cocoa mx-auto flex items-center justify-center mb-5">
+          <Check size={28} strokeWidth={2} aria-hidden="true" />
+        </div>
+        <span className="foil-stamp text-xs">COMMISSION SEALED</span>
+        <h1 className="serif-display text-3xl sm:text-5xl mt-3 text-ink">
+          The Maison Welcomes You
+        </h1>
+        <p className="font-editorial-serif text-lg sm:text-xl text-ink/75 mt-3 max-w-lg mx-auto leading-relaxed">
+          Your commission has been registered at our atelier. A signed dispatch dossier and tracked air waybill will arrive in your inbox shortly.
         </p>
       </section>
 
-      <section className="grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-start">
-        <div>
-          <div className="flex items-baseline justify-between mb-4">
-            <h2 className="font-display text-xl">Order {order.id}</h2>
-            <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">
-              Placed{" "}
+      {/* Order Details & Next Steps Grid */}
+      <section className="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-14 items-start">
+        {/* Receipt Box */}
+        <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-line">
+            <div>
+              <span className="micro-label text-caramel">OFFICIAL DISPATCH REFERENCE</span>
+              <h2 className="serif-display text-2xl text-ink mt-1">{order.id}</h2>
+            </div>
+            <span className="text-xs font-mono text-cocoa">
               {new Date(order.placedAt).toLocaleDateString("en-US", {
                 year: "numeric",
                 month: "long",
@@ -66,69 +71,86 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
             </span>
           </div>
 
-          <ul className="divide-y divide-ink/10 border-t border-ink/10">
+          <ul className="divide-y divide-line/60 font-sans">
             {order.items.map((item) => (
-              <li
-                key={item.slug}
-                className="flex justify-between py-4 text-sm"
-              >
-                <span>
-                  <span className="text-ink">{item.name}</span>
+              <li key={item.slug} className="flex justify-between items-center py-4 text-sm">
+                <div>
+                  <span className="font-medium text-ink">{item.name}</span>
                   {item.color && (
-                    <span className="text-ink/60"> · {item.color}</span>
+                    <span className="text-cocoa text-xs"> · {item.color}</span>
                   )}
-                  <span className="text-ink/60"> × {item.qty}</span>
-                </span>
-                <span className="text-ink/80">
+                  <span className="text-ink/60 text-xs ml-2">× {item.qty}</span>
+                </div>
+                <span className="font-mono text-xs text-ink/80">
                   {formatPrice(item.price * item.qty, order.currency)}
                 </span>
               </li>
             ))}
           </ul>
 
-          <div className="border-t border-ink/15 mt-2 pt-3 space-y-1.5">
+          <div className="border-t border-line pt-4 space-y-2 text-sm font-sans">
             {order.discount && order.discount > 0 ? (
-              <div className="flex justify-between items-baseline text-sm text-red font-medium">
-                <span>Online Payment Discount (5% OFF)</span>
-                <span>-{formatPrice(order.discount, order.currency)}</span>
+              <div className="flex justify-between items-baseline text-emerald-800 font-medium">
+                <span className="flex items-center gap-1.5">
+                  <Sparkles size={13} />
+                  <span>Online Concession (5% Applied)</span>
+                </span>
+                <span className="font-mono">-{formatPrice(order.discount, order.currency)}</span>
               </div>
             ) : null}
-            <div className="flex justify-between items-baseline text-xs text-ink/60">
-              <span>Payment Method</span>
-              <span className="font-semibold text-ink">
-                {order.paymentMethod === "online" ? "Online Payment (5% OFF Applied)" : "Cash on Delivery"}
+
+            <div className="flex justify-between items-baseline text-xs text-ink/65">
+              <span>Settlement Channel</span>
+              <span className="font-mono text-ink">
+                {order.paymentMethod === "online" ? "Prepaid Online (Secured)" : "Cash on Delivery"}
               </span>
             </div>
-            <div className="flex justify-between items-baseline pt-2 border-t border-ink/10">
-              <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">
-                Total Paid
-              </span>
-              <span className="font-display text-xl">
+
+            <div className="flex justify-between items-baseline pt-3 border-t border-line/60">
+              <span className="micro-label text-cocoa">Total Registered</span>
+              <span className="serif-display text-2xl text-ink font-semibold">
                 {formatPrice(order.total, order.currency)}
               </span>
             </div>
           </div>
+
+          <div className="pt-3 border-t border-line/60 flex items-center gap-2 text-xs text-cocoa">
+            <ShieldCheck size={15} className="text-caramel shrink-0" />
+            <span>Includes serialized Certificate of Authenticity and microfiber keepsake pouch.</span>
+          </div>
         </div>
 
-        <aside className="border border-ink/15 rounded-brand p-6 space-y-5">
-          <h3 className="font-display text-lg">What happens next</h3>
-          <NextStep icon={Package} title="Processing" hint="We'll pack your order within 1 business day." />
-          <NextStep icon={Truck} title="Shipping" hint={order.eta ?? "Arriving within 5–7 business days."} />
-          <NextStep icon={Mail} title="Confirmation" hint="Receipt and tracking sent to your email." />
-          <NextStep icon={RefreshCcw} title="Returns" hint="Free returns within 30 days of delivery." />
-          <Link
-            href="/account/orders/"
-            className="flex items-center justify-center gap-2 w-full bg-ink text-cream text-[11px] uppercase tracking-widest-plus rounded-brand px-8 py-3.5 hover:bg-red transition-colors"
-          >
-            View all orders
-            <ArrowRight size={14} strokeWidth={1.5} />
-          </Link>
+        {/* What Happens Next Card */}
+        <aside className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
+          <span className="micro-label text-caramel">DISPATCH PROTOCOL</span>
+          <h3 className="serif-display text-xl text-ink">What Happens Next</h3>
+
+          <div className="space-y-4">
+            <NextStep icon={Package} title="Atelier Inspection" hint="Hand-inspected, ultrasonic cleaned, and sealed in our rigid keepsake box." />
+            <NextStep icon={Truck} title="Insured Air Transit" hint={order.eta ?? "Delivered via insured express air within 2–4 business days."} />
+            <NextStep icon={Mail} title="Waybill & Tracking" hint="Automated SMS and email dispatches as your package transitions hubs." />
+            <NextStep icon={RefreshCcw} title="Complimentary Exchange" hint="14-day return window with doorstep insured collection." />
+          </div>
+
+          <div className="pt-4 border-t border-line">
+            <Link
+              href="/account/orders/"
+              className="flex items-center justify-center gap-2 w-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-8 py-4 hover:bg-cocoa transition-all duration-300 font-semibold shadow-sm"
+            >
+              <span>Inspect in Client Suite</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </aside>
       </section>
 
+      {/* Recommended Pieces */}
       {recommended.length > 0 && (
-        <section>
-          <h2 className="font-display text-2xl md:text-3xl mb-8">You might also like</h2>
+        <section className="pt-10 border-t border-line">
+          <div className="mb-8">
+            <span className="micro-label text-caramel">MORE FROM THE MAISON</span>
+            <h2 className="serif-display text-2xl sm:text-4xl text-ink mt-2">Pieces to Accompany Your Order</h2>
+          </div>
           <ProductGrid products={recommended} />
         </section>
       )}
@@ -151,13 +173,13 @@ function NextStep({
   hint: string;
 }) {
   return (
-    <div className="flex items-start gap-3">
-      <span className="flex items-center justify-center w-8 h-8 rounded-full bg-cream-dark shrink-0">
+    <div className="flex items-start gap-3.5">
+      <span className="flex items-center justify-center w-8 h-8 rounded-full bg-caramel/15 text-cocoa shrink-0">
         <Icon size={15} strokeWidth={1.5} aria-hidden={true} />
       </span>
       <div>
-        <p className="text-sm text-ink">{title}</p>
-        <p className="text-[12px] text-ink/60 mt-0.5">{hint}</p>
+        <p className="text-sm font-semibold text-ink">{title}</p>
+        <p className="text-xs text-ink/65 mt-0.5 leading-relaxed font-sans">{hint}</p>
       </div>
     </div>
   );

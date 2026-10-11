@@ -23,8 +23,8 @@ export async function generateMetadata({
   const category = await getCategoryAsync(categorySlug);
   if (!category) return {};
   return {
-    title: category.seoTitle,
-    description: category.seoDescription,
+    title: `${category.name} | BAZZARO Atelier`,
+    description: category.seoDescription || category.description,
   };
 }
 
@@ -40,30 +40,32 @@ export default async function CategoryPage({
   const productList = await getProductsByCategoryAsync(category.slug);
 
   return (
-    <Container className="py-10 md:py-16">
-      <Breadcrumbs items={[{ label: "Categories", href: "/categories/" }, { label: category.name }]} />
-      <SectionHeading
-        eyebrow="Category"
-        title={category.name}
-        description={category.description}
-        className="mt-6 mb-8"
-      />
+    <div className="w-full bg-canvas text-ink py-10 md:py-16">
+      <Container>
+        <Breadcrumbs items={[{ label: "Categories", href: "/categories/" }, { label: category.name }]} />
+        <SectionHeading
+          eyebrow="Department Portfolio"
+          title={category.name}
+          description={category.description}
+          className="mt-6 mb-8"
+        />
 
-      <div className="flex flex-wrap gap-2 mb-10">
-        {category.subCategories.map((sub) => (
-          <Link
-            key={sub.slug}
-            href={`/category/${category.slug}/${sub.slug}/`}
-            className="text-[11px] uppercase tracking-widest-plus border border-ink/20 rounded-brand px-4 py-2 hover:border-ink hover:text-red transition-colors"
-          >
-            {sub.name}
-          </Link>
-        ))}
-      </div>
+        <div className="flex flex-wrap gap-2.5 mb-10 pb-4 border-b border-line/60">
+          {category.subCategories.map((sub) => (
+            <Link
+              key={sub.slug}
+              href={`/category/${category.slug}/${sub.slug}/`}
+              className="micro-label border border-line bg-surface px-4 py-2 hover:border-brand-cocoa hover:text-brand-cocoa transition-all duration-200"
+            >
+              {sub.name}
+            </Link>
+          ))}
+        </div>
 
-      <Reveal>
-        <ProductGrid products={productList} />
-      </Reveal>
-    </Container>
+        <Reveal>
+          <ProductGrid products={productList} />
+        </Reveal>
+      </Container>
+    </div>
   );
 }

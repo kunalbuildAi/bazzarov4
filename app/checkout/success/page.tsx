@@ -3,7 +3,10 @@ import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { OrderConfirmation } from "@/components/checkout/OrderConfirmation";
 
-export const metadata: Metadata = { title: "Order Confirmed" };
+export const metadata: Metadata = { 
+  title: "Commission Confirmed — BAZZARO",
+  description: "Your BAZZARO order has been confirmed. View order details and transit status."
+};
 
 export default async function CheckoutSuccessPage({
   searchParams,
@@ -12,9 +15,13 @@ export default async function CheckoutSuccessPage({
 }) {
   const { id } = await searchParams;
   return (
-    <Container className="py-10 md:py-16">
-      <Breadcrumbs items={[{ label: "Checkout", href: "/checkout/" }, { label: "Confirmed" }]} />
-      <OrderConfirmation orderId={id} />
-    </Container>
+    <div className="bg-canvas min-h-screen text-ink py-10 md:py-16">
+      <Container>
+        <Breadcrumbs items={[{ label: "Checkout", href: "/checkout/" }, { label: "Confirmed" }]} />
+        <div className="mt-8">
+          <OrderConfirmation orderId={id} />
+        </div>
+      </Container>
+    </div>
   );
 }

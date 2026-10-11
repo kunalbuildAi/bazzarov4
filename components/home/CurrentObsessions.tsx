@@ -1,0 +1,245 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useStore } from "@/lib/store";
+
+interface ObsessionItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  price: number;
+  packshot: string;
+  worn: string;
+  tag?: string;
+  slug: string;
+}
+
+const OBSESSIONS: ObsessionItem[] = [
+  {
+    id: "obs-1",
+    name: "Sculpted Drop Earrings",
+    subtitle: "Single Batch Sculpt",
+    price: 1299,
+    packshot: "/images/obsessions_earrings_packshot.jpg",
+    worn: "/images/obsessions_earrings_worn.jpg",
+    tag: "Vol. I · Vermeil",
+    slug: "sculpted-drop-earrings",
+  },
+  {
+    id: "obs-2",
+    name: "Orbit Ring",
+    subtitle: "Hammered Vermeil",
+    price: 899,
+    packshot: "/images/obsessions_orbit_ring_packshot.jpg",
+    worn: "/images/obsessions_orbit_ring_worn.jpg",
+    slug: "orbit-ring",
+  },
+  {
+    id: "obs-3",
+    name: "Everyday Pendant",
+    subtitle: "Chain Included",
+    price: 1099,
+    packshot: "/images/obsessions_pendant_packshot.jpg",
+    worn: "/images/obsessions_pendant_worn.jpg",
+    slug: "everyday-pendant",
+  },
+  {
+    id: "obs-4",
+    name: "Form Ring",
+    subtitle: "Molten Contour",
+    price: 999,
+    packshot: "/images/obsessions_form_ring_packshot.jpg",
+    worn: "/images/obsessions_form_ring_worn.jpg",
+    slug: "form-ring",
+  },
+];
+
+export function CurrentObsessions() {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const { wishlist, toggleWishlist } = useStore();
+
+  const handleScroll = (direction: "left" | "right") => {
+    if (scrollContainerRef.current) {
+      const offset = direction === "left" ? -460 : 460;
+      scrollContainerRef.current.scrollBy({ left: offset, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <section id="obsessions" className="w-full bg-canvas text-ink py-12 md:py-16 overflow-x-hidden border-t border-line/40">
+      {/* Header Section */}
+      <header className="px-6 md:px-14 lg:px-20 max-w-[1720px] mx-auto w-full mb-10 md:mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-line/60">
+          <div>
+            <div className="flex items-center gap-2.5 text-[11px] md:text-[12px] uppercase tracking-[0.28em] font-medium text-brand-cocoa mb-3">
+              <span>The Current Obsession</span>
+              <span className="text-brand-caramel text-xs">✦</span>
+              <span className="text-muted/60 font-normal">Ed. 03</span>
+            </div>
+            <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-normal tracking-tight text-ink leading-[1.08]">
+              Objects in rotation.
+            </h2>
+          </div>
+
+          {/* Editorial caption & scroll prompt */}
+          <div className="flex items-center gap-6">
+            <p className="text-xs tracking-widest uppercase text-muted hidden sm:block">
+              Hover for on-body scale &middot; Scroll to explore
+            </p>
+            <div className="flex items-center gap-2 text-ink">
+              <button
+                type="button"
+                onClick={() => handleScroll("left")}
+                aria-label="Previous items"
+                className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-xs hover:border-brand-cocoa hover:text-brand-cocoa transition-colors"
+              >
+                &larr;
+              </button>
+              <button
+                type="button"
+                onClick={() => handleScroll("right")}
+                aria-label="Next items"
+                className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-xs hover:border-brand-cocoa hover:text-brand-cocoa transition-colors"
+              >
+                &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Horizontal Irregular Rhythm Product Gallery */}
+      <div className="w-full pl-6 md:pl-14 lg:pl-20">
+        <div
+          ref={scrollContainerRef}
+          data-lenis-prevent
+          className="flex gap-7 md:gap-10 lg:gap-12 overflow-x-auto hide-scrollbar pb-10 pr-12 md:pr-24 items-start select-none"
+        >
+          {OBSESSIONS.map((item, idx) => {
+            const isWishlisted = wishlist.includes(item.slug);
+            const isFirst = idx === 0;
+            const isSecond = idx === 1;
+            const isFourth = idx === 3;
+
+            const widthClass = isFirst
+              ? "w-[84vw] sm:w-[420px] md:w-[480px] lg:w-[530px]"
+              : isSecond
+              ? "w-[80vw] sm:w-[340px] md:w-[380px] lg:w-[420px] mt-0 md:mt-8"
+              : isFourth
+              ? "w-[80vw] sm:w-[330px] md:w-[370px] lg:w-[410px] mt-0 md:mt-10"
+              : "w-[80vw] sm:w-[350px] md:w-[390px] lg:w-[430px]";
+
+            return (
+              <article key={item.id} className={`group relative flex-shrink-0 cursor-pointer ${widthClass}`}>
+                {/* 100% full-card clickable anchor overlay */}
+                <Link
+                  href={`/product/${item.slug}/`}
+                  aria-label={`View ${item.name}`}
+                  className="absolute inset-0 z-10 focus-visible:outline-none"
+                />
+
+                {/* Image Container */}
+                <div className="relative w-full aspect-[3/4] bg-surface overflow-hidden">
+                  <div className="relative block w-full h-full">
+                    {/* Still life packshot */}
+                    <Image
+                      src={item.packshot}
+                      alt={`${item.name} packshot`}
+                      className="product-img-packshot absolute inset-0 w-full h-full object-cover object-center"
+                      fill
+                      sizes="480px"
+                    />
+                    {/* On-body scale shot (reveals on hover) */}
+                    <Image
+                      src={item.worn}
+                      alt={`${item.name} worn on body`}
+                      className="product-img-worn absolute inset-0 w-full h-full object-cover object-center opacity-0"
+                      fill
+                      sizes="480px"
+                    />
+                  </div>
+
+                  {/* Wishlist Action: z-20 sits above the full-card link */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      toggleWishlist(item.slug);
+                    }}
+                    aria-label={`Save ${item.name} to wishlist`}
+                    className="wishlist-btn absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory/90 backdrop-blur-sm text-ink flex items-center justify-center hover:bg-ivory hover:scale-105 shadow-sm transition-transform z-20 cursor-pointer"
+                  >
+                    <svg
+                      className={`w-4 h-4 stroke-current transition-colors ${
+                        isWishlisted ? "fill-brand-cocoa text-brand-cocoa" : "fill-transparent hover:fill-current"
+                      }`}
+                      viewBox="0 0 24 24"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </button>
+
+                  {/* Editorial badge note */}
+                  {item.tag && (
+                    <span className="absolute bottom-4 left-4 text-[10px] uppercase tracking-[0.2em] text-muted/80 bg-surface/85 backdrop-blur-sm px-2.5 py-1 z-10 pointer-events-none">
+                      {item.tag}
+                    </span>
+                  )}
+                </div>
+
+                {/* Meta: Name + INR Price */}
+                <div className="mt-5 flex items-baseline justify-between gap-4 pointer-events-none">
+                  <div className="flex-1">
+                    <h3 className="font-serif text-xl md:text-2xl text-ink font-normal tracking-normal group-hover:text-brand-cocoa transition-colors">
+                      {item.name}
+                    </h3>
+                    <p className="text-[11px] uppercase tracking-widest text-muted mt-1">{item.subtitle}</p>
+                  </div>
+                  <span className="font-serif text-lg md:text-xl text-ink tracking-tight font-medium">
+                    ₹{item.price.toLocaleString("en-IN")}
+                  </span>
+                </div>
+              </article>
+            );
+          })}
+
+          {/* Teaser Editorial Tile at edge of track */}
+          <div className="flex-shrink-0 w-[60vw] sm:w-[280px] md:w-[320px] aspect-[3/4] bg-surface/60 border border-line flex flex-col justify-between p-8 md:p-10 self-center">
+            <div className="text-brand-caramel text-2xl">✦</div>
+            <div>
+              <p className="font-serif text-2xl text-ink leading-snug">
+                Curated daily in numbered drops.
+              </p>
+              <Link
+                href="/collections"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-brand-cocoa mt-6 hover:text-ink transition-colors pb-1 border-b border-brand-cocoa"
+              >
+                View All Objects &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Editorial Footnote */}
+      <footer className="px-6 md:px-14 lg:px-20 max-w-[1720px] mx-auto w-full mt-6 pt-6 border-t border-line/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] uppercase tracking-widest text-muted">
+        <div className="flex items-center gap-3">
+          <span>Solid Vermeil &middot; Recycled Core</span>
+          <span>&middot;</span>
+          <span>Complimentary Delivery in India</span>
+        </div>
+        <div className="flex items-center gap-2 text-brand-cocoa">
+          <span>Bazzaro Objects</span>
+          <span>✦</span>
+          <span>Beyond Ordinary</span>
+        </div>
+      </footer>
+    </section>
+  );
+}

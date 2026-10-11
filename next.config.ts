@@ -1,8 +1,25 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  experimental: {
-    viewTransition: true,
+  trailingSlash: true,
+  async redirects() {
+    return [
+      {
+        source: "/products/:path*",
+        destination: "/product/:path*",
+        permanent: true,
+      },
+      {
+        source: "/product/classic-canvas-tote",
+        destination: "/product/archival-everyday-tote/",
+        permanent: true,
+      },
+      {
+        source: "/archive",
+        destination: "/lookbook/",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     const isProd = process.env.NODE_ENV === "production";

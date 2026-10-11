@@ -4,10 +4,24 @@ import { medusaEnabled, fetchMedusaBrands } from "@/lib/medusa";
 export const brands: Brand[] = [
   {
     slug: "bazzaro-studio",
-    name: "BAZZARO",
-    tagline: "Art you carry. One product, done properly.",
+    name: "BAZZARO Maison",
+    tagline: "Beyond Ordinary. Wearable sculpture & archival carry.",
     description:
-      "Our own in-house line — focused entirely on the canvas tote bag: heavyweight 100% cotton canvas, reinforced seams, and timeless screen-printed illustrations at direct ₹600 value.",
+      "The flagship atelier line — spanning lost-wax cast 18K gold vermeil joaillerie, sculptural signet talismans, and heavyweight 18oz organic duck canvas carry.",
+  },
+  {
+    slug: "bazzaro-joaillerie",
+    name: "BAZZARO Joaillerie",
+    tagline: "Liquid 18K vermeil on solid 925 recycled silver.",
+    description:
+      "Hand-sculpted in Paris and Jaipur. Molten cuffs, tactile sun amulets, and architectural signets designed to command attention.",
+  },
+  {
+    slug: "bazzaro-archival",
+    name: "BAZZARO Archival Carry",
+    tagline: "18oz unbleached organic canvas & solid brass hardware.",
+    description:
+      "An architectural silhouette engineered with box-cross saddle stitching, interior laptop protection, and zero planned obsolescence.",
   },
 ];
 

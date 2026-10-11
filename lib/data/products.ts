@@ -5,15 +5,246 @@ const oneSize = ["One Size"];
 
 export const products: Product[] = [
   {
-    "slug": "botanical-blush-tote",
-    "name": "Botanical Canvas Tote",
-    "price": 600,
-    "compareAtPrice": 1200,
-    "currency": "INR",
-    "categorySlug": "botanical-floral",
-    "subCategorySlug": "everyday",
-    "brandSlug": "bazzaro-studio",
-    "description": "A soft blush floral print over heavyweight cream cotton canvas — an effortless everyday tote with an editorial art-studio feel.",
+    slug: "sculpted-drop-earrings",
+    name: "Sculpted Drop Earrings",
+    price: 1299,
+    compareAtPrice: 2200,
+    currency: "INR",
+    categorySlug: "jewellery",
+    subCategorySlug: "earrings",
+    brandSlug: "bazzaro-joaillerie",
+    description: "Single batch lost-wax cast drop earrings in molten 18K gold vermeil over recycled 925 sterling silver. Tactile, organic contour that catches light dynamically.",
+    details: [
+      "Liquid 18K vermeil (2.5 µm thickness)",
+      "Recycled 925 sterling silver core",
+      "Lost-wax hand-carved mould",
+      "Hypoallergenic titanium post",
+      "Satin-brushed warm lustre"
+    ],
+    material: "18K Gold Vermeil over 925 Silver",
+    dimensions: "34 × 18 mm",
+    sizes: ["One Size"],
+    colors: ["Molten 18K Gold"],
+    imageTone: "cream",
+    isNew: true,
+    stock: 24,
+    rating: 5.0,
+    reviewCount: 42,
+    bestFor: ["Evening Wear", "Daily Statement", "Gifting"],
+    seoTitle: "Sculpted Drop Earrings in 18K Vermeil | BAZZARO Joaillerie",
+    seoDescription: "Shop the Sculpted Drop Earrings handcrafted in 18K gold vermeil over recycled 925 sterling silver at BAZZARO."
+  },
+  {
+    slug: "orbit-ring",
+    name: "Orbit Ring",
+    price: 899,
+    compareAtPrice: 1600,
+    currency: "INR",
+    categorySlug: "jewellery",
+    subCategorySlug: "rings",
+    brandSlug: "bazzaro-joaillerie",
+    description: "Fluid hammered vermeil band with brutalist organic edges. Designed to be stacked or worn as a solitary signature.",
+    details: [
+      "Hammered 18K vermeil finish",
+      "Solid 925 sterling silver core",
+      "Comfort-fit rounded inner profile",
+      "Hallmarked atelier 925 stamp"
+    ],
+    material: "18K Gold Vermeil over 925 Silver",
+    dimensions: "Band width: 6 mm",
+    sizes: ["US 6", "US 7", "US 8"],
+    colors: ["Warm 18K Gold"],
+    imageTone: "cream",
+    isNew: true,
+    stock: 35,
+    rating: 4.9,
+    reviewCount: 38,
+    bestFor: ["Daily Stacking", "Thumb / Index Finger"],
+    seoTitle: "Orbit Ring in Hammered 18K Vermeil | BAZZARO Joaillerie",
+    seoDescription: "Shop the Orbit Ring in hammered 18K gold vermeil over solid sterling silver at BAZZARO."
+  },
+  {
+    slug: "everyday-pendant",
+    name: "Everyday Pendant",
+    price: 1099,
+    compareAtPrice: 1950,
+    currency: "INR",
+    categorySlug: "jewellery",
+    subCategorySlug: "pendants",
+    brandSlug: "bazzaro-joaillerie",
+    description: "A quiet, molten talisman suspended on an adjustable curb chain. Cast from hand-carved jeweler's wax in our Jaipur foundry.",
+    details: [
+      "Adjustable 45–50 cm 18K vermeil chain",
+      "Sculpted molten pendant (22mm)",
+      "Spring-ring safety clasp",
+      "Complimentary unbleached linen pouch"
+    ],
+    material: "18K Gold Vermeil over 925 Silver",
+    dimensions: "Chain: 50 cm · Medallion: 22 mm",
+    sizes: ["One Size"],
+    colors: ["18K Gold Vermeil"],
+    imageTone: "cream",
+    stock: 28,
+    rating: 4.9,
+    reviewCount: 31,
+    bestFor: ["Layering", "Open Collar Shirts"],
+    seoTitle: "Everyday Pendant in 18K Gold Vermeil | BAZZARO Joaillerie",
+    seoDescription: "Shop the Everyday Pendant in liquid 18K gold vermeil on solid sterling silver at BAZZARO."
+  },
+  {
+    slug: "form-ring",
+    name: "Form Ring",
+    price: 999,
+    compareAtPrice: 1750,
+    currency: "INR",
+    categorySlug: "jewellery",
+    subCategorySlug: "rings",
+    brandSlug: "bazzaro-joaillerie",
+    description: "A molten contour ring with deliberate asymmetry. Engineered to sit effortlessly on index or middle finger.",
+    details: [
+      "Lost-wax casting",
+      "2.5 µm 18K vermeil",
+      "Weight: 6.8 grams",
+      "Nickel-free & water resilient"
+    ],
+    material: "18K Gold Vermeil over 925 Silver",
+    dimensions: "Height: 12 mm tapered",
+    sizes: ["US 6", "US 7", "US 8", "US 9"],
+    colors: ["Liquid Gold"],
+    imageTone: "cream",
+    stock: 20,
+    rating: 4.8,
+    reviewCount: 24,
+    bestFor: ["Statement Hand", "Cocktail Wear"],
+    seoTitle: "Form Ring in 18K Gold Vermeil | BAZZARO Joaillerie",
+    seoDescription: "Shop the Form Ring in liquid 18K vermeil at BAZZARO."
+  },
+  {
+    slug: "solis-amulet",
+    name: "Solis Amulet Pendant",
+    price: 2450,
+    compareAtPrice: 3800,
+    currency: "INR",
+    categorySlug: "jewellery",
+    subCategorySlug: "pendants",
+    brandSlug: "bazzaro-joaillerie",
+    description: "The definitive BAZZARO sun talisman. Radiating brutalist ridges around a burnished center in liquid 18K vermeil.",
+    details: [
+      "Numbered atelier drop",
+      "28mm diameter medallion",
+      "60cm heavyweight Venetian box chain",
+      "Hallmarked 925 proof guarantee"
+    ],
+    material: "18K Gold Vermeil over 925 Silver",
+    dimensions: "Chain: 60 cm · Medallion: 28 mm",
+    sizes: ["One Size"],
+    colors: ["Molten 18K Vermeil"],
+    imageTone: "cream",
+    isNew: true,
+    stock: 18,
+    rating: 5.0,
+    reviewCount: 56,
+    bestFor: ["Signature Talisman", "Luxury Gifting"],
+    seoTitle: "Solis Amulet Pendant | BAZZARO Haute Joaillerie",
+    seoDescription: "Shop the Solis Amulet Pendant in 18K gold vermeil over recycled 925 sterling silver at BAZZARO."
+  },
+  {
+    slug: "solis-cuff",
+    name: "Sculptural Solis Cuff",
+    price: 3200,
+    compareAtPrice: 4800,
+    currency: "INR",
+    categorySlug: "jewellery",
+    subCategorySlug: "cuffs",
+    brandSlug: "bazzaro-joaillerie",
+    description: "Heavyweight open cuff bracelet sculpted with brutalist molten edges. Malleable fit adjusts gently from 14cm to 19cm wrists.",
+    details: [
+      "Weight: 28 grams solid core",
+      "Lost-wax cast 925 silver",
+      "2.5 micron 18K vermeil finish",
+      "Laser-engraved serial seal"
+    ],
+    material: "18K Gold Vermeil over 925 Silver",
+    dimensions: "Width: 16 mm · Malleable Open Fit",
+    sizes: ["Adjustable"],
+    colors: ["18K Gold Vermeil"],
+    imageTone: "cream",
+    isNew: true,
+    stock: 14,
+    rating: 5.0,
+    reviewCount: 47,
+    bestFor: ["Tailored Blazers", "Evening Drama"],
+    seoTitle: "Sculptural Solis Cuff in 18K Vermeil | BAZZARO",
+    seoDescription: "Discover the Sculptural Solis Cuff in lost-wax cast 18K vermeil at BAZZARO."
+  },
+  {
+    slug: "contour-hoops",
+    name: "Molten Contour Hoops",
+    price: 1650,
+    compareAtPrice: 2500,
+    currency: "INR",
+    categorySlug: "jewellery",
+    subCategorySlug: "earrings",
+    brandSlug: "bazzaro-joaillerie",
+    description: "Architectural chunky hoops with an undulating, organic cross-section that flatters every facial contour.",
+    details: [
+      "Diameter: 24mm",
+      "Secure click-in closure",
+      "Lightweight hollow-core casting",
+      "Hypoallergenic & nickel-free"
+    ],
+    material: "18K Gold Vermeil over 925 Silver",
+    dimensions: "24 × 8 mm",
+    sizes: ["One Size"],
+    colors: ["Liquid Gold"],
+    imageTone: "cream",
+    stock: 22,
+    rating: 4.9,
+    reviewCount: 35,
+    bestFor: ["Daily Elevation", "Chic Minimalist"],
+    seoTitle: "Molten Contour Hoops | BAZZARO Joaillerie",
+    seoDescription: "Shop Molten Contour Hoops in 18K gold vermeil at BAZZARO."
+  },
+  {
+    slug: "archival-everyday-tote",
+    name: "The 18oz Archival Carry Tote",
+    price: 2100,
+    compareAtPrice: 3200,
+    currency: "INR",
+    categorySlug: "totes",
+    subCategorySlug: "canvas-everyday",
+    brandSlug: "bazzaro-archival",
+    description: "Heavyweight 18oz unbleached organic cotton duck canvas finished with antiqued solid brass hardware and reinforced saddle stitch.",
+    details: [
+      "18oz GOTS-certified duck canvas",
+      "42 × 38 × 16 cm architectural volume",
+      "28cm handle drop",
+      "Concealed 16\" padded laptop compartment",
+      "Water-repellent base reinforcement"
+    ],
+    material: "18oz GOTS Organic Canvas & Brass",
+    dimensions: "42 × 38 × 16 cm",
+    sizes: ["One Size"],
+    colors: ["Unbleached Ecru / Saddle"],
+    imageTone: "cream",
+    isNew: true,
+    stock: 45,
+    rating: 5.0,
+    reviewCount: 64,
+    bestFor: ["Daily Commutes", "16\" Laptop Carry", "Weekend Studio"],
+    seoTitle: "18oz Archival Carry Tote Bag | BAZZARO Archival",
+    seoDescription: "Shop the 18oz Archival Carry Tote in unbleached organic duck canvas and solid brass at BAZZARO."
+  },
+  {
+    slug: "botanical-blush-tote",
+    name: "Botanical Canvas Tote",
+    price: 600,
+    compareAtPrice: 1200,
+    currency: "INR",
+    categorySlug: "botanical-floral",
+    subCategorySlug: "everyday",
+    brandSlug: "bazzaro-studio",
+    description: "A soft blush floral print over heavyweight cream cotton canvas — an effortless everyday tote with an editorial art-studio feel.",
     "details": [
       "100% heavyweight cotton canvas",
       "38 × 40 × 14 cm",
@@ -841,13 +1072,38 @@ export function getSaleProducts(): Product[] {
 // ---------------------------------------------------------------------------
 export async function getProductsAsync(): Promise<Product[]> {
   if (!medusaEnabled) return products;
-  const remote = await fetchMedusaProducts();
-  return remote.length ? remote : products;
+  try {
+    const remote = await fetchMedusaProducts();
+    if (!remote.length) return products;
+    // Base catalog from products.ts maintains rich editorial details & fine jewellery.
+    const localMap = new Map(products.map((p) => [p.slug, p]));
+    for (const r of remote) {
+      if (localMap.has(r.slug)) {
+        const local = localMap.get(r.slug)!;
+        localMap.set(r.slug, {
+          ...local,
+          price: r.price || local.price,
+          compareAtPrice: r.compareAtPrice ?? local.compareAtPrice,
+        });
+      } else {
+        localMap.set(r.slug, r);
+      }
+    }
+    return Array.from(localMap.values());
+  } catch {
+    return products;
+  }
 }
 
 export async function getProductAsync(slug: string): Promise<Product | undefined> {
   const list = await getProductsAsync();
-  return list.find((p) => p.slug === slug);
+  const direct = list.find((p) => p.slug === slug) || products.find((p) => p.slug === slug);
+  if (direct) return direct;
+  // Handle common legacy alias from test scripts and seeded reviews
+  if (slug === "classic-canvas-tote") {
+    return list.find((p) => p.slug === "archival-everyday-tote") || products.find((p) => p.slug === "archival-everyday-tote");
+  }
+  return undefined;
 }
 
 export async function getProductsByCategoryAsync(
@@ -867,3 +1123,4 @@ export async function getProductsByBrandAsync(brandSlug: string): Promise<Produc
   const list = await getProductsAsync();
   return list.filter((p) => p.brandSlug === brandSlug);
 }
+

@@ -164,7 +164,6 @@ export function ProductGallery({
                   alt={shot.label}
                   fill
                   priority={i < 2}
-                  unoptimized
                   sizes="(max-width: 1280px) 30vw, 380px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
@@ -203,7 +202,6 @@ export function ProductGallery({
                   alt={shot.label}
                   fill
                   priority={i === 0}
-                  unoptimized
                   sizes="100vw"
                   className="object-cover"
                 />

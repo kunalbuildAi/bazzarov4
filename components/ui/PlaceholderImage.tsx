@@ -55,7 +55,6 @@ export function PlaceholderImage({
           src={src}
           alt={label}
           fill
-          unoptimized
           priority={priority}
           sizes="(max-width: 768px) 100vw, 50vw"
           className={cn(fit === "contain" ? "object-contain" : "object-cover", imgClassName)}

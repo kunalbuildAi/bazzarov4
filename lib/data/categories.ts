@@ -3,6 +3,32 @@ import { medusaEnabled, fetchMedusaCategories } from "@/lib/medusa";
 
 export const categories: Category[] = [
   {
+    slug: "jewellery",
+    name: "Fine Jewellery",
+    description:
+      "Sculpted molten drop earrings, brutalist vermeil bands, and talismanic amulets cast in 18K gold vermeil over recycled 925 sterling silver.",
+    seoTitle: "Fine Jewellery & Objects | BAZZARO Joaillerie",
+    seoDescription:
+      "Explore handcrafted 18K vermeil and sterling silver jewellery by BAZZARO. Sculpted earrings, stacked rings, and talisman pendants.",
+    subCategories: [
+      {
+        slug: "earrings",
+        name: "Sculpted Earrings",
+        description: "Molten drop and contour hoop earrings in 18K vermeil.",
+      },
+      {
+        slug: "rings",
+        name: "Form & Orbit Rings",
+        description: "Fluid and signet rings hand-carved in Jaipur & Paris.",
+      },
+      {
+        slug: "necklaces",
+        name: "Pendants & Chains",
+        description: "Intaglio amulets and fluid paperclip chains.",
+      },
+    ],
+  },
+  {
     slug: "canvas",
     name: "Canvas Totes",
     description:

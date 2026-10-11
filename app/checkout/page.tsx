@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Image from "next/image";
-import { CreditCard, Banknote, Sparkles, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { CreditCard, Banknote, Sparkles, ShieldCheck, CheckCircle2, Lock, ArrowUpRight } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { formatPrice } from "@/lib/format";
 import { saveOrder } from "@/lib/lastOrder";
@@ -97,7 +97,7 @@ export default function CheckoutPage() {
         color: item.color,
         size: item.size,
       })),
-      eta: "Arriving within 5–7 business days",
+      eta: "Insured Air Transit · 2–4 Business Days",
     };
     saveOrder(order);
     clearCart();
@@ -106,20 +106,23 @@ export default function CheckoutPage() {
 
   if (cart.length === 0) {
     return (
-      <div className="mx-auto max-w-[640px] py-24 px-6 text-center">
-        <span className="text-[11px] uppercase tracking-widest-plus text-red">
-          Checkout
-        </span>
-        <h1 className="font-display text-3xl md:text-4xl mt-4">Your bag is empty</h1>
-        <p className="text-sm text-ink/60 mt-3">
-          Add a tote or two before heading to checkout.
-        </p>
-        <Link
-          href="/shop/"
-          className="inline-block mt-8 bg-ink text-cream text-[11px] uppercase tracking-widest-plus rounded-brand px-8 py-3.5 hover:bg-red transition-colors"
-        >
-          Shop all
-        </Link>
+      <div className="bg-canvas min-h-screen text-ink flex items-center justify-center p-6">
+        <div className="bg-surface rounded-2xl p-10 sm:p-14 border border-line shadow-card text-center max-w-md w-full">
+          <span className="foil-stamp text-xs">CLIENT SANCTUARY</span>
+          <h1 className="serif-display text-3xl mt-3 text-ink">Your Selection is Empty</h1>
+          <p className="font-editorial-serif text-lg text-ink/70 mt-3 leading-relaxed">
+            Please add fine vermeil joaillerie or archival carry before entering the checkout salon.
+          </p>
+          <div className="mt-8">
+            <Link
+              href="/shop/"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all font-medium"
+            >
+              <span>Explore Catalogue</span>
+              <ArrowUpRight size={14} />
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -127,350 +130,379 @@ export default function CheckoutPage() {
   const submitting = status === "submitting";
 
   return (
-    <div className="mx-auto max-w-[1200px] py-10 md:py-16 px-4 md:px-8">
-      <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-widest-plus text-ink/60">
-        <Link href="/shop/" className="hover:text-ink">
-          Shop
-        </Link>
-        <span className="mx-2 text-ink/30" aria-hidden="true">
-          /
-        </span>
-        <span className="text-ink" aria-current="page">Checkout</span>
-      </nav>
+    <div className="bg-canvas min-h-screen text-ink py-10 md:py-16">
+      <div className="max-w-[1240px] mx-auto px-4 md:px-8">
+        {/* Header Breadcrumbs & Title */}
+        <nav aria-label="Breadcrumb" className="micro-label text-cocoa">
+          <Link href="/shop/" className="hover:text-espresso">
+            Catalogue
+          </Link>
+          <span className="mx-2 text-line" aria-hidden="true">/</span>
+          <span className="text-espresso">Checkout Sanctuary</span>
+        </nav>
 
-      <h1 className="font-display text-3xl md:text-5xl mt-4">Checkout</h1>
+        <div className="flex flex-wrap items-baseline justify-between gap-4 mt-4 pb-6 border-b border-line">
+          <div>
+            <span className="foil-stamp text-xs">INSURED ATELIER TRANSIT</span>
+            <h1 className="serif-display text-3xl sm:text-5xl text-ink mt-1">Checkout Sanctuary</h1>
+          </div>
+          <div className="flex items-center gap-2 text-xs font-mono text-cocoa bg-caramel/10 px-3.5 py-1 rounded-full border border-caramel/25">
+            <Lock size={12} className="text-caramel" />
+            <span>256-Bit Encrypted TLS</span>
+          </div>
+        </div>
 
-      <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16 mt-10">
-        <form onSubmit={handleSubmit} className="space-y-10">
-          <fieldset>
-            <legend className="text-[11px] uppercase tracking-widest-plus text-ink/60 mb-4">
-              Contact
-            </legend>
-            <div className="grid sm:grid-cols-2 gap-6">
-              <label className="block sm:col-span-2">
-                <span className="sr-only">Email</span>
-                <input
-                  type="email"
-                  required
-                  value={form.email}
-                  onChange={(e) => update("email", e.target.value)}
-                  placeholder="Email"
-                  disabled={submitting}
-                  className="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2 text-sm focus:outline-none"
-                />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="sr-only">Full name</span>
-                <input
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={(e) => update("name", e.target.value)}
-                  placeholder="Full name"
-                  disabled={submitting}
-                  className="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2 text-sm focus:outline-none"
-                />
-              </label>
+        <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-16 mt-10 items-start">
+          {/* Checkout Form */}
+          <form onSubmit={handleSubmit} className="space-y-10">
+            {/* Contact Details */}
+            <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-line/60">
+                <span className="micro-label text-caramel">01 · RECIPIENT INFORMATION</span>
+                <span className="text-xs text-ink/50 font-sans">* Required for Air Waybill</span>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-5">
+                <label className="block sm:col-span-2">
+                  <span className="micro-label text-cocoa text-[10px]">Email Dispatch Address *</span>
+                  <input
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={(e) => update("email", e.target.value)}
+                    placeholder="eleanor@domain.com"
+                    disabled={submitting}
+                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                  />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="micro-label text-cocoa text-[10px]">Recipient Full Name *</span>
+                  <input
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={(e) => update("name", e.target.value)}
+                    placeholder="Full legal name"
+                    disabled={submitting}
+                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                  />
+                </label>
+              </div>
             </div>
-          </fieldset>
 
-          <fieldset>
-            <legend className="text-[11px] uppercase tracking-widest-plus text-ink/60 mb-4">
-              Shipping address
-            </legend>
-            <div className="grid sm:grid-cols-2 gap-6">
-              <label className="block sm:col-span-2">
-                <span className="sr-only">Address</span>
-                <input
-                  type="text"
-                  required
-                  value={form.address}
-                  onChange={(e) => update("address", e.target.value)}
-                  placeholder="Street address"
-                  disabled={submitting}
-                  className="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2 text-sm focus:outline-none"
-                />
-              </label>
-              <label className="block">
-                <span className="sr-only">City</span>
-                <input
-                  type="text"
-                  required
-                  value={form.city}
-                  onChange={(e) => update("city", e.target.value)}
-                  placeholder="City"
-                  disabled={submitting}
-                  className="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2 text-sm focus:outline-none"
-                />
-              </label>
-              <label className="block">
-                <span className="sr-only">Postcode</span>
-                <input
-                  type="text"
-                  required
-                  value={form.postcode}
-                  onChange={(e) => update("postcode", e.target.value)}
-                  placeholder="Postcode"
-                  disabled={submitting}
-                  className="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2 text-sm focus:outline-none"
-                />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="sr-only">Country</span>
-                <select
-                  required
-                  value={form.country}
-                  onChange={(e) => update("country", e.target.value)}
-                  disabled={submitting}
-                  className="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2 text-sm focus:outline-none"
-                >
-                  <option value="India">India</option>
-                  <option value="United States">United States</option>
-                  <option value="United Kingdom">United Kingdom</option>
-                  <option value="Canada">Canada</option>
-                  <option value="Australia">Australia</option>
-                  <option value="United Arab Emirates">United Arab Emirates</option>
-                </select>
-              </label>
+            {/* Delivery Destination */}
+            <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-line/60">
+                <span className="micro-label text-caramel">02 · DISPATCH DESTINATION</span>
+                <span className="text-xs text-ink/50 font-sans">Tamper-Proof Delivery</span>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-5">
+                <label className="block sm:col-span-2">
+                  <span className="micro-label text-cocoa text-[10px]">Street Address &amp; Suite *</span>
+                  <input
+                    type="text"
+                    required
+                    value={form.address}
+                    onChange={(e) => update("address", e.target.value)}
+                    placeholder="Flat / Villa / Building, Street"
+                    disabled={submitting}
+                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                  />
+                </label>
+                <label className="block">
+                  <span className="micro-label text-cocoa text-[10px]">City *</span>
+                  <input
+                    type="text"
+                    required
+                    value={form.city}
+                    onChange={(e) => update("city", e.target.value)}
+                    placeholder="City / District"
+                    disabled={submitting}
+                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                  />
+                </label>
+                <label className="block">
+                  <span className="micro-label text-cocoa text-[10px]">Pincode / Postal Code *</span>
+                  <input
+                    type="text"
+                    required
+                    value={form.postcode}
+                    onChange={(e) => update("postcode", e.target.value)}
+                    placeholder="Pincode"
+                    disabled={submitting}
+                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                  />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="micro-label text-cocoa text-[10px]">Country *</span>
+                  <select
+                    required
+                    value={form.country}
+                    onChange={(e) => update("country", e.target.value)}
+                    disabled={submitting}
+                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                  >
+                    <option value="India">India (Insured Air Express)</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="United Arab Emirates">United Arab Emirates</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="France">France</option>
+                  </select>
+                </label>
+              </div>
             </div>
-          </fieldset>
 
-          <fieldset>
-            <legend className="text-[11px] uppercase tracking-widest-plus text-ink/60 mb-3">
-              Payment Method
-            </legend>
+            {/* Payment Method Selection */}
+            <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-line/60">
+                <span className="micro-label text-caramel">03 · PAYMENT METHOD</span>
+                <span className="text-xs text-caramel font-mono font-medium">⚡ 5% Instant Savings</span>
+              </div>
 
-            {/* 5% Online Discount Offer Banner */}
-            <div className="mb-4 flex items-center justify-between gap-3 p-3.5 rounded-brand bg-red/5 border border-red/20 text-red">
-              <div className="flex items-center gap-2">
-                <Sparkles size={16} className="shrink-0" />
-                <span className="text-xs font-semibold tracking-wide">
-                  SPECIAL OFFER: Get 5% Extra OFF When You Pay Online!
+              {/* 5% Online Discount Offer Callout */}
+              <div className="flex items-center justify-between gap-3 p-4 rounded-xl bg-caramel/10 border border-caramel/30 text-cocoa">
+                <div className="flex items-center gap-2.5">
+                  <Sparkles size={16} className="text-caramel shrink-0" />
+                  <span className="text-xs font-semibold tracking-wide">
+                    Atelier Privilege: 5% Additional Saving on Prepaid Dispatches
+                  </span>
+                </div>
+                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-caramel text-ivory font-bold shrink-0">
+                  SAVE 5%
                 </span>
               </div>
-              <span className="text-[10px] uppercase font-mono tracking-widest bg-red text-cream px-2 py-0.5 rounded-full font-bold shrink-0">
-                SAVE 5%
-              </span>
-            </div>
 
-            <div className="grid gap-3.5">
-              {/* Option 1: Pay Online (5% OFF) */}
-              <div
-                onClick={() => setPaymentMethod("online")}
-                className={cn(
-                  "relative flex cursor-pointer items-start gap-4 rounded-brand border p-4.5 transition-all",
-                  isOnline
-                    ? "border-ink bg-ink/[0.03] ring-1 ring-ink shadow-xs"
-                    : "border-ink/15 hover:border-ink/30 bg-transparent"
-                )}
-              >
-                <input
-                  type="radio"
-                  id="pay-online"
-                  name="paymentMethod"
-                  value="online"
-                  checked={isOnline}
-                  onChange={() => setPaymentMethod("online")}
-                  className="mt-1 size-4 accent-ink cursor-pointer"
-                />
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label htmlFor="pay-online" className="flex items-center gap-2 cursor-pointer font-semibold text-sm text-ink">
-                      <CreditCard size={16} className="text-ink" />
-                      <span>Pay Online (UPI / Cards / Netbanking)</span>
-                    </label>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
-                      ⚡ Extra 5% OFF Applied
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-ink/65 leading-relaxed">
-                    Instant 5% discount deducted at checkout. Fast & secure checkout with Google Pay, PhonePe, Paytm, UPI, Cards, or Netbanking.
-                  </p>
-
-                  {/* Form fields for online payment details */}
-                  {isOnline && (
-                    <div className="mt-4 pt-4 border-t border-ink/10 space-y-4">
-                      <div className="grid sm:grid-cols-[1fr_120px_80px] gap-4">
-                        <label className="block sm:col-span-3">
-                          <span className="text-[11px] uppercase tracking-wider text-ink/60">Card Number or UPI ID</span>
-                          <input
-                            type="text"
-                            value={form.cardNumber}
-                            onChange={(e) => update("cardNumber", e.target.value)}
-                            placeholder="Card Number or yourname@upi"
-                            disabled={submitting}
-                            className="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2 text-sm focus:outline-none"
-                          />
-                        </label>
-                        <label className="block sm:col-span-2">
-                          <span className="text-[11px] uppercase tracking-wider text-ink/60">Expiry (if card)</span>
-                          <input
-                            type="text"
-                            value={form.expiry}
-                            onChange={(e) => update("expiry", e.target.value)}
-                            placeholder="MM / YY"
-                            disabled={submitting}
-                            className="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2 text-sm focus:outline-none"
-                          />
-                        </label>
-                        <label className="block">
-                          <span className="text-[11px] uppercase tracking-wider text-ink/60">CVC</span>
-                          <input
-                            type="text"
-                            value={form.cvc}
-                            onChange={(e) => update("cvc", e.target.value)}
-                            placeholder="CVC"
-                            disabled={submitting}
-                            className="w-full bg-transparent border-b border-ink/25 focus:border-ink py-2 text-sm focus:outline-none"
-                          />
-                        </label>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-[11px] text-ink/55 pt-1">
-                        <ShieldCheck size={14} className="text-emerald-700 shrink-0" />
-                        <span>256-bit encrypted checkout. Flat 5% online discount ({formatPrice(onlineDiscount)}) applied.</span>
-                      </div>
-                    </div>
+              <div className="space-y-4">
+                {/* Online Payment */}
+                <div
+                  onClick={() => setPaymentMethod("online")}
+                  className={cn(
+                    "relative rounded-xl border p-5 transition-all cursor-pointer",
+                    isOnline
+                      ? "border-caramel bg-caramel/5 ring-1 ring-caramel shadow-sm"
+                      : "border-line hover:border-line-hover bg-canvas/30"
                   )}
-                </div>
-              </div>
+                >
+                  <div className="flex items-start gap-4">
+                    <input
+                      type="radio"
+                      id="pay-online"
+                      name="paymentMethod"
+                      value="online"
+                      checked={isOnline}
+                      onChange={() => setPaymentMethod("online")}
+                      className="mt-1 size-4 accent-caramel cursor-pointer"
+                    />
+                    <div className="flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label htmlFor="pay-online" className="flex items-center gap-2 cursor-pointer font-semibold text-sm text-ink">
+                          <CreditCard size={16} className="text-cocoa" />
+                          <span>Prepaid Online (UPI / GPay / Cards / Netbanking)</span>
+                        </label>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                          ✓ 5% Off Deducted
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-ink/70 leading-relaxed font-sans">
+                        Instant 5% discount deducted at checkout. Full support for UPI, Credit/Debit cards, and Netbanking.
+                      </p>
 
-              {/* Option 2: Cash on Delivery */}
-              <div
-                onClick={() => setPaymentMethod("cod")}
-                className={cn(
-                  "relative flex cursor-pointer items-start gap-4 rounded-brand border p-4.5 transition-all",
-                  !isOnline
-                    ? "border-ink bg-ink/[0.03] ring-1 ring-ink shadow-xs"
-                    : "border-ink/15 hover:border-ink/30 bg-transparent"
-                )}
-              >
-                <input
-                  type="radio"
-                  id="pay-cod"
-                  name="paymentMethod"
-                  value="cod"
-                  checked={!isOnline}
-                  onChange={() => setPaymentMethod("cod")}
-                  className="mt-1 size-4 accent-ink cursor-pointer"
-                />
-                <div className="flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="pay-cod" className="flex items-center gap-2 cursor-pointer font-semibold text-sm text-ink">
-                      <Banknote size={16} className="text-ink" />
-                      <span>Cash on Delivery (COD)</span>
-                    </label>
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-ink/50">
-                      Standard Price
-                    </span>
+                      {isOnline && (
+                        <div className="mt-4 pt-4 border-t border-line/60 space-y-4">
+                          <div className="grid sm:grid-cols-[1fr_120px_80px] gap-4">
+                            <label className="block sm:col-span-3">
+                              <span className="micro-label text-cocoa text-[10px]">Card Number or UPI ID</span>
+                              <input
+                                type="text"
+                                value={form.cardNumber}
+                                onChange={(e) => update("cardNumber", e.target.value)}
+                                placeholder="Card Number or yourname@upi"
+                                disabled={submitting}
+                                className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
+                              />
+                            </label>
+                            <label className="block sm:col-span-2">
+                              <span className="micro-label text-cocoa text-[10px]">Expiry (MM / YY)</span>
+                              <input
+                                type="text"
+                                value={form.expiry}
+                                onChange={(e) => update("expiry", e.target.value)}
+                                placeholder="MM / YY"
+                                disabled={submitting}
+                                className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
+                              />
+                            </label>
+                            <label className="block">
+                              <span className="micro-label text-cocoa text-[10px]">CVC</span>
+                              <input
+                                type="text"
+                                value={form.cvc}
+                                onChange={(e) => update("cvc", e.target.value)}
+                                placeholder="CVC"
+                                disabled={submitting}
+                                className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
+                              />
+                            </label>
+                          </div>
+                          <div className="flex items-center gap-1.5 text-xs text-emerald-800 pt-1">
+                            <ShieldCheck size={14} className="shrink-0" />
+                            <span>Flat 5% online concession ({formatPrice(onlineDiscount)}) applied.</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <p className="mt-1 text-xs text-ink/65 leading-relaxed">
-                    Pay with cash or UPI at your doorstep upon package arrival. (5% online discount not applicable).
-                  </p>
+                </div>
+
+                {/* Cash on Delivery */}
+                <div
+                  onClick={() => setPaymentMethod("cod")}
+                  className={cn(
+                    "relative rounded-xl border p-5 transition-all cursor-pointer",
+                    !isOnline
+                      ? "border-caramel bg-caramel/5 ring-1 ring-caramel shadow-sm"
+                      : "border-line hover:border-line-hover bg-canvas/30"
+                  )}
+                >
+                  <div className="flex items-start gap-4">
+                    <input
+                      type="radio"
+                      id="pay-cod"
+                      name="paymentMethod"
+                      value="cod"
+                      checked={!isOnline}
+                      onChange={() => setPaymentMethod("cod")}
+                      className="mt-1 size-4 accent-caramel cursor-pointer"
+                    />
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <label htmlFor="pay-cod" className="flex items-center gap-2 cursor-pointer font-semibold text-sm text-ink">
+                          <Banknote size={16} className="text-cocoa" />
+                          <span>Cash on Delivery (Doorstep Verification)</span>
+                        </label>
+                        <span className="text-[10px] uppercase font-mono tracking-wider text-ink/50">
+                          Standard Rate
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-ink/70 leading-relaxed font-sans">
+                        Pay upon courier arrival. (Online 5% discount is not applicable to COD).
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </fieldset>
 
-          {error && (
-            <p className="text-sm text-red" role="alert">
-              {error}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full bg-ink text-cream text-[11px] uppercase tracking-widest-plus rounded-brand px-8 py-4 hover:bg-red transition-colors disabled:opacity-50 font-semibold"
-          >
-            {submitting ? "Placing order…" : `Place order — ${formatPrice(total)}`}
-          </button>
-        </form>
-
-        <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="border border-ink/15 rounded-brand p-6 bg-cream/30">
-            <h2 className="font-display text-xl mb-6">Order summary</h2>
-            <ul className="space-y-4 mb-6">
-              {cart.map((item) => (
-                <li key={item.key} className="flex gap-3 text-sm">
-                  <div className="relative w-12 h-14 bg-cream-dark rounded-brand overflow-hidden shrink-0">
-                    {item.imageSrc ? (
-                      <Image
-                        src={item.imageSrc}
-                        alt=""
-                        fill
-                        sizes="48px"
-                        unoptimized
-                        className="object-cover"
-                      />
-                    ) : null}
-                    <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] text-cream">
-                      {item.qty}
-                    </span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-ink truncate">{item.name}</p>
-                    {(item.color || item.size) && (
-                      <p className="text-[10px] uppercase tracking-widest text-ink/60 mt-0.5">
-                        {[item.color, item.size].filter(Boolean).join(" · ")}
-                      </p>
-                    )}
-                  </div>
-                  <span className="text-ink/80 whitespace-nowrap">
-                    {formatPrice(item.price * item.qty, item.currency)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <dl className="space-y-2.5 text-sm border-t border-ink/15 pt-4">
-              <div className="flex justify-between">
-                <dt className="text-ink/60">Subtotal</dt>
-                <dd>{formatPrice(subtotal)}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-ink/60">Shipping</dt>
-                <dd>{subtotal >= 2999 ? "Free" : formatPrice(SHIPPING)}</dd>
-              </div>
-
-              {/* 5% Online Discount Line Item */}
-              {isOnline && onlineDiscount > 0 ? (
-                <div className="flex justify-between text-red font-medium">
-                  <dt className="flex items-center gap-1.5">
-                    <Sparkles size={13} />
-                    <span>Online Payment (5% OFF)</span>
-                  </dt>
-                  <dd>-{formatPrice(onlineDiscount)}</dd>
-                </div>
-              ) : null}
-
-              <div className="flex justify-between">
-                <dt className="text-ink/60">GST (5%)</dt>
-                <dd>{formatPrice(tax)}</dd>
-              </div>
-
-              <div className="flex justify-between border-t border-ink/15 pt-3 mt-2">
-                <dt className="font-display text-base">Total</dt>
-                <dd className="font-display text-base font-semibold">{formatPrice(total)}</dd>
-              </div>
-            </dl>
-
-            {/* Savings Callout Banner in Summary */}
-            {isOnline && onlineDiscount > 0 ? (
-              <div className="mt-4 rounded-brand bg-emerald-600/10 border border-emerald-600/20 p-2.5 text-center text-xs text-emerald-800 font-medium flex items-center justify-center gap-1.5">
-                <Sparkles size={13} className="shrink-0 text-emerald-700" />
-                <span>You saved <strong>{formatPrice(onlineDiscount)}</strong> with Online Payment!</span>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPaymentMethod("online")}
-                className="mt-4 block w-full rounded-brand border border-dashed border-red/40 bg-red/5 p-2.5 text-center text-xs text-red hover:bg-red/10 transition-colors"
-              >
-                ⚡ Switch to <strong>Online Payment</strong> to save <strong>5% ({formatPrice(Math.round(subtotal * 0.05))})</strong>!
-              </button>
+            {error && (
+              <p className="text-xs text-red-600 bg-red-50 p-4 rounded-xl border border-red-200" role="alert">
+                {error}
+              </p>
             )}
-          </div>
-        </aside>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-8 py-5 hover:bg-cocoa transition-all duration-300 disabled:opacity-50 font-semibold shadow-md cursor-pointer flex items-center justify-center gap-2"
+            >
+              <Lock size={14} className="text-champagne" />
+              <span>
+                {submitting ? "Confirming Atelier Commission…" : `Confirm Acquisition — ${formatPrice(total)}`}
+              </span>
+            </button>
+          </form>
+
+          {/* Order Summary Aside */}
+          <aside className="lg:sticky lg:top-28">
+            <div className="bg-surface rounded-2xl p-7 border border-line shadow-card space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-line">
+                <div>
+                  <span className="foil-stamp text-xs">ACQUISITION SUMMARY</span>
+                  <h2 className="serif-display text-xl text-ink mt-0.5">Your Curated Pieces</h2>
+                </div>
+                <span className="text-xs text-cocoa font-mono">
+                  {cart.length} Item{cart.length === 1 ? "" : "s"}
+                </span>
+              </div>
+
+              {/* Items List */}
+              <ul className="space-y-4 max-h-[380px] overflow-y-auto pr-1">
+                {cart.map((item) => (
+                  <li key={item.key} className="flex gap-4 items-center text-sm pb-3 border-b border-line/40">
+                    <div className="relative w-14 h-16 bg-canvas rounded-xl overflow-hidden shrink-0 border border-line/60">
+                      {item.imageSrc ? (
+                        <Image
+                          src={item.imageSrc}
+                          alt=""
+                          fill
+                          sizes="56px"
+                          unoptimized
+                          className="object-cover"
+                        />
+                      ) : null}
+                      <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-espresso px-1 text-[10px] text-ivory">
+                        {item.qty}
+                      </span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-ink font-medium truncate text-sm">{item.name}</p>
+                      {(item.color || item.size) && (
+                        <p className="micro-label text-cocoa/80 text-[10px] mt-0.5">
+                          {[item.color, item.size].filter(Boolean).join(" · ")}
+                        </p>
+                      )}
+                    </div>
+                    <span className="font-mono text-xs text-ink/85 whitespace-nowrap">
+                      {formatPrice(item.price * item.qty, item.currency)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Price Calculations */}
+              <dl className="space-y-2.5 text-sm font-sans pt-2">
+                <div className="flex justify-between text-ink/75">
+                  <dt>Pieces Subtotal</dt>
+                  <dd className="font-mono">{formatPrice(subtotal)}</dd>
+                </div>
+
+                <div className="flex justify-between text-ink/75">
+                  <dt>Insured Express Air Transit</dt>
+                  <dd className="font-mono">{subtotal >= 2999 ? "Complimentary" : formatPrice(SHIPPING)}</dd>
+                </div>
+
+                {isOnline && onlineDiscount > 0 ? (
+                  <div className="flex justify-between text-emerald-800 font-medium">
+                    <dt className="flex items-center gap-1.5">
+                      <Sparkles size={13} className="text-emerald-700" />
+                      <span>Online Concession (5%)</span>
+                    </dt>
+                    <dd className="font-mono">-{formatPrice(onlineDiscount)}</dd>
+                  </div>
+                ) : null}
+
+                <div className="flex justify-between text-ink/75">
+                  <dt>GST (5% Included)</dt>
+                  <dd className="font-mono">{formatPrice(tax)}</dd>
+                </div>
+
+                <div className="flex justify-between items-baseline border-t border-line pt-4 mt-2">
+                  <dt className="serif-display text-lg text-ink">Total Investment</dt>
+                  <dd className="serif-display text-2xl text-ink font-semibold">
+                    {formatPrice(total)}
+                  </dd>
+                </div>
+              </dl>
+
+              {/* Complimentary Gifting Stamp */}
+              <div className="pt-4 border-t border-line/60 flex items-center gap-3 text-xs text-cocoa">
+                <ShieldCheck size={16} className="text-caramel shrink-0" />
+                <span>Complimentary rigid keepsake box, linen pouch &amp; Certificate of Authenticity included.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   );

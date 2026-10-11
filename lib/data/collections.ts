@@ -4,52 +4,97 @@ import { medusaEnabled, fetchMedusaCollections } from "@/lib/medusa";
 export const collections: Collection[] = [
   {
     slug: "new-in",
-    name: "New In",
-    description: "The latest design canvas totes — updated weekly with new screen-printed editions.",
-    seoDescription: "Shop the newest art-print canvas tote bags at BAZZARO for ₹600.",
-    productSlugs: ["botanical-blush-tote","rosa-floral-tote","vintage-rose-tote","wildflower-tote","rustic-bloom-tote","penguin-parade-tote","anime-art-tote","manga-scene-tote","hogwarts-white-tote","be-kind-tote","hogwarts-blue-tote","chemistry-nerd-tote","garden-bloom-tote","stay-safe-tote","classic-canvas-mockup-tote","artists-canvas-mockup-tote","we-are-all-won-tote"],
+    name: "The SS26 Atelier Drop",
+    description: "The latest chapter in liquid vermeil joaillerie and architectural canvas carry. Fresh lost-wax castings and numbered limited editions.",
+    seoDescription: "Explore the newest fine jewellery vermeil and archival canvas carry releases at BAZZARO.",
+    productSlugs: [
+      "solis-amulet",
+      "solis-cuff",
+      "sculpted-drop-earrings",
+      "archival-everyday-tote",
+      "orbit-ring",
+      "contour-hoops",
+      "botanical-blush-tote",
+      "rosa-floral-tote",
+    ],
+  },
+  {
+    slug: "solis-joaillerie",
+    name: "The Solis Joaillerie Series",
+    description: "Hand-sculpted in liquid 18K gold vermeil over solid 925 recycled sterling silver. Lost-wax cast sun talismans, organic contour rings, and sculptural cuffs.",
+    seoDescription: "Shop the Solis Joaillerie Series in 18K gold vermeil over recycled 925 sterling silver at BAZZARO.",
+    productSlugs: [
+      "solis-amulet",
+      "solis-cuff",
+      "sculpted-drop-earrings",
+      "orbit-ring",
+      "everyday-pendant",
+      "form-ring",
+      "contour-hoops",
+    ],
   },
   {
     slug: "best-sellers",
-    name: "Best Sellers",
-    description: "Our most coveted illustrated canvas totes, loved across thousands of daily carries.",
-    seoDescription: "Shop bestselling canvas art tote bags at BAZZARO for ₹600.",
-    productSlugs: ["botanical-blush-tote","penguin-parade-tote","anime-art-tote","manga-scene-tote","vintage-rose-tote","be-kind-tote","wildflower-tote","garden-bloom-tote"],
+    name: "Most Coveted Atelier Icons",
+    description: "Our definitive signatures loved by clients worldwide. From the brutalist Solis Cuff to the 18oz Archival Carry Tote.",
+    seoDescription: "Shop bestselling fine jewellery and architectural canvas objects at BAZZARO.",
+    productSlugs: [
+      "solis-cuff",
+      "solis-amulet",
+      "sculpted-drop-earrings",
+      "archival-everyday-tote",
+      "orbit-ring",
+      "botanical-blush-tote",
+      "penguin-parade-tote",
+      "vintage-rose-tote",
+    ],
+  },
+  {
+    slug: "archival-carry",
+    name: "Carry Different · 18oz Canvas",
+    description: "Architectural carry objects engineered with 18oz unbleached organic cotton duck canvas, solid antiqued brass hardware, and box-cross saddle stitching.",
+    seoDescription: "Shop archival 18oz canvas carry and handcrafted studio tote bags at BAZZARO.",
+    productSlugs: [
+      "archival-everyday-tote",
+      "botanical-blush-tote",
+      "rosa-floral-tote",
+      "vintage-rose-tote",
+      "wildflower-tote",
+      "rustic-bloom-tote",
+      "anime-art-tote",
+      "manga-scene-tote",
+      "classic-canvas-mockup-tote",
+    ],
   },
   {
     slug: "everyday-essentials",
-    name: "Everyday Essentials",
-    description: "Do-it-all heavyweight cotton canvas totes, sized for daily utility and creative living.",
-    seoDescription: "Shop everyday canvas totes for ₹600 at BAZZARO.",
-    productSlugs: ["botanical-blush-tote","rosa-floral-tote","vintage-rose-tote","wildflower-tote","rustic-bloom-tote","penguin-parade-tote","anime-art-tote","manga-scene-tote","hogwarts-white-tote","be-kind-tote","hogwarts-blue-tote","chemistry-nerd-tote","garden-bloom-tote","stay-safe-tote","classic-canvas-mockup-tote","artists-canvas-mockup-tote","we-are-all-won-tote"],
+    name: "Permanent Atelier Objects",
+    description: "Quiet talismans and dependable architectural carry designed for the cadence of daily life. Built with tactile stillness and zero planned obsolescence.",
+    seoDescription: "Shop permanent collection everyday joaillerie and canvas carry at BAZZARO.",
+    productSlugs: [
+      "everyday-pendant",
+      "orbit-ring",
+      "sculpted-drop-earrings",
+      "archival-everyday-tote",
+      "botanical-blush-tote",
+      "be-kind-tote",
+      "vintage-rose-tote",
+      "form-ring",
+    ],
   },
   {
-    slug: "new-arrivals",
-    name: "New Arrivals",
-    description: "Fresh graphic designs and botanical studies on cream heavyweight canvas.",
-    seoDescription: "Explore the latest arrival canvas totes at BAZZARO.",
-    productSlugs: ["botanical-blush-tote","rosa-floral-tote","vintage-rose-tote","wildflower-tote","rustic-bloom-tote","penguin-parade-tote","anime-art-tote","manga-scene-tote"],
-  },
-  {
-    slug: "tote-bags",
-    name: "Tote Bags",
-    description: "Timeless everyday carry across heavyweight cotton duck canvas.",
-    seoDescription: "Shop handcrafted canvas tote bags at BAZZARO for ₹600.",
-    productSlugs: ["botanical-blush-tote","rosa-floral-tote","vintage-rose-tote","wildflower-tote","rustic-bloom-tote","penguin-parade-tote","anime-art-tote","manga-scene-tote","hogwarts-white-tote","be-kind-tote","hogwarts-blue-tote","chemistry-nerd-tote","garden-bloom-tote","stay-safe-tote","classic-canvas-mockup-tote","artists-canvas-mockup-tote","we-are-all-won-tote"],
-  },
-  {
-    slug: "signature",
-    name: "Signature",
-    description: "The definitive BAZZARO art totes that define our visual aesthetic.",
-    seoDescription: "Shop the Signature canvas tote collection at BAZZARO.",
-    productSlugs: ["botanical-blush-tote","vintage-rose-tote","penguin-parade-tote","anime-art-tote","classic-canvas-mockup-tote","we-are-all-won-tote"],
-  },
-  {
-    slug: "minimal-series",
-    name: "Minimal Series",
-    description: "Pure form and understated monochrome prints on natural ecru canvas.",
-    seoDescription: "Shop the Minimal Series canvas tote collection at BAZZARO.",
-    productSlugs: ["stay-safe-tote","hogwarts-white-tote","we-are-all-won-tote","classic-canvas-mockup-tote","artists-canvas-mockup-tote"],
+    slug: "gifting-editions",
+    name: "Bespoke Gifting Suites",
+    description: "Curated for corporate leaders and festive celebrations. Presented in rigid cocoa boxes with champagne ribbons, custom wax seals, and certificates of hallmark authenticity.",
+    seoDescription: "Discover bespoke corporate, wedding, and festive gifting suites at BAZZARO.",
+    productSlugs: [
+      "solis-amulet",
+      "solis-cuff",
+      "sculpted-drop-earrings",
+      "archival-everyday-tote",
+      "orbit-ring",
+      "everyday-pendant",
+    ],
   },
 ];
 
@@ -59,11 +104,31 @@ export function getCollection(slug: string) {
 
 export async function getCollectionsAsync(): Promise<Collection[]> {
   if (!medusaEnabled) return collections;
-  const remote = await fetchMedusaCollections();
-  return remote.length ? remote : collections;
+  try {
+    const remote = await fetchMedusaCollections();
+    if (!remote.length) return collections;
+    // Keep local collections authoritative for curation, productSlugs, and descriptions.
+    const localMap = new Map(collections.map((c) => [c.slug, c]));
+    for (const r of remote) {
+      if (localMap.has(r.slug)) {
+        const local = localMap.get(r.slug)!;
+        localMap.set(r.slug, {
+          ...local,
+          name: local.name || r.name,
+          productSlugs: local.productSlugs.length ? local.productSlugs : r.productSlugs,
+        });
+      } else {
+        localMap.set(r.slug, r);
+      }
+    }
+    return Array.from(localMap.values());
+  } catch {
+    return collections;
+  }
 }
 
 export async function getCollectionAsync(slug: string): Promise<Collection | undefined> {
   const list = await getCollectionsAsync();
-  return list.find((c) => c.slug === slug);
+  return list.find((c) => c.slug === slug) || collections.find((c) => c.slug === slug);
 }
+

@@ -11,19 +11,19 @@ import {
 import { Sparkles, ArrowRight, ShoppingBag } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Visual Lookbook — SS26 Atelier Edition | BAZZARO",
+  title: "Visual Lookbook — The Haute Monograph",
   description:
-    "Explore our Spring/Summer 2026 atelier lookbook. Shop handprinted heavyweight cotton canvas totes directly from curated editorial scenes.",
+    "Explore the BAZZARO Monograph. High jewellery vermeil silhouettes and archival 18oz canvas carry captured on location in Paris and Jaipur.",
   openGraph: {
-    title: "Visual Lookbook — SS26 Atelier Edition | BAZZARO",
+    title: "Visual Lookbook — The Haute Monograph | BAZZARO",
     description:
-      "Explore our Spring/Summer 2026 atelier lookbook. Shop handprinted heavyweight cotton canvas totes directly from curated editorial scenes.",
+      "Explore the BAZZARO Monograph. High jewellery vermeil silhouettes and archival 18oz canvas carry captured on location in Paris and Jaipur.",
     images: [
       {
-        url: "/images/hero/hero-botanical.jpg",
+        url: "/images/hero_model_2k.jpg",
         width: 1200,
         height: 800,
-        alt: "BAZZARO Atelier Lookbook",
+        alt: "BAZZARO Haute Lookbook Monograph",
       },
     ],
   },
@@ -31,128 +31,127 @@ export const metadata: Metadata = {
 
 const RAW_SCENES = [
   {
-    id: "botanical-morning",
+    id: "scene-solis-vermeil",
     sceneNumber: "SCENE 01",
-    label: "Botanical Morning",
-    season: "Spring / Summer 2026",
-    location: "Lodhi Art District & Flower Bazaar, New Delhi",
-    image: "/images/hero/hero-botanical.jpg",
+    label: "The Molten Solis",
+    season: "Permanent Joaillerie",
+    location: "Studio Saint-Germain, Paris",
+    image: "/images/hero_model_2k.jpg",
     tone: "cream" as const,
-    headline: "Sunlit mornings, fresh florist stems, and soft handprinted blush florals.",
+    headline: "Liquid 18K vermeil talismans, sun-drenched skin, and sculptural forms.",
     description:
-      "Crafted for effortless daily carrying — from morning espresso runs to weekend flower markets. The heavyweight unbleached cotton drape settles naturally with time, pairing soft blush prints with architectural tote proportions.",
+      "Captured in the warm afternoon glow of Saint-Germain. Sculpted lost-wax casting in solid 925 sterling silver layered with 2.5 microns of molten 18K gold. Designed to catch light dynamically as you move.",
     stylingTip:
-      "Pair with raw selvedge denim, linen trench coats, or relaxed knitwear for an effortless Sunday silhouette.",
+      "Layer the Solis Amulet against an open collar linen shirt or pair the sculptural cuff with minimalist black cashmere.",
     materials: [
-      "100% 16oz Unbleached Cotton Canvas",
-      "Box-Stitched Shoulder Straps (28cm Drop)",
-      "Interior Zip Security Pocket",
-      "Water-repellent Base Reinforcement",
+      "18K Gold Vermeil (2.5 µm thick)",
+      "Recycled 925 Sterling Silver Core",
+      "Hand-finished Satin Lustre",
+      "Hypoallergenic & Nickel-free",
     ],
     palette: [
-      { name: "Ecru Canvas", hex: "#F3EDDF" },
-      { name: "Blush Flora", hex: "#D99B9B" },
-      { name: "Leaf Olive", hex: "#6E7A68" },
-      { name: "Deep Ink", hex: "#1C1A17" },
+      { name: "Liquid Vermeil", hex: "#C7AA7A" },
+      { name: "Warm Parchment", hex: "#F4EBDD" },
+      { name: "Caramel Bronze", hex: "#A9855F" },
+      { name: "Deep Ink", hex: "#2B211B" },
     ],
     hotspots: [
-      { slug: "botanical-blush-tote", x: 44, y: 46 },
-      { slug: "rosa-floral-tote", x: 26, y: 68 },
-      { slug: "wildflower-tote", x: 74, y: 55 },
-      { slug: "rustic-bloom-tote", x: 60, y: 78 },
+      { slug: "solis-amulet", x: 48, y: 52 },
+      { slug: "solis-cuff", x: 28, y: 68 },
+      { slug: "sculpted-drop-earrings", x: 72, y: 45 },
     ],
   },
   {
-    id: "studio-manga-art",
+    id: "scene-archival-carry",
     sceneNumber: "SCENE 02",
-    label: "Studio & Manga Art",
-    season: "Contemporary Illustrative",
-    location: "Hauz Khas Design Studio, New Delhi",
-    image: "/images/hero/hero-anime.jpg",
+    label: "Carry Different",
+    season: "Archival 18oz Edition",
+    location: "Jaipur Textile & Metallurgy Foundry",
+    image: "/images/tote_hero.jpg",
     tone: "black" as const,
-    headline: "Graphic linework, anime character studies, and spacious sketchpad carrying.",
+    headline: "Architectural carry objects crafted in 18oz unbleached organic canvas.",
     description:
-      "A dialogue between Japanese pop culture linework and utilitarian carry. Roomy enough for a 15-inch laptop, A3 art pads, drafting pens, and daily essentials with high-contrast screen prints that stay crisp wash after wash.",
+      "A radical departure from flimsy throwaway cotton bags. Heavy unbleached duck canvas over 500 GSM, reinforced with double box-cross saddle stitching, interior brass zipper security, and balanced strap drops.",
     stylingTip:
-      "Contrast against monochrome streetwear, oversized blazers, and clean canvas sneakers for an art-director aesthetic.",
+      "Pairs effortlessly with tailored trench coats, raw Japanese denim, or relaxed monochrome tailoring.",
     materials: [
-      "High-density Screen-printed Pigment",
-      "Reinforced Dual Bar-tack Seams",
-      "Internal Key Fob & Double Slip Pockets",
-      "Heavyweight 450 GSM Canvas",
+      "18oz GOTS-Certified Duck Canvas",
+      "Solid Antiqued Brass Hardware",
+      "Concealed 16-Inch Laptop Sleeve",
+      "Water-based Botanical Pigments",
     ],
     palette: [
-      { name: "Studio Charcoal", hex: "#181716" },
-      { name: "Paper Cream", hex: "#EFE8DA" },
-      { name: "Vermilion Accent", hex: "#A8192E" },
-      { name: "Steel Grey", hex: "#7E8287" },
+      { name: "Raw Ecru", hex: "#EAE0CF" },
+      { name: "Espresso Ink", hex: "#2B211B" },
+      { name: "Cocoa Leather", hex: "#806044" },
+      { name: "Solid Brass", hex: "#B89758" },
     ],
     hotspots: [
-      { slug: "anime-art-tote", x: 50, y: 44 },
-      { slug: "manga-scene-tote", x: 28, y: 64 },
-      { slug: "penguin-parade-tote", x: 72, y: 60 },
+      { slug: "archival-everyday-tote", x: 42, y: 46 },
+      { slug: "botanical-blush-tote", x: 62, y: 70 },
+      { slug: "rosa-floral-tote", x: 25, y: 60 },
     ],
   },
   {
-    id: "atelier-mindful-living",
+    id: "scene-nocturne-moment",
     sceneNumber: "SCENE 03",
-    label: "The Atelier & Mindful Living",
-    season: "Signature Craft Series",
-    location: "Bazzaro Jaipur Handloom Workshop",
-    image: "/images/hero/hero-atelier.jpg",
+    label: "The Cinematic Evening",
+    season: "Nocturne & Grand Soirée",
+    location: "Palais Royal Arcades & Salon",
+    image: "/images/moment_poster.jpg",
     tone: "cream" as const,
-    headline: "Everyday affirmations, vintage botanical roses, and intentional artisan craft.",
+    headline: "High drama, brutalist geometry, and captivating evening radiance.",
     description:
-      "Rooted in quiet luxury and slow living. Each tote in this series carries uplifting typography and heritage botanical drawings, hand-finished with meticulous double-turned hems that outlast fast fashion cycles.",
+      "When the twilight dims, gold comes alive. Sculptural molten earrings that graze the shoulder and weighty signet rings created to command attention without uttering a word.",
     stylingTip:
-      "Complements monochrome earthy palettes — sand, oatmeal, terracotta, and soft washed linen shirts.",
+      "Wear as a singular focal statement with dramatic backless evening wear or sharp structured tuxedos.",
     materials: [
-      "Pre-washed Shrink-resistant Canvas",
-      "Natural Cotton Webbing Handles",
-      "Anti-fray Bound Seams",
-      "OEKO-TEX Certified Eco Pigments",
+      "Lost-Wax Hand-carved Moulds",
+      "Bezel-set Natural Gemstones",
+      "Laser-hallmarked 925 Guarantee",
+      "Microfiber Preservation Pouch",
     ],
     palette: [
-      { name: "Warm Biscuit", hex: "#E8DEC8" },
-      { name: "Vintage Rose", hex: "#B86B77" },
-      { name: "Espresso Ink", hex: "#2E241E" },
-      { name: "Soft Sage", hex: "#8A9A86" },
+      { name: "Champagne Gold", hex: "#D4AF37" },
+      { name: "Nocturne Espresso", hex: "#1F1713" },
+      { name: "Caramel Patina", hex: "#A9855F" },
+      { name: "Oatmeal Linen", hex: "#E8DEC8" },
     ],
     hotspots: [
-      { slug: "be-kind-tote", x: 38, y: 52 },
-      { slug: "vintage-rose-tote", x: 68, y: 46 },
-      { slug: "we-are-all-won-tote", x: 54, y: 75 },
+      { slug: "contour-hoops", x: 50, y: 40 },
+      { slug: "orbit-ring", x: 30, y: 65 },
+      { slug: "form-ring", x: 70, y: 55 },
     ],
   },
   {
-    id: "urban-transit",
+    id: "scene-gifting-monograph",
     sceneNumber: "SCENE 04",
-    label: "Urban Transit & Daily Commute",
-    season: "Architectural Utilitarian",
-    location: "Connaught Place & Metro Transit, New Delhi",
-    image: "/images/hero/hero-street.jpg",
+    label: "Bespoke Gifting Suites",
+    season: "Atelier Gifting Monograph",
+    location: "BAZZARO Private Salon, Mumbai",
+    image: "/images/gifting_diwali.jpg",
     tone: "black" as const,
-    headline: "Structured everyday carries built for dynamic commutes and studio journeys.",
+    headline: "Personalized wax seals, hot-stamped gold foil, and linen keepsake boxes.",
     description:
-      "Engineered with structural gussets and balanced strap weight distribution. Designed to transition smoothly from morning transit to client reviews and evening gallery openings without losing its clean geometric silhouette.",
+      "From bespoke wedding favours to Fortune 500 festive tokens. Each suite is presented in rigid linen-embossed keepsake boxes with custom wax seals and certificates of hallmark authenticity.",
     stylingTip:
-      "Style with tailored wool coats, boxy denim jackets, or relaxed tailored trousers.",
+      "Inquire with our Gifting Directorate for custom monogramming, engraved talismans, and bulk luxury suites.",
     materials: [
-      "16oz Heavyweight Natural Cotton",
-      "Reinforced Cross-stitched Handle Bases",
-      "Concealed Secure Phone Pocket",
-      "Flat-bottom Self-standing Gusset",
+      "Rigid Linen-Embossed Presentation Box",
+      "Hand-poured Wax Seal with Ribbon",
+      "Foil-stamped Serigraph Cards",
+      "Tamper-proof Courier Envelopes",
     ],
     palette: [
-      { name: "Graphite", hex: "#21201D" },
-      { name: "Unbleached Ecru", hex: "#F5EFE6" },
-      { name: "Cobalt Ink", hex: "#2B4C7E" },
-      { name: "Amber Ochre", hex: "#C78D46" },
+      { name: "Gold Foil", hex: "#C7AA7A" },
+      { name: "Festive Crimson", hex: "#631A24" },
+      { name: "Ivory Parchment", hex: "#FFFDF8" },
+      { name: "Cocoa Deep", hex: "#1A120E" },
     ],
     hotspots: [
-      { slug: "artists-canvas-mockup-tote", x: 45, y: 50 },
-      { slug: "classic-canvas-mockup-tote", x: 26, y: 66 },
-      { slug: "chemistry-nerd-tote", x: 74, y: 58 },
+      { slug: "solis-amulet", x: 45, y: 48 },
+      { slug: "sculpted-drop-earrings", x: 25, y: 62 },
+      { slug: "archival-everyday-tote", x: 75, y: 55 },
     ],
   },
 ];
@@ -168,8 +167,8 @@ export default async function LookbookPage() {
       return {
         slug: h.slug,
         name: prod?.name || h.slug.replace(/-/g, " "),
-        price: prod?.price ?? 600,
-        compareAtPrice: prod?.compareAtPrice ?? 1200,
+        price: prod?.price ?? 2450,
+        compareAtPrice: prod?.compareAtPrice ?? 3800,
         currency: prod?.currency || "INR",
         imageSrc: `/images/products/${h.slug}.jpg`,
         category: prod?.categorySlug,
@@ -200,40 +199,40 @@ export default async function LookbookPage() {
   });
 
   return (
-    <div className="bg-cream min-h-screen">
+    <div className="bg-canvas min-h-screen text-ink">
       {/* Editorial Hero Header */}
-      <section className="border-b border-ink/10 pt-8 pb-14 md:pt-12 md:pb-20 bg-gradient-to-b from-cream-dark/30 to-cream">
+      <section className="border-b border-line pt-10 pb-16 md:pt-16 md:pb-20 bg-surface/40">
         <Container>
-          <Breadcrumbs items={[{ label: "Lookbook" }]} />
+          <Breadcrumbs items={[{ label: "The Lookbook Monograph" }]} />
 
           <div className="mt-8 max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red/10 border border-red/20 text-red text-xs font-semibold tracking-widest-plus uppercase mb-4">
-              <Sparkles size={13} />
-              <span>Edition IV · Spring / Summer 2026</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-4">
+              <Sparkles size={12} className="text-caramel" />
+              <span>Chapter 06 · The Visual Monograph</span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-6xl md:text-7xl tracking-display text-ink font-normal leading-[1.05]">
-              The Visual Lookbook
+            <h1 className="serif-display text-4xl sm:text-6xl md:text-7xl text-ink font-normal leading-[1.03]">
+              The Haute Monograph
             </h1>
 
-            <p className="text-base sm:text-lg text-ink/70 mt-5 max-w-2xl font-sans leading-relaxed">
-              Curated editorial vignettes shot on location across New Delhi and Jaipur. 
-              Explore the craftsmanship, discover how each tote settles in its natural environment, 
-              and tap the markers on any image to shop directly.
+            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-5 max-w-2xl leading-relaxed">
+              Vignettes captured on location in Paris, Jaipur, and New Delhi. 
+              Discover how molten vermeil and architectural canvas live in motion. 
+              Tap any hotspot on the frames to inspect and shop pieces directly.
             </p>
 
-            <div className="flex flex-wrap items-center gap-6 mt-8 pt-6 border-t border-ink/10 text-xs text-ink/60 font-mono">
+            <div className="flex flex-wrap items-center gap-6 mt-8 pt-6 border-t border-line/60 micro-label text-cocoa">
               <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-red" />
-                <span>4 Curated Visual Scenes</span>
+                <span className="size-2 rounded-full bg-caramel" />
+                <span>4 Editorial Chapters</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-ink/40" />
-                <span>13 Limited Edition Studio Totes</span>
+                <span className="size-2 rounded-full bg-cocoa/50" />
+                <span>Interactive Hotspots</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-ink/40" />
-                <span>100% Heavyweight Handloom Cotton</span>
+                <span className="size-2 rounded-full bg-cocoa/50" />
+                <span>Paris &amp; Jaipur Archives</span>
               </div>
             </div>
           </div>
@@ -241,37 +240,36 @@ export default async function LookbookPage() {
       </section>
 
       {/* Main Interactive Lookbook Container */}
-      <Container className="py-12 md:py-16">
+      <Container className="py-12 md:py-20">
         <LookbookInteractive scenes={scenes} />
 
         {/* Bottom Banner: View Full Collection */}
-        <section className="mt-24 p-8 sm:p-12 rounded-brand bg-ink text-cream relative overflow-hidden">
+        <section className="mt-24 p-8 sm:p-14 rounded-2xl bg-espresso text-ivory relative overflow-hidden border border-white/10 shadow-card">
           <div className="relative z-10 max-w-2xl">
-            <span className="text-[11px] uppercase tracking-widest-plus text-cream/60 font-mono block mb-2">
-              Beyond the Lookbook
+            <span className="micro-label text-champagne block mb-2">
+              BEYOND THE MONOGRAPH
             </span>
-            <h3 className="font-display text-3xl sm:text-4xl text-cream font-normal leading-tight">
-              Looking for a specific illustration or custom monogram?
+            <h3 className="serif-display text-3xl sm:text-4xl text-ivory font-normal leading-tight">
+              Looking for a specific heirloom or bespoke corporate edition?
             </h3>
-            <p className="text-sm text-cream/70 mt-4 leading-relaxed">
-              Browse our complete catalog of 17 studio totes, explore category curations, 
-              or filter by canvas weight, handle drop, and interior organization.
+            <p className="font-editorial-serif text-lg text-ivory/75 mt-4 leading-relaxed">
+              Explore our permanent jewelry edits, fine vermeil talismans, and heavyweight canvas carry with complimentary insured transit.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mt-8">
               <Link
                 href="/shop/"
-                className="px-6 py-3 rounded-brand bg-cream text-ink text-xs font-semibold tracking-wide hover:bg-cream-dark transition-all flex items-center gap-2"
+                className="px-8 py-3.5 rounded-full bg-caramel text-ivory text-xs uppercase tracking-widest-plus hover:bg-champagne hover:text-espresso transition-all flex items-center gap-2 font-medium"
               >
-                <ShoppingBag size={15} />
-                <span>Explore All Studio Totes</span>
+                <ShoppingBag size={14} />
+                <span>Explore All Creations</span>
               </Link>
               <Link
-                href="/categories/"
-                className="px-6 py-3 rounded-brand border border-cream/20 text-cream text-xs font-semibold tracking-wide hover:bg-cream/10 transition-all flex items-center gap-2"
+                href="/collections/"
+                className="px-8 py-3.5 rounded-full border border-white/20 text-ivory text-xs uppercase tracking-widest-plus hover:bg-white/10 transition-all flex items-center gap-2"
               >
-                <span>View Collections</span>
-                <ArrowRight size={15} />
+                <span>Browse Curations</span>
+                <ArrowRight size={14} />
               </Link>
             </div>
           </div>

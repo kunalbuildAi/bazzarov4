@@ -1,92 +1,109 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/layout/Container";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { mockOrders } from "@/lib/data/orders";
 import { formatPrice } from "@/lib/format";
+import { Package, ShieldCheck, ArrowUpRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = { title: "Orders" };
+export const metadata: Metadata = { title: "Dispatches & Orders — BAZZARO" };
 
 export default function OrdersPage() {
   return (
-    <Container className="py-10 md:py-16">
-      <Breadcrumbs items={[{ label: "Account", href: "/account/" }, { label: "Orders" }]} />
-      <h1 className="font-display text-3xl md:text-5xl mt-4 mb-10">Orders</h1>
+    <div className="space-y-6 max-w-3xl">
+      <div className="flex items-center justify-between pb-4 border-b border-line">
+        <div>
+          <span className="foil-stamp text-xs">COMMISSIONS LOG</span>
+          <h2 className="serif-display text-2xl text-ink mt-1">Dispatches &amp; Acquisitions</h2>
+        </div>
+        <span className="text-xs text-cocoa font-mono">
+          {mockOrders.length} Completed
+        </span>
+      </div>
 
       {mockOrders.length === 0 ? (
-        <p className="text-sm text-ink/60">No orders yet.</p>
+        <div className="bg-surface rounded-2xl p-12 text-center border border-line shadow-card">
+          <p className="text-sm text-ink/60">No active dispatches or past commissions recorded.</p>
+          <Link
+            href="/shop/"
+            className="mt-6 inline-block bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-7 py-3 hover:bg-cocoa transition-colors"
+          >
+            Explore Creations
+          </Link>
+        </div>
       ) : (
-        <ul className="space-y-6">
+        <div className="space-y-6">
           {mockOrders.map((order) => (
-            <li
+            <div
               key={order.id}
-              className="border border-ink/15 rounded-brand p-6"
+              className="bg-surface rounded-2xl p-6 sm:p-7 border border-line shadow-card space-y-5"
             >
-              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 pb-4 border-b border-ink/10">
-                <span className="font-display text-lg">{order.id}</span>
-                <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">
-                  Placed{" "}
-                  {new Date(order.placedAt).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </span>
-                <span
-                  className={cn(
-                    "text-[11px] uppercase tracking-widest-plus ml-auto px-2 py-0.5 rounded-brand border",
-                    order.status === "delivered" && "border-ink/20 text-ink/70",
-                    order.status === "shipped" && "border-ink text-ink",
-                    order.status === "processing" && "border-red text-red"
-                  )}
-                >
-                  {order.status}
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-line/60">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-sm font-semibold text-ink">{order.id}</span>
+                    <span
+                      className={cn(
+                        "text-[10px] uppercase font-mono tracking-wider px-2.5 py-0.5 rounded-full border",
+                        order.status === "delivered" && "bg-emerald-50 text-emerald-800 border-emerald-200",
+                        order.status === "shipped" && "bg-caramel/15 text-cocoa border-caramel/30",
+                        order.status === "processing" && "bg-amber-50 text-amber-800 border-amber-200"
+                      )}
+                    >
+                      {order.status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-ink/60 mt-1 font-sans">
+                    Commissioned on{" "}
+                    {new Date(order.placedAt).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </p>
+                </div>
+
+                <div className="text-right">
+                  <span className="micro-label text-cocoa/70 text-[10px]">TOTAL DISPATCH</span>
+                  <p className="serif-display text-lg text-ink font-medium">
+                    {formatPrice(order.total, order.currency)}
+                  </p>
+                </div>
               </div>
 
-              <ul className="py-4 space-y-2">
+              {/* Items List */}
+              <ul className="space-y-3 font-sans">
                 {order.items.map((item) => (
-                  <li key={item.slug} className="flex justify-between text-sm">
-                    <span className="text-ink">
-                      {item.name}
+                  <li key={item.slug} className="flex justify-between items-center text-sm">
+                    <div>
+                      <span className="font-medium text-ink">{item.name}</span>
                       {item.color && (
-                        <span className="text-ink/60"> · {item.color}</span>
+                        <span className="text-ink/60 text-xs"> · {item.color}</span>
                       )}
-                      <span className="text-ink/60"> × {item.qty}</span>
-                    </span>
-                    <span className="text-ink/80">
+                      <span className="text-cocoa text-xs ml-2">Qty {item.qty}</span>
+                    </div>
+                    <span className="font-mono text-xs text-ink/80">
                       {formatPrice(item.price * item.qty, item.currency)}
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 pt-4 border-t border-ink/10">
-                <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">
-                  Total
+              <div className="pt-4 border-t border-line/60 flex items-center justify-between text-xs text-ink/65">
+                <span className="flex items-center gap-1.5 text-cocoa">
+                  <ShieldCheck size={14} className="text-caramel" />
+                  Insured Blue Dart Air Transit
                 </span>
-                <span className="font-display text-lg">
-                  {formatPrice(order.total, order.currency)}
-                </span>
-                {order.trackingNumber && (
-                  <Link
-                    href="#"
-                    className="ml-auto text-[11px] uppercase tracking-widest-plus text-ink/60 hover:text-red"
-                  >
-                    Track · {order.trackingNumber}
-                  </Link>
-                )}
-                {order.eta && (
-                  <span className="ml-auto text-[11px] uppercase tracking-widest-plus text-ink/60">
-                    {order.eta}
-                  </span>
-                )}
+                <Link
+                  href="/contact/"
+                  className="micro-label text-cocoa hover:text-espresso underline"
+                >
+                  Request Duplicate Invoice
+                </Link>
               </div>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
-    </Container>
+    </div>
   );
 }

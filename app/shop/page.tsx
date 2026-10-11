@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { MasonryGrid } from "@/components/shop/MasonryGrid";
 import { FilterSidebar } from "@/components/shop/FilterSidebar";
+import { ProductFilterSheet } from "@/components/shop/ProductFilterSheet";
 import { QuickView } from "@/components/ui/QuickView";
 import { Reveal } from "@/components/motion/Reveal";
 import { getCategoriesAsync } from "@/lib/data/categories";
@@ -129,71 +130,88 @@ export default async function ShopPage({
   }
 
   return (
-    <Container className="py-10 md:py-16">
-      <Breadcrumbs items={[{ label: "Shop" }]} />
-      <SectionHeading
-        eyebrow={`${filtered.length} item${filtered.length === 1 ? "" : "s"}`}
-        title="Shop All"
-        description="The full catalogue, unfiltered."
-        className="mt-6 mb-8"
-      />
+    <div className="w-full bg-canvas text-ink py-10 md:py-16">
+      <Container>
+        <Breadcrumbs items={[{ label: "Shop" }]} />
+        <SectionHeading
+          eyebrow={`${filtered.length} Object${filtered.length === 1 ? "" : "s"} In Rotation`}
+          title="ALL OBJECTS"
+          description="Curated daily in numbered drops. Fine liquid vermeil jewellery, tactile canvas totes, and atelier editions."
+          className="mt-6 mb-10"
+        />
 
-      <div className="grid lg:grid-cols-[220px_1fr] gap-8 lg:gap-12">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <FilterSidebar
-            categories={categories}
-            active={active}
-          />
-        </div>
-
-        <div>
-          <div className="flex flex-wrap items-center gap-2 mb-8">
-            <span className="text-[11px] uppercase tracking-widest-plus text-ink/60 mr-2">
-              Sort
-            </span>
-            {SORTS.map((s) => (
-              <Link
-                key={s.key}
-                href={buildHref({
-                  category: sp.category,
-                  size: sp.size,
-                  color: sp.color,
-                  brand: sp.brand,
-                  sale: sp.sale === "1",
-                  fresh: sp.new === "1",
-                  sort: s.key,
-                })}
-                aria-current={activeSort === s.key ? "true" : undefined}
-                className={cn(
-                  "text-[11px] uppercase tracking-widest-plus border rounded-brand px-3 py-1.5 transition-colors",
-                  activeSort === s.key
-                    ? "border-ink bg-ink text-cream"
-                    : "border-ink/20 hover:border-ink"
-                )}
-              >
-                {s.label}
-              </Link>
-            ))}
+        <div className="grid lg:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <FilterSidebar
+              categories={categories}
+              active={active}
+            />
           </div>
 
-          <Reveal>
-            {filtered.length === 0 ? (
-              <p className="py-16 text-center text-sm text-ink/60" role="status" aria-live="polite">
-                No products match these filters.
-              </p>
-            ) : (
-              <MasonryGrid>
-                {filtered.map((p) => (
-                  <div key={p.slug}>
-                    <ProductCardImage product={p} aspectClass={pickAspect(p.slug)} />
-                  </div>
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-8 pb-4 border-b border-line/60">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="micro-label text-muted mr-1 hidden sm:inline">
+                  Sort:
+                </span>
+                {SORTS.map((s) => (
+                  <Link
+                    key={s.key}
+                    href={buildHref({
+                      category: sp.category,
+                      size: sp.size,
+                      color: sp.color,
+                      brand: sp.brand,
+                      sale: sp.sale === "1",
+                      fresh: sp.new === "1",
+                      sort: s.key,
+                    })}
+                    aria-current={activeSort === s.key ? "true" : undefined}
+                    className={cn(
+                      "micro-label px-3 py-1.5 transition-all duration-200 border text-[11px]",
+                      activeSort === s.key
+                        ? "border-espresso bg-espresso text-ivory shadow-xs"
+                        : "border-line bg-surface text-ink/70 hover:border-cocoa hover:text-ink"
+                    )}
+                  >
+                    {s.label}
+                  </Link>
                 ))}
-              </MasonryGrid>
-            )}
-          </Reveal>
+              </div>
+
+              {/* Mobile Filter Sheet Drawer */}
+              <ProductFilterSheet
+                categories={categories}
+                active={active}
+                totalCount={filtered.length}
+                basePath="/shop/"
+              />
+            </div>
+
+            <Reveal>
+              {filtered.length === 0 ? (
+                <div className="py-20 text-center border border-line bg-surface p-8" role="status" aria-live="polite">
+                  <span className="text-brand-caramel text-2xl block mb-2">✦</span>
+                  <p className="font-serif text-xl text-ink">No objects match these filters.</p>
+                  <p className="text-sm text-muted mt-2">Adjust your selections or explore our complete edit.</p>
+                  <Link href="/shop" className="inline-block mt-4 micro-label text-brand-cocoa underline">
+                    Clear all filters
+                  </Link>
+                </div>
+              ) : (
+                <MasonryGrid>
+                  {filtered.map((p) => (
+                    <div key={p.slug}>
+                      <ProductCardImage product={p} aspectClass={pickAspect(p.slug)} />
+                    </div>
+                  ))}
+                </MasonryGrid>
+              )}
+            </Reveal>
+          </div>
         </div>
-      </div>
-    </Container>
+      </Container>
+    </div>
   );
 }
 
@@ -205,34 +223,54 @@ function ProductCardImage({
   aspectClass: string;
 }) {
   const src = productImage(product.slug);
-  // Plain card variant for masonry — image height varies for visual rhythm.
   return (
-    <div className="group">
-      <Link href={`/product/${product.slug}/`} className="block">
-        <div className={`relative ${aspectClass} overflow-hidden rounded-brand bg-cream-dark`}>
+    <article className="group relative border border-line hover:border-brand-cocoa bg-surface overflow-hidden transition-all duration-500 shadow-xs hover:shadow-md cursor-pointer flex flex-col justify-between">
+      {/* 100% full-card clickable anchor overlay */}
+      <Link
+        href={`/product/${product.slug}/`}
+        aria-label={`View ${product.name}`}
+        className="absolute inset-0 z-10 focus-visible:outline-none"
+      />
+
+      <div className={`relative ${aspectClass} overflow-hidden bg-[#F4EBDD]`}>
+        <div className="block w-full h-full">
           {src ? (
-            // Real images bypass the layout-based PlaceholderImage to keep dimensions stable.
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={src}
               alt={product.name}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center text-[10px] uppercase tracking-widest text-ink/50">
               {product.name}
             </div>
           )}
-          <QuickView product={product} imageSrc={src} className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
-        <h3 className="text-sm text-ink mt-3 group-hover:text-red transition-colors">
+        <QuickView
+          product={product}
+          imageSrc={src}
+          className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-20"
+        />
+        <div className="absolute top-3 left-3 pointer-events-none z-10">
+          {product.isNew && (
+            <span className="micro-label bg-surface/95 px-2 py-0.5 text-[9px] text-ink border border-line shadow-xs">
+              New Drop
+            </span>
+          )}
+        </div>
+      </div>
+      <div className="p-4 border-t border-line/60 pointer-events-none">
+        <p className="micro-label text-[9px] text-muted tracking-[0.2em] uppercase truncate">
+          {product.categorySlug.replace(/-/g, " ")}
+        </p>
+        <h3 className="serif-display text-base sm:text-lg font-normal text-ink group-hover:text-brand-cocoa transition-colors mt-1 truncate">
           {product.name}
         </h3>
-        <p className={product.isSale ? "text-sm text-red" : "text-sm text-ink/80"}>
+        <p className="mt-2 font-serif text-sm font-medium text-ink">
           {formatPrice(product.price, product.currency)}
         </p>
-
-      </Link>
-    </div>
+      </div>
+    </article>
   );
 }

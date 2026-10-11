@@ -4,98 +4,136 @@ import { ArrowUpRight } from "lucide-react";
 
 interface CategoryCard {
   title: string;
+  subtitle: string;
   href: string;
   description: string;
   image: string;
   itemCount: string;
+  badge: string;
+  isFeatured?: boolean;
 }
 
 const CATEGORIES: CategoryCard[] = [
   {
     title: "Botanical & Floral",
+    subtitle: "Archive Florals & Wildflowers",
     href: "/category/botanical-floral/",
-    description: "Vintage botanical studies, rose illustrations, and loose wildflower meadows.",
+    description: "Vintage botanical studies, muted garden roses, and delicate wildflower illustrations printed on ecru cotton.",
     image: "/images/products/botanical-blush-tote.jpg",
-    itemCount: "6 Art Totes · ₹600",
+    itemCount: "6 Editions",
+    badge: "Bestselling Series",
+    isFeatured: true,
   },
   {
     title: "Anime & Manga",
+    subtitle: "Dynamic Storyboard Panels",
     href: "/category/anime-manga/",
-    description: "Dynamic storyboard sketches, manga panels, and bold Japanese anime art.",
+    description: "Graphic Japanese linework, iconic storyboard sketches, and high-impact manga prints for statement daily carry.",
     image: "/images/products/anime-art-tote.jpg",
-    itemCount: "4 Art Totes · ₹600",
+    itemCount: "4 Editions",
+    badge: "Studio Collectible",
+    isFeatured: true,
   },
   {
     title: "Graphic & Illustrated",
+    subtitle: "Mindful Statements & Whimsy",
     href: "/category/graphic-prints/",
-    description: "Playful penguin parades, chemistry art, and mindful statement prints.",
+    description: "Playful penguin parades, chemistry motifs, and mindful affirmations that bring warmth to everyday commutes.",
     image: "/images/products/penguin-parade-tote.jpg",
-    itemCount: "7 Art Totes · ₹600",
+    itemCount: "7 Editions",
+    badge: "Community Favorite",
   },
   {
     title: "Studio Classics",
+    subtitle: "Heavyweight 16oz Cotton Canvas",
     href: "/category/canvas/",
-    description: "100% heavyweight cotton canvas screenprinted with studio artwork.",
+    description: "Our signature natural ecru canvas tote engineered with reinforced box-X drop handles and roomy 38 × 40 cm volume.",
     image: "/images/products/vintage-rose-tote.jpg",
-    itemCount: "17 Art Totes · ₹600",
+    itemCount: "17 Editions",
+    badge: "Everyday Core",
   },
   {
-    title: "New In",
+    title: "Fresh Releases",
+    subtitle: "New Screenprints Off The Table",
     href: "/collection/new-in/",
-    description: "Fresh studio screenprints hot off our printmaking tables.",
+    description: "Limited studio batch print runs, seasonal botanical experiments, and freshly pressed artist editions.",
     image: "/images/products/rosa-floral-tote.jpg",
-    itemCount: "Fresh Drops · ₹600",
+    itemCount: "Fresh Batch",
+    badge: "New Editions",
   },
   {
-    title: "Best Sellers",
+    title: "Curated Edits",
+    subtitle: "Art Prints for Work & Gallery Days",
     href: "/collections/best-sellers/",
-    description: "Community-favorite carries loved for daily errands, campus, and work.",
+    description: "The most celebrated designs carried by our community across art galleries, farmers markets, and studios.",
     image: "/images/products/rustic-bloom-tote.jpg",
-    itemCount: "Top Rated · ₹600",
+    itemCount: "Top Rated",
+    badge: "Verified 4.9★",
   },
 ];
 
 export function CategoryGrid() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-      {CATEGORIES.map((cat) => (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      {CATEGORIES.map((cat, idx) => (
         <Link
           key={cat.title}
           href={cat.href}
-          className="group relative flex flex-col overflow-hidden border border-ink/15 bg-cream-dark/30 rounded-sm transition-all duration-500 hover:border-ink hover:shadow-lg"
+          className="group relative flex flex-col justify-between overflow-hidden border border-ink/15 bg-cream hover:border-ink rounded-brand transition-all duration-500 hover:shadow-xl"
           aria-label={`Shop ${cat.title} category`}
         >
-          {/* Image Container with Hover Scale */}
-          <div className="relative aspect-[4/5] w-full overflow-hidden bg-cream-dark">
+          {/* Image Showcase */}
+          <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden bg-ink/5">
             <Image
               src={cat.image}
-              alt={`${cat.title} category showcase - ${cat.description}`}
+              alt={`${cat.title} — ${cat.description}`}
               fill
-              unoptimized
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
-            {/* Dark gradient for text legibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent transition-opacity duration-300 group-hover:from-ink/85" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/15 to-transparent pointer-events-none" />
 
-            {/* Pill badge top right */}
-            <span className="absolute top-4 right-4 rounded-full bg-cream/90 backdrop-blur-md px-3 py-1 text-[10px] font-medium tracking-wide text-ink border border-cream shadow-sm">
+            {/* Top Badges */}
+            <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+              <span className="inline-flex items-center gap-1 rounded-full bg-cream/95 backdrop-blur-md px-3 py-1 text-[10px] font-medium tracking-wide text-ink border border-cream shadow-xs">
+                {cat.badge}
+              </span>
+              <span className="rounded-full bg-ink/75 backdrop-blur-md px-2.5 py-1 text-[10px] font-mono font-medium tracking-wide text-cream border border-cream/20 shadow-xs">
+                ₹600
+              </span>
+            </div>
+
+            {/* Bottom floating edition pill */}
+            <div className="absolute bottom-3 left-4 text-cream/90 text-[10px] font-mono tracking-widest uppercase">
               {cat.itemCount}
-            </span>
+            </div>
+          </div>
 
-            {/* Text Overlay Bottom */}
-            <div className="absolute inset-x-0 bottom-0 p-6 text-cream">
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="font-display text-2xl sm:text-3xl text-cream tracking-tight group-hover:text-cream transition-colors">
+          {/* Editorial Content Card */}
+          <div className="flex flex-col justify-between flex-1 p-5 sm:p-6 bg-cream border-t border-ink/10">
+            <div>
+              <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-red block">
+                {cat.subtitle}
+              </span>
+              <div className="flex items-center justify-between gap-3 mt-1.5">
+                <h3 className="font-display text-2xl text-ink tracking-tight group-hover:text-red transition-colors">
                   {cat.title}
                 </h3>
-                <span className="flex size-9 items-center justify-center rounded-full bg-cream/20 backdrop-blur-md text-cream transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:bg-red group-hover:text-cream">
-                  <ArrowUpRight size={17} strokeWidth={2} />
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition-all duration-300 group-hover:bg-red group-hover:text-cream group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight size={15} strokeWidth={2} />
                 </span>
               </div>
-              <p className="mt-2 text-xs sm:text-sm text-cream/80 line-clamp-2 leading-relaxed">
+              <p className="mt-2.5 text-xs sm:text-[13px] text-ink/70 leading-relaxed line-clamp-2">
                 {cat.description}
               </p>
+            </div>
+
+            {/* Bottom atelier strip */}
+            <div className="mt-5 pt-3.5 border-t border-ink/10 flex items-center justify-between text-[10px] text-ink/60 uppercase tracking-widest font-medium">
+              <span>100% Cotton Canvas</span>
+              <span className="text-ink font-semibold group-hover:text-red transition-colors">
+                Explore Edits →
+              </span>
             </div>
           </div>
         </Link>
@@ -103,3 +141,4 @@ export function CategoryGrid() {
     </div>
   );
 }
+
