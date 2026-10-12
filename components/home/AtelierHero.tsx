@@ -272,61 +272,9 @@ export function AtelierHero() {
       </div>
 
       {/* =========================================================================
-          SECTION 1B: DESKTOP REDESIGN (>= md) ELEVATED ATELIER CATEGORY BAR
-          Dedicated luxury 7-column grid showcase, balanced across full width,
-          concentric gold halos, smooth hover lift, rich sublabels, zero scrolling.
-         ========================================================================= */}
-      <div className="hidden md:block w-full border-b border-[#EADFCF]/70 bg-[#FFFDF8] py-4.5 lg:py-6 px-4 lg:px-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-7 gap-2 lg:gap-5 items-stretch">
-            {CATEGORY_CIRCLES.map((cat) => (
-              <Link
-                key={cat.id}
-                href={cat.href}
-                className="group flex flex-col items-center justify-between text-center p-2 lg:p-3 rounded-2xl hover:bg-[#F9F3EA]/70 transition-all duration-300 cursor-pointer relative"
-              >
-                {/* Circular Portrait Frame with Concentric Gold Halo Ring */}
-                <div className="relative mb-2.5">
-                  <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full p-[2px] bg-gradient-to-tr from-[#DCCDBB] via-[#F4EBE0] to-brand-caramel/40 group-hover:from-brand-caramel group-hover:to-champagne transition-all duration-300 shadow-sm group-hover:shadow-[0_8px_20px_rgba(169,133,95,0.22)] group-hover:-translate-y-1 transform">
-                    <div className="w-full h-full rounded-full overflow-hidden bg-brand-sand relative">
-                      <Image
-                        src={cat.imageSrc}
-                        alt={cat.label}
-                        width={84}
-                        height={84}
-                        className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 ease-out"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Micro Pill Badge */}
-                  {cat.tag && (
-                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-brand-espresso text-brand-ivory font-mono text-[8px] lg:text-[8.5px] uppercase tracking-wider px-2 py-0.5 rounded-full font-semibold shadow-xs group-hover:bg-brand-cocoa transition-colors whitespace-nowrap">
-                      {cat.tag}
-                    </span>
-                  )}
-                </div>
-
-                {/* Primary Category Label & Subtitle */}
-                <div className="flex flex-col items-center">
-                  <span className="font-serif text-[12px] lg:text-[13.5px] font-semibold tracking-wide text-brand-espresso group-hover:text-brand-cocoa transition-colors whitespace-nowrap">
-                    {cat.label}
-                  </span>
-                  <span className="text-[9px] lg:text-[10px] font-mono uppercase tracking-wider text-muted/75 group-hover:text-brand-espresso/90 transition-colors whitespace-nowrap mt-0.5">
-                    {cat.sublabel}
-                  </span>
-                </div>
-
-                {/* Micro Animated Hover Accent Line */}
-                <span className="w-0 group-hover:w-6 h-[1.5px] bg-brand-caramel transition-all duration-300 mt-2 opacity-0 group-hover:opacity-100" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* =========================================================================
-          SECTION 2: FULL-WIDTH CINEMATIC HERO SLIDER (MAIN-BANNER)
+          SECTION 2: FULL-SCREEN CINEMATIC HERO SLIDER FOR DESKTOP
+          Full viewport height on desktop monitors, cinematic typography,
+          shoppable hotspot pins, luxury chevrons, and pagination.
          ========================================================================= */}
       <div
         className="w-full relative overflow-hidden bg-brand-espresso"
@@ -343,7 +291,7 @@ export function AtelierHero() {
           touchStartX.current = null;
         }}
       >
-        <div className="relative w-full h-[520px] sm:h-[580px] md:h-[640px] lg:h-[720px]">
+        <div className="relative w-full h-[580px] sm:h-[680px] md:h-[calc(100vh-76px)] lg:h-[calc(100vh-80px)] min-h-[660px] lg:min-h-[740px]">
           {/* Slide Background Images */}
           {HERO_SLIDES.map((item, idx) => (
             <div
@@ -381,26 +329,26 @@ export function AtelierHero() {
                   onClick={() => setActiveHotspot(isOpen ? null : idx)}
                   onMouseEnter={() => setActiveHotspot(idx)}
                   aria-label={`Inspect ${spot.name}`}
-                  className="relative flex items-center justify-center w-8 h-8 rounded-full bg-brand-ivory text-brand-espresso shadow-lg hover:scale-110 active:scale-95 transition-transform cursor-pointer border border-brand-caramel/40"
+                  className="relative flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full bg-brand-ivory text-brand-espresso shadow-lg hover:scale-110 active:scale-95 transition-transform cursor-pointer border border-brand-caramel/40"
                 >
                   <span className="absolute -inset-1.5 rounded-full bg-brand-ivory/50 animate-ping pointer-events-none" />
                   <span className="text-xs font-serif font-bold">✦</span>
                 </button>
 
                 {isOpen && (
-                  <div className="absolute left-10 top-1/2 -translate-y-1/2 w-56 bg-brand-espresso/95 backdrop-blur-md text-brand-ivory p-3.5 rounded-xl border border-white/20 shadow-2xl z-30 animate-fadeIn">
+                  <div className="absolute left-11 top-1/2 -translate-y-1/2 w-60 bg-brand-espresso/95 backdrop-blur-md text-brand-ivory p-4 rounded-xl border border-white/20 shadow-2xl z-30 animate-fadeIn">
                     <p className="micro-label text-[9px] uppercase tracking-wider text-champagne">
                       Shoppable Piece
                     </p>
-                    <p className="font-editorial-serif text-sm font-medium mt-1 leading-snug">
+                    <p className="font-editorial-serif text-sm lg:text-base font-medium mt-1 leading-snug">
                       {spot.name}
                     </p>
                     <p className="font-mono text-xs text-brand-sand mt-0.5">{spot.price}</p>
                     <Link
                       href={spot.href}
-                      className="mt-2.5 inline-flex items-center gap-1.5 text-[10px] micro-label tracking-widest text-brand-ivory bg-brand-caramel px-2.5 py-1 rounded hover:bg-champagne hover:text-brand-espresso transition-colors font-semibold"
+                      className="mt-3 inline-flex items-center gap-1.5 text-[10px] micro-label tracking-widest text-brand-ivory bg-brand-caramel px-3 py-1.5 rounded hover:bg-champagne hover:text-brand-espresso transition-colors font-semibold"
                     >
-                      <Eye size={11} />
+                      <Eye size={12} />
                       <span>View Detail</span>
                     </Link>
                   </div>
@@ -410,38 +358,38 @@ export function AtelierHero() {
           })}
 
           {/* Slide Content Overlay */}
-          <div className="relative z-20 h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col justify-end pb-12 sm:pb-16 lg:pb-20">
-            <div className="max-w-xl text-brand-ivory space-y-4 sm:space-y-5 animate-fadeIn">
+          <div className="relative z-20 h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col justify-end pb-16 sm:pb-20 lg:pb-26">
+            <div className="max-w-xl lg:max-w-2xl text-brand-ivory space-y-4 sm:space-y-6 animate-fadeIn">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-brand-ivory micro-label text-[10px] sm:text-[11px] font-medium tracking-widest2">
-                <Sparkles size={11} className="text-champagne shrink-0" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-brand-ivory micro-label text-[10px] sm:text-[11px] font-medium tracking-widest2">
+                <Sparkles size={12} className="text-champagne shrink-0" />
                 <span>{slide.badge}</span>
               </div>
 
               {/* Monumental Headline */}
-              <h1 className="font-editorial-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal leading-[1.02] tracking-tight drop-shadow-md">
+              <h1 className="font-editorial-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-normal leading-[1.0] tracking-tight drop-shadow-md">
                 {slide.titleLight} <br />
                 <span className="italic font-light text-brand-ivory/95">{slide.titleItalic}</span>
               </h1>
 
               {/* Subtitle Body */}
-              <p className="text-brand-ivory/85 text-sm sm:text-base font-light tracking-wide leading-relaxed max-w-lg drop-shadow-sm">
+              <p className="text-brand-ivory/85 text-sm sm:text-base lg:text-lg font-light tracking-wide leading-relaxed max-w-xl drop-shadow-sm">
                 {slide.description}
               </p>
 
               {/* Direct Action CTAs */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 sm:gap-5 pt-2 sm:pt-4">
                 <Link
                   href={slide.primaryCta.href}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:px-8 sm:py-4 bg-brand-ivory text-brand-espresso micro-label font-semibold tracking-widest2 hover:bg-white hover:scale-[1.02] active:scale-[0.99] transition-all duration-200 shadow-md text-xs sm:text-sm"
+                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 sm:px-9 sm:py-4.5 bg-brand-ivory text-brand-espresso micro-label font-semibold tracking-widest2 hover:bg-white hover:scale-[1.02] active:scale-[0.99] transition-all duration-200 shadow-xl text-xs sm:text-sm"
                 >
                   <span>{slide.primaryCta.label}</span>
-                  <ArrowUpRight size={14} />
+                  <ArrowUpRight size={15} />
                 </Link>
 
                 <Link
                   href={slide.secondaryCta.href}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 bg-black/40 backdrop-blur-md text-brand-ivory border border-white/25 micro-label font-medium tracking-widest2 hover:bg-black/60 hover:text-white transition-all duration-200 text-xs sm:text-sm"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-4 sm:px-8 sm:py-4.5 bg-black/45 backdrop-blur-md text-brand-ivory border border-white/25 micro-label font-medium tracking-widest2 hover:bg-black/70 hover:text-white transition-all duration-200 text-xs sm:text-sm"
                 >
                   <span>{slide.secondaryCta.label}</span>
                 </Link>
@@ -450,46 +398,54 @@ export function AtelierHero() {
           </div>
 
           {/* Carousel Navigation Chevrons */}
-          <div className="absolute inset-y-0 left-4 sm:left-6 flex items-center z-20 pointer-events-none">
+          <div className="absolute inset-y-0 left-4 sm:left-8 flex items-center z-20 pointer-events-none">
             <button
               type="button"
               onClick={prevSlide}
               aria-label="Previous slide"
-              className="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-brand-ivory flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+              className="pointer-events-auto w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-brand-ivory flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-xl hover:scale-110 active:scale-95"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={22} />
             </button>
           </div>
 
-          <div className="absolute inset-y-0 right-4 sm:right-6 flex items-center z-20 pointer-events-none">
+          <div className="absolute inset-y-0 right-4 sm:right-8 flex items-center z-20 pointer-events-none">
             <button
               type="button"
               onClick={nextSlide}
               aria-label="Next slide"
-              className="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-brand-ivory flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+              className="pointer-events-auto w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-brand-ivory flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-xl hover:scale-110 active:scale-95"
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={22} />
             </button>
           </div>
 
-          {/* Carousel Bottom Pagination Dots / Pills */}
-          <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-black/40 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
-            {HERO_SLIDES.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setCurrentSlide(idx);
-                  setActiveHotspot(null);
-                }}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  idx === currentSlide
-                    ? "w-7 h-2 bg-brand-ivory shadow-xs"
-                    : "w-2 h-2 bg-white/40 hover:bg-white/70"
-                }`}
-              />
-            ))}
+          {/* Carousel Bottom Pagination Dots & Counter */}
+          <div className="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 bg-black/45 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 shadow-xl">
+            <span className="font-mono text-[11px] text-brand-ivory/80 tracking-wider">
+              0{currentSlide + 1}
+            </span>
+            <div className="flex items-center gap-2">
+              {HERO_SLIDES.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setCurrentSlide(idx);
+                    setActiveHotspot(null);
+                  }}
+                  aria-label={`Go to slide ${idx + 1}`}
+                  className={`transition-all duration-300 rounded-full cursor-pointer ${
+                    idx === currentSlide
+                      ? "w-8 h-2 bg-brand-ivory shadow-xs"
+                      : "w-2 h-2 bg-white/40 hover:bg-white/80"
+                  }`}
+                />
+              ))}
+            </div>
+            <span className="font-mono text-[11px] text-brand-ivory/50 tracking-wider">
+              0{HERO_SLIDES.length}
+            </span>
           </div>
         </div>
       </div>
