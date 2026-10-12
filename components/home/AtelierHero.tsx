@@ -163,26 +163,27 @@ export function AtelierHero() {
   return (
     <section className="w-full bg-[#FFFDF8] text-brand-espresso select-none">
       {/* =========================================================================
-          SECTION 1: HERO SLIDER (DIRECTLY AFTER HEADER)
+          SECTION 1: HERO SLIDER (FRAMED WITH ELEGANT EDITORIAL PADDING)
           Decreased, sleek luxury banner height (460-500px desktop, 320px mobile)
          ========================================================================= */}
-      <div
-        className="w-full relative overflow-hidden bg-brand-espresso group"
-        onTouchStart={(e) => {
-          touchStartX.current = e.touches[0].clientX;
-        }}
-        onTouchEnd={(e) => {
-          if (touchStartX.current === null) return;
-          const diff = touchStartX.current - e.changedTouches[0].clientX;
-          if (diff > 50) nextSlide();
-          if (diff < -50) prevSlide();
-          touchStartX.current = null;
-        }}
-      >
-        {/* Decreased, perfectly proportioned banner height */}
-        <div className="relative w-full h-[320px] sm:h-[400px] md:h-[460px] lg:h-[500px] overflow-hidden">
-          {/* Sliding Image Track */}
-          <div
+      <div className="w-full px-3 sm:px-6 lg:px-10 pt-3 sm:pt-5 pb-2 sm:pb-3">
+        <div
+          className="w-full relative overflow-hidden rounded-xl sm:rounded-2xl bg-brand-espresso group shadow-sm border border-[#EADFCF]/70"
+          onTouchStart={(e) => {
+            touchStartX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const diff = touchStartX.current - e.changedTouches[0].clientX;
+            if (diff > 50) nextSlide();
+            if (diff < -50) prevSlide();
+            touchStartX.current = null;
+          }}
+        >
+          {/* Decreased, perfectly proportioned banner height */}
+          <div className="relative w-full h-[320px] sm:h-[400px] md:h-[460px] lg:h-[500px] overflow-hidden">
+            {/* Sliding Image Track */}
+            <div
             className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{ transform: `translateX(-${currentSlide * 100}%)` }}
           >
@@ -277,6 +278,7 @@ export function AtelierHero() {
           </div>
         </div>
       </div>
+    </div>
 
       {/* =========================================================================
           SECTION 2: MOBILE ONLY (< md) CIRCULAR STORY QUICK-NAV (BELOW SLIDER)
