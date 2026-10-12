@@ -82,6 +82,7 @@ interface ImageSlide {
   eyebrow?: string;
   title?: string;
   cta?: string;
+  objectPosition?: string;
 }
 
 const IMAGE_SLIDES: ImageSlide[] = [
@@ -93,6 +94,7 @@ const IMAGE_SLIDES: ImageSlide[] = [
     eyebrow: "SS26 · 18oz Heavyweight Canvas",
     title: "Archival Carry",
     cta: "Explore Collection",
+    objectPosition: "object-[center_30%]",
   },
   {
     id: "joaillerie",
@@ -102,6 +104,7 @@ const IMAGE_SLIDES: ImageSlide[] = [
     eyebrow: "18K Gold Vermeil · Solis Edit",
     title: "Solis Joaillerie",
     cta: "Explore Jewellery",
+    objectPosition: "object-[center_20%]",
   },
   {
     id: "gifting",
@@ -111,6 +114,7 @@ const IMAGE_SLIDES: ImageSlide[] = [
     eyebrow: "Bespoke & Corporate Suite",
     title: "Art of Gifting",
     cta: "Explore Suites",
+    objectPosition: "object-center",
   },
 ];
 
@@ -160,7 +164,7 @@ export function AtelierHero() {
     <section className="w-full bg-[#FFFDF8] text-brand-espresso select-none">
       {/* =========================================================================
           SECTION 1: HERO SLIDER (DIRECTLY AFTER HEADER)
-          16:9 proportional widescreen banner with continuous autoplay & smooth motion
+          Decreased, sleek luxury banner height (460-500px desktop, 320px mobile)
          ========================================================================= */}
       <div
         className="w-full relative overflow-hidden bg-brand-espresso group"
@@ -175,8 +179,8 @@ export function AtelierHero() {
           touchStartX.current = null;
         }}
       >
-        {/* 16:9 Proportional Aspect Ratio Container */}
-        <div className="relative w-full aspect-[16/9] overflow-hidden">
+        {/* Decreased, perfectly proportioned banner height */}
+        <div className="relative w-full h-[320px] sm:h-[400px] md:h-[460px] lg:h-[500px] overflow-hidden">
           {/* Sliding Image Track */}
           <div
             className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
@@ -195,7 +199,7 @@ export function AtelierHero() {
                   fill
                   priority={idx === 0}
                   sizes="100vw"
-                  className="object-cover object-center"
+                  className={`object-cover ${slide.objectPosition || "object-center"}`}
                 />
 
                 {/* Minimal Editorial Text (Rendered when slide has title) */}
@@ -204,17 +208,17 @@ export function AtelierHero() {
                     {/* Subtle lower gradient to ensure effortless legibility */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none" />
 
-                    <div className="absolute bottom-7 sm:bottom-12 md:bottom-16 left-4 sm:left-10 lg:left-16 z-10 max-w-lg pointer-events-none text-left">
+                    <div className="absolute bottom-6 sm:bottom-10 md:bottom-12 left-4 sm:left-8 lg:left-12 z-10 max-w-lg pointer-events-none text-left">
                       {slide.eyebrow && (
-                        <p className="font-mono text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-[#FFF9EF]/85 mb-1 sm:mb-2">
+                        <p className="font-mono text-[8.5px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-[#FFF9EF]/85 mb-1 sm:mb-1.5">
                           {slide.eyebrow}
                         </p>
                       )}
-                      <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-[#FFF9EF] leading-[1.05] mb-2 sm:mb-4">
+                      <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-[#FFF9EF] leading-[1.05] mb-2 sm:mb-3">
                         {slide.title}
                       </h2>
                       {slide.cta && (
-                        <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#FFF9EF]/90 border-b border-[#FFF9EF]/40 pb-0.5 sm:pb-1 transition-all group-hover/slide:border-[#FFF9EF] group-hover/slide:text-[#FFF9EF]">
+                        <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#FFF9EF]/90 border-b border-[#FFF9EF]/40 pb-0.5 transition-all group-hover/slide:border-[#FFF9EF] group-hover/slide:text-[#FFF9EF]">
                           <span>{slide.cta}</span>
                           <span className="transition-transform duration-300 group-hover/slide:translate-x-1" aria-hidden="true">→</span>
                         </span>
