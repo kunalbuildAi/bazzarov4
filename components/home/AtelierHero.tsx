@@ -108,6 +108,9 @@ const IMAGE_SLIDES: ImageSlide[] = [
     imageSrc: "/images/gifting_diwali.jpg",
     imageAlt: "BAZZARO Luxury Bespoke & Corporate Gifting Suite",
     href: "/corporate-gifting",
+    eyebrow: "Bespoke & Corporate Suite",
+    title: "Art of Gifting",
+    cta: "Explore Suites",
   },
 ];
 
@@ -137,7 +140,6 @@ const TRUST_PERKS = [
 
 export function AtelierHero() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const nextSlide = useCallback(() => {
@@ -148,23 +150,20 @@ export function AtelierHero() {
     setCurrentSlide((prev) => (prev - 1 + IMAGE_SLIDES.length) % IMAGE_SLIDES.length);
   }, []);
 
-  // Autoplay every 5 seconds
+  // Continuous Autoplay every 4.5 seconds (always active, never freezes)
   useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(nextSlide, 5000);
+    const timer = setInterval(nextSlide, 4500);
     return () => clearInterval(timer);
-  }, [isPaused, nextSlide]);
+  }, [nextSlide]);
 
   return (
     <section className="w-full bg-[#FFFDF8] text-brand-espresso select-none">
       {/* =========================================================================
           SECTION 1: HERO SLIDER (DIRECTLY AFTER HEADER)
-          16:9 proportional viewport matching campaign photography without cropping.
+          16:9 proportional widescreen banner with continuous autoplay & smooth motion
          ========================================================================= */}
       <div
         className="w-full relative overflow-hidden bg-brand-espresso group"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
         onTouchStart={(e) => {
           touchStartX.current = e.touches[0].clientX;
         }}
@@ -176,7 +175,7 @@ export function AtelierHero() {
           touchStartX.current = null;
         }}
       >
-        {/* 16:9 Proportional Aspect Ratio — Prevents Cropping on All Viewports */}
+        {/* 16:9 Proportional Aspect Ratio Container */}
         <div className="relative w-full aspect-[16/9] overflow-hidden">
           {/* Sliding Image Track */}
           <div
@@ -196,7 +195,7 @@ export function AtelierHero() {
                   fill
                   priority={idx === 0}
                   sizes="100vw"
-                  className="object-cover object-[center_top]"
+                  className="object-cover object-center"
                 />
 
                 {/* Minimal Editorial Text (Rendered when slide has title) */}
@@ -227,8 +226,8 @@ export function AtelierHero() {
             ))}
           </div>
 
-          {/* Floating Chevrons (Desktop only, elegant reveal on hover) */}
-          <div className="hidden md:flex absolute inset-y-0 left-6 items-center z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          {/* Floating Chevrons (Desktop only, clearly visible and reactive) */}
+          <div className="hidden md:flex absolute inset-y-0 left-6 items-center z-20 pointer-events-none opacity-70 group-hover:opacity-100 transition-opacity duration-300">
             <button
               type="button"
               onClick={(e) => {
@@ -242,7 +241,7 @@ export function AtelierHero() {
             </button>
           </div>
 
-          <div className="hidden md:flex absolute inset-y-0 right-6 items-center z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="hidden md:flex absolute inset-y-0 right-6 items-center z-20 pointer-events-none opacity-70 group-hover:opacity-100 transition-opacity duration-300">
             <button
               type="button"
               onClick={(e) => {
