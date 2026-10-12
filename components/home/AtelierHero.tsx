@@ -167,7 +167,46 @@ export function AtelierHero() {
   return (
     <section className="w-full bg-[#FFFDF8] text-brand-espresso select-none">
       {/* =========================================================================
-          SECTION 1: FULL-SCREEN HERO SLIDER (DIRECTLY AFTER HEADER)
+          SECTION 1: MOBILE ONLY (< md) CIRCULAR STORY QUICK-NAV (ABOVE SLIDER)
+         ========================================================================= */}
+      <div className="md:hidden w-full border-b border-[#EADFCF]/70 bg-[#FFFDF8] py-2.5 px-3">
+        <div className="flex items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth px-1">
+          {CATEGORY_CIRCLES.map((cat) => (
+            <Link
+              key={cat.id}
+              href={cat.href}
+              className="flex flex-col items-center gap-1 group flex-shrink-0 cursor-pointer w-[68px]"
+            >
+              <div className="relative">
+                <div className="w-[60px] h-[60px] rounded-full p-[2px] bg-gradient-to-tr from-[#DCCDBB] via-[#F4EBE0] to-brand-caramel/40 group-hover:from-brand-caramel group-hover:to-champagne transition-all duration-300 shadow-sm">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-brand-sand relative">
+                    <Image
+                      src={cat.imageSrc}
+                      alt={cat.label}
+                      width={60}
+                      height={60}
+                      className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 ease-out"
+                    />
+                  </div>
+                </div>
+
+                {cat.tag && (
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-brand-espresso text-brand-ivory font-mono text-[7.5px] uppercase tracking-wider px-1.5 py-0.2 rounded-full font-semibold shadow-xs whitespace-nowrap">
+                    {cat.tag}
+                  </span>
+                )}
+              </div>
+
+              <span className="micro-label text-[10px] font-medium tracking-tight text-[#2B211B]/90 group-hover:text-brand-cocoa transition-colors text-center truncate max-w-[68px] mt-0.5">
+                {cat.label}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* =========================================================================
+          SECTION 2: FULL-SCREEN HERO SLIDER
           Full-viewport luxury campaign banner, edge-to-edge, continuous autoplay
          ========================================================================= */}
       <div
@@ -184,7 +223,7 @@ export function AtelierHero() {
         }}
       >
         {/* Full Viewport Height */}
-        <div className="relative w-full h-[calc(100vh-76px)] min-h-[540px] md:min-h-[640px] overflow-hidden">
+        <div className="relative w-full h-[calc(100vh-170px)] md:h-[calc(100vh-76px)] min-h-[460px] md:min-h-[640px] overflow-hidden">
           {/* Sliding Image Track */}
           <div
             className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
@@ -293,45 +332,6 @@ export function AtelierHero() {
               />
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* =========================================================================
-          SECTION 2: MOBILE ONLY (< md) CIRCULAR STORY QUICK-NAV (BELOW SLIDER)
-         ========================================================================= */}
-      <div className="md:hidden w-full border-b border-[#EADFCF]/70 bg-[#FFFDF8] py-2.5 px-3">
-        <div className="flex items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth px-1">
-          {CATEGORY_CIRCLES.map((cat) => (
-            <Link
-              key={cat.id}
-              href={cat.href}
-              className="flex flex-col items-center gap-1 group flex-shrink-0 cursor-pointer w-[68px]"
-            >
-              <div className="relative">
-                <div className="w-[60px] h-[60px] rounded-full p-[2px] bg-gradient-to-tr from-[#DCCDBB] via-[#F4EBE0] to-brand-caramel/40 group-hover:from-brand-caramel group-hover:to-champagne transition-all duration-300 shadow-sm">
-                  <div className="w-full h-full rounded-full overflow-hidden bg-brand-sand relative">
-                    <Image
-                      src={cat.imageSrc}
-                      alt={cat.label}
-                      width={60}
-                      height={60}
-                      className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 ease-out"
-                    />
-                  </div>
-                </div>
-
-                {cat.tag && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-brand-espresso text-brand-ivory font-mono text-[7.5px] uppercase tracking-wider px-1.5 py-0.2 rounded-full font-semibold shadow-xs whitespace-nowrap">
-                    {cat.tag}
-                  </span>
-                )}
-              </div>
-
-              <span className="micro-label text-[10px] font-medium tracking-tight text-[#2B211B]/90 group-hover:text-brand-cocoa transition-colors text-center truncate max-w-[68px] mt-0.5">
-                {cat.label}
-              </span>
-            </Link>
-          ))}
         </div>
       </div>
 
