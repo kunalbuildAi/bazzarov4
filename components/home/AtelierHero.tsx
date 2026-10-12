@@ -73,26 +73,32 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
   },
 ];
 
-// Full-screen Image-Only Slides (Zero text, pure campaign photography)
+// Full-screen Image Slides with Minimal Editorial Typography
 interface ImageSlide {
   id: string;
   imageSrc: string;
   imageAlt: string;
   href: string;
+  eyebrow?: string;
+  title?: string;
+  cta?: string;
 }
 
 const IMAGE_SLIDES: ImageSlide[] = [
+  {
+    id: "totes",
+    imageSrc: "/images/tote_campaign_wide.jpg",
+    imageAlt: "BAZZARO Archival Heavyweight Canvas Carryall",
+    href: "/collection/archival-carry/",
+    eyebrow: "SS26 · 18oz Heavyweight Canvas",
+    title: "Archival Carry",
+    cta: "Explore Collection",
+  },
   {
     id: "joaillerie",
     imageSrc: "/images/hero_model_2k.jpg",
     imageAlt: "BAZZARO Vermeil Joaillerie Editorial Campaign",
     href: "/collection/solis-joaillerie/",
-  },
-  {
-    id: "totes",
-    imageSrc: "/images/tote_hero.jpg",
-    imageAlt: "BAZZARO Archival Heavyweight Canvas Carryall",
-    href: "/collection/archival-carry/",
   },
   {
     id: "gifting",
@@ -155,8 +161,8 @@ export function AtelierHero() {
   return (
     <section className="w-full bg-[#FFFDF8] text-brand-espresso select-none">
       {/* =========================================================================
-          SECTION 1: FULL-SCREEN IMAGE-ONLY HERO SLIDER (DIRECTLY AFTER HEADER)
-          Edge-to-edge luxury campaign photography with zero text overlays,
+          SECTION 1: FULL-SCREEN HERO SLIDER (DIRECTLY AFTER HEADER)
+          Edge-to-edge luxury campaign photography with minimal editorial text,
           hardware-accelerated slide motion, touch swipe, and minimalist controls.
          ========================================================================= */}
       <div
@@ -186,7 +192,7 @@ export function AtelierHero() {
                 key={slide.id}
                 href={slide.href}
                 aria-label={slide.imageAlt}
-                className="w-full h-full flex-shrink-0 relative block cursor-pointer select-none"
+                className="w-full h-full flex-shrink-0 relative block cursor-pointer select-none group/slide"
               >
                 <Image
                   src={slide.imageSrc}
@@ -196,6 +202,31 @@ export function AtelierHero() {
                   sizes="100vw"
                   className="object-cover object-center"
                 />
+
+                {/* Minimal Editorial Text (Rendered when slide has title) */}
+                {slide.title && (
+                  <>
+                    {/* Subtle lower gradient to ensure effortless legibility */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none" />
+
+                    <div className="absolute bottom-16 sm:bottom-20 left-6 sm:left-12 lg:left-16 z-10 max-w-lg pointer-events-none text-left">
+                      {slide.eyebrow && (
+                        <p className="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.25em] text-[#FFF9EF]/85 mb-1.5 sm:mb-2">
+                          {slide.eyebrow}
+                        </p>
+                      )}
+                      <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#FFF9EF] leading-[1.05] mb-3 sm:mb-4">
+                        {slide.title}
+                      </h2>
+                      {slide.cta && (
+                        <span className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#FFF9EF]/90 border-b border-[#FFF9EF]/40 pb-1 transition-all group-hover/slide:border-[#FFF9EF] group-hover/slide:text-[#FFF9EF]">
+                          <span>{slide.cta}</span>
+                          <span className="transition-transform duration-300 group-hover/slide:translate-x-1" aria-hidden="true">→</span>
+                        </span>
+                      )}
+                    </div>
+                  </>
+                )}
               </Link>
             ))}
           </div>
