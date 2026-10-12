@@ -96,9 +96,12 @@ const IMAGE_SLIDES: ImageSlide[] = [
   },
   {
     id: "joaillerie",
-    imageSrc: "/images/hero_model_2k.jpg",
-    imageAlt: "BAZZARO Vermeil Joaillerie Editorial Campaign",
+    imageSrc: "/images/joaillerie_campaign_wide.jpg",
+    imageAlt: "BAZZARO Solis Joaillerie Molten Vermeil Collection",
     href: "/collection/solis-joaillerie/",
+    eyebrow: "18K Gold Vermeil · Solis Edit",
+    title: "Solis Joaillerie",
+    cta: "Explore Jewellery",
   },
   {
     id: "gifting",
