@@ -1,9 +1,11 @@
 "use client";
 
+import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Truck, Sparkles, Award, Package } from "lucide-react";
+import { ChevronLeft, ChevronRight, Truck, Sparkles, Award, Package } from "lucide-react";
 
+// Mobile-only circular category quick-navigation
 interface CategoryCircle {
   id: string;
   label: string;
@@ -71,6 +73,42 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
   },
 ];
 
+// Full-screen Image-Only Slides (Zero text, pure campaign photography)
+interface ImageSlide {
+  id: string;
+  imageSrc: string;
+  imageAlt: string;
+  href: string;
+}
+
+const IMAGE_SLIDES: ImageSlide[] = [
+  {
+    id: "joaillerie",
+    imageSrc: "/images/hero_model_2k.jpg",
+    imageAlt: "BAZZARO Vermeil Joaillerie Editorial Campaign",
+    href: "/collection/solis-joaillerie/",
+  },
+  {
+    id: "totes",
+    imageSrc: "/images/tote_hero.jpg",
+    imageAlt: "BAZZARO Archival Heavyweight Canvas Carryall",
+    href: "/collection/archival-carry/",
+  },
+  {
+    id: "gifting",
+    imageSrc: "/images/gifting_diwali.jpg",
+    imageAlt: "BAZZARO Luxury Bespoke & Corporate Gifting Suite",
+    href: "/corporate-gifting",
+  },
+  {
+    id: "atelier",
+    imageSrc: "/images/hero_model_highres.jpg",
+    imageAlt: "BAZZARO Atelier SS26 High Jewelry Campaign",
+    href: "/collection/new-in/",
+  },
+];
+
+// Trust perks
 const TRUST_PERKS = [
   {
     icon: Truck,
@@ -95,11 +133,29 @@ const TRUST_PERKS = [
 ];
 
 export function AtelierHero() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev + 1) % IMAGE_SLIDES.length);
+  }, []);
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev - 1 + IMAGE_SLIDES.length) % IMAGE_SLIDES.length);
+  }, []);
+
+  // Autoplay every 5 seconds
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(nextSlide, 5000);
+    return () => clearInterval(timer);
+  }, [isPaused, nextSlide]);
+
   return (
     <section className="w-full bg-[#FFFDF8] text-brand-espresso select-none">
       {/* =========================================================================
           MOBILE ONLY (< md): CIRCULAR STORY QUICK-NAV
-          Silky smooth horizontal touch-scroll, zero ugly scrollbars, fixed widths.
          ========================================================================= */}
       <div className="md:hidden w-full border-b border-[#EADFCF]/70 bg-[#FFFDF8] py-2.5 px-3">
         <div className="flex items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth px-1">
@@ -137,10 +193,102 @@ export function AtelierHero() {
         </div>
       </div>
 
+      {/* =========================================================================
+          FULL-SCREEN IMAGE-ONLY HERO SLIDER
+          Edge-to-edge luxury campaign photography with zero text overlays,
+          hardware-accelerated slide motion, touch swipe, and minimalist controls.
+         ========================================================================= */}
+      <div
+        className="w-full relative overflow-hidden bg-brand-espresso group"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null) return;
+          const diff = touchStartX.current - e.changedTouches[0].clientX;
+          if (diff > 50) nextSlide();
+          if (diff < -50) prevSlide();
+          touchStartX.current = null;
+        }}
+      >
+        {/* Full-Screen Viewport Height */}
+        <div className="relative w-full h-[calc(100vh-76px)] min-h-[500px] md:min-h-[640px] overflow-hidden">
+          {/* Sliding Image Track */}
+          <div
+            className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+          >
+            {IMAGE_SLIDES.map((slide, idx) => (
+              <Link
+                key={slide.id}
+                href={slide.href}
+                aria-label={slide.imageAlt}
+                className="w-full h-full flex-shrink-0 relative block cursor-pointer select-none"
+              >
+                <Image
+                  src={slide.imageSrc}
+                  alt={slide.imageAlt}
+                  fill
+                  priority={idx === 0}
+                  sizes="100vw"
+                  className="object-cover object-center"
+                />
+              </Link>
+            ))}
+          </div>
 
+          {/* Floating Chevrons (Desktop only, elegant reveal on hover) */}
+          <div className="hidden md:flex absolute inset-y-0 left-6 items-center z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                prevSlide();
+              }}
+              aria-label="Previous slide"
+              className="pointer-events-auto w-12 h-12 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-white flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+            >
+              <ChevronLeft size={22} />
+            </button>
+          </div>
+
+          <div className="hidden md:flex absolute inset-y-0 right-6 items-center z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                nextSlide();
+              }}
+              aria-label="Next slide"
+              className="pointer-events-auto w-12 h-12 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-white flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+            >
+              <ChevronRight size={22} />
+            </button>
+          </div>
+
+          {/* Minimalist Floating Bottom Progress Dots / Lines */}
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+            {IMAGE_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setCurrentSlide(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`transition-all duration-300 rounded-full cursor-pointer ${
+                  idx === currentSlide
+                    ? "w-8 h-1.5 bg-brand-ivory shadow-xs"
+                    : "w-2 h-1.5 bg-white/40 hover:bg-white/70"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* =========================================================================
-          SECTION 2: LUXURY ASSURANCE & TRUST STRIP (DIRECT BENEFIT STRIP)
+          TRUST ASSURANCE & VALUE PROPOSITION STRIP
          ========================================================================= */}
       <div className="w-full bg-[#FFFDF8] border-b border-[#EADFCF]/70 py-4 sm:py-5 px-4 sm:px-8 lg:px-14">
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#EADFCF]/70">
