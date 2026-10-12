@@ -109,12 +109,6 @@ const IMAGE_SLIDES: ImageSlide[] = [
     imageAlt: "BAZZARO Luxury Bespoke & Corporate Gifting Suite",
     href: "/corporate-gifting",
   },
-  {
-    id: "atelier",
-    imageSrc: "/images/moment_poster.jpg",
-    imageAlt: "BAZZARO Atelier SS26 High Jewelry Campaign",
-    href: "/collection/new-in/",
-  },
 ];
 
 // Trust perks
