@@ -111,7 +111,7 @@ const IMAGE_SLIDES: ImageSlide[] = [
   },
   {
     id: "atelier",
-    imageSrc: "/images/hero_model_highres.jpg",
+    imageSrc: "/images/moment_poster.jpg",
     imageAlt: "BAZZARO Atelier SS26 High Jewelry Campaign",
     href: "/collection/new-in/",
   },
@@ -164,9 +164,8 @@ export function AtelierHero() {
   return (
     <section className="w-full bg-[#FFFDF8] text-brand-espresso select-none">
       {/* =========================================================================
-          SECTION 1: FULL-SCREEN HERO SLIDER (DIRECTLY AFTER HEADER)
-          Edge-to-edge luxury campaign photography with minimal editorial text,
-          hardware-accelerated slide motion, touch swipe, and minimalist controls.
+          SECTION 1: HERO SLIDER (DIRECTLY AFTER HEADER)
+          16:9 proportional viewport matching campaign photography without cropping.
          ========================================================================= */}
       <div
         className="w-full relative overflow-hidden bg-brand-espresso group"
@@ -183,8 +182,8 @@ export function AtelierHero() {
           touchStartX.current = null;
         }}
       >
-        {/* Full-Screen Viewport Height */}
-        <div className="relative w-full h-[calc(100vh-76px)] min-h-[500px] md:min-h-[640px] overflow-hidden">
+        {/* 16:9 Proportional Aspect Ratio — Prevents Cropping on All Viewports */}
+        <div className="relative w-full aspect-[16/9] overflow-hidden">
           {/* Sliding Image Track */}
           <div
             className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
@@ -203,7 +202,7 @@ export function AtelierHero() {
                   fill
                   priority={idx === 0}
                   sizes="100vw"
-                  className="object-cover object-center"
+                  className="object-cover object-[center_top]"
                 />
 
                 {/* Minimal Editorial Text (Rendered when slide has title) */}
@@ -212,17 +211,17 @@ export function AtelierHero() {
                     {/* Subtle lower gradient to ensure effortless legibility */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none" />
 
-                    <div className="absolute bottom-16 sm:bottom-20 left-6 sm:left-12 lg:left-16 z-10 max-w-lg pointer-events-none text-left">
+                    <div className="absolute bottom-7 sm:bottom-12 md:bottom-16 left-4 sm:left-10 lg:left-16 z-10 max-w-lg pointer-events-none text-left">
                       {slide.eyebrow && (
-                        <p className="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.25em] text-[#FFF9EF]/85 mb-1.5 sm:mb-2">
+                        <p className="font-mono text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-[#FFF9EF]/85 mb-1 sm:mb-2">
                           {slide.eyebrow}
                         </p>
                       )}
-                      <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#FFF9EF] leading-[1.05] mb-3 sm:mb-4">
+                      <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-[#FFF9EF] leading-[1.05] mb-2 sm:mb-4">
                         {slide.title}
                       </h2>
                       {slide.cta && (
-                        <span className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#FFF9EF]/90 border-b border-[#FFF9EF]/40 pb-1 transition-all group-hover/slide:border-[#FFF9EF] group-hover/slide:text-[#FFF9EF]">
+                        <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#FFF9EF]/90 border-b border-[#FFF9EF]/40 pb-0.5 sm:pb-1 transition-all group-hover/slide:border-[#FFF9EF] group-hover/slide:text-[#FFF9EF]">
                           <span>{slide.cta}</span>
                           <span className="transition-transform duration-300 group-hover/slide:translate-x-1" aria-hidden="true">→</span>
                         </span>
@@ -264,7 +263,7 @@ export function AtelierHero() {
           </div>
 
           {/* Minimalist Floating Bottom Progress Dots / Lines */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+          <div className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 bg-black/35 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/15">
             {IMAGE_SLIDES.map((slide, idx) => (
               <button
                 key={slide.id}
@@ -273,8 +272,8 @@ export function AtelierHero() {
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`transition-all duration-300 rounded-full cursor-pointer ${
                   idx === currentSlide
-                    ? "w-8 h-1.5 bg-brand-ivory shadow-xs"
-                    : "w-2 h-1.5 bg-white/40 hover:bg-white/70"
+                    ? "w-6 sm:w-8 h-1 sm:h-1.5 bg-brand-ivory shadow-xs"
+                    : "w-1.5 sm:w-2 h-1 sm:h-1.5 bg-white/40 hover:bg-white/70"
                 }`}
               />
             ))}
