@@ -137,59 +137,7 @@ export function AtelierHero() {
         </div>
       </div>
 
-      {/* =========================================================================
-          DESKTOP (>= md): ELEVATED 7-COLUMN ATELIER CATEGORY BAR
-          Dedicated luxury 7-column grid showcase, balanced across full width,
-          concentric gold halos, smooth hover lift, rich sublabels, zero scrolling.
-         ========================================================================= */}
-      <div className="hidden md:block w-full border-b border-[#EADFCF]/70 bg-[#FFFDF8] py-4.5 lg:py-6 px-4 lg:px-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-7 gap-2 lg:gap-5 items-stretch">
-            {CATEGORY_CIRCLES.map((cat) => (
-              <Link
-                key={cat.id}
-                href={cat.href}
-                className="group flex flex-col items-center justify-between text-center p-2 lg:p-3 rounded-2xl hover:bg-[#F9F3EA]/70 transition-all duration-300 cursor-pointer relative"
-              >
-                {/* Circular Portrait Frame with Concentric Gold Halo Ring */}
-                <div className="relative mb-2.5">
-                  <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full p-[2px] bg-gradient-to-tr from-[#DCCDBB] via-[#F4EBE0] to-brand-caramel/40 group-hover:from-brand-caramel group-hover:to-champagne transition-all duration-300 shadow-sm group-hover:shadow-[0_8px_20px_rgba(169,133,95,0.22)] group-hover:-translate-y-1 transform">
-                    <div className="w-full h-full rounded-full overflow-hidden bg-brand-sand relative">
-                      <Image
-                        src={cat.imageSrc}
-                        alt={cat.label}
-                        width={84}
-                        height={84}
-                        className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 ease-out"
-                      />
-                    </div>
-                  </div>
 
-                  {/* Micro Pill Badge */}
-                  {cat.tag && (
-                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-brand-espresso text-brand-ivory font-mono text-[8px] lg:text-[8.5px] uppercase tracking-wider px-2 py-0.5 rounded-full font-semibold shadow-xs group-hover:bg-brand-cocoa transition-colors whitespace-nowrap">
-                      {cat.tag}
-                    </span>
-                  )}
-                </div>
-
-                {/* Primary Category Label & Subtitle */}
-                <div className="flex flex-col items-center">
-                  <span className="font-serif text-[12px] lg:text-[13.5px] font-semibold tracking-wide text-brand-espresso group-hover:text-brand-cocoa transition-colors whitespace-nowrap">
-                    {cat.label}
-                  </span>
-                  <span className="text-[9px] lg:text-[10px] font-mono uppercase tracking-wider text-muted/75 group-hover:text-brand-espresso/90 transition-colors whitespace-nowrap mt-0.5">
-                    {cat.sublabel}
-                  </span>
-                </div>
-
-                {/* Micro Animated Hover Accent Line */}
-                <span className="w-0 group-hover:w-6 h-[1.5px] bg-brand-caramel transition-all duration-300 mt-2 opacity-0 group-hover:opacity-100" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
 
       {/* =========================================================================
           SECTION 2: LUXURY ASSURANCE & TRUST STRIP (DIRECT BENEFIT STRIP)
