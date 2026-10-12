@@ -73,7 +73,7 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
   },
 ];
 
-// Full-screen Image Slides with Minimal Editorial Typography
+// Full-screen Image Slides with Rich Editorial Typography
 interface ImageSlide {
   id: string;
   imageSrc: string;
@@ -81,6 +81,7 @@ interface ImageSlide {
   href: string;
   eyebrow?: string;
   title?: string;
+  description?: string;
   cta?: string;
   objectPosition?: string;
 }
@@ -91,9 +92,10 @@ const IMAGE_SLIDES: ImageSlide[] = [
     imageSrc: "/images/tote_campaign_wide.jpg",
     imageAlt: "BAZZARO Archival Heavyweight Canvas Carryall",
     href: "/collection/archival-carry/",
-    eyebrow: "SS26 · 18oz Heavyweight Canvas",
-    title: "Archival Carry",
-    cta: "Explore Collection",
+    eyebrow: "SS26 ATELIER · 18OZ DUCK CANVAS",
+    title: "Archival Heavyweight Carry",
+    description: "Crafted from unbleached 18oz organic duck canvas with reinforced bridal stitching and solid brass hardware. Engineered for daily rotation.",
+    cta: "Explore Carryalls",
     objectPosition: "object-[center_30%]",
   },
   {
@@ -101,9 +103,10 @@ const IMAGE_SLIDES: ImageSlide[] = [
     imageSrc: "/images/joaillerie_campaign_wide.jpg",
     imageAlt: "BAZZARO Solis Joaillerie Molten Vermeil Collection",
     href: "/collection/solis-joaillerie/",
-    eyebrow: "18K Gold Vermeil · Solis Edit",
-    title: "Solis Joaillerie",
-    cta: "Explore Jewellery",
+    eyebrow: "18K GOLD VERMEIL · THE SOLIS EDIT",
+    title: "Sculpted in Liquid Vermeil",
+    description: "Sensorial molten silhouettes dipped in 2.5µm thick 18K gold vermeil over recycled 925 sterling silver. Water-resistant and tarnish-free.",
+    cta: "Shop Solis Joaillerie",
     objectPosition: "object-[center_20%]",
   },
   {
@@ -111,9 +114,10 @@ const IMAGE_SLIDES: ImageSlide[] = [
     imageSrc: "/images/gifting_diwali.jpg",
     imageAlt: "BAZZARO Luxury Bespoke & Corporate Gifting Suite",
     href: "/corporate-gifting",
-    eyebrow: "Bespoke & Corporate Suite",
-    title: "Art of Gifting",
-    cta: "Explore Suites",
+    eyebrow: "BESPOKE CURATIONS · FESTIVE & CORPORATE",
+    title: "The Art of Bespoke Gifting",
+    description: "Heirloom gift suites tailored for discerning celebrations. Personalized debossed leather wraps, brass keepsakes, and velvet coffrets.",
+    cta: "Explore Bespoke Suites",
     objectPosition: "object-center",
   },
 ];
@@ -202,26 +206,40 @@ export function AtelierHero() {
                   className={`object-cover ${slide.objectPosition || "object-center"}`}
                 />
 
-                {/* Minimal Editorial Text (Rendered when slide has title) */}
+                {/* Editorial Text Overlay */}
                 {slide.title && (
                   <>
-                    {/* Subtle lower gradient to ensure effortless legibility */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none" />
+                    {/* Dual directional scrims to ensure maximum legibility */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none" />
 
-                    <div className="absolute bottom-8 sm:bottom-14 md:bottom-18 left-5 sm:left-10 lg:left-16 z-10 max-w-lg pointer-events-none text-left">
+                    <div className="absolute bottom-10 sm:bottom-14 md:bottom-20 left-5 sm:left-10 lg:left-16 z-10 max-w-xl lg:max-w-2xl pointer-events-none text-left">
                       {slide.eyebrow && (
-                        <p className="font-mono text-[8.5px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-[#FFF9EF]/85 mb-1 sm:mb-2">
-                          {slide.eyebrow}
-                        </p>
+                        <div className="inline-flex items-center gap-2 mb-2 sm:mb-3">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-caramel animate-pulse" />
+                          <p className="font-mono text-[9px] sm:text-[11px] md:text-xs uppercase tracking-[0.22em] text-[#FFF9EF]/90 font-medium">
+                            {slide.eyebrow}
+                          </p>
+                        </div>
                       )}
-                      <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-[#FFF9EF] leading-[1.05] mb-2 sm:mb-4">
+
+                      <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-[#FFF9EF] leading-[1.08] mb-2 sm:mb-3 drop-shadow-sm">
                         {slide.title}
                       </h2>
+
+                      {slide.description && (
+                        <p className="text-xs sm:text-sm md:text-base text-[#FFF9EF]/85 leading-relaxed font-sans font-light max-w-lg mb-4 sm:mb-6 line-clamp-2 sm:line-clamp-none drop-shadow-xs">
+                          {slide.description}
+                        </p>
+                      )}
+
                       {slide.cta && (
-                        <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#FFF9EF]/90 border-b border-[#FFF9EF]/40 pb-0.5 sm:pb-1 transition-all group-hover/slide:border-[#FFF9EF] group-hover/slide:text-[#FFF9EF]">
-                          <span>{slide.cta}</span>
-                          <span className="transition-transform duration-300 group-hover/slide:translate-x-1" aria-hidden="true">→</span>
-                        </span>
+                        <div className="pt-1">
+                          <span className="inline-flex items-center gap-2.5 px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-full bg-[#FFF9EF] text-[#2B211B] group-hover/slide:bg-white group-hover/slide:scale-105 transition-all duration-300 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase shadow-lg shadow-black/25">
+                            <span>{slide.cta}</span>
+                            <span className="transition-transform duration-300 group-hover/slide:translate-x-1" aria-hidden="true">→</span>
+                          </span>
+                        </div>
                       )}
                     </div>
                   </>
