@@ -9,13 +9,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Truck,
-  ShieldCheck,
   Package,
   Award,
   Eye,
+  Play,
+  Pause,
 } from "lucide-react";
 
-// 1. Stories-style circular quick-navigation categories (Direct Salty-style)
+// 1. Stories-style circular quick-navigation categories (Mobile only)
 interface CategoryCircle {
   id: string;
   label: string;
@@ -83,9 +84,10 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
   },
 ];
 
-// 2. Main Full-Width Hero Carousel Slides (Salty-style cinematic banners)
+// 2. Main Full-Width Hero Carousel Slides (Haute-Couture D2C Style)
 interface HeroSlide {
   id: string;
+  tabTitle: string;
   badge: string;
   titleLight: string;
   titleItalic: string;
@@ -107,6 +109,7 @@ interface HeroSlide {
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: "joaillerie",
+    tabTitle: "Solis Vermeil",
     badge: "BEYOND ORDINARY · THE SS26 EDIT",
     titleLight: "Everyday Vermeil.",
     titleItalic: "Liquid Sculpted.",
@@ -136,6 +139,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "totes",
+    tabTitle: "Archival Carry",
     badge: "BEYOND ORDINARY · ARCHIVAL CARRY (18OZ)",
     titleLight: "Art You Carry.",
     titleItalic: "Built For Life.",
@@ -158,6 +162,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "gifting",
+    tabTitle: "Bespoke Gifting",
     badge: "BEYOND ORDINARY · BESPOKE GIFTING SUITE",
     titleLight: "Artisanal Gifting.",
     titleItalic: "Quiet Celebration.",
@@ -174,7 +179,30 @@ const HERO_SLIDES: HeroSlide[] = [
         y: 52,
         name: "Solis Talisman Suite",
         price: "Custom Tiers",
-        href: "/#corporate-gifting",
+        href: "/corporate-gifting",
+      },
+    ],
+  },
+  {
+    id: "new-in",
+    tabTitle: "The SS26 Drop",
+    badge: "ATELIER SALON · SPRING / SUMMER 2026",
+    titleLight: "Tactile Stillness.",
+    titleItalic: "Modern Artifacts.",
+    description:
+      "Sculpted drops, molten bands, and organic talisman pendants designed for daily permanence. Crafted in limited atelier batches.",
+    primaryCta: { label: "Explore The Drop", href: "/collection/new-in/" },
+    secondaryCta: { label: "Read Monograph", href: "/lookbook/" },
+    imageSrc: "/images/hero_model_highres.jpg",
+    imageAlt: "BAZZARO Atelier SS26 High Jewelry Campaign",
+    editionTag: "Editorial Campaign · Limited Batch Jaipur Castings",
+    hotspots: [
+      {
+        x: 42,
+        y: 50,
+        name: "Solis Amulet",
+        price: "₹1,499",
+        href: "/product/solis-amulet/",
       },
     ],
   },
@@ -208,31 +236,51 @@ export function AtelierHero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeHotspot, setActiveHotspot] = useState<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
   const touchStartX = useRef<number | null>(null);
+
+  const duration = 5500; // 5.5 seconds per slide
+  const stepMs = 50;
+
+  const goToSlide = useCallback((index: number) => {
+    setCurrentSlide(index);
+    setProgress(0);
+    setActiveHotspot(null);
+  }, []);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    setProgress(0);
     setActiveHotspot(null);
   }, []);
 
   const prevSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+    setProgress(0);
     setActiveHotspot(null);
   }, []);
 
-  // Autoplay every 5.5 seconds
+  // Smooth continuous progress timer
   useEffect(() => {
     if (isPaused) return;
-    const timer = setInterval(nextSlide, 5500);
-    return () => clearInterval(timer);
-  }, [isPaused, nextSlide]);
 
-  const slide = HERO_SLIDES[currentSlide];
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          nextSlide();
+          return 0;
+        }
+        return prev + (stepMs / duration) * 100;
+      });
+    }, stepMs);
+
+    return () => clearInterval(interval);
+  }, [isPaused, nextSlide, duration]);
 
   return (
     <section className="w-full bg-[#FFFDF8] text-brand-espresso select-none">
       {/* =========================================================================
-          SECTION 1A: MOBILE ONLY (< md) CIRCULAR QUICK-NAV STRIP
+          SECTION 1: MOBILE ONLY (< md) CIRCULAR QUICK-NAV STRIP
           Silky smooth horizontal touch-scroll, zero ugly scrollbars, fixed widths.
          ========================================================================= */}
       <div className="md:hidden w-full border-b border-[#EADFCF]/70 bg-[#FFFDF8] py-2.5 px-3">
@@ -244,7 +292,7 @@ export function AtelierHero() {
               className="flex flex-col items-center gap-1 group flex-shrink-0 cursor-pointer w-[68px]"
             >
               <div className="relative">
-                <div className="w-15 h-15 rounded-full p-[2px] bg-gradient-to-tr from-[#DCCDBB] via-[#F4EBE0] to-brand-caramel/40 group-hover:from-brand-caramel group-hover:to-champagne transition-all duration-300 shadow-sm">
+                <div className="w-[60px] h-[60px] rounded-full p-[2px] bg-gradient-to-tr from-[#DCCDBB] via-[#F4EBE0] to-brand-caramel/40 group-hover:from-brand-caramel group-hover:to-champagne transition-all duration-300 shadow-sm">
                   <div className="w-full h-full rounded-full overflow-hidden bg-brand-sand relative">
                     <Image
                       src={cat.imageSrc}
@@ -272,9 +320,9 @@ export function AtelierHero() {
       </div>
 
       {/* =========================================================================
-          SECTION 2: FULL-SCREEN CINEMATIC HERO SLIDER FOR DESKTOP
-          Full viewport height on desktop monitors, cinematic typography,
-          shoppable hotspot pins, luxury chevrons, and pagination.
+          SECTION 2: REDESIGNED FULL-SCREEN CINEMATIC SLIDER
+          Real horizontal sliding track, segmented story progress bars,
+          interactive shoppable hotspots, and high-fashion lighting.
          ========================================================================= */}
       <div
         className="w-full relative overflow-hidden bg-brand-espresso"
@@ -291,161 +339,209 @@ export function AtelierHero() {
           touchStartX.current = null;
         }}
       >
-        <div className="relative w-full h-[580px] sm:h-[680px] md:h-[calc(100vh-76px)] lg:h-[calc(100vh-80px)] min-h-[660px] lg:min-h-[740px]">
-          {/* Slide Background Images */}
-          {HERO_SLIDES.map((item, idx) => (
-            <div
-              key={item.id}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-              }`}
-            >
-              <Image
-                src={item.imageSrc}
-                alt={item.imageAlt}
-                fill
-                priority={idx === 0}
-                sizes="100vw"
-                className="object-cover object-center scale-[1.01] transition-transform duration-1000 ease-out"
-              />
-
-              {/* Cinematic Luxury Dark Scrim Vignette for Pristine Typography Contrast */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20 pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent pointer-events-none" />
-            </div>
-          ))}
-
-          {/* Shoppable Hotspot Pulse Pins for active slide */}
-          {slide.hotspots?.map((spot, idx) => {
-            const isOpen = activeHotspot === idx;
-            return (
-              <div
-                key={spot.name}
-                className="absolute z-20 -translate-x-1/2 -translate-y-1/2 hidden sm:block"
-                style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-              >
-                <button
-                  type="button"
-                  onClick={() => setActiveHotspot(isOpen ? null : idx)}
-                  onMouseEnter={() => setActiveHotspot(idx)}
-                  aria-label={`Inspect ${spot.name}`}
-                  className="relative flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full bg-brand-ivory text-brand-espresso shadow-lg hover:scale-110 active:scale-95 transition-transform cursor-pointer border border-brand-caramel/40"
+        {/* Dynamic viewport container height */}
+        <div className="relative w-full h-[580px] sm:h-[660px] md:h-[calc(100vh-76px)] min-h-[640px] lg:min-h-[720px] overflow-hidden">
+          {/* Sliding Track with Momentum */}
+          <div
+            className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+          >
+            {HERO_SLIDES.map((item, idx) => {
+              const isCurrent = idx === currentSlide;
+              return (
+                <div
+                  key={item.id}
+                  className="w-full h-full flex-shrink-0 relative overflow-hidden select-none"
                 >
-                  <span className="absolute -inset-1.5 rounded-full bg-brand-ivory/50 animate-ping pointer-events-none" />
-                  <span className="text-xs font-serif font-bold">✦</span>
-                </button>
+                  {/* High-Resolution Background Image with subtle Ken Burns zoom */}
+                  <Image
+                    src={item.imageSrc}
+                    alt={item.imageAlt}
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    className={`object-cover object-center transition-transform duration-1000 ease-out ${
+                      isCurrent ? "scale-105" : "scale-100"
+                    }`}
+                  />
 
-                {isOpen && (
-                  <div className="absolute left-11 top-1/2 -translate-y-1/2 w-60 bg-brand-espresso/95 backdrop-blur-md text-brand-ivory p-4 rounded-xl border border-white/20 shadow-2xl z-30 animate-fadeIn">
-                    <p className="micro-label text-[9px] uppercase tracking-wider text-champagne">
-                      Shoppable Piece
-                    </p>
-                    <p className="font-editorial-serif text-sm lg:text-base font-medium mt-1 leading-snug">
-                      {spot.name}
-                    </p>
-                    <p className="font-mono text-xs text-brand-sand mt-0.5">{spot.price}</p>
-                    <Link
-                      href={spot.href}
-                      className="mt-3 inline-flex items-center gap-1.5 text-[10px] micro-label tracking-widest text-brand-ivory bg-brand-caramel px-3 py-1.5 rounded hover:bg-champagne hover:text-brand-espresso transition-colors font-semibold"
-                    >
-                      <Eye size={12} />
-                      <span>View Detail</span>
-                    </Link>
+                  {/* Luminous, High-Fashion Editorial Gradients */}
+                  {/* Bottom Vignette for text contrast */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
+                  {/* Left Column Vignette for headline readability */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-transparent pointer-events-none" />
+
+                  {/* Shoppable Hotspot Pins */}
+                  {item.hotspots?.map((spot, spotIdx) => {
+                    const isOpen = isCurrent && activeHotspot === spotIdx;
+                    return (
+                      <div
+                        key={spot.name}
+                        className="absolute z-20 -translate-x-1/2 -translate-y-1/2 hidden sm:block"
+                        style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setActiveHotspot(isOpen ? null : spotIdx)}
+                          onMouseEnter={() => setActiveHotspot(spotIdx)}
+                          aria-label={`Inspect ${spot.name}`}
+                          className="relative flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full bg-brand-ivory text-brand-espresso shadow-lg hover:scale-110 active:scale-95 transition-transform cursor-pointer border border-brand-caramel/40"
+                        >
+                          <span className="absolute -inset-1.5 rounded-full bg-brand-ivory/50 animate-ping pointer-events-none" />
+                          <span className="text-xs font-serif font-bold text-brand-espresso">✦</span>
+                        </button>
+
+                        {isOpen && (
+                          <div className="absolute left-11 top-1/2 -translate-y-1/2 w-64 bg-brand-espresso/95 backdrop-blur-md text-brand-ivory p-4 rounded-xl border border-white/20 shadow-2xl z-30 animate-fadeIn">
+                            <p className="micro-label text-[9px] uppercase tracking-wider text-champagne">
+                              Shoppable Piece
+                            </p>
+                            <p className="font-editorial-serif text-sm lg:text-base font-medium mt-1 leading-snug">
+                              {spot.name}
+                            </p>
+                            <p className="font-mono text-xs text-brand-sand mt-0.5">{spot.price}</p>
+                            <Link
+                              href={spot.href}
+                              className="mt-3 inline-flex items-center gap-1.5 text-[10px] micro-label tracking-widest text-brand-ivory bg-brand-caramel px-3 py-1.5 rounded hover:bg-champagne hover:text-brand-espresso transition-colors font-semibold"
+                            >
+                              <Eye size={12} />
+                              <span>View Piece Detail</span>
+                            </Link>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+
+                  {/* Slide Content Overlay */}
+                  <div className="relative z-20 h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col justify-end pb-24 sm:pb-28 lg:pb-34">
+                    <div className="max-w-xl lg:max-w-2xl text-brand-ivory space-y-4 sm:space-y-6">
+                      {/* Editorial Badge */}
+                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-brand-ivory micro-label text-[10px] sm:text-[11px] font-medium tracking-widest2">
+                        <Sparkles size={12} className="text-champagne shrink-0" />
+                        <span>{item.badge}</span>
+                      </div>
+
+                      {/* Monumental Headline */}
+                      <h1 className="font-editorial-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-normal leading-[1.0] tracking-tight drop-shadow-md">
+                        {item.titleLight} <br />
+                        <span className="italic font-light text-brand-ivory/95">{item.titleItalic}</span>
+                      </h1>
+
+                      {/* Subtitle Body */}
+                      <p className="text-brand-ivory/85 text-sm sm:text-base lg:text-lg font-light tracking-wide leading-relaxed max-w-xl drop-shadow-sm">
+                        {item.description}
+                      </p>
+
+                      {/* Direct Action CTAs */}
+                      <div className="flex flex-wrap items-center gap-3.5 sm:gap-5 pt-2 sm:pt-3">
+                        <Link
+                          href={item.primaryCta.href}
+                          className="inline-flex items-center justify-center gap-2.5 px-8 py-4 sm:px-9 sm:py-4.5 bg-brand-ivory text-brand-espresso micro-label font-semibold tracking-widest2 hover:bg-white hover:scale-[1.02] active:scale-[0.99] transition-all duration-200 shadow-xl text-xs sm:text-sm rounded-xs"
+                        >
+                          <span>{item.primaryCta.label}</span>
+                          <ArrowUpRight size={15} />
+                        </Link>
+
+                        <Link
+                          href={item.secondaryCta.href}
+                          className="inline-flex items-center justify-center gap-2 px-7 py-4 sm:px-8 sm:py-4.5 bg-black/45 backdrop-blur-md text-brand-ivory border border-white/25 micro-label font-medium tracking-widest2 hover:bg-black/70 hover:text-white transition-all duration-200 text-xs sm:text-sm rounded-xs"
+                        >
+                          <span>{item.secondaryCta.label}</span>
+                        </Link>
+                      </div>
+                    </div>
                   </div>
-                )}
-              </div>
-            );
-          })}
-
-          {/* Slide Content Overlay */}
-          <div className="relative z-20 h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col justify-end pb-16 sm:pb-20 lg:pb-26">
-            <div className="max-w-xl lg:max-w-2xl text-brand-ivory space-y-4 sm:space-y-6 animate-fadeIn">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-brand-ivory micro-label text-[10px] sm:text-[11px] font-medium tracking-widest2">
-                <Sparkles size={12} className="text-champagne shrink-0" />
-                <span>{slide.badge}</span>
-              </div>
-
-              {/* Monumental Headline */}
-              <h1 className="font-editorial-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-normal leading-[1.0] tracking-tight drop-shadow-md">
-                {slide.titleLight} <br />
-                <span className="italic font-light text-brand-ivory/95">{slide.titleItalic}</span>
-              </h1>
-
-              {/* Subtitle Body */}
-              <p className="text-brand-ivory/85 text-sm sm:text-base lg:text-lg font-light tracking-wide leading-relaxed max-w-xl drop-shadow-sm">
-                {slide.description}
-              </p>
-
-              {/* Direct Action CTAs */}
-              <div className="flex flex-wrap items-center gap-3.5 sm:gap-5 pt-2 sm:pt-4">
-                <Link
-                  href={slide.primaryCta.href}
-                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 sm:px-9 sm:py-4.5 bg-brand-ivory text-brand-espresso micro-label font-semibold tracking-widest2 hover:bg-white hover:scale-[1.02] active:scale-[0.99] transition-all duration-200 shadow-xl text-xs sm:text-sm"
-                >
-                  <span>{slide.primaryCta.label}</span>
-                  <ArrowUpRight size={15} />
-                </Link>
-
-                <Link
-                  href={slide.secondaryCta.href}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-4 sm:px-8 sm:py-4.5 bg-black/45 backdrop-blur-md text-brand-ivory border border-white/25 micro-label font-medium tracking-widest2 hover:bg-black/70 hover:text-white transition-all duration-200 text-xs sm:text-sm"
-                >
-                  <span>{slide.secondaryCta.label}</span>
-                </Link>
-              </div>
-            </div>
+                </div>
+              );
+            })}
           </div>
 
-          {/* Carousel Navigation Chevrons */}
-          <div className="absolute inset-y-0 left-4 sm:left-8 flex items-center z-20 pointer-events-none">
+          {/* Floating Chevrons (Left & Right) */}
+          <div className="absolute inset-y-0 left-4 sm:left-8 flex items-center z-30 pointer-events-none">
             <button
               type="button"
               onClick={prevSlide}
               aria-label="Previous slide"
-              className="pointer-events-auto w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-brand-ivory flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-xl hover:scale-110 active:scale-95"
+              className="pointer-events-auto w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/40 hover:bg-black/80 backdrop-blur-md text-brand-ivory flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-xl hover:scale-110 active:scale-95"
             >
               <ChevronLeft size={22} />
             </button>
           </div>
 
-          <div className="absolute inset-y-0 right-4 sm:right-8 flex items-center z-20 pointer-events-none">
+          <div className="absolute inset-y-0 right-4 sm:right-8 flex items-center z-30 pointer-events-none">
             <button
               type="button"
               onClick={nextSlide}
               aria-label="Next slide"
-              className="pointer-events-auto w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-brand-ivory flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-xl hover:scale-110 active:scale-95"
+              className="pointer-events-auto w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/40 hover:bg-black/80 backdrop-blur-md text-brand-ivory flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-xl hover:scale-110 active:scale-95"
             >
               <ChevronRight size={22} />
             </button>
           </div>
 
-          {/* Carousel Bottom Pagination Dots & Counter */}
-          <div className="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 bg-black/45 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 shadow-xl">
-            <span className="font-mono text-[11px] text-brand-ivory/80 tracking-wider">
-              0{currentSlide + 1}
-            </span>
-            <div className="flex items-center gap-2">
-              {HERO_SLIDES.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setCurrentSlide(idx);
-                    setActiveHotspot(null);
-                  }}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={`transition-all duration-300 rounded-full cursor-pointer ${
-                    idx === currentSlide
-                      ? "w-8 h-2 bg-brand-ivory shadow-xs"
-                      : "w-2 h-2 bg-white/40 hover:bg-white/80"
-                  }`}
-                />
-              ))}
+          {/* Bottom Segmented Story Navigation Bar (Modern Haute-Couture D2C Style) */}
+          <div className="absolute bottom-4 sm:bottom-7 left-0 right-0 z-30 px-4 sm:px-8 lg:px-14 pointer-events-none">
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 pointer-events-auto">
+              {/* Story Tabs with Live Continuous Progress Indicators */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 flex-1">
+                {HERO_SLIDES.map((item, idx) => {
+                  const isActive = idx === currentSlide;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => goToSlide(idx)}
+                      className={`group text-left p-2 sm:p-2.5 rounded-xl transition-all duration-300 cursor-pointer backdrop-blur-md border ${
+                        isActive
+                          ? "bg-black/60 border-white/35 shadow-lg"
+                          : "bg-black/30 border-white/15 hover:bg-black/50 hover:border-white/25"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-1.5">
+                        <span
+                          className={`font-mono text-[9px] sm:text-[10px] font-semibold ${
+                            isActive ? "text-champagne" : "text-white/60 group-hover:text-champagne"
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                        <span
+                          className={`micro-label text-[8.5px] sm:text-[9.5px] uppercase tracking-wider truncate max-w-[110px] ${
+                            isActive ? "text-white font-medium" : "text-white/70 group-hover:text-white"
+                          }`}
+                        >
+                          {item.tabTitle}
+                        </span>
+                      </div>
+                      {/* Smooth Progress Bar */}
+                      <div className="w-full h-[2px] bg-white/20 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-gradient-to-r from-champagne to-brand-ivory transition-all duration-75"
+                          style={{
+                            width: isActive ? `${progress}%` : idx < currentSlide ? "100%" : "0%",
+                          }}
+                        />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Autoplay Pause / Play Control Button */}
+              <button
+                type="button"
+                onClick={() => setIsPaused(!isPaused)}
+                aria-label={isPaused ? "Play slider" : "Pause slider"}
+                className="hidden md:flex w-9 h-9 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-white border border-white/20 items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-md flex-shrink-0"
+              >
+                {isPaused ? (
+                  <Play size={13} className="ml-0.5 text-champagne" />
+                ) : (
+                  <Pause size={13} className="text-champagne" />
+                )}
+              </button>
             </div>
-            <span className="font-mono text-[11px] text-brand-ivory/50 tracking-wider">
-              0{HERO_SLIDES.length}
-            </span>
           </div>
         </div>
       </div>
