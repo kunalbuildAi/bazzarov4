@@ -1,8 +1,9 @@
 "use client";
-
-import { useRef, useState } from "react";
+ 
+import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useStore } from "@/lib/store";
 
 interface ObsessionItem {
@@ -59,6 +60,49 @@ const OBSESSIONS: ObsessionItem[] = [
 export function CurrentObsessions() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const { wishlist, toggleWishlist } = useStore();
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  // Drag-to-scroll state
+  const isMouseDown = useRef(false);
+  const dragStartX = useRef(0);
+  const dragScrollLeft = useRef(0);
+  const hasDragged = useRef(false);
+
+  // 1. Mouse wheel horizontal scroll handler:
+  // Allows vertical wheel to scroll items horizontally when hovered,
+  // but lets vertical page scroll continue when reaching the ends.
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.shiftKey) return; // Native horizontal scroll when shift is held
+
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const maxScroll = el.scrollWidth - el.clientWidth;
+        const canScrollRight = el.scrollLeft < maxScroll - 2;
+        const canScrollLeft = el.scrollLeft > 2;
+
+        if ((e.deltaY > 0 && canScrollRight) || (e.deltaY < 0 && canScrollLeft)) {
+          e.preventDefault();
+          el.scrollBy({ left: e.deltaY * 1.3, behavior: "auto" });
+          updateProgress();
+        }
+      }
+    };
+
+    const updateProgress = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      setScrollProgress(max > 0 ? (el.scrollLeft / max) * 100 : 0);
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("scroll", updateProgress, { passive: true });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("scroll", updateProgress);
+    };
+  }, []);
 
   const handleScroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
@@ -67,16 +111,40 @@ export function CurrentObsessions() {
     }
   };
 
+  // 2. Mouse Drag-to-Scroll handlers for desktop
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!scrollContainerRef.current) return;
+    isMouseDown.current = true;
+    hasDragged.current = false;
+    dragStartX.current = e.pageX - scrollContainerRef.current.offsetLeft;
+    dragScrollLeft.current = scrollContainerRef.current.scrollLeft;
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isMouseDown.current || !scrollContainerRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollContainerRef.current.offsetLeft;
+    const walk = (x - dragStartX.current) * 1.5;
+    if (Math.abs(walk) > 8) {
+      hasDragged.current = true;
+    }
+    scrollContainerRef.current.scrollLeft = dragScrollLeft.current - walk;
+  };
+
+  const handleMouseUp = () => {
+    isMouseDown.current = false;
+  };
+
   return (
-    <section id="obsessions" className="w-full bg-canvas text-ink py-12 md:py-16 overflow-x-hidden border-t border-line/40">
+    <section id="obsessions" className="w-full bg-canvas text-ink py-12 md:py-16 overflow-x-hidden border-t border-line/40 scroll-mt-24">
       {/* Header Section */}
       <header className="px-6 md:px-14 lg:px-20 max-w-[1720px] mx-auto w-full mb-10 md:mb-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-line/60">
           <div>
             <div className="flex items-center gap-2.5 text-[11px] md:text-[12px] uppercase tracking-[0.28em] font-medium text-brand-cocoa mb-3">
-              <span>The Current Obsession</span>
+              <span>Popular Picks</span>
               <span className="text-brand-caramel text-xs">✦</span>
-              <span className="text-muted/60 font-normal">Ed. 03</span>
+              <span className="text-muted/60 font-normal">Best Sellers</span>
             </div>
             <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-normal tracking-tight text-ink leading-[1.08]">
               Objects in rotation.
@@ -86,24 +154,24 @@ export function CurrentObsessions() {
           {/* Editorial caption & scroll prompt */}
           <div className="flex items-center gap-6">
             <p className="text-xs tracking-widest uppercase text-muted hidden sm:block">
-              Hover for on-body scale &middot; Scroll to explore
+              Hover for on-body scale &middot; Drag or scroll to explore
             </p>
             <div className="flex items-center gap-2 text-ink">
               <button
                 type="button"
                 onClick={() => handleScroll("left")}
                 aria-label="Previous items"
-                className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-xs hover:border-brand-cocoa hover:text-brand-cocoa transition-colors"
+                className="w-11 h-11 rounded-full border border-line bg-canvas hover:bg-surface flex items-center justify-center text-ink hover:border-brand-cocoa hover:text-brand-cocoa transition-all shadow-xs active:scale-95 cursor-pointer"
               >
-                &larr;
+                <ChevronLeft size={18} />
               </button>
               <button
                 type="button"
                 onClick={() => handleScroll("right")}
                 aria-label="Next items"
-                className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-xs hover:border-brand-cocoa hover:text-brand-cocoa transition-colors"
+                className="w-11 h-11 rounded-full border border-line bg-canvas hover:bg-surface flex items-center justify-center text-ink hover:border-brand-cocoa hover:text-brand-cocoa transition-all shadow-xs active:scale-95 cursor-pointer"
               >
-                &rarr;
+                <ChevronRight size={18} />
               </button>
             </div>
           </div>
@@ -114,8 +182,11 @@ export function CurrentObsessions() {
       <div className="w-full pl-6 md:pl-14 lg:pl-20">
         <div
           ref={scrollContainerRef}
-          data-lenis-prevent
-          className="flex gap-7 md:gap-10 lg:gap-12 overflow-x-auto hide-scrollbar pb-10 pr-12 md:pr-24 items-start select-none"
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseUp}
+          className="flex gap-7 md:gap-10 lg:gap-12 overflow-x-auto hide-scrollbar pb-6 pr-12 md:pr-24 items-start select-none cursor-grab active:cursor-grabbing touch-pan-x"
         >
           {OBSESSIONS.map((item, idx) => {
             const isWishlisted = wishlist.includes(item.slug);
@@ -133,10 +204,15 @@ export function CurrentObsessions() {
 
             return (
               <article key={item.id} className={`group relative flex-shrink-0 cursor-pointer ${widthClass}`}>
-                {/* 100% full-card clickable anchor overlay */}
+                {/* 100% full-card clickable anchor overlay (prevent click when dragged) */}
                 <Link
                   href={`/product/${item.slug}/`}
                   aria-label={`View ${item.name}`}
+                  onClick={(e) => {
+                    if (hasDragged.current) {
+                      e.preventDefault();
+                    }
+                  }}
                   className="absolute inset-0 z-10 focus-visible:outline-none"
                 />
 
@@ -224,6 +300,19 @@ export function CurrentObsessions() {
               </Link>
             </div>
           </div>
+        </div>
+
+        {/* Subtle Horizontal Scroll Indicator */}
+        <div className="pr-6 md:pr-14 lg:pr-20 max-w-[1720px] mt-2 mb-2 flex items-center gap-4">
+          <div className="w-36 sm:w-56 h-[2px] bg-line/60 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-brand-cocoa transition-all duration-150 ease-out"
+              style={{ width: `${Math.max(25, scrollProgress)}%` }}
+            />
+          </div>
+          <span className="text-[10px] uppercase tracking-widest text-muted">
+            Drag, swipe, or use arrows
+          </span>
         </div>
       </div>
 
