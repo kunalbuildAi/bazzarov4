@@ -107,24 +107,32 @@ export function Header({
           isHome
             ? scrolled
               ? "fixed top-0 left-0 right-0 bg-[#FFFDF8]/95 backdrop-blur-md text-[#2B211B] border-b border-[#DCCDBB]/70 shadow-[0_2px_16px_rgba(43,33,27,0.06)]"
-              : "absolute top-0 left-0 right-0 bg-[#FFFDF8]/70 backdrop-blur-md text-[#2B211B] border-b border-[#DCCDBB]/35"
+              : "absolute top-0 left-0 right-0 bg-transparent text-[#2B211B] border-b border-transparent shadow-none"
             : "sticky top-0 bg-[#FFFDF8]/95 backdrop-blur-md text-[#2B211B] border-b border-[#DCCDBB]/70 shadow-[0_2px_16px_rgba(43,33,27,0.04)]"
         }`}
       >
         {/* Slim Announcement Strip (bazzaro_design_v2.md Section 5.1) */}
         {showAnnouncement && (
-          <div className="w-full bg-[#2B211B] text-[#FFF9EF] py-2 px-4 text-center relative text-[10px] sm:text-[11px] font-sans tracking-widest uppercase flex items-center justify-center border-b border-[#3D2E24] z-50">
+          <div
+            className={`w-full py-1.5 sm:py-2 px-4 text-center relative text-[10px] sm:text-[11px] font-sans tracking-widest uppercase flex items-center justify-center transition-colors duration-300 ${
+              isHome && !scrolled
+                ? "bg-transparent text-[#2B211B]/85 border-b border-black/5"
+                : "bg-[#2B211B] text-[#FFF9EF] border-b border-[#3D2E24]"
+            }`}
+          >
             <div className="flex items-center gap-2">
-              <span className="text-[#C7AA7A]">✦</span>
+              <span className={isHome && !scrolled ? "text-brand-caramel" : "text-[#C7AA7A]"}>✦</span>
               <span>Complimentary Insured Air Delivery Across India on Orders Above ₹999</span>
-              <span className="hidden md:inline text-white/30">•</span>
-              <span className="hidden md:inline text-[#FFF9EF]/80">18K Vermeil &amp; Handcrafted Carry</span>
+              <span className={`hidden md:inline ${isHome && !scrolled ? "text-black/30" : "text-white/30"}`}>•</span>
+              <span className={`hidden md:inline ${isHome && !scrolled ? "text-[#2B211B]/75" : "text-[#FFF9EF]/80"}`}>18K Vermeil &amp; Handcrafted Carry</span>
             </div>
             <button
               type="button"
               onClick={() => setShowAnnouncement(false)}
               aria-label="Dismiss announcement"
-              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-xs p-1 cursor-pointer"
+              className={`absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-xs p-1 cursor-pointer ${
+                isHome && !scrolled ? "text-[#2B211B]/60 hover:text-[#2B211B]" : "text-white/60 hover:text-white"
+              }`}
             >
               ×
             </button>
