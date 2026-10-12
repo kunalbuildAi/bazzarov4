@@ -21,7 +21,7 @@ const COLLECTION_VISUALS: Record<
     image: "/images/hero_model_2k.jpg",
     vol: "Vol. 01",
     materials: "18K Liquid Vermeil & 18oz Canvas",
-    tagline: "The SS26 Atelier Drop",
+    tagline: "Latest Arrivals Collection",
     badge: "Just Released",
   },
   "solis-joaillerie": {
@@ -79,7 +79,7 @@ export function CollectionsPageView({
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
                 <Sparkles size={11} className="text-caramel" />
-                <span>The Atelier Portfolios · SS26</span>
+                <span>Featured Collections</span>
               </div>
               <h1 className="serif-display text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[0.98] tracking-tight">
                 Curated <br />

@@ -88,51 +88,51 @@ export function Footer() {
         {/* Directory Columns */}
         <div className="max-w-5xl mx-auto mt-16 pt-12 border-t border-line/60 grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
           <div>
-            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Collections</h3>
+            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Shop By Category</h3>
             <ul className="space-y-2.5 text-muted">
-              <li><Link href="/collection/solis-joaillerie/" className="hover:text-ink transition-colors">Jewellery Edit</Link></li>
-              <li><Link href="/shop/?category=jewellery" className="hover:text-ink transition-colors">Sculptural Rings</Link></li>
-              <li><Link href="/collection/solis-joaillerie/" className="hover:text-ink transition-colors">Everyday Pendants</Link></li>
-              <li><Link href="/collection/solis-joaillerie/" className="hover:text-ink transition-colors">Drop Earrings</Link></li>
-              <li><Link href="/collection/archival-carry/" className="hover:text-ink transition-colors">Canvas &amp; Leather Totes</Link></li>
+              <li><Link href="/category/jewellery/" className="hover:text-ink transition-colors">All Jewellery</Link></li>
+              <li><Link href="/category/jewellery/rings/" className="hover:text-ink transition-colors">Rings</Link></li>
+              <li><Link href="/category/jewellery/necklaces/" className="hover:text-ink transition-colors">Necklaces &amp; Pendants</Link></li>
+              <li><Link href="/category/jewellery/earrings/" className="hover:text-ink transition-colors">Earrings</Link></li>
+              <li><Link href="/category/canvas/" className="hover:text-ink transition-colors">Canvas Tote Bags</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Corporate &amp; Atelier</h3>
+            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Company &amp; Gifting</h3>
             <ul className="space-y-2.5 text-muted">
-              <li><Link href="/collection/gifting-editions/" className="hover:text-ink transition-colors">B2B Corporate Gifting</Link></li>
-              <li><Link href="/collection/gifting-editions/" className="hover:text-ink transition-colors">Diwali &amp; Festive Hampers</Link></li>
-              <li><Link href="/lookbook/" className="hover:text-ink transition-colors">Atelier Monograph</Link></li>
-              <li><Link href="/about" className="hover:text-ink transition-colors">About the Maison</Link></li>
+              <li><Link href="/corporate-gifting" className="hover:text-ink transition-colors">Corporate Gifting</Link></li>
+              <li><Link href="/corporate-gifting" className="hover:text-ink transition-colors">Festive Gift Boxes</Link></li>
+              <li><Link href="/guides/" className="hover:text-ink transition-colors">Blog &amp; Guides</Link></li>
+              <li><Link href="/about" className="hover:text-ink transition-colors">About Us</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Client Care</h3>
+            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Customer Support</h3>
             <ul className="space-y-2.5 text-muted">
-              <li><Link href="/contact" className="hover:text-ink transition-colors">Concierge Assistance</Link></li>
-              <li><Link href="/shipping" className="hover:text-ink transition-colors">Complimentary Shipping</Link></li>
+              <li><Link href="/contact" className="hover:text-ink transition-colors">Contact Us</Link></li>
+              <li><Link href="/shipping" className="hover:text-ink transition-colors">Free Shipping Info</Link></li>
               <li><Link href="/shipping" className="hover:text-ink transition-colors">Returns &amp; Exchanges</Link></li>
               <li><Link href="/faq" className="hover:text-ink transition-colors">Frequently Asked Questions</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Maison Coordinates</h3>
+            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Get In Touch</h3>
             <div className="space-y-2 text-muted">
-              <p>Curated in Mumbai, Paris &amp; New Delhi</p>
-              <p>Handcrafted in limited runs of 120 numbered editions.</p>
-              <a href="mailto:concierge@bazzaro.com" className="text-brand-cocoa underline hover:text-ink block pt-2">
-                concierge@bazzaro.com
+              <p>Handcrafted premium jewellery and heavy canvas bags.</p>
+              <p>Free delivery on orders above ₹999 across India.</p>
+              <a href="mailto:support@bazzaro.com" className="text-brand-cocoa underline hover:text-ink block pt-2">
+                support@bazzaro.com
               </a>
             </div>
           </div>
         </div>
 
         <div className="max-w-5xl mx-auto mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center border-t border-line/40 text-[#81756a] micro-label gap-3">
-          <span>DISPATCH EDITION: AUTUMN / WINTER ARCHIVE</span>
-          <span>EST. 2024 · MAISON SPEC. 04</span>
+          <span>ALL INDIA EXPRESS DELIVERY</span>
+          <span>EST. 2024 · BAZZARO LIFESTYLE</span>
         </div>
       </div>
 

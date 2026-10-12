@@ -11,23 +11,26 @@ import { Product } from "@/lib/types";
 import { Search, Heart, ShoppingBag } from "lucide-react";
 
 const primaryLinks = [
-  { label: "New In", href: "/collection/new-in/" },
-  { label: "Jewellery", href: "/collection/solis-joaillerie/" },
-  { label: "Tote Bags", href: "/collection/archival-carry/" },
+  { label: "Shop", href: "/shop/" },
+  { label: "Jewellery", href: "/category/jewellery/" },
+  { label: "Tote Bags", href: "/category/canvas/" },
   { label: "Corporate Gifting", href: "/corporate-gifting" },
-  { label: "The Atelier", href: "/about/" },
+  { label: "Blog", href: "/guides/" },
+  { label: "About Us", href: "/about/" },
+  { label: "Contact Us", href: "/contact/" },
 ];
 
 const mobileLinks = [
-  { label: "The SS26 Drop", href: "/collection/new-in/" },
-  { label: "Solis Joaillerie", href: "/collection/solis-joaillerie/" },
-  { label: "Archival Carry (18oz)", href: "/collection/archival-carry/" },
-  { label: "All Collections", href: "/collections/" },
-  { label: "The Haute Monograph", href: "/lookbook/" },
-  { label: "Corporate Gifting", href: "/#corporate-gifting" },
-  { label: "The Maison Story", href: "/about/" },
-  { label: "Client Suite", href: "/account/" },
-  { label: "Atelier Salons", href: "/locations/" },
+  { label: "Shop All", href: "/shop/" },
+  { label: "New Arrivals", href: "/collection/new-in/" },
+  { label: "Jewellery", href: "/category/jewellery/" },
+  { label: "Canvas Tote Bags", href: "/category/canvas/" },
+  { label: "Corporate Gifting", href: "/corporate-gifting" },
+  { label: "Blog & Guides", href: "/guides/" },
+  { label: "About Us", href: "/about/" },
+  { label: "Contact Us", href: "/contact/" },
+  { label: "My Account", href: "/account/" },
+  { label: "Store Locations", href: "/locations/" },
 ];
 
 export function Header({
