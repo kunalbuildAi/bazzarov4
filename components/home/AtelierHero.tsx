@@ -163,27 +163,26 @@ export function AtelierHero() {
   return (
     <section className="w-full bg-[#FFFDF8] text-brand-espresso select-none">
       {/* =========================================================================
-          SECTION 1: HERO SLIDER (FRAMED WITH ELEGANT EDITORIAL PADDING)
-          Decreased, sleek luxury banner height (460-500px desktop, 320px mobile)
+          SECTION 1: FULL-SCREEN HERO SLIDER (DIRECTLY AFTER HEADER)
+          Full-viewport luxury campaign banner, edge-to-edge, continuous autoplay
          ========================================================================= */}
-      <div className="w-full px-3 sm:px-6 lg:px-10 pt-3 sm:pt-5 pb-2 sm:pb-3">
-        <div
-          className="w-full relative overflow-hidden rounded-xl sm:rounded-2xl bg-brand-espresso group shadow-sm border border-[#EADFCF]/70"
-          onTouchStart={(e) => {
-            touchStartX.current = e.touches[0].clientX;
-          }}
-          onTouchEnd={(e) => {
-            if (touchStartX.current === null) return;
-            const diff = touchStartX.current - e.changedTouches[0].clientX;
-            if (diff > 50) nextSlide();
-            if (diff < -50) prevSlide();
-            touchStartX.current = null;
-          }}
-        >
-          {/* Decreased, perfectly proportioned banner height */}
-          <div className="relative w-full h-[320px] sm:h-[400px] md:h-[460px] lg:h-[500px] overflow-hidden">
-            {/* Sliding Image Track */}
-            <div
+      <div
+        className="w-full relative overflow-hidden bg-brand-espresso group"
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null) return;
+          const diff = touchStartX.current - e.changedTouches[0].clientX;
+          if (diff > 50) nextSlide();
+          if (diff < -50) prevSlide();
+          touchStartX.current = null;
+        }}
+      >
+        {/* Full Viewport Height */}
+        <div className="relative w-full h-[calc(100vh-76px)] min-h-[540px] md:min-h-[640px] overflow-hidden">
+          {/* Sliding Image Track */}
+          <div
             className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{ transform: `translateX(-${currentSlide * 100}%)` }}
           >
@@ -209,17 +208,17 @@ export function AtelierHero() {
                     {/* Subtle lower gradient to ensure effortless legibility */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none" />
 
-                    <div className="absolute bottom-6 sm:bottom-10 md:bottom-12 left-4 sm:left-8 lg:left-12 z-10 max-w-lg pointer-events-none text-left">
+                    <div className="absolute bottom-8 sm:bottom-14 md:bottom-18 left-5 sm:left-10 lg:left-16 z-10 max-w-lg pointer-events-none text-left">
                       {slide.eyebrow && (
-                        <p className="font-mono text-[8.5px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-[#FFF9EF]/85 mb-1 sm:mb-1.5">
+                        <p className="font-mono text-[8.5px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-[#FFF9EF]/85 mb-1 sm:mb-2">
                           {slide.eyebrow}
                         </p>
                       )}
-                      <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-[#FFF9EF] leading-[1.05] mb-2 sm:mb-3">
+                      <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-[#FFF9EF] leading-[1.05] mb-2 sm:mb-4">
                         {slide.title}
                       </h2>
                       {slide.cta && (
-                        <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#FFF9EF]/90 border-b border-[#FFF9EF]/40 pb-0.5 transition-all group-hover/slide:border-[#FFF9EF] group-hover/slide:text-[#FFF9EF]">
+                        <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#FFF9EF]/90 border-b border-[#FFF9EF]/40 pb-0.5 sm:pb-1 transition-all group-hover/slide:border-[#FFF9EF] group-hover/slide:text-[#FFF9EF]">
                           <span>{slide.cta}</span>
                           <span className="transition-transform duration-300 group-hover/slide:translate-x-1" aria-hidden="true">→</span>
                         </span>
@@ -261,7 +260,7 @@ export function AtelierHero() {
           </div>
 
           {/* Minimalist Floating Bottom Progress Dots / Lines */}
-          <div className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 bg-black/35 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/15">
+          <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 bg-black/35 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/15">
             {IMAGE_SLIDES.map((slide, idx) => (
               <button
                 key={slide.id}
@@ -278,7 +277,6 @@ export function AtelierHero() {
           </div>
         </div>
       </div>
-    </div>
 
       {/* =========================================================================
           SECTION 2: MOBILE ONLY (< md) CIRCULAR STORY QUICK-NAV (BELOW SLIDER)
