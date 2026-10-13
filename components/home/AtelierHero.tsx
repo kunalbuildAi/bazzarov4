@@ -73,7 +73,7 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
   },
 ];
 
-// Full-screen Image Slides with Rich Editorial Typography
+// Image Slides matching user screenshot
 interface ImageSlide {
   id: string;
   imageSrc: string;
@@ -81,7 +81,6 @@ interface ImageSlide {
   href: string;
   eyebrow?: string;
   title?: string;
-  description?: string;
   cta?: string;
   objectPosition?: string;
 }
@@ -90,34 +89,31 @@ const IMAGE_SLIDES: ImageSlide[] = [
   {
     id: "totes",
     imageSrc: "/images/tote_campaign_wide.jpg",
-    imageAlt: "BAZZARO Heavyweight Canvas Tote Bags",
-    href: "/category/canvas/",
-    eyebrow: "PREMIUM CANVAS COLLECTION",
-    title: "Heavyweight Canvas Totes",
-    description: "Durable, eco-friendly 18oz canvas tote bags with reinforced stitching and heavy-duty brass hardware. Made for everyday use.",
-    cta: "Shop Tote Bags",
+    imageAlt: "BAZZARO Archival Heavyweight Canvas Carryall",
+    href: "/collection/archival-carry/",
+    eyebrow: "SS26 · 18OZ HEAVYWEIGHT CANVAS",
+    title: "Archival Carry",
+    cta: "EXPLORE COLLECTION",
     objectPosition: "object-[center_30%]",
   },
   {
     id: "joaillerie",
     imageSrc: "/images/joaillerie_campaign_wide.jpg",
-    imageAlt: "BAZZARO 18K Gold Plated Jewellery",
-    href: "/category/jewellery/",
-    eyebrow: "18K GOLD PLATED JEWELLERY",
-    title: "Anti-Tarnish Gold Jewellery",
-    description: "Modern earrings, rings, and necklaces dipped in thick 18K gold vermeil over sterling silver. Anti-tarnish, water-resistant, and skin-safe.",
-    cta: "Shop Jewellery",
+    imageAlt: "BAZZARO Solis Joaillerie 18K Gold Vermeil",
+    href: "/collection/solis-joaillerie/",
+    eyebrow: "18K GOLD VERMEIL · SOLIS EDIT",
+    title: "Solis Joaillerie",
+    cta: "EXPLORE JEWELLERY",
     objectPosition: "object-[center_20%]",
   },
   {
     id: "gifting",
     imageSrc: "/images/gifting_diwali.jpg",
-    imageAlt: "BAZZARO Corporate & Festive Gift Boxes",
+    imageAlt: "BAZZARO Luxury Bespoke & Corporate Gifting Suite",
     href: "/corporate-gifting",
-    eyebrow: "CORPORATE & FESTIVE GIFTS",
-    title: "Luxury Gift Hampers & Boxes",
-    description: "Custom gift sets for companies, festive celebrations, and weddings. Personalized embossing, luxury gift packaging, and bulk discounts.",
-    cta: "Explore Gift Sets",
+    eyebrow: "BESPOKE & CORPORATE SUITE",
+    title: "Art of Gifting",
+    cta: "EXPLORE SUITES",
     objectPosition: "object-center",
   },
 ];
@@ -206,131 +202,120 @@ export function AtelierHero() {
       </div>
 
       {/* =========================================================================
-          SECTION 2: FULL-SCREEN HERO SLIDER
-          Full-viewport luxury campaign banner, edge-to-edge, continuous autoplay
+          SECTION 2: HERO SLIDER (FRAMED WITH ELEGANT EDITORIAL PADDING)
+          Exactly matching screenshot: rounded corners, proportional card height,
+          clean editorial text with underline CTA link
          ========================================================================= */}
-      <div
-        className="w-full relative overflow-hidden bg-brand-espresso group"
-        onTouchStart={(e) => {
-          touchStartX.current = e.touches[0].clientX;
-        }}
-        onTouchEnd={(e) => {
-          if (touchStartX.current === null) return;
-          const diff = touchStartX.current - e.changedTouches[0].clientX;
-          if (diff > 50) nextSlide();
-          if (diff < -50) prevSlide();
-          touchStartX.current = null;
-        }}
-      >
-        {/* Full Viewport Height */}
-        <div className="relative w-full h-[calc(100vh-170px)] md:h-[calc(100vh-76px)] min-h-[460px] md:min-h-[640px] overflow-hidden">
-          {/* Sliding Image Track */}
-          <div
-            className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-          >
-            {IMAGE_SLIDES.map((slide, idx) => (
-              <Link
-                key={slide.id}
-                href={slide.href}
-                aria-label={slide.imageAlt}
-                className="w-full h-full flex-shrink-0 relative block cursor-pointer select-none group/slide"
-              >
-                <Image
-                  src={slide.imageSrc}
-                  alt={slide.imageAlt}
-                  fill
-                  priority={idx === 0}
-                  sizes="100vw"
-                  className={`object-cover ${slide.objectPosition || "object-center"}`}
-                />
+      <div className="w-full px-3 sm:px-6 lg:px-10 pt-2 sm:pt-4 pb-2 sm:pb-3">
+        <div
+          className="w-full relative overflow-hidden rounded-2xl sm:rounded-3xl bg-brand-espresso group shadow-sm border border-[#EADFCF]/70"
+          onTouchStart={(e) => {
+            touchStartX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const diff = touchStartX.current - e.changedTouches[0].clientX;
+            if (diff > 50) nextSlide();
+            if (diff < -50) prevSlide();
+            touchStartX.current = null;
+          }}
+        >
+          {/* Perfectly proportioned banner height */}
+          <div className="relative w-full h-[360px] sm:h-[420px] md:h-[480px] lg:h-[520px] overflow-hidden">
+            {/* Sliding Image Track */}
+            <div
+              className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+            >
+              {IMAGE_SLIDES.map((slide, idx) => (
+                <Link
+                  key={slide.id}
+                  href={slide.href}
+                  aria-label={slide.imageAlt}
+                  className="w-full h-full flex-shrink-0 relative block cursor-pointer select-none group/slide"
+                >
+                  <Image
+                    src={slide.imageSrc}
+                    alt={slide.imageAlt}
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    className={`object-cover ${slide.objectPosition || "object-center"}`}
+                  />
 
-                {/* Editorial Text Overlay */}
-                {slide.title && (
-                  <>
-                    {/* Dual directional scrims to ensure maximum legibility */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none" />
+                  {/* Minimal Editorial Text matching screenshot */}
+                  {slide.title && (
+                    <>
+                      {/* Subtle lower gradient for effortless legibility */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
 
-                    <div className="absolute bottom-10 sm:bottom-14 md:bottom-20 left-5 sm:left-10 lg:left-16 z-10 max-w-xl lg:max-w-2xl pointer-events-none text-left">
-                      {slide.eyebrow && (
-                        <div className="inline-flex items-center gap-2 mb-2 sm:mb-3">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand-caramel animate-pulse" />
-                          <p className="font-mono text-[9px] sm:text-[11px] md:text-xs uppercase tracking-[0.22em] text-[#FFF9EF]/90 font-medium">
+                      <div className="absolute bottom-6 sm:bottom-10 md:bottom-12 left-5 sm:left-8 lg:left-12 z-10 max-w-lg pointer-events-none text-left">
+                        {slide.eyebrow && (
+                          <p className="font-mono text-[8.5px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-[#FFF9EF]/90 mb-1 sm:mb-1.5 font-medium">
                             {slide.eyebrow}
                           </p>
-                        </div>
-                      )}
-
-                      <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-[#FFF9EF] leading-[1.08] mb-2 sm:mb-3 drop-shadow-sm">
-                        {slide.title}
-                      </h2>
-
-                      {slide.description && (
-                        <p className="text-xs sm:text-sm md:text-base text-[#FFF9EF]/85 leading-relaxed font-sans font-light max-w-lg mb-4 sm:mb-6 line-clamp-2 sm:line-clamp-none drop-shadow-xs">
-                          {slide.description}
-                        </p>
-                      )}
-
-                      {slide.cta && (
-                        <div className="pt-1">
-                          <span className="inline-flex items-center gap-2.5 px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-full bg-[#FFF9EF] text-[#2B211B] group-hover/slide:bg-white group-hover/slide:scale-105 transition-all duration-300 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase shadow-lg shadow-black/25">
+                        )}
+                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-[#FFF9EF] leading-[1.05] mb-2 sm:mb-3">
+                          {slide.title}
+                        </h2>
+                        {slide.cta && (
+                          <span className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#FFF9EF] border-b border-[#FFF9EF]/60 pb-0.5 sm:pb-1 transition-all group-hover/slide:border-[#FFF9EF] group-hover/slide:text-white">
                             <span>{slide.cta}</span>
                             <span className="transition-transform duration-300 group-hover/slide:translate-x-1" aria-hidden="true">→</span>
                           </span>
-                        </div>
-                      )}
-                    </div>
-                  </>
-                )}
-              </Link>
-            ))}
-          </div>
+                        )}
+                      </div>
+                    </>
+                  )}
+                </Link>
+              ))}
+            </div>
 
-          {/* Floating Chevrons (Desktop only, clearly visible and reactive) */}
-          <div className="hidden md:flex absolute inset-y-0 left-6 items-center z-20 pointer-events-none opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                prevSlide();
-              }}
-              aria-label="Previous slide"
-              className="pointer-events-auto w-12 h-12 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-white flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-            >
-              <ChevronLeft size={22} />
-            </button>
-          </div>
-
-          <div className="hidden md:flex absolute inset-y-0 right-6 items-center z-20 pointer-events-none opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                nextSlide();
-              }}
-              aria-label="Next slide"
-              className="pointer-events-auto w-12 h-12 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-white flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-            >
-              <ChevronRight size={22} />
-            </button>
-          </div>
-
-          {/* Minimalist Floating Bottom Progress Dots / Lines */}
-          <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 bg-black/35 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/15">
-            {IMAGE_SLIDES.map((slide, idx) => (
+            {/* Floating Chevrons (Desktop only, clearly visible and reactive) */}
+            <div className="hidden md:flex absolute inset-y-0 left-6 items-center z-20 pointer-events-none opacity-70 group-hover:opacity-100 transition-opacity duration-300">
               <button
-                key={slide.id}
                 type="button"
-                onClick={() => setCurrentSlide(idx)}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  idx === currentSlide
-                    ? "w-6 sm:w-8 h-1 sm:h-1.5 bg-brand-ivory shadow-xs"
-                    : "w-1.5 sm:w-2 h-1 sm:h-1.5 bg-white/40 hover:bg-white/70"
-                }`}
-              />
-            ))}
+                onClick={(e) => {
+                  e.preventDefault();
+                  prevSlide();
+                }}
+                aria-label="Previous slide"
+                className="pointer-events-auto w-12 h-12 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-white flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+              >
+                <ChevronLeft size={22} />
+              </button>
+            </div>
+
+            <div className="hidden md:flex absolute inset-y-0 right-6 items-center z-20 pointer-events-none opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  nextSlide();
+                }}
+                aria-label="Next slide"
+                className="pointer-events-auto w-12 h-12 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-white flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+              >
+                <ChevronRight size={22} />
+              </button>
+            </div>
+
+            {/* Minimalist Floating Bottom Progress Dots / Lines */}
+            <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 bg-black/35 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/15">
+              {IMAGE_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => setCurrentSlide(idx)}
+                  aria-label={`Go to slide ${idx + 1}`}
+                  className={`transition-all duration-300 rounded-full cursor-pointer ${
+                    idx === currentSlide
+                      ? "w-6 sm:w-8 h-1 sm:h-1.5 bg-brand-ivory shadow-xs"
+                      : "w-1.5 sm:w-2 h-1 sm:h-1.5 bg-white/40 hover:bg-white/70"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
