@@ -321,27 +321,28 @@ export function AtelierHero() {
       </div>
 
       {/* =========================================================================
-          TRUST ASSURANCE & VALUE PROPOSITION STRIP
+          TRUST ASSURANCE & VALUE PROPOSITION STRIP (MINIMAL & COMPACT ON MOBILE)
          ========================================================================= */}
-      <div className="w-full bg-[#FFFDF8] border-b border-[#EADFCF]/70 py-4 sm:py-5 px-4 sm:px-8 lg:px-14">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#EADFCF]/70">
+      <div className="w-full bg-[#FFFDF8] border-b border-[#EADFCF]/60 py-2 sm:py-4 px-3 sm:px-8 lg:px-14">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-1.5 sm:gap-6 sm:divide-x divide-[#EADFCF]/70">
           {TRUST_PERKS.map((perk, idx) => {
             const Icon = perk.icon;
             return (
               <div
                 key={perk.title}
-                className={`flex items-center gap-3 pt-3 sm:pt-0 ${
+                className={`flex items-center gap-2 sm:gap-3 py-0.5 sm:py-0 ${
                   idx > 0 ? "sm:pl-6" : ""
                 }`}
               >
-                <div className="w-9 h-9 rounded-full bg-brand-sand/60 flex items-center justify-center flex-shrink-0 text-brand-cocoa border border-[#DCCDBB]/60">
-                  <Icon size={17} strokeWidth={1.5} />
+                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-brand-sand/50 flex items-center justify-center flex-shrink-0 text-brand-cocoa border border-[#DCCDBB]/50">
+                  <Icon size={12} strokeWidth={1.5} className="sm:hidden" />
+                  <Icon size={16} strokeWidth={1.5} className="hidden sm:block" />
                 </div>
-                <div>
-                  <h4 className="micro-label text-[11px] font-semibold text-brand-espresso tracking-wider uppercase">
+                <div className="min-w-0 flex-1">
+                  <h4 className="micro-label text-[8.5px] sm:text-[11px] font-semibold text-brand-espresso tracking-wider uppercase truncate">
                     {perk.title}
                   </h4>
-                  <p className="text-[10px] text-[#2B211B]/70 tracking-wide mt-0.5 line-clamp-1">
+                  <p className="text-[7.5px] sm:text-[10px] text-[#2B211B]/65 tracking-normal truncate">
                     {perk.desc}
                   </p>
                 </div>
