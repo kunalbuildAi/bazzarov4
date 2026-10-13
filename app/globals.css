@@ -2,37 +2,50 @@
 @import "lenis/dist/lenis.css";
 
 :root {
-  --canvas: #F4EBDD;
+  /* Riviera Resort Palette (Moodboard Extraction) */
+  --riviera-peach: #EFA07A;
+  --terracotta-coral: #DE7C5A;
+  --citrus-lime: #B8D858;
+  --pastel-sage: #8EB885;
+  --pool-aqua: #95D9B4;
+  --deep-olive: #35532D;
+  --sunlit-linen: #FAF2E8;
+  --limestone-sand: #EEDCC8;
+  --apricot-foam: #FDECE2;
+  --espresso-shadow: #3C281D;
+
+  /* Core Semantic Mappings */
+  --canvas: #FAF2E8;
   --surface: #FFFDF8;
-  --brand-caramel: #A9855F;
-  --brand-cocoa: #806044;
+  --brand-caramel: #EFA07A; /* Riviera Peach Primary Accent */
+  --brand-cocoa: #DE7C5A;   /* Terracotta Coral Rich Accent */
   --brand-espresso: #2B211B;
-  --brand-canvas: #F4EBDD;
+  --brand-canvas: #FAF2E8;
   --brand-ivory: #FFF9EF;
-  --brand-champagne: #C7AA7A;
+  --brand-champagne: #B8D858; /* Citrus Lime Highlight */
   --ink: #2B211B;
-  --muted: #75685D;
-  --sand: #D8C4AA;
-  --line: #DCCDBB;
-  --cocoa-deep: #1a120e;
-  --cocoa-rich: #34261f;
-  --cocoa-surface: #2e211a;
-  --cocoa-border: #45332a;
-  --marigold-glow: #deb05a;
-  --marigold-muted: #c98a3b;
-  --champagne-light: #e2cfab;
-  --champagne: #c7aa7a;
-  --ivory: #fff9ef;
-  --ivory-soft: #f3e8d7;
-  --ivory-dim: #c9bbaa;
+  --muted: #7A695C;
+  --sand: #EEDCC8;
+  --line: #E8D9C8;
+  --cocoa-deep: #2A1810;
+  --cocoa-rich: #3C281D;
+  --cocoa-surface: #362217;
+  --cocoa-border: #523424;
+  --marigold-glow: #EFA07A;
+  --marigold-muted: #DE7C5A;
+  --champagne-light: #F9CEBA;
+  --champagne: #B8D858;
+  --ivory: #FFF9EF;
+  --ivory-soft: #FDECE2;
+  --ivory-dim: #DCCBB8;
 
   /* Backward compatibility */
-  --color-cream: #F4EBDD;
-  --color-cream-dark: #D8C4AA;
+  --color-cream: #FAF2E8;
+  --color-cream-dark: #EEDCC8;
   --color-ink: #2B211B;
-  --color-ink-soft: #34261f;
-  --color-red: #806044;
-  --color-line: #DCCDBB;
+  --color-ink-soft: #3C281D;
+  --color-red: #DE7C5A;
+  --color-line: #E8D9C8;
   --radius-brand: 2px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -65,6 +78,17 @@
   --color-ivory: var(--ivory);
   --color-ivory-soft: var(--ivory-soft);
   --color-ivory-dim: var(--ivory-dim);
+
+  /* Riviera Palette Direct Utilities */
+  --color-riviera-peach: var(--riviera-peach);
+  --color-terracotta: var(--terracotta-coral);
+  --color-citrus-lime: var(--citrus-lime);
+  --color-pastel-sage: var(--pastel-sage);
+  --color-pool-aqua: var(--pool-aqua);
+  --color-deep-olive: var(--deep-olive);
+  --color-sunlit-linen: var(--sunlit-linen);
+  --color-limestone: var(--limestone-sand);
+  --color-apricot-foam: var(--apricot-foam);
 
   /* Legacy mappings */
   --color-cream: var(--canvas);

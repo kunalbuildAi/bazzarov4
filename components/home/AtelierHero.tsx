@@ -342,7 +342,7 @@ export function AtelierHero() {
                   <span className="text-[9px] text-[#2B211B]/60 whitespace-nowrap">
                     · {perk.desc}
                   </span>
-                  <span className="text-[#C7AA7A] text-[9px] ml-4 select-none">✦</span>
+                  <span className="text-citrus-lime text-[9px] ml-4 select-none">✦</span>
                 </div>
               );
             })}
@@ -361,7 +361,7 @@ export function AtelierHero() {
                   <span className="text-[9px] text-[#2B211B]/60 whitespace-nowrap">
                     · {perk.desc}
                   </span>
-                  <span className="text-[#C7AA7A] text-[9px] ml-4 select-none">✦</span>
+                  <span className="text-citrus-lime text-[9px] ml-4 select-none">✦</span>
                 </div>
               );
             })}

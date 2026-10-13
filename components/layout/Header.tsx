@@ -112,7 +112,7 @@ export function Header({
       {showAnnouncement && (
         <div className="w-full bg-[#2B211B] text-[#FFF9EF] py-2 px-4 text-center relative text-[10px] sm:text-[11px] font-sans tracking-widest uppercase flex items-center justify-center border-b border-[#3D2E24] z-50">
           <div className="flex items-center gap-2">
-            <span className="text-[#C7AA7A]">✦</span>
+            <span className="text-citrus-lime">✦</span>
             <span>Complimentary Insured Air Delivery Across India on Orders Above ₹999</span>
             <span className="hidden md:inline text-white/30">•</span>
             <span className="hidden md:inline text-[#FFF9EF]/80">18K Vermeil &amp; Handcrafted Carry</span>
@@ -224,7 +224,7 @@ export function Header({
               <span className="md:hidden relative flex items-center">
                 <Heart size={17} strokeWidth={1.5} />
                 {wishlist.length > 0 && (
-                  <span className="absolute -top-1 -right-1.5 text-[8px] font-mono leading-none px-1 py-0.5 rounded-full bg-champagne text-brand-espresso font-semibold">
+                  <span className="absolute -top-1 -right-1.5 text-[8px] font-mono leading-none px-1.5 py-0.5 rounded-full bg-brand-caramel text-white font-semibold shadow-xs">
                     {wishlist.length}
                   </span>
                 )}
