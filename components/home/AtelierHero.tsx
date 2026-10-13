@@ -321,28 +321,72 @@ export function AtelierHero() {
       </div>
 
       {/* =========================================================================
-          TRUST ASSURANCE & VALUE PROPOSITION STRIP (MINIMAL & COMPACT ON MOBILE)
+          TRUST ASSURANCE STRIP:
+          - MOBILE (< md): Infinite seamless luxury marquee ticker
+          - DESKTOP (>= md): Elegant 4-column divided assurance bar
          ========================================================================= */}
-      <div className="w-full bg-[#FFFDF8] border-b border-[#EADFCF]/60 py-2 sm:py-4 px-3 sm:px-8 lg:px-14">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-1.5 sm:gap-6 sm:divide-x divide-[#EADFCF]/70">
+      {/* Mobile Marquee (< md) */}
+      <div className="md:hidden w-full overflow-hidden border-b border-[#EADFCF]/60 bg-[#FFFDF8] py-2.5 select-none">
+        <div className="marquee-track flex items-center">
+          <div className="flex items-center shrink-0">
+            {TRUST_PERKS.map((perk, idx) => {
+              const Icon = perk.icon;
+              return (
+                <div key={idx} className="flex items-center gap-2 pr-6 shrink-0">
+                  <div className="w-5 h-5 rounded-full bg-brand-sand/60 flex items-center justify-center text-brand-cocoa border border-[#DCCDBB]/60">
+                    <Icon size={11} strokeWidth={1.5} />
+                  </div>
+                  <span className="font-sans text-[10px] font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
+                    {perk.title}
+                  </span>
+                  <span className="text-[9px] text-[#2B211B]/60 whitespace-nowrap">
+                    · {perk.desc}
+                  </span>
+                  <span className="text-[#C7AA7A] text-[9px] ml-4 select-none">✦</span>
+                </div>
+              );
+            })}
+          </div>
+          <div className="flex items-center shrink-0" aria-hidden="true">
+            {TRUST_PERKS.map((perk, idx) => {
+              const Icon = perk.icon;
+              return (
+                <div key={`dup-${idx}`} className="flex items-center gap-2 pr-6 shrink-0">
+                  <div className="w-5 h-5 rounded-full bg-brand-sand/60 flex items-center justify-center text-brand-cocoa border border-[#DCCDBB]/60">
+                    <Icon size={11} strokeWidth={1.5} />
+                  </div>
+                  <span className="font-sans text-[10px] font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
+                    {perk.title}
+                  </span>
+                  <span className="text-[9px] text-[#2B211B]/60 whitespace-nowrap">
+                    · {perk.desc}
+                  </span>
+                  <span className="text-[#C7AA7A] text-[9px] ml-4 select-none">✦</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop 4-Column Grid (>= md) */}
+      <div className="hidden md:block w-full bg-[#FFFDF8] border-b border-[#EADFCF]/70 py-4 px-6 lg:px-14">
+        <div className="max-w-7xl mx-auto grid grid-cols-4 gap-6 divide-x divide-[#EADFCF]/70">
           {TRUST_PERKS.map((perk, idx) => {
             const Icon = perk.icon;
             return (
               <div
                 key={perk.title}
-                className={`flex items-center gap-2 sm:gap-3 py-0.5 sm:py-0 ${
-                  idx > 0 ? "sm:pl-6" : ""
-                }`}
+                className={`flex items-center gap-3 ${idx > 0 ? "pl-6" : ""}`}
               >
-                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-brand-sand/50 flex items-center justify-center flex-shrink-0 text-brand-cocoa border border-[#DCCDBB]/50">
-                  <Icon size={12} strokeWidth={1.5} className="sm:hidden" />
-                  <Icon size={16} strokeWidth={1.5} className="hidden sm:block" />
+                <div className="w-8 h-8 rounded-full bg-brand-sand/60 flex items-center justify-center flex-shrink-0 text-brand-cocoa border border-[#DCCDBB]/60">
+                  <Icon size={15} strokeWidth={1.5} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h4 className="micro-label text-[8.5px] sm:text-[11px] font-semibold text-brand-espresso tracking-wider uppercase truncate">
+                  <h4 className="micro-label text-[11px] font-semibold text-brand-espresso tracking-wider uppercase truncate">
                     {perk.title}
                   </h4>
-                  <p className="text-[7.5px] sm:text-[10px] text-[#2B211B]/65 tracking-normal truncate">
+                  <p className="text-[10px] text-[#2B211B]/70 tracking-wide mt-0.5 truncate">
                     {perk.desc}
                   </p>
                 </div>
