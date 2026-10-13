@@ -14,10 +14,13 @@ const primaryLinks = [
   { label: "Shop", href: "/shop/" },
   { label: "Jewellery", href: "/category/jewellery/" },
   { label: "Tote Bags", href: "/category/canvas/" },
-  { label: "Corporate Gifting", href: "/corporate-gifting" },
+  { label: "Gifting", href: "/corporate-gifting" },
+];
+
+const secondaryLinks = [
   { label: "Blog", href: "/guides/" },
-  { label: "About Us", href: "/about/" },
-  { label: "Contact Us", href: "/contact/" },
+  { label: "About", href: "/about/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 const mobileLinks = [
@@ -126,61 +129,64 @@ export function Header({
       )}
 
       <header className="w-full transition-all duration-300 z-40 sticky top-0 bg-[#FFFDF8]/95 backdrop-blur-md text-[#2B211B] border-b border-[#DCCDBB]/70 shadow-[0_2px_16px_rgba(43,33,27,0.04)]">
-        <div className="w-full px-4 sm:px-8 lg:px-14 py-4 md:py-5 flex items-center justify-between relative">
-          {/* Navigation Left: Primary Departments */}
-          <nav aria-label="Collections" className="hidden md:flex items-center space-x-5 lg:space-x-8 flex-1 min-w-0">
+        <div className="w-full px-4 sm:px-6 lg:px-12 py-3.5 md:py-4.5 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center relative">
+          {/* Mobile Menu Button (Left on mobile) */}
+          <div className="md:hidden flex items-center z-10">
+            <button
+              type="button"
+              aria-label="Toggle navigation menu"
+              onClick={() => setMenuOpen(true)}
+              className="micro-label tracking-widest cursor-pointer focus:outline-none transition-colors py-1 text-[#2B211B]"
+            >
+              Menu
+            </button>
+          </div>
+
+          {/* Navigation Left: Shopping Categories (Desktop only) */}
+          <nav aria-label="Collections" className="hidden md:flex items-center space-x-5 lg:space-x-7 justify-start min-w-0">
             {primaryLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`micro-label font-normal transition-colors duration-200 whitespace-nowrap ${
-                  isLightBar
-                    ? "text-[#2B211B]/80 hover:text-brand-cocoa"
-                    : "text-brand-ivory hover:text-white"
-                }`}
+                className="micro-label font-normal transition-colors duration-200 whitespace-nowrap text-[#2B211B]/80 hover:text-brand-cocoa"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          {/* Mobile Menu Button (Minimalist Micro) */}
-          <div className="md:hidden flex items-center z-10">
-            <button
-              type="button"
-              aria-label="Toggle navigation menu"
-              onClick={() => setMenuOpen(true)}
-              className={`micro-label tracking-widest cursor-pointer focus:outline-none transition-colors py-1 ${
-                isLightBar ? "text-[#2B211B]" : "text-brand-ivory"
-              }`}
-            >
-              Menu
-            </button>
-          </div>
-
-          {/* Center Brand Mark (Always Visible & Centered with Zero Collision) */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 md:static md:translate-x-0 md:translate-y-0 flex items-center justify-center flex-shrink-0 px-3 z-0 pointer-events-auto">
+          {/* Center Brand Mark (Guaranteed zero collision in center column) */}
+          <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 md:static md:translate-x-0 md:translate-y-0 flex items-center justify-center flex-shrink-0 px-4 lg:px-8 z-0 pointer-events-auto">
             <Link href="/" className="inline-block group py-1" aria-label="bazzaro home">
               <Image
-                src={isLightBar ? "/images/bazzaro_logo_dark_v2.png" : "/images/bazzaro_logo_ivory_v2.png"}
+                src="/images/bazzaro_logo_dark_v2.png"
                 alt="bazzaro — UNIQUELY YOU"
                 width={140}
                 height={46}
                 priority
-                className="h-6 sm:h-7 md:h-8 lg:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-6 sm:h-7 md:h-8 lg:h-8.5 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
           </div>
 
-          {/* Navigation Right: Utilities & Cart */}
-          <div className="flex items-center justify-end space-x-3.5 sm:space-x-5 lg:space-x-7 flex-1 min-w-0 z-10">
+          {/* Navigation Right: Editorial Links & Utilities */}
+          <div className="flex items-center justify-end space-x-3.5 sm:space-x-5 lg:space-x-6 min-w-0 z-10">
+            {/* Desktop secondary editorial links (Blog, About, Contact) */}
+            <nav aria-label="Company" className="hidden xl:flex items-center space-x-4 lg:space-x-6 mr-1">
+              {secondaryLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="micro-label font-normal transition-colors duration-200 whitespace-nowrap text-[#2B211B]/70 hover:text-brand-cocoa"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
             <button
               type="button"
-              className={`micro-label font-light hidden sm:inline-flex items-center gap-1 transition-opacity ${
-                isLightBar
-                  ? "text-[#2B211B]/70 hover:text-brand-cocoa"
-                  : "text-brand-ivory hover:text-white"
-              }`}
+              className="micro-label font-light hidden sm:inline-flex items-center gap-1 transition-opacity text-[#2B211B]/70 hover:text-brand-cocoa"
             >
               <span>INR ₹</span>
             </button>
