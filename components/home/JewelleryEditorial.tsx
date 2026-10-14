@@ -48,7 +48,7 @@ export function JewelleryEditorial() {
         {/* =========================================================================
             TOP EDITORIAL HEADER ROW
            ========================================================================= */}
-        <div className="w-full flex justify-between items-baseline border-b border-[#2B211B]/15 pb-4 md:pb-5">
+        <div className="relative z-30 w-full flex justify-between items-baseline border-b border-[#2B211B]/15 pb-4 md:pb-5 mb-2 md:mb-4">
           <div className="flex items-baseline gap-3 sm:gap-5">
             <span className="font-sans text-xs sm:text-[13px] font-semibold tracking-[0.35em] uppercase text-[#2B211B]">
               BAZZARO / 01
@@ -141,7 +141,7 @@ export function JewelleryEditorial() {
             DESKTOP LAYOUT (>= md):
             Expansive high-fashion magazine composition
            ========================================================================= */}
-        <div className="hidden md:block relative w-full my-auto py-14 lg:py-20 min-h-[640px] lg:min-h-[720px]">
+        <div className="hidden md:block relative w-full my-auto py-10 lg:py-16 min-h-[640px] lg:min-h-[720px]">
           {/* LAYER 1: BEHIND TYPOGRAPHY */}
           <div className="relative z-0 select-none pointer-events-none">
             <h2 className="font-serif-display text-[12.5vw] lg:text-[142px] leading-[0.82] tracking-[-0.04em] text-[#2B211B] uppercase font-normal">
@@ -156,7 +156,7 @@ export function JewelleryEditorial() {
           </div>
 
           {/* LAYER 2: DOMINANT HERO PORTRAIT */}
-          <div className="absolute left-[38%] lg:left-[40%] top-[-2%] lg:top-[-4%] w-[42%] lg:w-[38%] max-w-[520px] z-10 shadow-2xl transition-transform duration-700 ease-out hover:scale-[1.015]">
+          <div className="absolute left-[38%] lg:left-[40%] top-6 lg:top-8 w-[42%] lg:w-[38%] max-w-[520px] z-10 shadow-2xl transition-transform duration-700 ease-out hover:scale-[1.015]">
             <div className="relative aspect-[3/4] overflow-hidden bg-[#D8C4AA] border border-white/20">
               <img
                 src="/images/monograph_model.jpg"
