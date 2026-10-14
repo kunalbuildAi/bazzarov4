@@ -1,37 +1,60 @@
+"use client";
+
 import Link from "next/link";
-import { mockOrders } from "@/lib/data/orders";
 import { formatPrice } from "@/lib/format";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Package } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { AccountLayoutView } from "@/components/layout/AccountLayoutView";
+import { OtpLoginView } from "@/components/auth/OtpLoginView";
+import { useAuth } from "@/lib/auth";
 
 export function AccountOrdersPageView() {
+  const { user, isLoggedIn } = useAuth();
+
+  if (!isLoggedIn) {
+    return (
+      <AccountLayoutView currentPath="/account/orders/">
+        <div className="py-6 sm:py-10">
+          <OtpLoginView />
+        </div>
+      </AccountLayoutView>
+    );
+  }
+
+  const orders = user?.orders ?? [];
+
   return (
     <AccountLayoutView currentPath="/account/orders/">
       <div className="space-y-6 max-w-3xl">
         <div className="flex items-center justify-between pb-4 border-b border-line">
           <div>
-            <span className="foil-stamp text-xs">ORDER HISTORY</span>
+            <span className="foil-stamp text-xs uppercase tracking-widest">ORDER HISTORY</span>
             <h2 className="serif-display text-2xl text-ink mt-1">My Orders &amp; Dispatches</h2>
           </div>
           <span className="text-xs text-cocoa font-mono">
-            {mockOrders.length} Completed
+            {orders.length} {orders.length === 1 ? "Order" : "Orders"}
           </span>
         </div>
 
-        {mockOrders.length === 0 ? (
+        {orders.length === 0 ? (
           <div className="bg-surface rounded-2xl p-12 text-center border border-line shadow-card">
-            <p className="text-sm text-ink/60">No active orders or dispatches recorded.</p>
+            <div className="w-12 h-12 rounded-full bg-caramel/10 border border-caramel/25 flex items-center justify-center text-cocoa mx-auto mb-4">
+              <Package size={22} />
+            </div>
+            <h3 className="serif-display text-xl text-ink">No Dispatches Yet</h3>
+            <p className="text-sm text-ink/65 mt-2 max-w-md mx-auto">
+              Your personal jewellery and canvas commissions will be tracked here with live air express updates.
+            </p>
             <Link
               href="/shop/"
-              className="mt-6 inline-block bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-7 py-3 hover:bg-cocoa transition-colors"
+              className="mt-6 inline-block bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] text-xs uppercase tracking-widest-plus rounded-full px-8 py-3.5 transition-colors font-serif shadow-xs"
             >
-              Start Shopping
+              Explore Collection
             </Link>
           </div>
         ) : (
           <div className="space-y-6">
-            {mockOrders.map((order) => (
+            {orders.map((order) => (
               <div
                 key={order.id}
                 className="bg-surface rounded-2xl p-6 sm:p-7 border border-line shadow-card space-y-5"
@@ -70,12 +93,15 @@ export function AccountOrdersPageView() {
                 </div>
 
                 <ul className="space-y-3 font-sans">
-                  {order.items.map((item) => (
-                    <li key={item.slug} className="flex justify-between items-center text-sm">
+                  {order.items.map((item, idx) => (
+                    <li key={`${item.slug}-${idx}`} className="flex justify-between items-center text-sm">
                       <div>
                         <span className="font-medium text-ink">{item.name}</span>
                         {item.color && (
                           <span className="text-ink/60 text-xs"> · {item.color}</span>
+                        )}
+                        {item.size && (
+                          <span className="text-ink/60 text-xs"> · {item.size}</span>
                         )}
                         <span className="text-cocoa text-xs ml-2">Qty {item.qty}</span>
                       </div>
@@ -86,10 +112,10 @@ export function AccountOrdersPageView() {
                   ))}
                 </ul>
 
-                <div className="pt-4 border-t border-line/60 flex items-center justify-between text-xs text-ink/65">
+                <div className="pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-3 text-xs text-ink/65">
                   <span className="flex items-center gap-1.5 text-cocoa">
                     <ShieldCheck size={14} className="text-caramel" />
-                    Insured Blue Dart Air Transit
+                    Insured Blue Dart Air Express Transit
                   </span>
                   <Link
                     href="/contact/"

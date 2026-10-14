@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Sparkles, User, Package, Heart, MapPin, ShieldCheck } from "lucide-react";
+import { Sparkles, User, Package, Heart, MapPin, ShieldCheck, LogOut } from "lucide-react";
+import { useAuth } from "@/lib/auth";
 
 const NAV = [
   { href: "/account/", label: "Atelier Profile", icon: User },
@@ -17,6 +20,9 @@ interface AccountLayoutViewProps {
 }
 
 export function AccountLayoutView({ currentPath = "/account/", children }: AccountLayoutViewProps) {
+  const { user, isLoggedIn, logout } = useAuth();
+  const firstName = user?.fullName ? user.fullName.split(" ")[0] : null;
+
   return (
     <div className="bg-canvas min-h-screen text-ink">
       <section className="relative overflow-hidden border-b border-line bg-surface/40 pt-10 pb-12 md:pt-16 md:pb-16">
@@ -26,13 +32,15 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
           <div className="mt-8 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
               <Sparkles size={11} className="text-caramel" />
-              <span>Private Client Salon</span>
+              <span>{isLoggedIn && firstName ? `Private Client · ${firstName}` : "Private Client Salon"}</span>
             </div>
             <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
-              Client Suite
+              {isLoggedIn && firstName ? `Welcome, ${firstName}` : "Client Suite"}
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Manage your personal collection, tracked express dispatches, and private atelier preferences.
+              {isLoggedIn
+                ? "Manage your personal collection, tracked express dispatches, and private atelier preferences."
+                : "Sign in with your mobile number to view personal commissions and express courier status."}
             </p>
           </div>
         </Container>
@@ -63,6 +71,17 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
                   </Link>
                 );
               })}
+
+              {isLoggedIn && (
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-xs uppercase tracking-widest-plus text-red/80 hover:text-red hover:bg-red/5 transition-colors cursor-pointer mt-2 pt-2 border-t border-line/60"
+                >
+                  <LogOut size={14} />
+                  <span>Sign Out</span>
+                </button>
+              )}
             </div>
 
             <div className="mt-6 p-5 rounded-2xl bg-espresso text-ivory border border-white/10 text-xs">

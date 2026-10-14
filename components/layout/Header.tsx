@@ -7,8 +7,8 @@ import { usePathname } from "next/navigation";
 import { useStore } from "@/lib/store";
 import { CartDrawer, DrawerMode } from "@/components/layout/CartDrawer";
 import { SearchOverlay } from "@/components/ui/SearchOverlay";
-import { Product } from "@/lib/types";
-import { Search, Heart, ShoppingBag } from "lucide-react";
+import { Search, Heart, ShoppingBag, User } from "lucide-react";
+import { useAuth } from "@/lib/auth";
 
 const primaryLinks = [
   { label: "Shop", href: "/shop/" },
@@ -49,6 +49,7 @@ export function Header({
   const isHome = pathname === "/";
 
   const { cartCount, wishlist, cartRequest } = useStore();
+  const { user, isLoggedIn } = useAuth();
 
   function openCart(mode: DrawerMode) {
     setDrawerMode(mode);
@@ -210,6 +211,26 @@ export function Header({
               )}
             />
 
+            {/* Account / Sign In Trigger */}
+            <Link
+              href="/account/"
+              aria-label={isLoggedIn ? `Account (${user?.fullName || "Member"})` : "Sign In"}
+              className={`micro-label font-normal transition-colors duration-200 flex items-center gap-1.5 py-1 ${
+                isLightBar
+                  ? "text-[#2B211B]/80 hover:text-brand-cocoa"
+                  : "text-brand-ivory hover:text-white"
+              }`}
+            >
+              <User size={17} strokeWidth={1.5} className="md:hidden" />
+              <span className="hidden md:inline-flex items-center gap-1.5">
+                {isLoggedIn ? (
+                  <span className="font-medium text-[#2B211B]">{user?.fullName?.split(" ")[0] || "Account"}</span>
+                ) : (
+                  <span>Sign In</span>
+                )}
+              </span>
+            </Link>
+
             {/* Wishlist Trigger */}
             <button
               type="button"
@@ -293,16 +314,24 @@ export function Header({
         </div>
 
         <nav className="flex flex-col space-y-6 my-auto text-xl sm:text-2xl font-serif">
-          {mobileLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-              className="text-[#FFF9EF] hover:text-[#C7AA7A] transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {mobileLinks.map((item) => {
+            const isAccount = item.href === "/account/";
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="text-[#FFF9EF] hover:text-[#C7AA7A] transition-colors flex items-center justify-between"
+              >
+                <span>{item.label}</span>
+                {isAccount && isLoggedIn && (
+                  <span className="text-[10px] font-sans tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-[#C7AA7A]/20 text-[#C7AA7A] border border-[#C7AA7A]/30 font-normal">
+                    {user?.fullName?.split(" ")[0] || "Active"}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="border-t border-white/10 pt-6 text-[11px] uppercase tracking-widest text-[#FFF9EF]/60 flex items-center justify-between">

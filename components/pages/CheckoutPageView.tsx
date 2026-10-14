@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
-import { CreditCard, Banknote, Sparkles, ShieldCheck, CheckCircle2, Lock, ArrowUpRight } from "lucide-react";
+import { CreditCard, Banknote, Sparkles, ShieldCheck, CheckCircle2, Lock, ArrowUpRight, UserCheck } from "lucide-react";
 import { useStore } from "@/lib/store";
+import { useAuth } from "@/lib/auth";
 import { formatPrice } from "@/lib/format";
 import { saveOrder } from "@/lib/lastOrder";
 import type { Order } from "@/lib/data/orders";
@@ -19,6 +20,7 @@ const ONLINE_DISCOUNT_PERCENT = 0.05;
 export function CheckoutPageView() {
   const router = useRouter();
   const { cart, subtotal, clearCart } = useStore();
+  const { user, isLoggedIn, addOrder } = useAuth();
   const [status, setStatus] = useState<Status>("form");
   const [paymentMethod, setPaymentMethod] = useState<"online" | "cod">("online");
   const [error, setError] = useState("");
@@ -33,6 +35,22 @@ export function CheckoutPageView() {
     expiry: "",
     cvc: "",
   });
+
+  // Pre-fill user profile and default shipping address if logged in
+  useEffect(() => {
+    if (user) {
+      const defaultAddr = user.addresses.find((a) => a.isDefault) || user.addresses[0];
+      setForm((prev) => ({
+        ...prev,
+        name: prev.name || user.fullName || "",
+        email: prev.email || user.email || "",
+        address: prev.address || defaultAddr?.street || "",
+        city: prev.city || defaultAddr?.city || "",
+        postcode: prev.postcode || defaultAddr?.pincode || "",
+        country: defaultAddr?.country || prev.country || "India",
+      }));
+    }
+  }, [user]);
 
   const isOnline = paymentMethod === "online";
   const onlineDiscount = isOnline ? Math.round(subtotal * ONLINE_DISCOUNT_PERCENT) : 0;
@@ -97,6 +115,20 @@ export function CheckoutPageView() {
       eta: "Insured Air Transit · 2–4 Business Days",
     };
     saveOrder(order);
+
+    // Persist to user's registered account history
+    if (addOrder) {
+      addOrder({
+        id: orderId,
+        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+        total: `₹${total.toLocaleString("en-IN")}`,
+        status: "Processing",
+        itemsCount: cart.reduce((acc, it) => acc + it.qty, 0),
+        itemsSummary: cart.map((it) => `${it.qty}× ${it.name}`).join(", "),
+        eta: "Insured Air Transit · 2–4 Business Days",
+      });
+    }
+
     clearCart();
     router.push(`/checkout/success/?id=${orderId}`);
   }
@@ -150,6 +182,49 @@ export function CheckoutPageView() {
 
         <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-16 mt-10 items-start">
           <form onSubmit={handleSubmit} className="space-y-10">
+            {/* Account Status Indicator */}
+            {isLoggedIn ? (
+              <div className="bg-[#FFFDF8] border border-[#DCCDBB] rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-full bg-[#2B211B] text-[#FFFDF8] flex items-center justify-center shrink-0">
+                    <UserCheck size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[#2B211B] truncate">
+                      Signed in as {user?.fullName || "Member"}
+                    </div>
+                    <div className="text-[11px] text-[#2B211B]/60 truncate font-mono">
+                      {user?.phone ? `+91 ${user.phone}` : user?.email} · Default dispatch details pre-filled
+                    </div>
+                  </div>
+                </div>
+                <Link
+                  href="/account/"
+                  className="text-[10px] uppercase font-sans tracking-widest text-[#93592B] hover:text-[#2B211B] font-semibold shrink-0"
+                >
+                  Manage
+                </Link>
+              </div>
+            ) : (
+              <div className="bg-[#FFFDF8] border border-[#DCCDBB]/80 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs">
+                <div className="text-xs text-[#2B211B]/80">
+                  Have an account with saved addresses?{" "}
+                  <Link
+                    href="/account/"
+                    className="font-semibold text-[#93592B] hover:underline"
+                  >
+                    Sign in with OTP
+                  </Link>
+                </div>
+                <Link
+                  href="/account/"
+                  className="text-[10px] uppercase font-sans tracking-widest px-3 py-1.5 rounded-full border border-[#DCCDBB] text-[#2B211B] hover:border-[#2B211B] transition-colors shrink-0"
+                >
+                  Sign In
+                </Link>
+              </div>
+            )}
+
             <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-line/60">
                 <span className="micro-label text-caramel">01 · RECIPIENT INFORMATION</span>
