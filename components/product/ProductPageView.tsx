@@ -97,11 +97,11 @@ export function ProductPageView({
               </div>
 
               <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                <span className="font-serif text-3xl text-ink font-medium tracking-tight">
+                <span className="font-sans text-3xl text-ink font-bold tracking-tight">
                   {formatPrice(product.price, product.currency)}
                 </span>
                 {product.compareAtPrice && (
-                  <span className="font-serif text-sm text-muted/60 line-through">
+                  <span className="font-sans text-sm text-muted/60 line-through font-medium">
                     {formatPrice(product.compareAtPrice, product.currency)}
                   </span>
                 )}
@@ -111,12 +111,12 @@ export function ProductPageView({
               {(product.isNew || product.isSale) && (
                 <div className="flex gap-2 mt-4">
                   {product.isNew && (
-                    <span className="micro-label bg-surface px-2.5 py-1 text-[9px] text-ink border border-line shadow-xs">
+                    <span className="micro-label bg-peach-light px-2.5 py-1 text-[9px] text-ink border border-peach/50 font-semibold shadow-2xs">
                       New Drop
                     </span>
                   )}
                   {product.isSale && (
-                    <span className="micro-label bg-brand-caramel px-2.5 py-1 text-[9px] text-ivory border border-brand-caramel shadow-xs">
+                    <span className="micro-label bg-brand-cocoa px-2.5 py-1 text-[9px] text-ivory border border-brand-cocoa font-semibold shadow-2xs">
                       Atelier Special
                     </span>
                   )}

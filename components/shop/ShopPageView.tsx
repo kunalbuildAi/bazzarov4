@@ -269,12 +269,12 @@ function ProductCardItem({
         {/* Badges: top-left */}
         <div className="absolute top-3.5 left-3.5 flex flex-col items-start gap-1.5 pointer-events-none z-20">
           {product.isNew && (
-            <span className="micro-label bg-surface/90 backdrop-blur-sm px-2 py-0.5 text-[9px] text-ink border border-line/60 font-medium">
+            <span className="micro-label bg-peach-light/95 backdrop-blur-sm px-2 py-0.5 text-[9px] text-ink border border-peach/50 font-semibold shadow-2xs">
               New
             </span>
           )}
           {(product.isSale || hasDiscount) && (
-            <span className="micro-label bg-brand-caramel/90 backdrop-blur-sm px-2 py-0.5 text-[9px] text-white border border-brand-caramel font-medium">
+            <span className="micro-label bg-brand-cocoa/95 backdrop-blur-sm px-2 py-0.5 text-[9px] text-ivory border border-brand-cocoa font-semibold shadow-2xs">
               {discountPercent > 0 ? `-${discountPercent}%` : "Sale"}
             </span>
           )}
@@ -290,10 +290,10 @@ function ProductCardItem({
               <button
                 type="button"
                 onClick={openModal}
-                className="flex-1 h-9 bg-[#FAF2E8]/95 hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FAF2E8] border border-[#2B211B]/15 hover:border-[#2B211B] px-2.5 sm:px-3 flex items-center justify-between shadow-xs transition-colors duration-200 cursor-pointer"
+                className="flex-1 h-9 bg-[#FFFDF8]/95 hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FFFDF8] border border-[#2B211B]/15 hover:border-[#2B211B] px-2.5 sm:px-3 flex items-center justify-between shadow-xs transition-colors duration-200 cursor-pointer"
                 aria-label={`View quick details for ${product.name}`}
               >
-                <span className="font-serif text-[9.5px] sm:text-[10.5px] tracking-[0.14em] uppercase font-medium whitespace-nowrap">
+                <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.16em] uppercase font-semibold whitespace-nowrap">
                   VIEW DETAILS
                 </span>
                 <span className="text-xs font-light opacity-75 shrink-0 ml-1">+</span>
@@ -306,31 +306,31 @@ function ProductCardItem({
             type="button"
             onClick={handleQuickAdd}
             aria-label={`Quick add ${product.name} to bag`}
-            className="size-9 bg-[#FAF2E8]/95 hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FAF2E8] border border-[#2B211B]/15 hover:border-[#2B211B] flex items-center justify-center shadow-xs transition-colors duration-200 shrink-0 cursor-pointer"
+            className="size-9 bg-[#FFFDF8]/95 hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FFFDF8] border border-[#2B211B]/15 hover:border-[#2B211B] flex items-center justify-center shadow-xs transition-colors duration-200 shrink-0 cursor-pointer"
           >
             {added ? (
               <Check size={14} className="text-emerald-700" />
             ) : (
-              <ShoppingBag size={14} strokeWidth={1.3} />
+              <ShoppingBag size={14} strokeWidth={1.4} />
             )}
           </button>
         </div>
       </div>
 
       <div className="p-3.5 sm:p-4 bg-surface border-t border-line/40 pointer-events-none">
-        <p className="micro-label text-[9px] text-muted tracking-[0.22em] uppercase truncate">
+        <p className="micro-label text-[9px] text-muted tracking-[0.2em] uppercase truncate">
           {product.categorySlug.replace(/-/g, " ")}
         </p>
-        <h3 className="mt-1 font-serif text-[15px] sm:text-base font-normal leading-snug tracking-tight text-ink group-hover:text-brand-cocoa transition-colors line-clamp-1">
+        <h3 className="mt-1 font-sans text-[14px] sm:text-[15px] font-medium leading-snug tracking-normal text-ink group-hover:text-brand-cocoa transition-colors line-clamp-1">
           {product.name}
         </h3>
         <div className="mt-2 flex items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2">
-            <span className="font-serif text-sm sm:text-base font-normal text-ink">
+            <span className="font-sans text-sm sm:text-base font-semibold text-ink">
               {formatPrice(product.price, product.currency)}
             </span>
             {product.compareAtPrice && (
-              <span className="font-serif text-xs text-muted/60 line-through">
+              <span className="font-sans text-xs text-muted/60 line-through">
                 {formatPrice(product.compareAtPrice, product.currency)}
               </span>
             )}

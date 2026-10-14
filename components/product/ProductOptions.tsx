@@ -81,10 +81,10 @@ export function ProductOptions({
                 aria-checked={size === s}
                 onClick={() => setSize(s)}
                 className={cn(
-                  "min-w-[42px] text-[12px] border rounded-brand px-2.5 py-1.5 transition-colors",
+                  "min-w-[44px] text-xs font-semibold border rounded-brand px-3 py-2 transition-colors",
                   size === s
-                    ? "border-ink bg-ink text-cream"
-                    : "border-ink/20 hover:border-ink"
+                    ? "border-brand-cocoa bg-brand-cocoa text-ivory shadow-xs"
+                    : "border-line bg-surface text-ink hover:border-brand-cocoa"
                 )}
               >
                 {s}
@@ -101,7 +101,7 @@ export function ProductOptions({
             disabled={(product.sizes.length > 1 && !size) || !inStock}
             aria-disabled={(product.sizes.length > 1 && !size) || !inStock}
             onClick={handleAdd}
-            className="w-full bg-ink px-8 py-4 text-[11px] uppercase tracking-widest-plus text-cream transition-colors hover:bg-red disabled:opacity-30 disabled:hover:bg-ink"
+            className="w-full bg-[#806044] hover:bg-[#674c35] px-8 py-4 text-xs font-semibold uppercase tracking-widest text-[#FFF9EF] transition-colors shadow-md rounded-sm disabled:opacity-30 disabled:hover:bg-[#806044] cursor-pointer"
           >
             {inStock ? (added ? "Added to Bag" : "Add to Bag") : "Sold Out"}
           </button>
@@ -109,7 +109,7 @@ export function ProductOptions({
         <button
           type="button"
           onClick={openCart}
-          className="mt-3 w-full border border-ink/25 px-8 py-3.5 text-[11px] uppercase tracking-widest-plus transition-colors hover:border-ink hover:text-red"
+          className="mt-3 w-full border border-line bg-surface/60 px-8 py-3.5 text-xs font-medium uppercase tracking-widest text-ink transition-colors hover:border-ink hover:text-brand-cocoa rounded-sm cursor-pointer"
         >
           View bag{cartCount > 0 ? ` (${cartCount})` : ""}
         </button>

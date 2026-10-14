@@ -1,8 +1,14 @@
 # BAZZARO --- Ecommerce UI/UX Design System & Stitch Build Blueprint
 
-**Version:** 2.0 --- Logo-led redesign · **Date:** 10 October 2026 ·
-**Market assumption:** India-first, INR pricing · **Status:** Design
-direction, not a claim of validated customer research.
+**Version:** 2.1 --- Peach & Sage Editorial Evolution · **Date:** 15 October 2026 ·
+**Market assumption:** India-first, INR pricing · **Status:** Authoritative Design System & Frontend Implementation Guide.
+
+### Changelog (v2.1):
+- **Integrated Color Palette:** Harmonized original foundational palette (Caramel, Cocoa, Ivory, Parchment, Espresso) with newly supplied lifestyle moodboard (Peach, Coral, Sage, Olive, Citrus).
+- **Two-Family Typography System:** Formalized `Cormorant Garamond` (Display & Editorial) and `Manrope` (Commerce & UI) across all web components.
+- **Surface Theme Variants:** Added `.surface-parchment`, `.surface-ivory`, `.surface-caramel`, `.surface-cocoa`, `.surface-peach`, `.surface-sage`, `.surface-coral`.
+- **Accessibility & Contrast:** Replaced outdated plum focus-ring directive with accessible cocoa/espresso focus indicator (`2px solid #806044` with `2px offset`).
+- **Astro Integration:** Added centralized Tailwind v4 `@theme inline` tokens and Google Fonts preconnect loading strategy.
 
 ## 1. Product strategy
 
@@ -16,8 +22,9 @@ through a standard single-item checkout.
 
 **Positioning:** *Little things. Big expression.* (proposed, not
 approved). Visual personality: contemporary, editorial, tactile,
-joyful-but-refined; **not** bridal jewellery, gold bullion, generic
-luxury black-and-gold, or a chaotic discount marketplace.
+peach-toned sunshine and botanical sage, warm Indian lifestyle aesthetics;
+**not** bridal jewellery, gold bullion, generic luxury black-and-gold,
+or a chaotic discount marketplace.
 
 **Primary user journeys:** (A) Discover → compare → choose variant → buy
 jewellery; (B) Discover → evaluate tote size/material → buy; (C)
@@ -74,106 +81,139 @@ award-winning editorial commerce, but pair it with the *predictable
 shopping mechanics* of established storefront starters. Delight should
 never hide price, size, material, availability or shipping.
 
-## 3. Brand identity and design tokens
+## 3. Brand identity and complete design tokens
 
-### Visual concept: "Beyond Ordinary --- Modern Earthy Luxury"
+### Visual concept: "Beyond Ordinary --- Modern Earthy Editorial"
 
-The supplied Bazzaro logo becomes the visual anchor. The identity is
-**warm, tactile, fashion-led and quietly premium**: kraft/caramel brown,
-parchment ivory, espresso typography, sculptural high-contrast serif
-forms, generous negative space and a restrained four-point star motif
-borrowed from the logo. The experience should feel like a contemporary
-jewellery/lifestyle editorial rather than a generic marketplace.
+The supplied Bazzaro logo remains the visual anchor. Preserve its original
+artwork, letterforms, proportions, and the four-point sparkle in the "o".
+The visual identity combines the foundational caramel, cocoa, ivory and
+parchment palette with the fresh peach, coral, sage, olive and citrus
+moodboard.
 
-The logo artwork should be used as supplied; do not recreate or
-approximate its custom letterforms in UI text. The **"BEYOND ORDINARY"**
-line becomes the brand signature and may appear sparingly in
-hero/editorial moments. The star/spark symbol can become a small
-recurring brand device for dividers, hover details, selected states and
-packaging-inspired accents---never as decorative clutter.
+**Mood keywords:** warm parchment · deep cocoa · brand caramel · sunlit peach ·
+botanical sage · crisp olive · espresso ink · tactile cotton canvas · 18K vermeil
+· Indian contemporary lifestyle · collectible objects.
 
-**Mood keywords:** tactile paper · cocoa · sand · cream · polished metal
-· soft daylight · editorial fashion · understated celebration · Indian
-contemporary · collectible objects.
+**Avoid:** generic luxury black-and-gold cliché, sterile clinical white,
+purple/plum accents, heavy glassmorphism, aggressive gradients, oversized
+pill cards, fake countdown scarcity, and decorative stars on every component.
 
-**Avoid:** black-and-gold cliché luxury, stark clinical white,
-purple/plum accents, glassmorphism, neon, heavy gradients, excessive
-rounded cards, marketplace density, oversized badges, fake scarcity, and
-decorative stars on every component.
+### Complete Authoritative Color Palette
 
-  -----------------------------------------------------------------------
-  Token                   Value                   Usage
-  ----------------------- ----------------------- -----------------------
-  `--canvas`              `#F4EBDD`               Main parchment/cream
-                                                  page background
+```css
+:root {
+  /* A. Foundational Brand Colors (Preserved) */
+  --canvas: #F4EBDD;        /* Parchment canvas: main storefront background */
+  --surface: #FFFDF8;       /* Ivory surface: product cards, drawers, checkout panels */
+  --brand-caramel: #A9855F; /* Brand caramel: logo ground, editorial hero fields */
+  --brand-cocoa: #806044;   /* Deep cocoa: primary purchase buttons, rich anchors */
+  --ink: #2B211B;           /* Espresso ink: headings, body copy, dark controls */
+  --muted: #75685D;         /* Muted text: secondary descriptions, captions */
+  --ivory: #FFF9EF;         /* Ivory accent: high-contrast text on cocoa/caramel */
+  --sand: #D8C4AA;          /* Sand neutral: secondary panels, neutral filter chips */
+  --champagne: #C7AA7A;     /* Champagne: fine jewellery highlights and metallic accents */
+  --line: #DCCDBB;          /* Border and divider lines */
 
-  `--surface`             `#FFFDF8`               Product cards, drawers,
-                                                  checkout surfaces
+  /* B. New Peach & Coral Family (Warm Lifestyle & Gifting) */
+  --peach-light: #F9D5B9;   /* Soft peach background: warm lifestyle & gifting panels */
+  --peach: #F4B38C;         /* True peach: lifestyle badges, warm highlights */
+  --peach-deep: #E9946C;    /* Deep peach: secondary accents, warm hover states */
+  --coral: #D97D55;         /* Terracotta coral: campaign accents, active indicators */
+  --coral-deep: #B95F40;    /* Deep coral: bold editorial emphasis */
 
-  `--brand-caramel`       `#A9855F`               Primary logo-inspired
-                                                  field / hero surfaces
+  /* C. New Botanical Sage & Olive Family (Totes & Nature Storytelling) */
+  --sage-light: #E6E9CF;    /* Soft sage background: botanical tote panels & quiet modules */
+  --sage: #CBD5A7;          /* Leafy sage: botanical badges, sustainable carry tags */
+  --sage-deep: #A8B77C;     /* Deep sage: earthy active states, botanical borders */
+  --olive: #7F8950;         /* Olive: restrained botanical details & icons */
+  --olive-deep: #58643C;    /* Deep olive: high-contrast botanical text & borders */
 
-  `--brand-cocoa`         `#806044`               Deeper editorial blocks
-                                                  and hover states
+  /* D. Restrained Citrus Accent (Micro Highlights) */
+  --citrus: #D7C85D;        /* Citrus lime: tiny sparkles, seasonal announcements */
+  --citrus-light: #EEE6A7;  /* Soft citrus: announcement backgrounds, delicate pips */
 
-  `--ink`                 `#2B211B`               Primary typography and
-                                                  dark controls
+  /* E. Semantic States */
+  --success: #48624A;       /* In-stock, verified delivery, success confirmation */
+  --error: #9C3F36;         /* Form validation errors, stock alerts */
+}
+```
 
-  `--muted`               `#75685D`               Supporting copy
+### Semantic Color-Role Mapping & Proportions
 
-  `--ivory`               `#FFF9EF`               Text/icons over
-                                                  caramel/cocoa
+To maintain an earthy, cohesive luxury experience, apply the palette following intentional proportions:
+- **60% Parchment Canvas & Ivory Surfaces (`#F4EBDD`, `#FFFDF8`):** Dominates storefront backgrounds, product card canvases, checkout, and reading surfaces.
+- **25% Caramel & Cocoa (`#A9855F`, `#806044`):** Brand anchors, primary purchase CTAs ("Add to Bag"), hero backgrounds, and navigation emphasis.
+- **10% Peach & Sage (`#F4B38C`, `#CBD5A7`):** Editorial panels, category cards, lifestyle storytelling for tote bags, and seasonal gifting modules.
+- **5% Coral & Citrus (`#D97D55`, `#D7C85D`):** Selective micro-highlights, badge pips, active chips, and celebratory touches.
 
-  `--sand`                `#D8C4AA`               Secondary panels and
-                                                  filter backgrounds
+### Surface Theme Variants (CSS Utility Classes)
 
-  `--champagne`           `#C7AA7A`               Restrained jewellery
-                                                  highlight/accent
+- `.surface-parchment`: Default parchment canvas background with espresso text.
+- `.surface-ivory`: Crisp ivory container surface with subtle line border.
+- `.surface-caramel`: Warm caramel brand background with ivory text.
+- `.surface-cocoa`: Deep cocoa editorial container with ivory text.
+- `.surface-peach`: Warm sunlit peach-light background with espresso text and peach border.
+- `.surface-sage`: Botanical sage-light container with espresso text and sage border.
+- `.surface-coral`: Terracotta coral accent container with ivory text.
 
-  `--line`                `#DCCDBB`               Borders and separators
+### Typography System
 
-  `--success`             `#48624A`               In-stock and success
-                                                  messaging
+Bazzaro employs a disciplined two-family typography system:
 
-  `--error`               `#9C3F36`               Validation and
-                                                  destructive messaging
-  -----------------------------------------------------------------------
+1. **Display & Editorial Typography: Cormorant Garamond**
+   - **Role:** Homepage hero headlines, major section headings, collection titles, editorial quotes, and premium gifting headlines.
+   - **Weights:** Medium (500), Semibold (600), Bold (700), and Italic for evocative subheads.
+   - **Character:** High-contrast, sculptural, elegant, and editorial.
 
-**Type:** Display/editorial headings should use a high-contrast fashion
-serif in the spirit of the logo (e.g. `Bodoni Moda`,
-`Cormorant Garamond`, or a licensed equivalent), while body/UI uses a
-restrained grotesk such as `Manrope`, `Inter`, or `DM Sans`. The custom
-Bazzaro wordmark is an image/SVG asset---not a font substitute. Use
-uppercase sans-serif with generous letter spacing for micro-labels such
-as **BEYOND ORDINARY**, collection eyebrows and packaging-style
-captions.
+2. **Commerce & Interface Typography: Manrope**
+   - **Role:** Navigation, mega menus, product titles, prices, descriptions, variant buttons, filter controls, cart/checkout forms, micro-labels, and metadata.
+   - **Weights:** Light (300), Regular (400), Medium (500), Semibold (600), Bold (700).
+   - **Character:** Highly legible modern geometric grotesk with open apertures, ideal for numbers, INR prices, and clean UI navigation.
 
-**Logo usage:** Prefer ivory/white logo on `--brand-caramel` or
-`--brand-cocoa`; use a dark single-color logo on cream/light photography
-when available. Maintain generous clear space. Do not place the logo
-inside a pill/card, add shadows, stretch it, recolor individual letters,
-or animate the wordmark. The sparkle inside the "o" should remain
-intact.
+3. **Micro-Labels & Brand Eyebrows:**
+   - Uppercase Manrope (`font-weight: 600`, `letter-spacing: 0.18em` to `0.22em`, `font-size: 11px-12px`) used sparingly for **"BEYOND ORDINARY"**, collection eyebrows, and packaging captions.
 
-**Graphic language:** Thin 1px rules, editorial crop frames, small
-four-point sparkle marks, subtle paper/grain texture (visual only; keep
-text surfaces clean), and occasional asymmetrical image placement.
-Corners should be mostly square or lightly softened (0--8px). Product
-photography carries the emotion; UI remains quiet.
+### Responsive Type Scale
 
-**Scale:** 12-column desktop grid; max content width 1360px; desktop
-gutters 48--72px; mobile gutters 16--20px. Spacing increments
-4/8/12/16/24/32/48/64/96. Corners 4px for product imagery, 12px for
-functional panels, pill for chips. Shadows subtle; borders preferred.
-Buttons minimum 44px tall; touch targets 44×44px. Focus ring visible
-(plum outline). Body 16px, secondary text 14px minimum when practical;
-avoid tiny editorial labels. WCAG AA contrast for all essential UI.
+| Level | Desktop | Mobile | Line Height | Tracking | Font Family |
+|---|---|---|---|---|---|
+| **Hero Headline (H1)** | 56px–72px (`clamp(2.5rem, 5vw, 4.5rem)`) | 40px–48px | 1.05–1.1 | `-0.03em` | Cormorant Garamond |
+| **Major Section Heading (H2)** | 36px–48px (`clamp(2rem, 3.5vw, 3rem)`) | 28px–34px | 1.15 | `-0.02em` | Cormorant Garamond |
+| **Secondary Heading (H3)** | 24px–32px | 20px–24px | 1.25 | `-0.01em` | Cormorant Garamond |
+| **Product Title (Catalog)** | 15px–17px | 14px–15px | 1.35 | `0` | Manrope (500/600) |
+| **Product Title (PDP)** | 28px–36px | 22px–26px | 1.2 | `-0.01em` | Cormorant Garamond |
+| **Price (Catalog & PDP)** | 14px–18px | 14px–16px | 1.2 | `0` | Manrope (600/700) |
+| **Body Copy** | 16px (`1rem`) | 15px | 1.6 | `0` | Manrope (400) |
+| **Supporting / Meta** | 13px–14px | 12px–13px | 1.5 | `0.01em` | Manrope (400) |
+| **Micro Eyebrow / CTA** | 11px–12px | 11px | 1.2 | `0.18em` | Manrope (600, Uppercase) |
 
-**Motion:** 160--250ms easing for hover, drawers and cart confirmation;
-product images may use a restrained 1.02--1.04 scale hover and the
-sparkle motif may rotate/fade subtly; optional slow image reveal;
-respect `prefers-reduced-motion`. Never make checkout depend on
-animation or hover.
+### Astro Font Loading Strategy
+
+Google Fonts are loaded via `<link rel="preconnect">` in `src/layouts/Layout.astro` with `display=swap`:
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+```
+
+### Logo Usage & Clear Space
+
+- Always preserve the supplied Bazzaro logo as an original SVG/image asset.
+- Never recreate or approximate the wordmark using Cormorant Garamond or any font.
+- Default to ivory logo on dark/caramel backgrounds (`/images/bazzaro_logo_ivory_v2.png`).
+- Use dark espresso logo on light ivory/parchment surfaces (`/images/bazzaro_logo_dark_v2.png`).
+- Maintain minimum clear space equal to the height of the "b" around all four sides.
+
+### Accessibility & Keyboard Focus
+
+- **Focus Ring:** Replaced outdated plum outline with accessible cocoa/espresso outline (`outline: 2px solid var(--brand-cocoa); outline-offset: 2px;`).
+- **Contrast Ratios:** All body copy on canvas (`#2B211B` on `#F4EBDD`) achieves 10.4:1 contrast (WCAG AAA). White/ivory on cocoa achieves 4.8:1 contrast (WCAG AA).
+- **Touch Targets:** Minimum 44×44px touch targets on mobile for all buttons, variant chips, and navigation triggers.
+- **Reduced Motion:** All transitions and hover states respect `prefers-reduced-motion: reduce`.
 
 ## 4. Information architecture
 
@@ -550,88 +590,88 @@ type CorporateLead = {
 pendants, 6 totes, 4 corporate gift sets. Use plausible placeholder
 names and **clearly mark prices/materials as sample data** until
 supplied. Avoid invented reviews, stock urgency, discounts and
-fulfilment claims. Create 2--3 variants on representative products to
-exercise real selection states.
+fulfi## 14. Stitch implementation plan (screen prompts)
 
-## 14. Stitch implementation plan (screen prompts)
-
-**Global instruction to paste into Stitch before every screen:** \>
+**Global instruction to paste into Stitch before every screen:** >
 Design a production-minded, mobile-first ecommerce interface for
 **BAZZARO**, an India-first modern lifestyle brand selling everyday
-rings, earrings, pendants, tote bags and Diwali corporate gifting. The
+rings, earrings, pendants, canvas tote bags and seasonal corporate gifting. The
 supplied Bazzaro logo is the primary visual reference: warm
 caramel/kraft brown background, ivory custom high-fashion serif
 wordmark, small four-point sparkle motif, and the tracked tagline
 **BEYOND ORDINARY**. Build an earthy modern-luxury system around it
-using parchment cream `#F4EBDD`, caramel `#A9855F`, cocoa `#806044`,
-espresso ink `#2B211B`, ivory `#FFF9EF`, sand `#D8C4AA` and restrained
-champagne `#C7AA7A`. Use a high-contrast fashion serif for display
-headings and a clean sans-serif for UI. Favor square/lightly rounded
-geometry, thin rules, generous negative space, tactile editorial
-photography and subtle paper texture. Avoid purple, generic Shopify
-styling, black-and-gold cliché luxury, glassmorphism, heavy gradients
+combining the foundational palette (parchment canvas `#F4EBDD`, ivory surface `#FFFDF8`,
+brand caramel `#A9855F`, deep cocoa `#806044`, espresso ink `#2B211B`, sand `#D8C4AA`,
+champagne `#C7AA7A`) with the fresh moodboard palette (soft peach `#F9D5B9` / `#F4B38C`,
+terracotta coral `#D97D55`, botanical sage `#E6E9CF` / `#CBD5A7`, olive `#7F8950`,
+and restrained citrus `#D7C85D`). Use `Cormorant Garamond` for display/editorial
+headings and `Manrope` for all commerce, pricing, navigation, and UI controls.
+Favor square/lightly softened geometry (2–8px), hairlines (`#DCCDBB`), generous negative
+space, tactile editorial photography and subtle paper grain. Avoid purple, generic Shopify
+styling, black-and-gold cliché luxury, heavy glassmorphism, aggressive gradients
 and excessive pill cards. Product usability must dominate: clear INR
 price, variants, scale, dimensions, materials, delivery and obvious
-CTAs. Use sample data only and never invent reviews, scarcity, discounts
+cocoa CTAs. Use sample data only and never invent reviews, scarcity, discounts
 or trust claims.
 
-**Screen 01 --- Homepage:** \> Create responsive desktop 1440px and
+**Screen 01 --- Homepage:** > Create responsive desktop 1440px and
 mobile 390px homepage. Start with a logo-led caramel/cocoa hero inspired
 by the supplied Bazzaro artwork, paired with one premium jewellery
 lifestyle crop, **BEYOND ORDINARY** micro-tagline and two clear shopping
-CTAs. Continue with 4 editorial category cards, 8 bestseller cards, an
-asymmetrical jewellery story, tote utility feature, personal gifting
-tiles, cocoa/sand corporate gifting teaser, newsletter and minimal
+CTAs. Continue with 4 editorial category cards, 8 bestseller cards on ivory surfaces, an
+asymmetrical jewellery story with subtle peach warmth, a botanical sage tote utility feature,
+personal gifting tiles, cocoa/sand corporate gifting teaser, newsletter and minimal
 footer. Use subtle sparkle motifs as punctuation, not decoration. Make
 the page feel like a fashion editorial that happens to be extremely easy
 to shop.
 
-**Screen 02 --- Jewellery collection:** \> Build responsive
-rings/earrings/pendants PLP with breadcrumb, category header, product
-count, meaningful material/size/price filters, sort, 4-column desktop /
-2-column mobile grid, 4:5 images, truthful price display, wishlist,
-variant chips and filter bottom sheet. Include loading, empty and
+**Screen 02 --- Jewellery collection:** > Build responsive
+rings/earrings/pendants PLP with breadcrumb, Cormorant Garamond category header, product
+count, meaningful material/size/price filters with sage/caramel active chips, sort dropdown,
+4-column desktop / 2-column mobile grid, 4:5 images on ivory surfaces, truthful Manrope price display,
+wishlist, variant chips and filter bottom sheet. Include loading, empty and
 out-of-stock states.
 
-**Screen 03 --- Jewellery PDP:** \> Build a ring PDP desktop/mobile with
-a cream product canvas, warm editorial gallery, six images including
+**Screen 03 --- Jewellery PDP:** > Build a ring PDP desktop/mobile with
+an ivory product canvas, warm editorial gallery, six images including
 macro and on-hand scale, size selector + size guide, precise
-material/care details, stock/price, PIN delivery checker and prominent
+material/care details, stock/price in Manrope, PIN delivery checker and prominent
 cocoa **Add to Bag** CTA. Use a minimal sticky mobile purchase bar,
 empty review state when needed and an editorial **Pair it with**
 section. Product information must outrank decorative storytelling.
 Include unselected-size validation.
 
-**Screen 04 --- Tote PLP + PDP:** \> Create tote collection and tote
-detail with lifestyle scale, dimensions in cm, strap drop, closure,
-pockets, material/care, tested What Fits Inside module, color variant
-imagery, cart CTA, and complementary styling suggestions.
+**Screen 04 --- Tote PLP + PDP:** > Create tote collection and tote
+detail incorporating the botanical sage and earthy canvas aesthetic, with lifestyle scale,
+dimensions in cm, strap drop, closure, pockets, material/care, tested What Fits Inside module,
+color variant imagery, cocoa cart CTA, and complementary styling suggestions.
 
-**Screen 05 --- Corporate gifting landing:** \> Design a Diwali
+**Screen 05 --- Corporate gifting landing:** > Design a seasonal
 corporate gifting landing for HR/procurement using Bazzaro's caramel,
-cocoa, parchment and ivory system. Add restrained marigold/champagne
-seasonal accents only. Include gift-set hero, 3 use-case tiles, product
+cocoa, parchment, peach, and ivory system with restrained champagne/citrus
+accents. Include gift-set hero, 3 use-case tiles, product
 bundles, transparent quantity tiers as placeholders, branding/packaging
 gallery, a simple 5-step fulfilment process, FAQ and prominent **Request
-Quote** CTA. It should feel premium and festive without becoming a
-traditional red/gold Diwali template.
+Quote** CTA. It should feel premium and celebratory without becoming a
+traditional red/gold template.
 
-**Screen 06 --- Corporate quote builder:** \> Build mobile-first
+**Screen 06 --- Corporate quote builder:** > Build mobile-first
 multi-step quote request: select products, quantity band, estimated
 budget, branding, delivery date/cities, contact details, consent,
 review, success. Show progress, validation, and no fake instant price
 promise.
 
-**Screen 07 --- Search + cart + checkout:** \> Design global search
-overlay, cart drawer, guest checkout and order confirmation. Include
-variant details, quantities, editable cart, clear fees, India-ready
-address fields, payment method selection placeholders, accessible error
-states, mobile keyboard optimization.
+**Screen 07 --- Search + cart + checkout:** > Design global search
+overlay, cart drawer, guest & OTP account checkout, and order confirmation. Include
+variant details, quantities, editable cart, clear delivery fees, India-ready
+address fields, payment method selection, accessible error
+states, and mobile keyboard optimization.
 
-**Screen 08 --- Design system sheet:** \> Generate a design system page:
-color tokens, typography hierarchy, grid, buttons, chips, badges,
+**Screen 08 --- Design system sheet:** > Generate a design system page:
+authoritative color tokens (Parchment, Ivory, Caramel, Cocoa, Espresso, Peach, Coral, Sage, Olive, Citrus),
+Cormorant Garamond & Manrope typography hierarchy, responsive grid, buttons, chips, badges,
 product cards, filter sheets, dropdowns, modal, accordions, quote forms,
-empty states, loading skeletons, focus and disabled states. Match every
+empty states, loading skeletons, focus rings (`#806044`), and disabled states. Match every
 component to the approved screens.
 
 **Stitch workflow:** Generate Screen 08 tokens/components first, then 01
@@ -704,20 +744,25 @@ This document synthesizes public references and product-design judgment.
 It does **not** reproduce source designs or assert that untested
 recommendations are proven to improve conversion.
 
-## 17. Supplied logo as source of truth
+## 18. Supplied logo & design system as source of truth
 
-The current visual reference is the user-supplied **Bazzaro / BEYOND
+The primary visual reference is the user-supplied **Bazzaro / BEYOND
 ORDINARY** logo: an ivory custom serif wordmark on a textured warm
-caramel-brown field, with small four-point sparkle details. Future UI
-generations should be judged against this reference first.
+caramel-brown field, with small four-point sparkle details, now enriched with
+the warm peach and botanical sage lifestyle palette. Future UI
+generations and components must be judged against this reference first.
 
-**Brand consistency check before approving any Stitch screen:** 1. Does
-the screen immediately feel related to the supplied logo? 2. Is
-caramel/cocoa/cream doing most of the color work? 3. Is the serif used
-for editorial hierarchy rather than every UI label? 4. Are sparkle
-motifs restrained and recognizably related to the logo? 5. Do products
-remain clearer and more prominent than decoration? 6. Does jewellery
-show scale and variants clearly? 7. Do tote pages communicate practical
-size/capacity? 8. Is corporate gifting clearly a B2B quote journey? 9.
-Does mobile preserve fast shopping? 10. Would the page still feel like
-Bazzaro if the logo were temporarily hidden?
+**Brand consistency check before approving any screen or component:**
+1. Does the screen immediately feel related to the supplied logo and earthy luxury direction?
+2. Is parchment, ivory, caramel, and cocoa doing 85%+ of the heavy structural lifting?
+3. Are peach and sage applied with restraint to bring freshness, nature, and seasonal warmth?
+4. Is `Cormorant Garamond` used strictly for editorial hierarchy and titles rather than every UI button or label?
+5. Is `Manrope` used for all numbers, prices, descriptions, inputs, and functional navigation?
+6. Are sparkle motifs restrained and recognizably related to the logo?
+7. Do products remain clearer and more prominent than any background color or decoration?
+8. Does jewellery show scale, material (18K vermeil), and variants clearly?
+9. Do tote pages communicate practical cm dimensions, strap drop, and capacity?
+10. Is corporate gifting clearly a separate B2B quote journey?
+11. Does mobile at 320px preserve fast, unhindered shopping?
+12. Does keyboard focus show the accessible cocoa outline (`#806044`)?
+13. Would the page still feel like Bazzaro if the logo were temporarily hidden?

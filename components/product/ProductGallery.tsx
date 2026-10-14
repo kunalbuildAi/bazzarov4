@@ -188,7 +188,7 @@ export function ProductGallery({
         <div
           ref={mobileSliderRef}
           onScroll={handleMobileScroll}
-          className="relative w-full aspect-[2/3] rounded-brand overflow-hidden flex snap-x snap-mandatory overflow-x-auto scrollbar-none bg-ink/5 border border-ink/10 shadow-[0_4px_20px_rgba(20,18,15,0.06)]"
+          className="relative w-full aspect-[4/5] rounded-brand overflow-hidden flex snap-x snap-mandatory overflow-x-auto scrollbar-none bg-ink/5 border border-ink/10 shadow-[0_4px_20px_rgba(20,18,15,0.06)]"
         >
           {shots.map((shot, i) => (
             <div

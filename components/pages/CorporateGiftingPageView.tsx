@@ -152,7 +152,7 @@ export function CorporateGiftingPageView() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#quote-builder"
-                className="px-8 py-4 bg-[#C7AA7A] hover:bg-[#D8C4AA] text-[#2B211B] font-semibold text-xs tracking-widest uppercase transition-all duration-300 shadow-lg shadow-black/40"
+                className="px-8 py-4 bg-[#806044] hover:bg-[#674c35] text-[#FFF9EF] font-semibold text-xs tracking-widest uppercase transition-all duration-300 shadow-lg shadow-black/40"
               >
                 Build Your Gift Quote
               </a>

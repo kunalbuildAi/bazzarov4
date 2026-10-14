@@ -2,57 +2,91 @@
 @import "lenis/dist/lenis.css";
 
 :root {
-  --font-bodoni: 'Bodoni Moda', Georgia, serif;
-  --font-cormorant: 'Cormorant Garamond', Garamond, serif;
-  --font-manrope: 'Manrope', system-ui, -apple-system, sans-serif;
-  --font-montserrat: 'Montserrat', system-ui, -apple-system, sans-serif;
+  /* Typography Tokens */
+  --font-cormorant: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --font-manrope: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-cormorant);
+  --font-serif: var(--font-cormorant);
+  --font-editorial: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
+  --font-micro: var(--font-manrope);
 
-  /* Riviera Resort Palette (Moodboard Extraction) */
-  --riviera-peach: #EFA07A;
-  --terracotta-coral: #DE7C5A;
-  --citrus-lime: #B8D858;
-  --pastel-sage: #8EB885;
-  --pool-aqua: #95D9B4;
-  --deep-olive: #35532D;
-  --sunlit-linen: #FAF2E8;
-  --limestone-sand: #EEDCC8;
-  --apricot-foam: #FDECE2;
-  --espresso-shadow: #3C281D;
+  /* A. Foundational Brand Colors (Preserved) */
+  --canvas: #F4EBDD;        /* Parchment canvas background */
+  --surface: #FFFDF8;       /* Ivory surface, cards, drawers */
+  --brand-caramel: #A9855F; /* Brand caramel, logo ground & hero fields */
+  --brand-cocoa: #806044;   /* Deep cocoa, primary CTAs & rich anchors */
+  --ink: #2B211B;           /* Espresso ink typography & dark controls */
+  --muted: #75685D;         /* Muted supporting text */
+  --ivory: #FFF9EF;         /* Ivory light accent */
+  --sand: #D8C4AA;          /* Sand neutral panels & filter backgrounds */
+  --champagne: #C7AA7A;     /* Champagne jewellery highlights */
+  --line: #DCCDBB;          /* Border and divider lines */
 
-  /* Core Semantic Mappings */
-  --canvas: #FAF2E8;
-  --surface: #FFFDF8;
-  --brand-caramel: #EFA07A; /* Riviera Peach Primary Accent */
-  --brand-cocoa: #DE7C5A;   /* Terracotta Coral Rich Accent */
+  /* B. New Peach & Coral Family (Warm Lifestyle & Gifting) */
+  --peach-light: #F9D5B9;
+  --peach: #F4B38C;
+  --peach-deep: #E9946C;
+  --coral: #D97D55;
+  --coral-deep: #B95F40;
+
+  /* C. New Botanical Sage & Olive Family (Totes & Nature Storytelling) */
+  --sage-light: #E6E9CF;
+  --sage: #CBD5A7;
+  --sage-deep: #A8B77C;
+  --olive: #7F8950;
+  --olive-deep: #58643C;
+
+  /* D. Restrained Citrus Accent (Micro highlights & seasonal touches) */
+  --citrus: #D7C85D;
+  --citrus-light: #EEE6A7;
+
+  /* E. Semantic States */
+  --success: #48624A;
+  --error: #9C3F36;
+
+  /* Semantic Role Aliases */
+  --color-primary: var(--brand-cocoa);
+  --color-primary-hover: #674c35;
+  --color-accent-caramel: var(--brand-caramel);
+  --color-background: var(--canvas);
+  --color-surface: var(--surface);
+  --color-text: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--line);
+  --color-accent-peach: var(--peach);
+  --color-accent-coral: var(--coral);
+  --color-accent-sage: var(--sage);
+  --color-accent-olive: var(--olive);
+  --color-accent-citrus: var(--citrus);
+
+  /* Backward Compatibility Aliases */
   --brand-espresso: #2B211B;
-  --brand-canvas: #FAF2E8;
-  --brand-ivory: #FFF9EF;
-  --brand-champagne: #B8D858; /* Citrus Lime Highlight */
-  --ink: #2B211B;
-  --muted: #7A695C;
-  --sand: #EEDCC8;
-  --line: #E8D9C8;
-  --success: #8EB885; /* Pastel Sage */
-  --error: #DE7C5A;
+  --brand-canvas: var(--canvas);
+  --brand-ivory: var(--ivory);
+  --brand-champagne: var(--champagne);
   --cocoa-deep: #2A1810;
   --cocoa-rich: #3C281D;
   --cocoa-surface: #362217;
   --cocoa-border: #523424;
-  --marigold-glow: #EFA07A;
-  --marigold-muted: #DE7C5A;
-  --champagne-light: #F9CEBA;
-  --champagne: #B8D858;
-  --ivory: #FFF9EF;
-  --ivory-soft: #FDECE2;
+  --marigold-glow: var(--peach);
+  --marigold-muted: var(--coral);
+  --champagne-light: #F4E5CC;
+  --ivory-soft: #FDF9F2;
   --ivory-dim: #DCCBB8;
-
-  /* Backward compatibility */
-  --color-cream: #FAF2E8;
-  --color-cream-dark: #EEDCC8;
-  --color-ink: #2B211B;
-  --color-ink-soft: #3C281D;
-  --color-red: #DE7C5A;
-  --color-line: #E8D9C8;
+  --riviera-peach: var(--peach);
+  --terracotta-coral: var(--coral);
+  --citrus-lime: var(--citrus);
+  --pastel-sage: var(--sage);
+  --deep-olive: var(--olive);
+  --sunlit-linen: var(--canvas);
+  --limestone-sand: var(--sand);
+  --color-cream: var(--canvas);
+  --color-cream-dark: var(--sand);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--muted);
+  --color-red: var(--error);
+  --color-line: var(--line);
   --radius-brand: 2px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -66,11 +100,11 @@
   --color-surface: var(--surface);
   --color-brand-caramel: var(--brand-caramel);
   --color-brand-cocoa: var(--brand-cocoa);
-  --color-brand-espresso: var(--brand-espresso);
-  --color-brand-canvas: var(--brand-canvas);
-  --color-brand-ivory: var(--brand-ivory);
-  --color-brand-champagne: var(--brand-champagne);
-  --color-espresso: var(--brand-espresso);
+  --color-brand-espresso: var(--ink);
+  --color-brand-canvas: var(--canvas);
+  --color-brand-ivory: var(--ivory);
+  --color-brand-champagne: var(--champagne);
+  --color-espresso: var(--ink);
   --color-cocoa: var(--brand-cocoa);
   --color-caramel: var(--brand-caramel);
   --color-ink: var(--ink);
@@ -79,39 +113,34 @@
   --color-line: var(--line);
   --color-success: var(--success);
   --color-error: var(--error);
-  --color-cocoa-deep: var(--cocoa-deep);
-  --color-cocoa-rich: var(--cocoa-rich);
-  --color-cocoa-surface: var(--cocoa-surface);
-  --color-cocoa-border: var(--cocoa-border);
-  --color-marigold-glow: var(--marigold-glow);
-  --color-marigold-muted: var(--marigold-muted);
-  --color-champagne-light: var(--champagne-light);
   --color-champagne: var(--champagne);
   --color-ivory: var(--ivory);
   --color-ivory-soft: var(--ivory-soft);
-  --color-ivory-dim: var(--ivory-dim);
 
-  /* Riviera Palette Direct Utilities */
-  --color-riviera-peach: var(--riviera-peach);
-  --color-terracotta: var(--terracotta-coral);
-  --color-citrus-lime: var(--citrus-lime);
-  --color-pastel-sage: var(--pastel-sage);
-  --color-pool-aqua: var(--pool-aqua);
-  --color-deep-olive: var(--deep-olive);
-  --color-sunlit-linen: var(--sunlit-linen);
-  --color-limestone: var(--limestone-sand);
-  --color-apricot-foam: var(--apricot-foam);
+  /* Peach & Coral Palette Tokens */
+  --color-peach-light: var(--peach-light);
+  --color-peach: var(--peach);
+  --color-peach-deep: var(--peach-deep);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
 
-  /* Legacy mappings */
-  --color-cream: var(--canvas);
-  --color-cream-dark: var(--sand);
-  --color-red: var(--brand-cocoa);
+  /* Botanical Sage & Olive Palette Tokens */
+  --color-sage-light: var(--sage-light);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
 
-  --font-display: var(--font-bodoni);
-  --font-serif: var(--font-bodoni);
+  /* Citrus Highlight Tokens */
+  --color-citrus: var(--citrus);
+  --color-citrus-light: var(--citrus-light);
+
+  /* Typography Theme Tokens */
+  --font-display: var(--font-cormorant);
+  --font-serif: var(--font-cormorant);
   --font-editorial: var(--font-cormorant);
   --font-sans: var(--font-manrope);
-  --font-micro: var(--font-montserrat);
+  --font-micro: var(--font-manrope);
 
   --radius-brand: var(--radius-brand);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -121,13 +150,36 @@
 .text-espresso { color: #2B211B !important; }
 .border-espresso { border-color: #2B211B !important; }
 
-.bg-cocoa { background-color: #DE7C5A !important; }
-.text-cocoa { color: #DE7C5A !important; }
-.border-cocoa { border-color: #DE7C5A !important; }
+.bg-cocoa { background-color: #806044 !important; }
+.text-cocoa { color: #806044 !important; }
+.border-cocoa { border-color: #806044 !important; }
 
-.bg-caramel { background-color: #EFA07A !important; }
-.text-caramel { color: #EFA07A !important; }
-.border-caramel { border-color: #EFA07A !important; }
+.bg-caramel { background-color: #A9855F !important; }
+.text-caramel { color: #A9855F !important; }
+.border-caramel { border-color: #A9855F !important; }
+
+.bg-peach-light { background-color: var(--peach-light) !important; }
+.bg-peach { background-color: var(--peach) !important; }
+.text-peach { color: var(--peach-deep) !important; }
+.border-peach { border-color: var(--peach) !important; }
+
+.bg-sage-light { background-color: var(--sage-light) !important; }
+.bg-sage { background-color: var(--sage) !important; }
+.text-sage { color: var(--olive) !important; }
+.border-sage { border-color: var(--sage) !important; }
+
+.bg-coral { background-color: var(--coral) !important; }
+.text-coral { color: var(--coral) !important; }
+.border-coral { border-color: var(--coral) !important; }
+
+/* Surface Theme Variants */
+.surface-parchment { background-color: var(--canvas); color: var(--ink); }
+.surface-ivory { background-color: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.surface-caramel { background-color: var(--brand-caramel); color: var(--ivory); }
+.surface-cocoa { background-color: var(--brand-cocoa); color: var(--ivory); }
+.surface-peach { background-color: var(--peach-light); color: var(--ink); border: 1px solid var(--peach); }
+.surface-sage { background-color: var(--sage-light); color: var(--ink); border: 1px solid var(--sage); }
+.surface-coral { background-color: var(--coral); color: var(--ivory); }
 
 html {
   background: var(--canvas);
@@ -140,13 +192,13 @@ body {
 }
 
 ::selection {
-  background: var(--brand-caramel);
+  background: var(--brand-cocoa);
   color: var(--ivory);
 }
 
 /* Keyboard focus indicator across the site (WCAG 2.4.7) */
 :focus-visible {
-  outline: 2px solid var(--brand-caramel);
+  outline: 2px solid var(--brand-cocoa);
   outline-offset: 2px;
 }
 
@@ -165,28 +217,25 @@ body {
 
 .skip-link:focus {
   left: 0;
-  outline: 2px solid var(--brand-caramel);
+  outline: 2px solid var(--brand-cocoa);
   outline-offset: -2px;
 }
 
 /* Editorial & Micro Typography */
-.font-editorial-serif {
-  font-family: var(--font-cormorant), 'Cormorant Garamond', serif;
+.font-editorial-serif,
+.serif-display,
+.font-serif-display {
+  font-family: var(--font-cormorant), Garamond, Georgia, serif;
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
-.serif-display,
-.font-serif-display {
-  font-family: var(--font-bodoni), 'Bodoni Moda', serif;
-  font-feature-settings: "liga" 1;
-}
-
 .micro-label {
-  font-size: 0.6875rem; /* 11px */
-  line-height: 1.1;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.15;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-weight: 600;
 }
 
 .custom-tracking-monument {

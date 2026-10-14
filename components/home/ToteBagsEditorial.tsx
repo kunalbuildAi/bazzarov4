@@ -4,17 +4,17 @@ export function ToteBagsEditorial() {
   return (
     <section
       id="tote-bags"
-      className="relative w-full antialiased bg-[#FAF2E8] overflow-hidden selection:bg-[#DE7C5A] selection:text-[#FFF9EF] border-t border-[#E8D9C8]"
+      className="relative w-full antialiased bg-[#F3F5EC] overflow-hidden selection:bg-[#58643C] selection:text-[#FFF9EF] border-t border-[#DCCDBB]"
     >
       <div id="explore-totes" className="absolute -top-12"></div>
 
       {/* Subtle luxury atelier dot-grid background overlay */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-[0.28] select-none"
+        className="absolute inset-0 pointer-events-none opacity-[0.25] select-none"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(138, 109, 79, 0.22) 1.2px, transparent 1.2px)",
+            "radial-gradient(circle, rgba(127, 137, 80, 0.22) 1.2px, transparent 1.2px)",
           backgroundSize: "22px 22px",
         }}
       />
@@ -28,18 +28,18 @@ export function ToteBagsEditorial() {
       >
         <path
           d="M0,520 C340,460 520,680 920,610 C1200,560 1340,660 1440,640 L1440,960 L0,960 Z"
-          fill="#EFE6D8"
-          opacity="0.7"
+          fill="#E6E9CF"
+          opacity="0.65"
         />
         <path
           d="M0,690 C300,640 620,780 1060,720 C1280,690 1380,740 1440,730 L1440,960 L0,960 Z"
-          fill="#E5D9C7"
-          opacity="0.5"
+          fill="#CBD5A7"
+          opacity="0.35"
         />
         <path
           d="M-80,300 C360,260 700,480 1100,400 C1300,350 1440,410 1520,380"
           fill="none"
-          stroke="#D8C7B5"
+          stroke="#A8B77C"
           strokeWidth="1.2"
           strokeDasharray="4 6"
           opacity="0.4"
@@ -55,14 +55,14 @@ export function ToteBagsEditorial() {
             <span className="font-sans text-xs sm:text-[13px] font-semibold tracking-[0.35em] uppercase text-[#2B211B]">
               BAZZARO / 02
             </span>
-            <span className="font-sans text-[10px] sm:text-xs tracking-[0.24em] uppercase text-[#DE7C5A] font-medium">
-              CANVAS &amp; LEATHER CARRY
+            <span className="font-sans text-[10px] sm:text-xs tracking-[0.24em] uppercase text-[#58643C] font-semibold bg-[#E6E9CF]/80 px-2.5 py-0.5 rounded-full border border-[#CBD5A7]/60">
+              BOTANICAL &amp; CANVAS CARRY
             </span>
           </div>
 
           <div className="hidden md:flex items-center gap-6 text-[11px] tracking-[0.22em] uppercase text-[#2B211B]/70 font-sans">
             <span>HEAVYWEIGHT 18OZ CANVAS</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#DE7C5A]"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#7F8950]"></span>
             <span>SADDLE LEATHER STRAPS</span>
           </div>
         </div>
