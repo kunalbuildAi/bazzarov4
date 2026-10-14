@@ -63,6 +63,9 @@
   --color-brand-canvas: var(--brand-canvas);
   --color-brand-ivory: var(--brand-ivory);
   --color-brand-champagne: var(--brand-champagne);
+  --color-espresso: var(--brand-espresso);
+  --color-cocoa: var(--brand-cocoa);
+  --color-caramel: var(--brand-caramel);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-sand: var(--sand);
@@ -104,6 +107,18 @@
   --radius-brand: var(--radius-brand);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+.bg-espresso { background-color: #2B211B !important; }
+.text-espresso { color: #2B211B !important; }
+.border-espresso { border-color: #2B211B !important; }
+
+.bg-cocoa { background-color: #DE7C5A !important; }
+.text-cocoa { color: #DE7C5A !important; }
+.border-cocoa { border-color: #DE7C5A !important; }
+
+.bg-caramel { background-color: #EFA07A !important; }
+.text-caramel { color: #EFA07A !important; }
+.border-caramel { border-color: #EFA07A !important; }
 
 html {
   background: var(--canvas);

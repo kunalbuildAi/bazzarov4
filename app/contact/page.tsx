@@ -20,15 +20,15 @@ export default function ContactPage() {
           <Breadcrumbs items={[{ label: "Concierge & Contact" }]} />
 
           <div className="mt-8 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-              <Sparkles size={11} className="text-caramel" />
-              <span>Direct Liaison Desk</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-caramel/15 border border-brand-caramel/30 text-brand-cocoa micro-label font-medium">
+              <Sparkles size={11} className="text-brand-cocoa" />
+              <span>Customer Care Desk</span>
             </div>
-            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
-              Atelier Concierge
+            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight text-ink">
+              Concierge &amp; Contact
             </h1>
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              We respond with deliberate care. From custom vermeil sizing to corporate gifting curations, our liaisons are at your service.
+            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/80 mt-4 leading-relaxed">
+              Have a question about ring sizing, product care, or bespoke gifting? Our team is here to assist you.
             </p>
           </div>
         </Container>
@@ -40,26 +40,26 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-16 items-start">
             {/* Left Column: Direct channels */}
             <div className="space-y-6">
-              {/* WhatsApp VIP Card */}
-              <div className="bg-surface rounded-2xl p-7 border border-line shadow-card hover:border-caramel/40 transition-colors">
+              {/* WhatsApp Card */}
+              <div className="bg-surface rounded-2xl p-7 border border-line shadow-card hover:border-brand-cocoa/40 transition-colors">
                 <div className="flex items-center justify-between">
-                  <span className="micro-label text-caramel flex items-center gap-1.5">
+                  <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
                     <MessageSquare size={13} />
                     INSTANT ASSISTANCE
                   </span>
-                  <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-caramel/15 text-cocoa font-medium">
-                    Priority
+                  <span className="text-[10px] uppercase font-mono px-2.5 py-0.5 rounded-full bg-brand-caramel/20 text-brand-cocoa font-semibold">
+                    Fastest
                   </span>
                 </div>
-                <h3 className="serif-display text-xl text-ink mt-3">WhatsApp VIP Concierge</h3>
-                <p className="text-xs sm:text-sm text-ink/70 mt-2 font-sans leading-relaxed">
-                  Direct styling advice, packaging previews, and instantaneous tracking status with our private client liaisons.
+                <h3 className="serif-display text-xl text-ink mt-3">WhatsApp Concierge</h3>
+                <p className="text-xs sm:text-sm text-ink/75 mt-2 font-sans leading-relaxed">
+                  Direct styling advice, gift packaging previews, and fast order updates directly via WhatsApp.
                 </p>
                 <a
-                  href="https://wa.me/919999999999?text=Hello%20BAZZARO%20Atelier%2C%20I%20would%20like%20assistance%20with%20an%20order."
+                  href="https://wa.me/919999999999?text=Hello%20BAZZARO%2C%20I%20would%20like%20assistance%20with%20an%20order."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-caramel text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-colors"
+                  className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-cocoa text-white text-xs uppercase tracking-widest-plus hover:bg-brand-espresso transition-colors font-medium shadow-xs"
                 >
                   Start WhatsApp Chat
                 </a>
@@ -68,50 +68,58 @@ export default function ContactPage() {
               {/* Direct Mail Desks */}
               <div className="bg-surface rounded-2xl p-7 border border-line shadow-card space-y-6">
                 <div>
-                  <span className="micro-label text-cocoa flex items-center gap-1.5">
+                  <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
                     <Mail size={12} />
-                    CLIENT CARE &amp; ORDERS
+                    CUSTOMER CARE &amp; ORDERS
                   </span>
-                  <p className="font-sans font-medium text-sm text-ink mt-1">concierge@bazzaro.com</p>
-                  <p className="text-xs text-ink/60 mt-0.5">Order modifications, tracking, warranty registration.</p>
+                  <p className="font-sans font-medium text-sm text-ink mt-1">
+                    <a href="mailto:concierge@bazzaro.com" className="hover:text-brand-cocoa transition-colors">
+                      concierge@bazzaro.com
+                    </a>
+                  </p>
+                  <p className="text-xs text-ink/70 mt-0.5">Order modifications, tracking, product care questions.</p>
                 </div>
 
                 <div className="pt-4 border-t border-line/60">
-                  <span className="micro-label text-cocoa flex items-center gap-1.5">
+                  <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
                     <Gift size={12} />
-                    CORPORATE &amp; WEDDING EDITIONS
+                    CORPORATE &amp; WEDDING GIFTING
                   </span>
-                  <p className="font-sans font-medium text-sm text-ink mt-1">gifting@bazzaro.com</p>
-                  <p className="text-xs text-ink/60 mt-0.5">Custom wax seals, foil monograms, curated hampers.</p>
+                  <p className="font-sans font-medium text-sm text-ink mt-1">
+                    <a href="mailto:gifting@bazzaro.com" className="hover:text-brand-cocoa transition-colors">
+                      gifting@bazzaro.com
+                    </a>
+                  </p>
+                  <p className="text-xs text-ink/70 mt-0.5">Custom gift boxes, personalized notes, bulk orders.</p>
                 </div>
 
                 <div className="pt-4 border-t border-line/60">
-                  <span className="micro-label text-cocoa flex items-center gap-1.5">
+                  <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
                     <Clock size={12} />
-                    CONCIERGE HOURS
+                    OPERATING HOURS
                   </span>
-                  <p className="font-sans text-xs sm:text-sm text-ink mt-1">
+                  <p className="font-sans text-xs sm:text-sm text-ink font-medium mt-1">
                     Monday — Saturday · 10:00 — 19:00 IST
                   </p>
-                  <p className="text-xs text-ink/60 mt-0.5">Dispatches processed daily with tracked insured transit.</p>
+                  <p className="text-xs text-ink/70 mt-0.5">Orders dispatched daily with insured express delivery.</p>
                 </div>
               </div>
 
-              {/* Salons Notice */}
-              <div className="bg-espresso text-ivory rounded-2xl p-7 border border-white/10 shadow-card">
-                <span className="micro-label text-champagne flex items-center gap-1.5">
+              {/* High Contrast Dark Salon Card */}
+              <div className="bg-[#2B211B] text-[#FFF9EF] rounded-2xl p-7 border border-[#3D2E24] shadow-card">
+                <span className="micro-label text-brand-caramel flex items-center gap-1.5 font-semibold">
                   <MapPin size={12} />
                   SALON APPOINTMENTS
                 </span>
-                <h4 className="serif-display text-lg mt-2">Private Salons by Invitation</h4>
-                <p className="text-xs text-ivory/70 mt-2 font-sans leading-relaxed">
-                  Private viewings of high jewellery editions and bridal suites available at our partner gallery salons in Mumbai and New Delhi.
+                <h4 className="serif-display text-xl text-[#FFF9EF] mt-2">Private Salons by Appointment</h4>
+                <p className="text-xs text-[#FFF9EF]/85 mt-2 font-sans leading-relaxed">
+                  Private viewings of fine jewellery and bridal suites available at our partner boutique salons in Mumbai and New Delhi.
                 </p>
                 <Link
                   href="/locations/"
-                  className="mt-4 inline-block text-xs uppercase tracking-widest-plus text-champagne hover:underline"
+                  className="mt-4 inline-block text-xs uppercase tracking-widest-plus text-brand-caramel hover:text-white underline underline-offset-4 font-medium transition-colors"
                 >
-                  View Atelier Locations →
+                  View Salon Locations →
                 </Link>
               </div>
             </div>

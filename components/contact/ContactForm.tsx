@@ -45,17 +45,17 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div
-        className="bg-surface border border-caramel/30 rounded-2xl p-8 sm:p-10 shadow-card text-center"
+        className="bg-surface border border-brand-cocoa/30 rounded-2xl p-8 sm:p-10 shadow-card text-center"
         role="status"
         aria-live="polite"
       >
-        <div className="w-12 h-12 rounded-full bg-caramel/15 border border-caramel/30 text-cocoa mx-auto flex items-center justify-center mb-4">
+        <div className="w-12 h-12 rounded-full bg-brand-caramel/15 border border-brand-caramel/30 text-brand-cocoa mx-auto flex items-center justify-center mb-4">
           <CheckCircle2 size={24} />
         </div>
-        <span className="foil-stamp text-xs">COMMUNICATION RECEIVED</span>
-        <h2 className="serif-display text-2xl text-ink mt-2">The Concierge Has Been Notified</h2>
-        <p className="text-sm text-ink/70 mt-3 max-w-md mx-auto leading-relaxed">
-          Your dispatch has arrived at the BAZZARO atelier desk. A client liaison will review your request and reply within one business day.
+        <span className="foil-stamp text-xs">MESSAGE RECEIVED</span>
+        <h2 className="serif-display text-2xl text-ink mt-2">Thank You for Reaching Out</h2>
+        <p className="text-sm text-ink/75 mt-3 max-w-md mx-auto leading-relaxed">
+          We have received your message. A member of our concierge team will review your inquiry and reply within one business day.
         </p>
       </div>
     );
@@ -66,20 +66,20 @@ export function ContactForm() {
   return (
     <div className="bg-surface rounded-2xl p-7 sm:p-10 border border-line shadow-card">
       <div className="mb-8">
-        <span className="micro-label text-caramel flex items-center gap-1.5">
+        <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
           <Sparkles size={12} />
-          CONCIERGE DISPATCH
+          DIRECT INQUIRY
         </span>
-        <h3 className="serif-display text-2xl text-ink mt-2">Send an Atelier Inquiry</h3>
-        <p className="text-xs sm:text-sm text-ink/65 mt-1 font-sans">
-          Whether inquiring about custom gemstone settings, vermeil care, or wedding gifting suites.
+        <h3 className="serif-display text-2xl text-ink mt-2">Send Us a Message</h3>
+        <p className="text-xs sm:text-sm text-ink/70 mt-1 font-sans">
+          Whether inquiring about ring sizing, product care, or custom corporate gifting suites.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid sm:grid-cols-2 gap-5">
           <label className="block">
-            <span className="micro-label text-cocoa text-[10px]">
+            <span className="micro-label text-brand-cocoa text-[10px] font-semibold">
               Full Name *
             </span>
             <input
@@ -88,11 +88,11 @@ export function ContactForm() {
               name="name"
               placeholder="e.g. Eleanor Vance"
               disabled={submitting}
-              className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+              className="w-full bg-[#FFFDF8] border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-[#2B211B] placeholder:text-[#2B211B]/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
             />
           </label>
           <label className="block">
-            <span className="micro-label text-cocoa text-[10px]">
+            <span className="micro-label text-brand-cocoa text-[10px] font-semibold">
               Email Address *
             </span>
             <input
@@ -101,40 +101,40 @@ export function ContactForm() {
               name="email"
               placeholder="eleanor@domain.com"
               disabled={submitting}
-              className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+              className="w-full bg-[#FFFDF8] border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-[#2B211B] placeholder:text-[#2B211B]/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
             />
           </label>
         </div>
 
         <label className="block">
-          <span className="micro-label text-cocoa text-[10px]">
+          <span className="micro-label text-brand-cocoa text-[10px] font-semibold">
             Inquiry Subject
           </span>
           <select
             name="subject"
             disabled={submitting}
-            className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+            className="w-full bg-[#FFFDF8] border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-[#2B211B] focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
           >
-            <option>Order &amp; Delivery Tracking</option>
-            <option>Corporate &amp; Diwali Gifting Suite</option>
-            <option>Fine Jewellery Sizing &amp; Vermeil Care</option>
-            <option>Bespoke Commissions &amp; Monograms</option>
-            <option>Press, Editorial &amp; Gallery Stockists</option>
-            <option>General Atelier Inquiry</option>
+            <option className="bg-[#FFFDF8] text-[#2B211B]">Order &amp; Delivery Tracking</option>
+            <option className="bg-[#FFFDF8] text-[#2B211B]">Corporate &amp; Wedding Gifting</option>
+            <option className="bg-[#FFFDF8] text-[#2B211B]">Fine Jewellery Sizing &amp; Vermeil Care</option>
+            <option className="bg-[#FFFDF8] text-[#2B211B]">Custom Monograms &amp; Tote Bags</option>
+            <option className="bg-[#FFFDF8] text-[#2B211B]">Press &amp; Stockist Inquiries</option>
+            <option className="bg-[#FFFDF8] text-[#2B211B]">General Customer Inquiry</option>
           </select>
         </label>
 
         <label className="block">
-          <span className="micro-label text-cocoa text-[10px]">
+          <span className="micro-label text-brand-cocoa text-[10px] font-semibold">
             Message *
           </span>
           <textarea
             required
             name="message"
             rows={5}
-            placeholder="Please detail your request, order number, or bespoke gifting requirements…"
+            placeholder="Please detail your request, order number, or custom gifting requirements…"
             disabled={submitting}
-            className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all resize-none disabled:opacity-50"
+            className="w-full bg-[#FFFDF8] border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-[#2B211B] placeholder:text-[#2B211B]/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all resize-none disabled:opacity-50"
           />
         </label>
 
@@ -147,13 +147,13 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-9 py-4 hover:bg-cocoa transition-all duration-300 disabled:opacity-50 cursor-pointer shadow-sm"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#2B211B] text-[#FFF9EF] text-xs uppercase tracking-widest-plus rounded-full px-9 py-4 hover:bg-brand-cocoa transition-all duration-300 disabled:opacity-50 cursor-pointer shadow-sm font-semibold"
         >
           {submitting ? (
-            "Dispatching to Concierge…"
+            "Sending Message…"
           ) : (
             <>
-              <span>Dispatch Message</span>
+              <span>Send Message</span>
               <Send size={13} />
             </>
           )}
