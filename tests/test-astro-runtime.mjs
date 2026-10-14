@@ -69,12 +69,10 @@ async function run() {
   const productCount = await page.locator("a[href^='/product/']").count();
   console.log("Products rendered on Shop page:", productCount);
 
-  // Test 4: Admin page
-  console.log("\nTesting Admin page: /admin/");
+  // Test 4: Verify Admin page is removed (404)
+  console.log("\nTesting Admin page removal: /admin/");
   const res4 = await page.goto(`${baseUrl}/admin/`, { waitUntil: "networkidle" });
-  console.log("Admin status:", res4?.status());
-  const adminText = await page.locator("text=Atelier Management & Dispatch").isVisible();
-  console.log("Admin title visible:", adminText);
+  console.log("Admin status (expect 404):", res4?.status());
 
   await browser.close();
 
