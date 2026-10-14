@@ -184,8 +184,6 @@ export function AtelierMonograph() {
               <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
               <span>·</span>
               <Link href="/shipping" className="hover:text-white transition-colors">Shipping &amp; Returns</Link>
-              <span>·</span>
-              <Link href="/admin" className="hover:text-white transition-colors opacity-80">Atelier Admin</Link>
             </div>
           </div>
         </div>
