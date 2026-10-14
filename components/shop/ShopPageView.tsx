@@ -9,11 +9,14 @@ import { MasonryGrid } from "@/components/shop/MasonryGrid";
 import { FilterSidebar } from "@/components/shop/FilterSidebar";
 import { ProductFilterSheet } from "@/components/shop/ProductFilterSheet";
 import { QuickView } from "@/components/ui/QuickView";
+import { WishlistButton } from "@/components/ui/WishlistButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/cn";
 import { productImage } from "@/lib/images";
 import { formatPrice } from "@/lib/format";
 import { Product, Category } from "@/lib/types";
+import { ShoppingBag, Check } from "lucide-react";
+import { useStore } from "@/lib/store";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "newest";
 
@@ -207,7 +210,27 @@ function ProductCardItem({
   product: Product;
   aspectClass: string;
 }) {
+  const [added, setAdded] = useState(false);
+  const { addToCart, openCart } = useStore();
   const src = productImage(product.slug);
+
+  function handleQuickAdd(e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart({
+      productSlug: product.slug,
+      name: product.name,
+      price: product.price,
+      currency: product.currency,
+      imageSrc: src ?? undefined,
+      size: product.sizes?.[0] ?? "One Size",
+      color: product.colors?.[0] ?? "Standard",
+    });
+    setAdded(true);
+    openCart();
+    window.setTimeout(() => setAdded(false), 2000);
+  }
+
   return (
     <article className="group relative border border-line hover:border-brand-cocoa bg-surface overflow-hidden transition-all duration-500 shadow-xs hover:shadow-md cursor-pointer flex flex-col justify-between">
       {/* 100% full-card clickable anchor overlay */}
@@ -231,20 +254,73 @@ function ProductCardItem({
             </div>
           )}
         </div>
-        <QuickView
-          product={product}
-          imageSrc={src}
-          className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-20"
+
+        {/* Ectogasm-style Vintage Editorial Border with Top Center Cameo Notch */}
+        <div className="absolute inset-2 sm:inset-3 pointer-events-none z-10 border border-white/80 transition-colors duration-500 group-hover:border-white">
+          {/* Top center half-circle notch */}
+          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-4 h-2.5 bg-white/90 rounded-b-full shadow-xs" />
+          
+          {/* Inner hairline border */}
+          <div className="absolute inset-1 border border-white/40" />
+
+          {/* Corner crosshairs */}
+          <span className="absolute top-0.5 left-1 text-[8px] text-white/80 font-mono select-none leading-none">+</span>
+          <span className="absolute top-0.5 right-1 text-[8px] text-white/80 font-mono select-none leading-none">+</span>
+          <span className="absolute bottom-0.5 left-1 text-[8px] text-white/80 font-mono select-none leading-none">+</span>
+          <span className="absolute bottom-0.5 right-1 text-[8px] text-white/80 font-mono select-none leading-none">+</span>
+        </div>
+
+        {/* Wishlist Button: top-right */}
+        <WishlistButton
+          slug={product.slug}
+          className="absolute top-3.5 right-3.5 bg-surface/90 backdrop-blur-md shadow-xs hover:bg-surface hover:text-brand-cocoa transition-all z-20"
         />
-        <div className="absolute top-3 left-3 pointer-events-none z-10">
+
+        {/* Badges: top-left */}
+        <div className="absolute top-3.5 left-3.5 pointer-events-none z-20">
           {product.isNew && (
-            <span className="micro-label bg-surface/95 px-2 py-0.5 text-[9px] text-ink border border-line shadow-xs">
-              New Drop
+            <span className="micro-label bg-surface/95 px-2.5 py-0.5 text-[9px] text-ink border border-line shadow-xs font-medium">
+              New
             </span>
           )}
         </div>
+
+        {/* Floating Action Controls (Ectogasm Style: "VIEW DETAILS +" & Quick Add Bag) */}
+        <div className="absolute bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-4 z-20 flex items-center justify-center gap-2 transition-all duration-300 opacity-100 sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
+          {/* VIEW DETAILS + Button */}
+          <a
+            href={`/product/${product.slug}/`}
+            onClick={(e) => e.stopPropagation()}
+            className="flex-1 max-w-[200px] h-9 sm:h-10 bg-[#FAF2E8] hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FFF9EF] p-0.5 shadow-md transition-all duration-300 group/btn block"
+            aria-label={`View details for ${product.name}`}
+          >
+            <div className="w-full h-full border border-[#2B211B]/20 group-hover/btn:border-[#FFF9EF]/40 px-3 sm:px-4 flex items-center justify-between transition-colors">
+              <span className="font-serif text-[10px] sm:text-[11px] tracking-[0.2em] uppercase font-medium">
+                VIEW DETAILS
+              </span>
+              <span className="text-xs sm:text-sm font-light ml-1.5">+</span>
+            </div>
+          </a>
+
+          {/* Quick Add to Bag Square Button */}
+          <button
+            type="button"
+            onClick={handleQuickAdd}
+            aria-label={`Quick add ${product.name} to bag`}
+            className="size-9 sm:size-10 bg-[#FAF2E8] hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FFF9EF] p-0.5 shadow-md transition-all duration-300 group/bag shrink-0 cursor-pointer"
+          >
+            <div className="w-full h-full border border-[#2B211B]/20 group-hover/bag:border-[#FFF9EF]/40 flex items-center justify-center transition-colors">
+              {added ? (
+                <Check size={14} className="text-emerald-700 group-hover/bag:text-emerald-400" />
+              ) : (
+                <ShoppingBag size={14} strokeWidth={1.4} />
+              )}
+            </div>
+          </button>
+        </div>
       </div>
-      <div className="p-4 border-t border-line/60 pointer-events-none">
+
+      <div className="p-4 sm:p-5 bg-surface border-t border-line/60 pointer-events-none">
         <p className="micro-label text-[9px] text-muted tracking-[0.2em] uppercase truncate">
           {product.categorySlug.replace(/-/g, " ")}
         </p>
