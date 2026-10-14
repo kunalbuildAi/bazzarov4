@@ -8,30 +8,7 @@ export function CorporateGifting() {
       className="relative bg-cocoa-deep text-ivory font-sans antialiased selection:bg-champagne/30 selection:text-ivory overflow-hidden"
     >
       <div className="relative bg-paper-grain py-16 md:py-24 px-6 md:px-14 lg:px-20 border-t border-b border-cocoa-border overflow-hidden">
-        {/* Architectural foil grid & corner registration marks */}
-        <div className="absolute inset-0 pointer-events-none opacity-20">
-          <div className="h-full w-full border border-champagne/30 m-4 md:m-8 box-border"></div>
-          <div className="absolute top-8 left-8 text-[10px] tracking-widest text-champagne/60 font-mono">
-            REC. 09 // EDITORIAL DIWALI
-          </div>
-          <div className="absolute top-8 right-8 text-[10px] tracking-widest text-champagne/60 font-mono">
-            B2B BESPOKE SUITE
-          </div>
-          <div className="absolute bottom-8 left-8 text-[10px] tracking-widest text-champagne/60 font-mono">
-            CURATED IN NEW DELHI &amp; JAIPUR
-          </div>
-          <div className="absolute bottom-8 right-8 text-[10px] tracking-widest text-champagne/60 font-mono">
-            VOL. 26 // AUTUMN
-          </div>
-        </div>
 
-        {/* Background Foil Sparkle Watermarks */}
-        <div aria-hidden="true" className="absolute -top-16 -right-16 text-champagne/5 pointer-events-none select-none text-[260px] font-serif leading-none">
-          ✦
-        </div>
-        <div aria-hidden="true" className="absolute -bottom-20 -left-10 text-marigold-muted/5 pointer-events-none select-none text-[220px] font-serif leading-none">
-          ✦
-        </div>
 
         <div className="max-w-[1360px] mx-auto relative z-10">
           {/* Header Eyebrow & Issue Stamp */}
@@ -180,7 +157,7 @@ export function CorporateGifting() {
 
                   <div className="absolute bottom-6 right-6 hidden sm:flex items-center gap-3 bg-cocoa-deep/90 backdrop-blur-md px-3.5 py-2 border border-champagne/40 z-10">
                     <div className="text-right">
-                      <div className="text-[10px] tracking-widest uppercase text-champagne font-mono">
+                      <div className="text-[10px] tracking-[0.2em] uppercase text-champagne font-sans font-medium">
                         TIER APPRECIATION
                       </div>
                       <div className="text-xs font-serif text-ivory">₹2,800 – ₹7,500 / recipient</div>
@@ -198,7 +175,7 @@ export function CorporateGifting() {
                       Handcrafted vermeil, raw brass, 18oz organic canvas
                     </span>
                   </div>
-                  <div className="text-[10px] tracking-widest uppercase text-champagne/70 font-mono">
+                  <div className="text-[10px] tracking-[0.2em] uppercase text-champagne/70 font-sans font-medium">
                     SAMPLE SUITE AVAILABLE ON REQUEST
                   </div>
                 </div>
@@ -207,7 +184,7 @@ export function CorporateGifting() {
               {/* Decorative Swatch Badge */}
               <div className="absolute -bottom-6 -left-4 sm:-bottom-8 sm:-left-6 hidden md:block bg-cocoa-rich/95 backdrop-blur-lg border border-champagne/40 p-4 shadow-xl max-w-[210px] z-20">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[9px] font-mono tracking-widest uppercase text-champagne">
+                  <span className="text-[9px] font-sans font-medium tracking-[0.2em] uppercase text-champagne">
                     PACKAGING ARCHIVE
                   </span>
                   <span className="text-xs text-marigold-glow">✦</span>
