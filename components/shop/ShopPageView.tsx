@@ -129,9 +129,9 @@ export function ShopPageView({
       <Container>
         <Breadcrumbs items={[{ label: "Shop" }]} />
         <SectionHeading
-          eyebrow={`${filtered.length} Object${filtered.length === 1 ? "" : "s"} In Rotation`}
-          title="ALL OBJECTS"
-          description="Curated daily in numbered drops. Fine liquid vermeil jewellery, tactile canvas totes, and atelier editions."
+          eyebrow={`${filtered.length} Products`}
+          title="ALL PRODUCTS"
+          description="Explore handcrafted fine jewellery in 18k gold vermeil and heavyweight organic canvas tote bags."
           className="mt-6 mb-10"
         />
 
@@ -177,8 +177,8 @@ export function ShopPageView({
               {filtered.length === 0 ? (
                 <div className="py-20 text-center border border-line bg-surface p-8" role="status" aria-live="polite">
                   <span className="text-brand-caramel text-2xl block mb-2">✦</span>
-                  <p className="font-serif text-xl text-ink">No objects match these filters.</p>
-                  <p className="text-sm text-muted mt-2">Adjust your selections or explore our complete edit.</p>
+                  <p className="font-serif text-xl text-ink">No products match these filters.</p>
+                  <p className="text-sm text-muted mt-2">Adjust your selections or clear filters to view all products.</p>
                   <a href="/shop/" className="inline-block mt-4 micro-label text-brand-cocoa underline">
                     Clear all filters
                   </a>

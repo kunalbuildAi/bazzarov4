@@ -24,11 +24,11 @@ export function Footer() {
           <div className="flex items-center space-x-3">
             <span className="text-brand-caramel text-xs">✦</span>
             <span className="micro-label text-muted">
-              STAY IN THE BAZZARO WORLD
+              STAY CONNECTED WITH BAZZARO
             </span>
           </div>
           <div className="mt-2 md:mt-0 micro-label text-muted/70">
-            FOLIO 10 // EPILOGUE &amp; SIGN-OFF
+            NEWSLETTER &amp; EXCLUSIVE RELEASES
           </div>
         </div>
 
@@ -75,10 +75,10 @@ export function Footer() {
 
               <div className="mt-4 flex items-center justify-between text-left">
                 <span className="text-[11px] text-muted">
-                  No noise, no spam. Unsubscribe at any cadence.
+                  No spam, ever. Unsubscribe anytime in one click.
                 </span>
                 <span className="micro-label text-brand-cocoa hidden sm:inline-block">
-                  ✦ ATELIER PRIVILEGE
+                  ✦ BAZZARO COMMUNITY
                 </span>
               </div>
             </form>

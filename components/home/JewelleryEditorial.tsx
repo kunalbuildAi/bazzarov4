@@ -59,9 +59,9 @@ export function JewelleryEditorial() {
           </div>
 
           <div className="hidden md:flex items-center gap-6 text-[11px] tracking-[0.22em] uppercase text-[#2B211B]/70 font-sans">
-            <span>ON BODY EXPRESSION</span>
+            <span>18K GOLD VERMEIL</span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#8C6D4F]"></span>
-            <span>LIQUID GOLD VERMEIL</span>
+            <span>ANTI-TARNISH &amp; WATER-RESISTANT</span>
           </div>
         </div>
 
@@ -89,12 +89,12 @@ export function JewelleryEditorial() {
             <div className="absolute right-0 top-1 w-[64%] sm:w-[58%] aspect-[3/4] z-10 shadow-2xl bg-[#D8C4AA] overflow-hidden border border-white/20">
               <img
                 src="/images/monograph_model.jpg"
-                alt="Editorial high-fashion model wearing sculptural gold contour earrings and textured ring"
+                alt="High-fashion model wearing sculptural gold contour earrings and textured ring"
                 className="w-full h-full object-cover object-center filter contrast-[1.03] brightness-[0.98]"
                 loading="eager"
               />
-              <div className="absolute bottom-0 inset-x-0 bg-[#34241B]/85 backdrop-blur-md px-3 py-2 text-[9px] uppercase tracking-[0.22em] text-[#FFF9EF] font-medium border-t border-white/10">
-                FIG. A · THE SCULPTED CONTOUR
+              <div className="absolute bottom-0 inset-x-0 bg-[#34241B]/85 backdrop-blur-md px-3 py-2 text-[9.5px] uppercase tracking-[0.22em] text-[#FFF9EF] font-medium border-t border-white/10">
+                THE SCULPTED CONTOUR
               </div>
             </div>
           </div>
@@ -106,7 +106,7 @@ export function JewelleryEditorial() {
               <div className="relative aspect-square overflow-hidden bg-[#FFFDF8]">
                 <img
                   src="/images/monograph_macro.jpg"
-                  alt="Extreme macro of hammered vermeil rings on linen"
+                  alt="Macro photograph of hammered gold vermeil rings"
                   className="w-full h-full object-cover object-center"
                   loading="lazy"
                 />
@@ -117,8 +117,8 @@ export function JewelleryEditorial() {
               </div>
               {/* White bottom caption */}
               <div className="bg-white pt-2 pb-1 px-1 flex justify-between items-center text-[8.5px] uppercase tracking-[0.16em]">
-                <span className="font-semibold text-[#2B211B]">HAMMERED VERMEIL</span>
-                <span className="text-[#8C6D4F]">CLOSE MACRO</span>
+                <span className="font-semibold text-[#2B211B]">18K VERMEIL</span>
+                <span className="text-[#8C6D4F]">HAMMERED GOLD</span>
               </div>
             </div>
 
@@ -126,12 +126,12 @@ export function JewelleryEditorial() {
             <div className="w-[44%] mt-8 aspect-[3/4] relative overflow-hidden bg-[#D8C4AA] border-2 border-white/80 shadow-lg rounded-[2px]">
               <img
                 src="/images/monograph_candid.jpg"
-                alt="Candid luxury portrait in golden hour sunlight"
+                alt="Portrait in golden hour sunlight wearing gold earrings"
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
               />
               <div className="absolute bottom-2.5 left-2.5 text-[8.5px] uppercase tracking-[0.2em] text-[#FFF9EF] font-medium drop-shadow-md">
-                STILLNESS &amp; LIGHT
+                DESIGNED FOR EVERYDAY
               </div>
             </div>
           </div>
@@ -160,13 +160,13 @@ export function JewelleryEditorial() {
             <div className="relative aspect-[3/4] overflow-hidden bg-[#D8C4AA] border border-white/20">
               <img
                 src="/images/monograph_model.jpg"
-                alt="Editorial high-fashion close-up of Indian woman wearing sculptural gold contour earrings and textured bark ring"
+                alt="Model wearing sculptural gold contour earrings and textured bark ring"
                 className="w-full h-full object-cover object-center filter contrast-[1.03] brightness-[0.98]"
                 loading="eager"
               />
               <div className="absolute inset-0 border border-white/20 pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 bg-[#34241B]/85 backdrop-blur-md px-3.5 py-2 text-[10px] uppercase tracking-[0.25em] text-[#FFF9EF] font-medium border border-white/15">
-                FIG. A · THE SCULPTED CONTOUR
+                THE SCULPTED CONTOUR
               </div>
             </div>
           </div>
@@ -177,7 +177,7 @@ export function JewelleryEditorial() {
               <div className="relative aspect-square overflow-hidden bg-[#FFFDF8]">
                 <img
                   src="/images/monograph_macro.jpg"
-                  alt="Extreme macro photograph of organic fluid gold rings on sand linen"
+                  alt="Organic fluid gold rings on sand linen"
                   className="w-full h-full object-cover object-center transform scale-105 hover:scale-110 transition-transform duration-700"
                   loading="lazy"
                 />
@@ -186,8 +186,8 @@ export function JewelleryEditorial() {
                 </div>
               </div>
               <div className="bg-white pt-3 pb-1.5 px-1.5 flex justify-between items-center text-[10px] tracking-[0.18em] uppercase">
-                <span className="font-semibold text-[#2B211B]">HAMMERED VERMEIL</span>
-                <span className="text-[#8C6D4F] font-medium">CLOSE MACRO</span>
+                <span className="font-semibold text-[#2B211B]">18K GOLD VERMEIL</span>
+                <span className="text-[#8C6D4F] font-medium">HAMMERED FINISH</span>
               </div>
             </div>
           </div>
@@ -197,19 +197,19 @@ export function JewelleryEditorial() {
             <div className="relative aspect-[3/4] overflow-hidden bg-[#D8C4AA] border-2 border-white/80 rounded-[2px]">
               <img
                 src="/images/monograph_candid.jpg"
-                alt="Candid luxury editorial photograph of modern Indian woman in golden hour sunlight"
+                alt="Modern woman wearing earrings in golden hour sunlight"
                 className="w-full h-full object-cover object-center filter saturate-[1.05]"
                 loading="lazy"
               />
               <div className="absolute bottom-3 left-3 text-[9px] uppercase tracking-[0.22em] text-[#FFF9EF] drop-shadow-md font-medium">
-                STILLNESS &amp; LIGHT
+                DESIGNED FOR EVERYDAY
               </div>
             </div>
           </div>
 
           {/* Floating coordinate accent pill */}
-          <div className="absolute left-[32%] bottom-[12%] z-15 text-[10px] tracking-[0.3em] uppercase text-[#FFF9EF] font-medium bg-[#34241B]/85 backdrop-blur-sm px-4 py-2 border border-white/20 shadow-md">
-            ED. 26 // 18K VERMEIL ON RAW BRASS
+          <div className="absolute left-[32%] bottom-[12%] z-15 text-[10px] tracking-[0.28em] uppercase text-[#FFF9EF] font-medium bg-[#34241B]/85 backdrop-blur-sm px-4 py-2 border border-white/20 shadow-md">
+            18K GOLD VERMEIL · ANTI-TARNISH
           </div>
         </div>
 
@@ -219,8 +219,8 @@ export function JewelleryEditorial() {
         <div className="relative z-30 w-full pt-8 md:pt-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-t border-[#2B211B]/15">
           <div className="max-w-md">
             <p className="text-xs sm:text-sm tracking-[0.04em] font-light leading-relaxed text-[#5C4A3E]">
-              Sculpted with tactile stillness. Jewellery crafted in fluid liquid vermeil to exist at the threshold
-              of art object and daily habit.
+              Modern jewellery designed for effortless everyday wear. Sculpted in fluid 18k gold vermeil to bring
+              quiet luxury and timeless warmth to your style.
             </p>
           </div>
 
@@ -239,7 +239,7 @@ export function JewelleryEditorial() {
           </div>
         </div>
 
-        {/* Sub-footer copyright & atelier markings */}
+        {/* Sub-footer copyright & markings */}
         <div className="w-full pt-6 flex justify-between items-center text-[9px] tracking-[0.25em] text-[#8C6D4F]/80 uppercase">
           <span>BAZZARO OBJECTS · ALL RIGHTS RESERVED</span>
           <span className="hidden sm:inline">CURATED IN MUMBAI &amp; PARIS</span>

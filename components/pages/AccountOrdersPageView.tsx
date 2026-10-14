@@ -11,8 +11,8 @@ export function AccountOrdersPageView() {
       <div className="space-y-6 max-w-3xl">
         <div className="flex items-center justify-between pb-4 border-b border-line">
           <div>
-            <span className="foil-stamp text-xs">COMMISSIONS LOG</span>
-            <h2 className="serif-display text-2xl text-ink mt-1">Dispatches &amp; Acquisitions</h2>
+            <span className="foil-stamp text-xs">ORDER HISTORY</span>
+            <h2 className="serif-display text-2xl text-ink mt-1">My Orders &amp; Dispatches</h2>
           </div>
           <span className="text-xs text-cocoa font-mono">
             {mockOrders.length} Completed
@@ -21,12 +21,12 @@ export function AccountOrdersPageView() {
 
         {mockOrders.length === 0 ? (
           <div className="bg-surface rounded-2xl p-12 text-center border border-line shadow-card">
-            <p className="text-sm text-ink/60">No active dispatches or past commissions recorded.</p>
+            <p className="text-sm text-ink/60">No active orders or dispatches recorded.</p>
             <Link
               href="/shop/"
               className="mt-6 inline-block bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-7 py-3 hover:bg-cocoa transition-colors"
             >
-              Explore Creations
+              Start Shopping
             </Link>
           </div>
         ) : (

@@ -42,19 +42,19 @@ export function AccountProfilePageView() {
 
         <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card grid sm:grid-cols-2 gap-6">
           <div>
-            <span className="micro-label text-cocoa">LIFETIME ACQUISITIONS</span>
+            <span className="micro-label text-cocoa">TOTAL SPENT</span>
             <p className="serif-display text-3xl sm:text-4xl text-ink mt-2">{formatPrice(12450)}</p>
             <p className="text-xs text-ink/60 mt-1 font-sans">
-              3 High Vermeil &amp; Canvas Commissions
+              3 Jewellery &amp; Canvas Orders
             </p>
           </div>
 
           <div className="sm:border-l sm:border-line sm:pl-6">
-            <span className="micro-label text-cocoa">ATELIER PRIVILEGES</span>
+            <span className="micro-label text-cocoa">MEMBERSHIP BENEFITS</span>
             <ul className="mt-2 space-y-1.5 text-xs text-ink/75 font-sans">
-              <li>✦ Priority access to micro-batch drops</li>
-              <li>✦ Complimentary lifetime cleaning &amp; replating</li>
-              <li>✦ Bespoke wax-sealed gift packaging</li>
+              <li>✦ Priority access to new drops</li>
+              <li>✦ Complimentary lifetime cleaning &amp; care</li>
+              <li>✦ Signature gift packaging on all orders</li>
             </ul>
           </div>
         </div>

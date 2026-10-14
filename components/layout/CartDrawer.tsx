@@ -309,23 +309,23 @@ export function CartDrawer({
             </p>
 
             {/* 5% Online Discount Promo Badge */}
-            <div className="flex items-center gap-2 p-2.5 rounded-brand bg-red/5 border border-red/15 mb-3.5 text-red text-xs">
-              <Sparkles size={14} className="shrink-0" />
+            <div className="flex items-center gap-2 p-2.5 rounded-sm bg-emerald-50/80 border border-emerald-200/80 mb-3.5 text-emerald-800 text-xs font-medium">
+              <Sparkles size={14} className="shrink-0 text-emerald-600" />
               <span className="leading-tight">
-                Pay <strong>Online</strong> at checkout & get <strong>flat 5% extra OFF</strong>!
+                Pay <strong>Online</strong> at checkout &amp; get <strong>flat 5% extra OFF</strong>!
               </span>
             </div>
 
             <Link
               href="/checkout/"
               onClick={onClose}
-              className="block w-full text-center bg-ink text-cream text-[11px] uppercase tracking-widest-plus rounded-brand px-8 py-4 hover:bg-red transition-colors font-semibold"
+              className="block w-full text-center bg-brand-cocoa text-white text-xs uppercase tracking-widest rounded-sm px-8 py-3.5 hover:bg-brand-espresso active:scale-[0.99] transition-all font-semibold shadow-md cursor-pointer"
             >
-              Checkout
+              Proceed to Checkout →
             </Link>
             <button
               onClick={clearCart}
-              className="w-full text-[11px] uppercase tracking-widest text-ink/60 hover:text-red mt-3 transition-colors"
+              className="w-full text-[11px] uppercase tracking-widest text-ink/50 hover:text-brand-cocoa mt-2.5 transition-colors cursor-pointer"
             >
               Clear bag
             </button>

@@ -35,17 +35,17 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-cream border-t border-ink/15 px-4 py-3 flex items-center gap-3 shadow-[0_-2px_8px_rgba(20,18,15,0.04)]">
+    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#FFFDF8]/95 backdrop-blur-md border-t border-line px-4 py-3 flex items-center gap-3 shadow-[0_-4px_16px_rgba(43,33,27,0.08)]">
       <div className="flex-1 min-w-0">
-        <p className="text-sm text-ink truncate">{product.name}</p>
-        <p className="text-[11px] uppercase tracking-widest-plus text-ink/60">
+        <p className="text-sm font-medium text-ink truncate">{product.name}</p>
+        <p className="font-serif text-sm font-semibold text-brand-cocoa mt-0.5">
           {formatPrice(product.price, product.currency)}
         </p>
       </div>
       <button
         type="button"
         onClick={add}
-        className="bg-ink text-cream text-[11px] uppercase tracking-widest-plus rounded-brand px-5 py-3 hover:bg-red transition-colors shrink-0"
+        className="bg-brand-cocoa text-white text-[11px] uppercase tracking-widest font-semibold rounded-sm px-6 py-3 hover:bg-brand-espresso active:scale-95 transition-all shadow-sm shrink-0 cursor-pointer"
       >
         Add to Bag
       </button>

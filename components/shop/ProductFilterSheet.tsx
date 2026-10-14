@@ -71,12 +71,12 @@ export function ProductFilterSheet({
           <SheetHeader className="p-6 border-b border-line/60">
             <div className="flex items-center justify-between">
               <div>
-                <span className="micro-label text-caramel">Atelier Curations</span>
-                <SheetTitle className="text-2xl mt-1">Refine Edit</SheetTitle>
+                <span className="micro-label text-brand-cocoa font-semibold">Filter &amp; Refine</span>
+                <SheetTitle className="text-2xl mt-1">Filter Products</SheetTitle>
               </div>
             </div>
             <SheetDescription>
-              Filter through {totalCount} handcrafted fine jewellery & canvas carry editions.
+              Showing {totalCount} products across jewellery and canvas tote collections.
             </SheetDescription>
           </SheetHeader>
 
@@ -219,7 +219,7 @@ export function ProductFilterSheet({
             onClick={() => setOpen(false)}
             className="w-auto px-6"
           >
-            Show {totalCount} Objects
+            Show {totalCount} Products
           </Button>
         </SheetFooter>
       </SheetContent>

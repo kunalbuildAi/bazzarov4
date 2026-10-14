@@ -1,206 +1,258 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export function ToteBagsEditorial() {
   return (
     <section
       id="tote-bags"
-      className="relative w-full min-h-screen flex flex-col justify-between bg-canvas text-ink selection:bg-[#A9855F] selection:text-[#FFF9EF] border-t border-line/60"
+      className="relative w-full antialiased bg-[#FAF2E8] overflow-hidden selection:bg-[#DE7C5A] selection:text-[#FFF9EF] border-t border-[#E8D9C8]"
     >
       <div id="explore-totes" className="absolute -top-12"></div>
 
-      {/* Top Editorial Header & Category Nav Bar */}
-      <header className="w-full px-8 lg:px-14 py-7 flex items-center justify-between border-b border-[#DCCDBB]/70 z-30">
-        <div className="flex items-center gap-6">
-          <span className="text-[11px] tracking-[0.28em] uppercase font-semibold text-[#806044]">EDITION 06</span>
-          <span className="text-[#DCCDBB] text-xs">/</span>
-          <span className="text-[11px] tracking-[0.22em] uppercase text-[#75685D]">UTILITY &amp; FORM</span>
-          <span className="hidden md:inline-block text-[#DCCDBB] text-xs">•</span>
-          <span className="hidden md:inline-block text-[11px] tracking-[0.25em] text-[#806044]">
-            HEAVYWEIGHT ORGANIC CANVAS
-          </span>
+      {/* Subtle luxury atelier dot-grid background overlay */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none opacity-[0.28] select-none"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, rgba(138, 109, 79, 0.22) 1.2px, transparent 1.2px)",
+          backgroundSize: "22px 22px",
+        }}
+      />
+
+      {/* Abstract organic contour wave shapes in background */}
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full pointer-events-none select-none opacity-45"
+        preserveAspectRatio="none"
+        viewBox="0 0 1440 960"
+      >
+        <path
+          d="M0,520 C340,460 520,680 920,610 C1200,560 1340,660 1440,640 L1440,960 L0,960 Z"
+          fill="#EFE6D8"
+          opacity="0.7"
+        />
+        <path
+          d="M0,690 C300,640 620,780 1060,720 C1280,690 1380,740 1440,730 L1440,960 L0,960 Z"
+          fill="#E5D9C7"
+          opacity="0.5"
+        />
+        <path
+          d="M-80,300 C360,260 700,480 1100,400 C1300,350 1440,410 1520,380"
+          fill="none"
+          stroke="#D8C7B5"
+          strokeWidth="1.2"
+          strokeDasharray="4 6"
+          opacity="0.4"
+        />
+      </svg>
+
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-14 pt-8 md:pt-12 pb-14 md:pb-20 flex flex-col justify-between min-h-[92vh]">
+        {/* =========================================================================
+            TOP EDITORIAL HEADER ROW
+           ========================================================================= */}
+        <div className="w-full flex justify-between items-baseline border-b border-[#2B211B]/15 pb-4 md:pb-5">
+          <div className="flex items-baseline gap-3 sm:gap-5">
+            <span className="font-sans text-xs sm:text-[13px] font-semibold tracking-[0.35em] uppercase text-[#2B211B]">
+              BAZZARO / 02
+            </span>
+            <span className="font-sans text-[10px] sm:text-xs tracking-[0.24em] uppercase text-[#DE7C5A] font-medium">
+              CANVAS &amp; LEATHER CARRY
+            </span>
+          </div>
+
+          <div className="hidden md:flex items-center gap-6 text-[11px] tracking-[0.22em] uppercase text-[#2B211B]/70 font-sans">
+            <span>HEAVYWEIGHT 18OZ CANVAS</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#DE7C5A]"></span>
+            <span>SADDLE LEATHER STRAPS</span>
+          </div>
         </div>
 
-        <div className="flex items-center gap-10">
-          <div className="hidden sm:flex items-center gap-8 text-[11px] tracking-[0.24em] uppercase text-[#75685D]">
-            <Link href="#tote-bags" className="text-[#2B211B] font-semibold border-b border-[#2B211B] pb-0.5">
-              THE TOTE
-            </Link>
-            <Link href="/collections" className="hover:text-[#2B211B] transition-colors">
-              COLLECTION
-            </Link>
-          </div>
-          <div className="flex items-center gap-2 text-xs tracking-widest uppercase font-serif text-[#2B211B]">
-            <span>BAZZARO</span>
-            <span className="text-[#A9855F]">✦</span>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Hero Editorial Section */}
-      <div className="w-full relative px-6 md:px-12 lg:px-16 py-8 lg:py-14 max-w-[1720px] mx-auto flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-12 gap-y-12 lg:gap-8 items-center relative">
-          {/* LEFT COLUMN: Editorial Typography Anchor (Cols 1-4) */}
-          <div className="col-span-12 lg:col-span-4 z-20 flex flex-col justify-between h-full pr-0 lg:pr-8">
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="w-2 h-2 rounded-full bg-[#A9855F]"></span>
-                <span className="text-[11px] tracking-[0.32em] uppercase font-bold text-[#806044]">
-                  CARRY DIFFERENT
+        {/* =========================================================================
+            MOBILE LAYOUT (< md):
+            Clean luxury magazine composition
+           ========================================================================= */}
+        <div className="md:hidden w-full pt-8 pb-4">
+          {/* Upper Section: Typography + Overlapping Hero Photo */}
+          <div className="relative min-h-[350px] sm:min-h-[420px] w-full">
+            {/* Layer 1: Giant Bodoni Typography */}
+            <div className="relative z-0 select-none pointer-events-none pt-4 pr-12">
+              <h2 className="font-serif-display text-[18vw] leading-[0.84] tracking-[-0.04em] text-[#2B211B] uppercase font-normal">
+                <span className="block">CARRY</span>
+                <span className="block tracking-[-0.03em] pl-1 text-[#2B211B]">
+                  FORWARD
                 </span>
-                <span className="text-[#A9855F] text-xs">✦</span>
-              </div>
-
-              <h2 className="font-serif text-5xl sm:text-6xl xl:text-7xl leading-[0.94] tracking-tight text-[#2B211B] mb-7">
-                THE<br />
-                <span className="italic font-normal">EVERYDAY</span><br />
-                TOTE.
               </h2>
 
-              <p className="text-base lg:text-lg text-[#75685D] leading-relaxed max-w-sm mb-10 font-normal">
-                Designed to go wherever you do. Built with tactile 18oz organic canvas, burnished saddle
-                leather, and intentional architectural volume.
-              </p>
-
-              <div className="pt-2">
-                <Link
-                  href="/collection/archival-carry/"
-                  className="group inline-flex items-center gap-4 text-xs lg:text-sm font-semibold tracking-[0.24em] uppercase text-[#2B211B] pb-1 border-b-2 border-[#2B211B] hover:text-[#806044] hover:border-[#806044] transition-all"
-                >
-                  <span>EXPLORE ARCHIVAL TOTES</span>
-                  <span className="transform group-hover:translate-x-1.5 transition-transform duration-300">→</span>
-                </Link>
-              </div>
+              {/* Accent solid terracotta dot */}
+              <div className="w-2.5 h-2.5 rounded-full bg-[#DE7C5A] mt-3.5 ml-2.5" />
             </div>
 
-            <div className="mt-14 lg:mt-24 pt-8 border-t border-[#DCCDBB]/60 flex items-center justify-between text-[#75685D] text-xs">
-              <div>
-                <p className="text-[10px] tracking-[0.22em] uppercase text-[#806044] font-semibold">CRAFT</p>
-                <p className="text-[13px] font-medium text-[#2B211B] mt-0.5">
-                  Vegetable-tanned leather &amp; raw brass
-                </p>
-              </div>
-              <div className="text-right">
-                <p className="text-[10px] tracking-[0.22em] uppercase text-[#806044] font-semibold">CAPACITY</p>
-                <p className="text-[13px] font-medium text-[#2B211B] mt-0.5">
-                  16&quot; Laptop + daily essentials
-                </p>
+            {/* Layer 2: Dominant Hero Lifestyle Photo */}
+            <div className="absolute right-0 top-1 w-[64%] sm:w-[58%] aspect-[3/4] z-10 shadow-2xl bg-[#D8C4AA] overflow-hidden border border-white/20">
+              <img
+                src="/images/tote_hero.jpg"
+                alt="Woman carrying the Bazzaro canvas everyday tote"
+                className="w-full h-full object-cover object-center filter contrast-[1.02] brightness-[0.98]"
+                loading="eager"
+              />
+              <div className="absolute bottom-0 inset-x-0 bg-[#34241B]/85 backdrop-blur-md px-3 py-2 text-[9px] uppercase tracking-[0.22em] text-[#FFF9EF] font-medium border-t border-white/10">
+                THE ARCHIVAL TOTE
               </div>
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Lifestyle Photograph + Overlapping Packshot (Cols 5-12) */}
-          <div className="col-span-12 lg:col-span-8 relative">
-            <div className="relative w-full rounded-sm overflow-visible">
-              {/* Dominant Background Lifestyle Photo */}
-              <div className="relative w-full h-[520px] sm:h-[620px] xl:h-[700px] overflow-hidden rounded-sm group shadow-sm bg-[#D8C4AA]">
-                <Image
-                  src="/images/tote_hero.jpg"
-                  alt="Editorial lifestyle photograph of modern Indian woman carrying the Bazzaro canvas and leather tote"
-                  className="w-full h-full object-cover object-center zoom-hover brightness-[0.98] contrast-[1.02]"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 66vw"
+          {/* Lower Section: Two Editorial Cards (Packshot & Detail) */}
+          <div className="relative z-20 flex items-start justify-between gap-3 pt-6">
+            {/* Left Card: Isolated Packshot with White Frame */}
+            <div className="w-[52%] bg-white p-1 border border-[#E5DACD] shadow-xl rounded-[2px] transition-transform duration-300">
+              <div className="relative aspect-square overflow-hidden bg-[#FAF2E8]/60">
+                <img
+                  src="/images/tote_packshot.jpg"
+                  alt="Bazzaro canvas and leather tote packshot"
+                  className="w-full h-full object-contain p-2"
+                  loading="lazy"
                 />
-
-                <div className="absolute top-6 right-6 bg-[#2B211B]/85 backdrop-blur-sm text-[#FFF9EF] px-4 py-2 text-[10px] tracking-[0.26em] uppercase flex items-center gap-2 z-10">
-                  <span>IN SITU</span>
-                  <span className="text-[#C7AA7A]">✦</span>
-                  <span>JAIPUR STONE ARCH</span>
-                </div>
-
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#2B211B]/40 to-transparent pointer-events-none"></div>
-
-                <div className="absolute bottom-6 left-6 text-[#FFF9EF] text-[11px] tracking-[0.24em] uppercase font-light z-10">
-                  FIG. 06 — NATURAL MOVEMENT &amp; STRAP DROP
+                {/* Circular star badge */}
+                <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#DE7C5A] text-[#FFFDF8] flex items-center justify-center text-[9px] shadow-sm">
+                  ✦
                 </div>
               </div>
-
-              {/* Overlapping Isolated Tote Packshot Cutout */}
-              <div className="relative lg:absolute -mt-20 lg:mt-0 lg:-bottom-12 lg:-left-20 xl:-left-24 w-11/12 sm:w-80 md:w-96 xl:w-[440px] z-30 transition-transform duration-500 hover:-translate-y-2">
-                <Link
-                  href="/product/archival-everyday-tote/"
-                  className="block relative bg-[#FFFDF8] p-5 sm:p-6 rounded-sm shadow-2xl border border-[#DCCDBB]/80 backdrop-blur-sm group cursor-pointer"
-                  aria-label="View The Everyday Carry Tote"
-                >
-                  {/* Packshot Image */}
-                  <div className="relative aspect-square overflow-hidden bg-[#F4EBDD]/40 rounded-sm">
-                    <Image
-                      src="/images/tote_packshot.jpg"
-                      alt="Studio packshot of the Bazzaro canvas and leather tote bag with brass hardware"
-                      className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500"
-                      fill
-                      sizes="440px"
-                    />
-
-                    {/* Hotspot Annotation 1 */}
-                    <div className="absolute top-1/4 right-3 flex items-center gap-2 group/ann cursor-default z-10">
-                      <div className="w-2 h-2 rounded-full bg-[#2B211B] ring-4 ring-[#FFFDF8] shadow-sm animate-pulse"></div>
-                      <div className="hidden sm:block bg-[#2B211B] text-[#FFF9EF] text-[10px] tracking-[0.18em] uppercase px-2.5 py-1 rounded-sm shadow-md whitespace-nowrap">
-                        ROOMY INTERIOR · ZIP CLOSURE
-                      </div>
-                    </div>
-
-                    {/* Hotspot Annotation 2 */}
-                    <div className="absolute bottom-6 left-3 flex items-center gap-2 group/ann cursor-default z-10">
-                      <div className="w-2 h-2 rounded-full bg-[#A9855F] ring-4 ring-[#FFFDF8] shadow-sm"></div>
-                      <div className="hidden sm:block bg-[#2B211B] text-[#FFF9EF] text-[10px] tracking-[0.18em] uppercase px-2.5 py-1 rounded-sm shadow-md whitespace-nowrap">
-                        42CM × 34CM × 14CM
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Tote Specs & Details */}
-                  <div className="mt-4 pt-4 border-t border-[#DCCDBB]/70 flex items-center justify-between">
-                    <div>
-                      <h3 className="font-serif text-lg text-[#2B211B] font-medium leading-none group-hover:text-brand-cocoa transition-colors">
-                        The Everyday Carry
-                      </h3>
-                      <p className="text-[11px] text-[#75685D] tracking-wide mt-1">
-                        Caramel Leather &amp; Cream Canvas
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-sm font-serif font-bold text-[#2B211B]">₹3,499</span>
-                      <span className="block text-[10px] tracking-[0.2em] text-[#806044] uppercase">
-                        IN STOCK
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-
-                <div className="mt-3 flex items-center justify-between px-2 text-[10px] tracking-[0.22em] uppercase text-[#75685D]">
-                  <span className="flex items-center gap-1.5">
-                    <span className="text-[#A9855F]">✦</span>
-                    26CM COMFORT SHOULDER DROP
-                  </span>
-                  <span className="font-medium text-[#2B211B]">ED. TOTE 01</span>
-                </div>
+              {/* White bottom caption */}
+              <div className="bg-white pt-2 pb-1 px-1 flex justify-between items-center text-[8.5px] uppercase tracking-[0.16em]">
+                <span className="font-semibold text-[#2B211B]">ORGANIC CANVAS</span>
+                <span className="text-[#DE7C5A]">₹3,499</span>
               </div>
+            </div>
 
-              {/* Vertical Typography Bookmark on Far Right Edge */}
-              <div className="hidden xl:flex absolute -right-12 top-1/2 -translate-y-1/2 items-center gap-4 vertical-rl text-[10px] tracking-[0.32em] uppercase text-[#75685D]">
-                <span>BAZZARO OBJECTS</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#A9855F]"></span>
-                <span>AUTUMN ARCHIVE 2026</span>
+            {/* Right Card: Detail Photograph */}
+            <div className="w-[44%] mt-8 aspect-[3/4] relative overflow-hidden bg-[#D8C4AA] border-2 border-white/80 shadow-lg rounded-[2px]">
+              <img
+                src="/images/tote_campaign_wide.jpg"
+                alt="Canvas tote bag movement and natural drape"
+                className="w-full h-full object-cover object-center"
+                loading="lazy"
+              />
+              <div className="absolute bottom-2.5 left-2.5 text-[8.5px] uppercase tracking-[0.2em] text-[#FFF9EF] font-medium drop-shadow-md">
+                16&quot; LAPTOP CAPACITY
               </div>
             </div>
           </div>
+        </div>
+
+        {/* =========================================================================
+            DESKTOP LAYOUT (>= md):
+            Expansive high-fashion magazine spread
+           ========================================================================= */}
+        <div className="hidden md:block relative w-full my-auto py-14 lg:py-20 min-h-[640px] lg:min-h-[720px]">
+          {/* LAYER 1: BEHIND TYPOGRAPHY */}
+          <div className="relative z-0 select-none pointer-events-none">
+            <h2 className="font-serif-display text-[12.5vw] lg:text-[142px] leading-[0.82] tracking-[-0.04em] text-[#2B211B] uppercase font-normal">
+              <span className="block">CARRY</span>
+              <span className="block tracking-[-0.03em] pl-[5vw] lg:pl-20 text-[#2B211B]">
+                FORWARD<span className="text-[#DE7C5A] inline-block transform translate-x-3">.</span>
+              </span>
+            </h2>
+
+            {/* Accent solid terracotta dot */}
+            <div className="w-3.5 h-3.5 rounded-full bg-[#DE7C5A] mt-5 ml-[5vw] lg:ml-20" />
+          </div>
+
+          {/* LAYER 2: DOMINANT HERO LIFESTYLE PHOTO */}
+          <div className="absolute left-[38%] lg:left-[40%] top-[-2%] lg:top-[-4%] w-[42%] lg:w-[38%] max-w-[520px] z-10 shadow-2xl transition-transform duration-700 ease-out hover:scale-[1.015]">
+            <div className="relative aspect-[3/4] overflow-hidden bg-[#D8C4AA] border border-white/20">
+              <img
+                src="/images/tote_hero.jpg"
+                alt="Woman carrying the Bazzaro canvas everyday tote"
+                className="w-full h-full object-cover object-center filter contrast-[1.02] brightness-[0.98]"
+                loading="eager"
+              />
+              <div className="absolute inset-0 border border-white/20 pointer-events-none"></div>
+              <div className="absolute bottom-4 left-4 bg-[#34241B]/85 backdrop-blur-md px-3.5 py-2 text-[10px] uppercase tracking-[0.25em] text-[#FFF9EF] font-medium border border-white/15">
+                THE ARCHIVAL EVERYDAY TOTE
+              </div>
+            </div>
+          </div>
+
+          {/* LAYER 3: PACKSHOT WITH WHITE FRAME */}
+          <div className="absolute left-[3%] bottom-[2%] lg:bottom-[4%] w-[27%] lg:w-[25%] max-w-[330px] z-20 shadow-[0_25px_50px_-12px_rgba(43,33,27,0.30)] transition-transform duration-500 ease-out hover:-translate-y-2">
+            <Link
+              href="/product/archival-everyday-tote/"
+              className="block bg-white p-1.5 shadow-xl border border-[#E5DACD] rounded-[2px] group"
+            >
+              <div className="relative aspect-square overflow-hidden bg-[#FAF2E8]/60">
+                <img
+                  src="/images/tote_packshot.jpg"
+                  alt="Studio packshot of the Bazzaro canvas everyday carry tote"
+                  className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute top-3 right-3 bg-[#DE7C5A] text-[#FFF9EF] w-6 h-6 rounded-full flex items-center justify-center text-[10px] shadow-sm">
+                  ✦
+                </div>
+              </div>
+              <div className="bg-white pt-3 pb-1.5 px-1.5 flex justify-between items-center text-[10px] tracking-[0.18em] uppercase">
+                <span className="font-semibold text-[#2B211B] group-hover:text-brand-cocoa transition-colors">
+                  THE EVERYDAY CARRY
+                </span>
+                <span className="text-[#DE7C5A] font-bold">₹3,499</span>
+              </div>
+            </Link>
+          </div>
+
+          {/* LAYER 4: CAMPAIGN DETAIL PHOTOGRAPH */}
+          <div className="absolute right-[2%] -bottom-8 lg:-bottom-6 w-[23%] lg:w-[21%] max-w-[280px] z-20 shadow-xl transition-transform duration-500 hover:rotate-1">
+            <div className="relative aspect-[3/4] overflow-hidden bg-[#D8C4AA] border-2 border-white/80 rounded-[2px]">
+              <img
+                src="/images/tote_campaign_wide.jpg"
+                alt="Canvas tote bag movement and natural drape"
+                className="w-full h-full object-cover object-center filter saturate-[1.05]"
+                loading="lazy"
+              />
+              <div className="absolute bottom-3 left-3 text-[9px] uppercase tracking-[0.22em] text-[#FFF9EF] drop-shadow-md font-medium">
+                NATURAL MOVEMENT &amp; DRAPE
+              </div>
+            </div>
+          </div>
+
+          {/* Floating feature pill */}
+          <div className="absolute left-[32%] bottom-[12%] z-15 text-[10px] tracking-[0.28em] uppercase text-[#FFF9EF] font-medium bg-[#34241B]/85 backdrop-blur-sm px-4 py-2 border border-white/20 shadow-md">
+            18OZ CANVAS · SADDLE LEATHER
+          </div>
+        </div>
+
+        {/* =========================================================================
+            EDITORIAL FOOTER & CTA ROW
+           ========================================================================= */}
+        <div className="relative z-30 w-full pt-8 md:pt-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-t border-[#2B211B]/15">
+          <div className="max-w-md">
+            <p className="text-xs sm:text-sm tracking-[0.04em] font-light leading-relaxed text-[#5C4A3E]">
+              Crafted from heavy 18oz organic canvas and burnished saddle leather. Sized with ample volume for a
+              16-inch laptop, daily essentials, and weekend escapes.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-8">
+            <Link
+              href="/category/canvas/"
+              className="group inline-flex items-center gap-3 text-xs sm:text-sm tracking-[0.25em] uppercase font-semibold text-[#2B211B] hover:text-[#DE7C5A] transition-all"
+            >
+              <span className="border-b border-[#2B211B] pb-1 group-hover:border-[#DE7C5A] group-hover:tracking-[0.28em] transition-all duration-300">
+                EXPLORE CANVAS TOTES
+              </span>
+              <span className="text-base sm:text-lg transform group-hover:translate-x-2 transition-transform duration-300">
+                →
+              </span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Sub-footer copyright & markings */}
+        <div className="w-full pt-6 flex justify-between items-center text-[9px] tracking-[0.25em] text-[#DE7C5A]/80 uppercase">
+          <span>BAZZARO OBJECTS · ALL RIGHTS RESERVED</span>
+          <span className="hidden sm:inline">COMPLIMENTARY SHIPPING IN INDIA</span>
         </div>
       </div>
-
-      {/* Bottom Editorial Ticker Bar */}
-      <footer className="w-full px-8 lg:px-14 py-5 border-t border-[#DCCDBB]/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#75685D] bg-[#F4EBDD]/60 z-20">
-        <div className="flex items-center gap-4">
-          <span className="text-[#806044] font-medium tracking-wider">06 // ARCHIVE</span>
-          <span>•</span>
-          <span className="tracking-wide">Natural heavy canvas, reinforced base, reinforced brass rivets</span>
-        </div>
-        <div className="flex items-center gap-6 text-[11px] tracking-[0.2em] uppercase">
-          <span>COMPLIMENTARY SHIPPING IN INDIA</span>
-          <span className="text-[#A9855F]">✦</span>
-          <span>7-DAY RETURNS</span>
-        </div>
-      </footer>
     </section>
   );
 }
+

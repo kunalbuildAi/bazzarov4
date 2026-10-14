@@ -105,17 +105,17 @@ export function CheckoutPageView() {
     return (
       <div className="bg-canvas min-h-screen text-ink flex items-center justify-center p-6">
         <div className="bg-surface rounded-2xl p-10 sm:p-14 border border-line shadow-card text-center max-w-md w-full">
-          <span className="foil-stamp text-xs">CLIENT SANCTUARY</span>
-          <h1 className="serif-display text-3xl mt-3 text-ink">Your Selection is Empty</h1>
-          <p className="font-editorial-serif text-lg text-ink/70 mt-3 leading-relaxed">
-            Please add fine vermeil joaillerie or archival carry before entering the checkout salon.
+          <span className="text-xs uppercase tracking-widest text-brand-cocoa font-medium">Checkout</span>
+          <h1 className="serif-display text-3xl mt-2 text-ink">Your Bag is Empty</h1>
+          <p className="text-sm text-muted mt-2">
+            You have no items in your shopping bag yet.
           </p>
           <div className="mt-8">
             <Link
               href="/shop/"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all font-medium"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-sm bg-brand-cocoa text-ivory text-xs uppercase tracking-widest-plus hover:bg-brand-espresso transition-all font-semibold"
             >
-              <span>Explore Catalogue</span>
+              <span>Explore Collection</span>
               <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -336,9 +336,9 @@ export function CheckoutPageView() {
                               />
                             </label>
                           </div>
-                          <div className="flex items-center gap-1.5 text-xs text-emerald-800 pt-1">
+                          <div className="flex items-center gap-1.5 text-xs text-emerald-800 pt-1 font-medium">
                             <ShieldCheck size={14} className="shrink-0" />
-                            <span>Flat 5% online concession ({formatPrice(onlineDiscount)}) applied.</span>
+                            <span>Extra 5% Online Discount (-{formatPrice(onlineDiscount)}) applied.</span>
                           </div>
                         </div>
                       )}
@@ -369,10 +369,10 @@ export function CheckoutPageView() {
                       <div className="flex items-center justify-between gap-2">
                         <label htmlFor="pay-cod" className="flex items-center gap-2 cursor-pointer font-semibold text-sm text-ink">
                           <Banknote size={16} className="text-cocoa" />
-                          <span>Cash on Delivery (Doorstep Verification)</span>
+                          <span>Cash on Delivery (COD)</span>
                         </label>
                         <span className="text-[10px] uppercase font-mono tracking-wider text-ink/50">
-                          Standard Rate
+                          Standard
                         </span>
                       </div>
                       <p className="mt-1 text-xs text-ink/70 leading-relaxed font-sans">
@@ -393,11 +393,11 @@ export function CheckoutPageView() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-8 py-5 hover:bg-cocoa transition-all duration-300 disabled:opacity-50 font-semibold shadow-md cursor-pointer flex items-center justify-center gap-2"
+              className="w-full bg-brand-cocoa text-ivory text-xs uppercase tracking-widest rounded-sm px-8 py-4 hover:bg-brand-espresso transition-all duration-300 disabled:opacity-50 font-semibold shadow-md cursor-pointer flex items-center justify-center gap-2"
             >
               <Lock size={14} className="text-champagne" />
               <span>
-                {submitting ? "Confirming Atelier Commission…" : `Confirm Acquisition — ${formatPrice(total)}`}
+                {submitting ? "Placing Your Order…" : `Place Order — ${formatPrice(total)}`}
               </span>
             </button>
           </form>
@@ -406,8 +406,8 @@ export function CheckoutPageView() {
             <div className="bg-surface rounded-2xl p-7 border border-line shadow-card space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-line">
                 <div>
-                  <span className="foil-stamp text-xs">ACQUISITION SUMMARY</span>
-                  <h2 className="serif-display text-xl text-ink mt-0.5">Your Curated Pieces</h2>
+                  <span className="text-xs uppercase tracking-widest text-brand-cocoa font-medium">SUMMARY</span>
+                  <h2 className="serif-display text-xl text-ink mt-0.5">Order Details</h2>
                 </div>
                 <span className="text-xs text-cocoa font-mono">
                   {cart.length} Item{cart.length === 1 ? "" : "s"}
@@ -449,33 +449,33 @@ export function CheckoutPageView() {
 
               <dl className="space-y-2.5 text-sm font-sans pt-2">
                 <div className="flex justify-between text-ink/75">
-                  <dt>Pieces Subtotal</dt>
+                  <dt>Subtotal</dt>
                   <dd className="font-mono">{formatPrice(subtotal)}</dd>
                 </div>
 
                 <div className="flex justify-between text-ink/75">
-                  <dt>Insured Express Air Transit</dt>
-                  <dd className="font-mono">{subtotal >= 2999 ? "Complimentary" : formatPrice(SHIPPING)}</dd>
+                  <dt>Shipping (Insured Express Delivery)</dt>
+                  <dd className="font-mono">{subtotal >= 2999 ? "Free" : formatPrice(SHIPPING)}</dd>
                 </div>
 
                 {isOnline && onlineDiscount > 0 ? (
                   <div className="flex justify-between text-emerald-800 font-medium">
                     <dt className="flex items-center gap-1.5">
                       <Sparkles size={13} className="text-emerald-700" />
-                      <span>Online Concession (5%)</span>
+                      <span>Online Discount (5% OFF)</span>
                     </dt>
                     <dd className="font-mono">-{formatPrice(onlineDiscount)}</dd>
                   </div>
                 ) : null}
 
                 <div className="flex justify-between text-ink/75">
-                  <dt>GST (5% Included)</dt>
+                  <dt>GST (Included)</dt>
                   <dd className="font-mono">{formatPrice(tax)}</dd>
                 </div>
 
                 <div className="flex justify-between items-baseline border-t border-line pt-4 mt-2">
-                  <dt className="serif-display text-lg text-ink">Total Investment</dt>
-                  <dd className="serif-display text-2xl text-ink font-semibold">
+                  <dt className="serif-display text-lg text-ink">Total Amount</dt>
+                  <dd className="serif-display text-2xl text-brand-cocoa font-semibold">
                     {formatPrice(total)}
                   </dd>
                 </div>
@@ -483,7 +483,7 @@ export function CheckoutPageView() {
 
               <div className="pt-4 border-t border-line/60 flex items-center gap-3 text-xs text-cocoa">
                 <ShieldCheck size={16} className="text-caramel shrink-0" />
-                <span>Complimentary rigid keepsake box, linen pouch &amp; Certificate of Authenticity included.</span>
+                <span>Includes signature gift box, dust pouch &amp; Certificate of Authenticity.</span>
               </div>
             </div>
           </aside>
