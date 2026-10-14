@@ -7,6 +7,7 @@ import { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { WishlistButton } from "@/components/ui/WishlistButton";
+import { QuickView } from "@/components/ui/QuickView";
 import { getClientProductImage } from "@/lib/clientImages";
 import { useStore } from "@/lib/store";
 
@@ -22,6 +23,11 @@ export function ProductCard({
   const { addToCart, openCart } = useStore();
   const collectionLabel = product.categorySlug.replace(/-/g, " ");
   const resolvedImg = imageSrc ?? getClientProductImage(product.slug);
+
+  const hasDiscount = Boolean(product.compareAtPrice && product.compareAtPrice > product.price);
+  const discountPercent = hasDiscount
+    ? Math.round(((product.compareAtPrice! - product.price) / product.compareAtPrice!) * 100)
+    : 0;
 
   function handleQuickAdd(e: React.MouseEvent) {
     e.preventDefault();
@@ -60,9 +66,6 @@ export function ProductCard({
           />
         </div>
 
-        {/* Minimal Hairline Photo Inset */}
-        <div className="absolute inset-2.5 sm:inset-3 pointer-events-none z-10 border border-white/35 transition-colors duration-500 group-hover:border-white/60" />
-
         {/* Wishlist Button: top-right */}
         <WishlistButton
           slug={product.slug}
@@ -76,34 +79,40 @@ export function ProductCard({
               New
             </span>
           )}
-          {product.isSale && (
+          {(product.isSale || hasDiscount) && (
             <span className="micro-label bg-brand-caramel/90 backdrop-blur-sm px-2 py-0.5 text-[9px] text-white border border-brand-caramel font-medium">
-              Sale
+              {discountPercent > 0 ? `-${discountPercent}%` : "Sale"}
             </span>
           )}
         </div>
 
         {/* Floating Minimal Action Controls ("VIEW DETAILS +" & Quick Add Bag) */}
-        <div className="absolute bottom-3 sm:bottom-3.5 inset-x-3 sm:inset-x-3.5 z-20 flex items-center justify-center gap-2 transition-all duration-300 opacity-100 sm:opacity-0 sm:translate-y-1.5 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
-          {/* VIEW DETAILS + Button */}
-          <Link
-            href={`/product/${product.slug}/`}
-            onClick={(e) => e.stopPropagation()}
-            className="flex-1 max-w-[190px] h-9 bg-[#FAF2E8] hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FAF2E8] border border-[#2B211B]/20 hover:border-[#2B211B] px-3.5 flex items-center justify-between shadow-xs transition-colors duration-200"
-            aria-label={`View details for ${product.name}`}
-          >
-            <span className="font-serif text-[10px] sm:text-[10.5px] tracking-[0.22em] uppercase font-medium">
-              VIEW DETAILS
-            </span>
-            <span className="text-xs font-light ml-1.5 opacity-70">+</span>
-          </Link>
+        <div className="absolute bottom-3 inset-x-2.5 sm:inset-x-3 z-20 flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 opacity-100 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
+          {/* VIEW DETAILS + Button with QuickView Modal */}
+          <QuickView
+            product={product}
+            imageSrc={resolvedImg}
+            trigger={(openModal) => (
+              <button
+                type="button"
+                onClick={openModal}
+                className="flex-1 h-9 bg-[#FAF2E8]/95 hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FAF2E8] border border-[#2B211B]/15 hover:border-[#2B211B] px-2.5 sm:px-3 flex items-center justify-between shadow-xs transition-colors duration-200 cursor-pointer"
+                aria-label={`View quick details for ${product.name}`}
+              >
+                <span className="font-serif text-[9.5px] sm:text-[10.5px] tracking-[0.14em] uppercase font-medium whitespace-nowrap">
+                  VIEW DETAILS
+                </span>
+                <span className="text-xs font-light opacity-75 shrink-0 ml-1">+</span>
+              </button>
+            )}
+          />
 
           {/* Quick Add to Bag Square Button */}
           <button
             type="button"
             onClick={handleQuickAdd}
             aria-label={`Quick add ${product.name} to bag`}
-            className="size-9 bg-[#FAF2E8] hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FAF2E8] border border-[#2B211B]/20 hover:border-[#2B211B] flex items-center justify-center shadow-xs transition-colors duration-200 shrink-0 cursor-pointer"
+            className="size-9 bg-[#FAF2E8]/95 hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FAF2E8] border border-[#2B211B]/15 hover:border-[#2B211B] flex items-center justify-center shadow-xs transition-colors duration-200 shrink-0 cursor-pointer"
           >
             {added ? (
               <Check size={14} className="text-emerald-700" />
@@ -124,13 +133,20 @@ export function ProductCard({
           </h3>
         </div>
 
-        <div className="mt-2.5 flex items-baseline gap-2">
-          <span className="font-serif text-sm sm:text-base font-normal text-ink">
-            {formatPrice(product.price, product.currency)}
-          </span>
-          {product.compareAtPrice && (
-            <span className="font-serif text-xs text-muted/60 line-through">
-              {formatPrice(product.compareAtPrice, product.currency)}
+        <div className="mt-2.5 flex items-baseline justify-between gap-2">
+          <div className="flex items-baseline gap-2">
+            <span className="font-serif text-sm sm:text-base font-normal text-ink">
+              {formatPrice(product.price, product.currency)}
+            </span>
+            {product.compareAtPrice && (
+              <span className="font-serif text-xs text-muted/60 line-through">
+                {formatPrice(product.compareAtPrice, product.currency)}
+              </span>
+            )}
+          </div>
+          {product.colors && product.colors.length > 1 && (
+            <span className="text-[10px] text-muted font-sans font-light">
+              {product.colors.length} shades
             </span>
           )}
         </div>
