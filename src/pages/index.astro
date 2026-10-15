@@ -5,8 +5,15 @@ import { ShopTheEdit } from "@/components/home/ShopTheEdit";
 import { CurrentObsessions } from "@/components/home/CurrentObsessions";
 import { JewelleryEditorial } from "@/components/home/JewelleryEditorial";
 import { ToteBagsEditorial } from "@/components/home/ToteBagsEditorial";
+import { ToteBagsShowcase } from "@/components/home/ToteBagsShowcase";
 import { TheMoment } from "@/components/home/TheMoment";
 import { CorporateGifting } from "@/components/home/CorporateGifting";
+import { getProductsAsync } from "@/lib/data/products";
+
+const allProducts = await getProductsAsync();
+const toteProducts = allProducts.filter(
+  (p) => p.slug.includes("tote") || p.categorySlug !== "jewellery"
+);
 ---
 
 <Layout
@@ -19,6 +26,7 @@ import { CorporateGifting } from "@/components/home/CorporateGifting";
     <CurrentObsessions client:visible />
     <JewelleryEditorial />
     <ToteBagsEditorial />
+    <ToteBagsShowcase client:visible products={toteProducts} />
     <TheMoment />
     <CorporateGifting />
   </div>

@@ -15,6 +15,7 @@ interface ObsessionItem {
   worn: string;
   tag?: string;
   slug: string;
+  category?: "jewellery" | "totes";
 }
 
 const OBSESSIONS: ObsessionItem[] = [
@@ -27,6 +28,7 @@ const OBSESSIONS: ObsessionItem[] = [
     worn: "/images/obsessions_earrings_worn.jpg",
     tag: "Vol. I · Vermeil",
     slug: "sculpted-drop-earrings",
+    category: "jewellery",
   },
   {
     id: "obs-2",
@@ -36,6 +38,18 @@ const OBSESSIONS: ObsessionItem[] = [
     packshot: "/images/obsessions_orbit_ring_packshot.jpg",
     worn: "/images/obsessions_orbit_ring_worn.jpg",
     slug: "orbit-ring",
+    category: "jewellery",
+  },
+  {
+    id: "obs-5",
+    name: "Botanical Canvas Tote",
+    subtitle: "Heavyweight Studio Canvas",
+    price: 600,
+    packshot: "/images/products/botanical-blush-tote.jpg",
+    worn: "/images/tote_hero.jpg",
+    tag: "Art Studio Tote",
+    slug: "botanical-blush-tote",
+    category: "totes",
   },
   {
     id: "obs-3",
@@ -45,6 +59,18 @@ const OBSESSIONS: ObsessionItem[] = [
     packshot: "/images/obsessions_pendant_packshot.jpg",
     worn: "/images/obsessions_pendant_worn.jpg",
     slug: "everyday-pendant",
+    category: "jewellery",
+  },
+  {
+    id: "obs-6",
+    name: "The 18oz Archival Carry Tote",
+    subtitle: "Duck Canvas & Brass Hardware",
+    price: 2100,
+    packshot: "/images/tote_packshot.jpg",
+    worn: "/images/tote_campaign_wide.jpg",
+    tag: "18oz Heavy Duck",
+    slug: "archival-everyday-tote",
+    category: "totes",
   },
   {
     id: "obs-4",
@@ -54,10 +80,34 @@ const OBSESSIONS: ObsessionItem[] = [
     packshot: "/images/obsessions_form_ring_packshot.jpg",
     worn: "/images/obsessions_form_ring_worn.jpg",
     slug: "form-ring",
+    category: "jewellery",
+  },
+  {
+    id: "obs-7",
+    name: "Rosa Floral Tote",
+    subtitle: "Heritage Rose Screenprint",
+    price: 600,
+    packshot: "/images/products/rosa-floral-tote.jpg",
+    worn: "/images/products/rosa-floral-tote-2.jpg",
+    tag: "₹600 Flat",
+    slug: "rosa-floral-tote",
+    category: "totes",
+  },
+  {
+    id: "obs-8",
+    name: "Penguin Parade Tote",
+    subtitle: "Whimsical Illustrated Canvas",
+    price: 600,
+    packshot: "/images/products/penguin-parade-tote.jpg",
+    worn: "/images/products/penguin-parade-tote-2.jpg",
+    tag: "Best Seller",
+    slug: "penguin-parade-tote",
+    category: "totes",
   },
 ];
 
 export function CurrentObsessions() {
+  const [activeFilter, setActiveFilter] = useState<"all" | "jewellery" | "totes">("all");
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const { wishlist, toggleWishlist } = useStore();
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -135,10 +185,14 @@ export function CurrentObsessions() {
     isMouseDown.current = false;
   };
 
+  const visibleItems = activeFilter === "all"
+    ? OBSESSIONS
+    : OBSESSIONS.filter((item) => item.category === activeFilter);
+
   return (
     <section id="obsessions" className="w-full bg-canvas text-ink py-12 md:py-16 overflow-x-hidden border-t border-line/40 scroll-mt-24">
       {/* Header Section */}
-      <header className="px-6 md:px-14 lg:px-20 max-w-[1720px] mx-auto w-full mb-10 md:mb-14">
+      <header className="px-6 md:px-14 lg:px-20 max-w-[1720px] mx-auto w-full mb-8 md:mb-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-line/60">
           <div>
             <div className="flex items-center gap-2.5 text-[11px] md:text-[12px] uppercase tracking-[0.28em] font-medium text-brand-cocoa mb-3">
@@ -149,6 +203,43 @@ export function CurrentObsessions() {
             <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-normal tracking-tight text-ink leading-[1.08]">
               Objects in rotation.
             </h2>
+
+            {/* Quick Category Filter Tabs */}
+            <div className="flex items-center gap-2 mt-5">
+              <button
+                type="button"
+                onClick={() => setActiveFilter("all")}
+                className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
+                  activeFilter === "all"
+                    ? "bg-brand-espresso text-[#FFFDF8] font-semibold shadow-xs"
+                    : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
+                }`}
+              >
+                All ({OBSESSIONS.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveFilter("jewellery")}
+                className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
+                  activeFilter === "jewellery"
+                    ? "bg-brand-espresso text-[#FFFDF8] font-semibold shadow-xs"
+                    : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
+                }`}
+              >
+                Fine Vermeil (4)
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveFilter("totes")}
+                className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
+                  activeFilter === "totes"
+                    ? "bg-brand-espresso text-[#FFFDF8] font-semibold shadow-xs"
+                    : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
+                }`}
+              >
+                Canvas Totes (4)
+              </button>
+            </div>
           </div>
 
           {/* Editorial caption & scroll prompt */}
@@ -188,7 +279,7 @@ export function CurrentObsessions() {
           onMouseLeave={handleMouseUp}
           className="flex gap-7 md:gap-10 lg:gap-12 overflow-x-auto hide-scrollbar pb-6 pr-12 md:pr-24 items-start select-none cursor-grab active:cursor-grabbing touch-pan-x"
         >
-          {OBSESSIONS.map((item, idx) => {
+          {visibleItems.map((item, idx) => {
             const isWishlisted = wishlist.includes(item.slug);
             const isFirst = idx === 0;
             const isSecond = idx === 1;

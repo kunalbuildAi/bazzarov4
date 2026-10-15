@@ -1047,7 +1047,9 @@ export function getProduct(slug: string): Product | undefined {
 }
 
 export function getProductsByCategory(categorySlug: string, subCategorySlug?: string): Product[] {
-  if (categorySlug === "canvas") return products;
+  if (categorySlug === "canvas") {
+    return products.filter((p) => p.categorySlug !== "jewellery" || p.slug.includes("tote"));
+  }
   return products.filter(
     (p) =>
       p.categorySlug === categorySlug &&
@@ -1111,7 +1113,9 @@ export async function getProductsByCategoryAsync(
   subCategorySlug?: string
 ): Promise<Product[]> {
   const list = await getProductsAsync();
-  if (categorySlug === "canvas") return list;
+  if (categorySlug === "canvas") {
+    return list.filter((p) => p.categorySlug !== "jewellery" || p.slug.includes("tote"));
+  }
   return list.filter(
     (p) =>
       p.categorySlug === categorySlug &&
