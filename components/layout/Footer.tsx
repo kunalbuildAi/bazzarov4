@@ -210,7 +210,7 @@ export function Footer() {
         <div className="relative z-10 w-full max-w-6xl mx-auto mt-16 pt-8 border-t border-[#FFF9EF]/15">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
             <div className="text-xs text-[#FFF9EF]/70 font-light">
-              © {new Date().getFullYear()} BAZZARO OBJECTS. CRAFTED IN NEW DELHI &amp; JAIPUR. ALL RIGHTS RESERVED.
+              © {new Date().getFullYear()} BAZZARO. ALL RIGHTS RESERVED.
             </div>
 
             {/* Payment Emblems */}

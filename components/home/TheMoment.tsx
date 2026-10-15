@@ -21,13 +21,7 @@ export function TheMoment() {
       </div>
 
       {/* Editorial Header Strip */}
-      <header className="relative z-10 w-full px-8 md:px-16 pt-8 md:pt-12 flex items-center justify-between pointer-events-none">
-        <div className="flex items-center space-x-3 text-[11px] md:text-xs uppercase tracking-ultra font-sans text-brand-ivory/80">
-          <span>Interlude 08</span>
-          <span className="text-brand-ivory/40">/</span>
-          <span className="tracking-widest">Autumn Archive</span>
-        </div>
-
+      <header className="relative z-10 w-full px-8 md:px-16 pt-8 md:pt-12 flex items-center justify-end pointer-events-none">
         <div className="flex items-center space-x-2 text-[11px] md:text-xs uppercase tracking-ultra font-sans text-brand-ivory/80">
           <span>Bazzaro</span>
           <svg className="w-3.5 h-3.5 text-brand-ivory light-sparkle inline-block" viewBox="0 0 24 24" fill="currentColor">
@@ -37,7 +31,7 @@ export function TheMoment() {
       </header>
 
       {/* Main Typographic Poster Presence */}
-      <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 my-auto flex flex-col justify-center max-w-7xl">
+      <div className="relative z-10 w-full px-8 md:px-16 lg:px-20 my-auto pb-16 flex flex-col justify-center max-w-7xl">
         <div className="mb-3 md:mb-6 flex items-center space-x-3">
           <svg
             className="w-5 h-5 md:w-6 md:h-6 text-brand-ivory light-sparkle transition-transform duration-700 hover:rotate-90"
@@ -62,21 +56,6 @@ export function TheMoment() {
           </p>
         </div>
       </div>
-
-      {/* Editorial Footer Anchor */}
-      <footer className="relative z-10 w-full px-8 md:px-16 pb-8 md:pb-12 flex flex-col sm:flex-row items-start sm:items-end justify-between border-t border-brand-ivory/15 pt-6 text-[10px] sm:text-[11px] md:text-xs uppercase tracking-ultra font-sans text-brand-ivory/70 pointer-events-none">
-        <div className="flex items-center space-x-4">
-          <span>Quiet Luxury</span>
-          <span className="w-1 h-1 rounded-full bg-brand-ivory/40"></span>
-          <span>Everyday Expressions</span>
-        </div>
-
-        <div className="mt-3 sm:mt-0 flex items-center space-x-2 text-brand-ivory/80">
-          <span>Bazzaro Objects</span>
-          <span className="text-brand-ivory/40">•</span>
-          <span>All Rights Reserved</span>
-        </div>
-      </footer>
     </section>
   );
 }

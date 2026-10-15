@@ -161,7 +161,7 @@ export function AccountProfilePageView() {
 
               <div className="flex justify-between items-center py-2 border-b border-line/60">
                 <dt className="text-cocoa/80 text-xs uppercase tracking-widest-plus">Member Since</dt>
-                <dd className="font-medium text-ink">{user?.memberSince || "Autumn 2026"}</dd>
+                <dd className="font-medium text-ink">{user?.memberSince || "2026"}</dd>
               </div>
 
               <div className="flex justify-between items-center py-2">

@@ -315,20 +315,6 @@ export function CurrentObsessions() {
           </span>
         </div>
       </div>
-
-      {/* Editorial Footnote */}
-      <footer className="px-6 md:px-14 lg:px-20 max-w-[1720px] mx-auto w-full mt-6 pt-6 border-t border-line/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] uppercase tracking-widest text-muted">
-        <div className="flex items-center gap-3">
-          <span>Solid Vermeil &middot; Recycled Core</span>
-          <span>&middot;</span>
-          <span>Complimentary Delivery in India</span>
-        </div>
-        <div className="flex items-center gap-2 text-brand-cocoa">
-          <span>Bazzaro Objects</span>
-          <span>✦</span>
-          <span>Beyond Ordinary</span>
-        </div>
-      </footer>
     </section>
   );
 }

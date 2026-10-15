@@ -46,26 +46,7 @@ export function ToteBagsEditorial() {
         />
       </svg>
 
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-14 pt-8 md:pt-12 pb-14 md:pb-20 flex flex-col justify-between min-h-[92vh]">
-        {/* =========================================================================
-            TOP EDITORIAL HEADER ROW
-           ========================================================================= */}
-        <div className="relative z-30 w-full flex justify-between items-baseline border-b border-[#2B211B]/15 pb-4 md:pb-5 mb-2 md:mb-4">
-          <div className="flex items-baseline gap-3 sm:gap-5">
-            <span className="font-sans text-xs sm:text-[13px] font-semibold tracking-[0.35em] uppercase text-[#2B211B]">
-              BAZZARO / 02
-            </span>
-            <span className="font-sans text-[10px] sm:text-xs tracking-[0.24em] uppercase text-[#58643C] font-semibold bg-[#E6E9CF]/80 px-2.5 py-0.5 rounded-full border border-[#CBD5A7]/60">
-              BOTANICAL &amp; CANVAS CARRY
-            </span>
-          </div>
-
-          <div className="hidden md:flex items-center gap-6 text-[11px] tracking-[0.22em] uppercase text-[#2B211B]/70 font-sans">
-            <span>HEAVYWEIGHT 18OZ CANVAS</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#7F8950]"></span>
-            <span>SADDLE LEATHER STRAPS</span>
-          </div>
-        </div>
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-14 pt-6 md:pt-10 pb-14 md:pb-20 flex flex-col justify-between min-h-[85vh]">
 
         {/* =========================================================================
             MOBILE LAYOUT (< md):
@@ -213,11 +194,6 @@ export function ToteBagsEditorial() {
               </div>
             </div>
           </div>
-
-          {/* Floating feature pill */}
-          <div className="absolute left-[32%] bottom-[12%] z-15 text-[10px] tracking-[0.28em] uppercase text-[#FFF9EF] font-medium bg-[#34241B]/85 backdrop-blur-sm px-4 py-2 border border-white/20 shadow-md">
-            18OZ CANVAS · SADDLE LEATHER
-          </div>
         </div>
 
         {/* =========================================================================
@@ -244,12 +220,6 @@ export function ToteBagsEditorial() {
               </span>
             </Link>
           </div>
-        </div>
-
-        {/* Sub-footer copyright & markings */}
-        <div className="w-full pt-6 flex justify-between items-center text-[9px] tracking-[0.25em] text-[#DE7C5A]/80 uppercase">
-          <span>BAZZARO OBJECTS · ALL RIGHTS RESERVED</span>
-          <span className="hidden sm:inline">COMPLIMENTARY SHIPPING IN INDIA</span>
         </div>
       </div>
     </section>

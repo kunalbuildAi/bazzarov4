@@ -7,18 +7,13 @@ export function ShopTheEdit() {
       <div id="shop-jewellery" className="absolute -top-12"></div>
       <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 lg:py-24">
         {/* Editorial Section Header */}
-        <header className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-12 lg:mb-16 border-b border-line pb-6">
+        <header className="flex items-center justify-between mb-12 lg:mb-16 border-b border-line pb-6">
           <div className="flex items-center gap-3">
             <span className="text-xs uppercase tracking-[0.28em] text-muted font-sans font-medium">02</span>
             <span className="w-1.5 h-1.5 rounded-full bg-brand-caramel/60 inline-block"></span>
             <h2 className="serif-display text-2xl lg:text-3xl font-light tracking-wide text-ink">
               SHOP THE EDIT
             </h2>
-          </div>
-          <div className="mt-2 sm:mt-0">
-            <span className="text-[11px] uppercase tracking-[0.25em] text-muted/80 font-sans">
-              Curated Portfolios · Autumn 2026
-            </span>
           </div>
         </header>
 
@@ -177,21 +172,6 @@ export function ShopTheEdit() {
                 </Link>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Editorial Spacing & Minimal Brand Footnote */}
-        <div className="mt-20 pt-8 border-t border-line/50 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-muted/70 tracking-widest font-sans uppercase">
-          <div className="flex items-center gap-3">
-            <span>Bazzaro Objects</span>
-            <span>—</span>
-            <span>Handcrafted in Vermeil &amp; Organic Canvas</span>
-          </div>
-          <div className="mt-3 sm:mt-0 flex items-center gap-2">
-            <span>Beyond Ordinary</span>
-            <svg className="w-2.5 h-2.5 text-brand-caramel inline" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
-            </svg>
           </div>
         </div>
       </div>
