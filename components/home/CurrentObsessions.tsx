@@ -217,7 +217,7 @@ export function CurrentObsessions() {
                 />
 
                 {/* Image Container */}
-                <div className="relative w-full aspect-[3/4] bg-surface overflow-hidden">
+                <div className="relative w-full aspect-[4/5] bg-surface overflow-hidden">
                   <div className="relative block w-full h-full">
                     {/* Still life packshot */}
                     <Image
@@ -263,7 +263,7 @@ export function CurrentObsessions() {
 
                   {/* Editorial badge note */}
                   {item.tag && (
-                    <span className="absolute bottom-4 left-4 text-[10px] uppercase tracking-[0.2em] text-muted/80 bg-surface/85 backdrop-blur-sm px-2.5 py-1 z-10 pointer-events-none">
+                    <span className="absolute bottom-4 left-4 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-ink bg-peach-light/95 border border-peach/50 backdrop-blur-sm px-2.5 py-1 z-10 pointer-events-none shadow-2xs">
                       {item.tag}
                     </span>
                   )}
@@ -275,9 +275,9 @@ export function CurrentObsessions() {
                     <h3 className="font-serif text-xl md:text-2xl text-ink font-normal tracking-normal group-hover:text-brand-cocoa transition-colors">
                       {item.name}
                     </h3>
-                    <p className="text-[11px] uppercase tracking-widest text-muted mt-1">{item.subtitle}</p>
+                    <p className="text-[11px] uppercase tracking-widest text-muted mt-1 font-sans">{item.subtitle}</p>
                   </div>
-                  <span className="font-serif text-lg md:text-xl text-ink tracking-tight font-medium">
+                  <span className="font-sans text-lg md:text-xl text-ink tracking-tight font-bold">
                     ₹{item.price.toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -286,7 +286,7 @@ export function CurrentObsessions() {
           })}
 
           {/* Teaser Editorial Tile at edge of track */}
-          <div className="flex-shrink-0 w-[60vw] sm:w-[280px] md:w-[320px] aspect-[3/4] bg-surface/60 border border-line flex flex-col justify-between p-8 md:p-10 self-center">
+          <div className="flex-shrink-0 w-[60vw] sm:w-[280px] md:w-[320px] aspect-[4/5] bg-surface/60 border border-line flex flex-col justify-between p-8 md:p-10 self-center">
             <div className="text-brand-caramel text-2xl">✦</div>
             <div>
               <p className="font-serif text-2xl text-ink leading-snug">
