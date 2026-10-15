@@ -3,6 +3,12 @@
 import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, ArrowRight, Smartphone, Mail, CheckCircle2, RotateCw } from "lucide-react";
 import { useAuth } from "@/lib/auth";
+import { getFirebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
+import {
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  ConfirmationResult,
+} from "firebase/auth";
 
 export function OtpLoginView({
   onSuccess,
@@ -17,18 +23,28 @@ export function OtpLoginView({
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
-  const [otpDigits, setOtpDigits] = useState(["", "", "", ""]);
+  const [otpDigits, setOtpDigits] = useState(["", "", "", "", "", ""]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [countdown, setCountdown] = useState(30);
   const [canResend, setCanResend] = useState(false);
+  const [firebaseActive, setFirebaseActive] = useState(false);
+
+  const confirmationResultRef = useRef<ConfirmationResult | null>(null);
+  const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
 
   const otpInputRefs = [
     useRef<HTMLInputElement>(null),
     useRef<HTMLInputElement>(null),
     useRef<HTMLInputElement>(null),
     useRef<HTMLInputElement>(null),
+    useRef<HTMLInputElement>(null),
+    useRef<HTMLInputElement>(null),
   ];
+
+  useEffect(() => {
+    setFirebaseActive(isFirebaseConfigured());
+  }, []);
 
   // Resend countdown timer
   useEffect(() => {
@@ -43,12 +59,12 @@ export function OtpLoginView({
     return () => clearInterval(timer);
   }, [step, countdown]);
 
-  function handleSendOtp(e: React.FormEvent) {
+  async function handleSendOtp(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
 
+    const cleanPhone = phone.replace(/\D/g, "");
     if (method === "phone") {
-      const cleanPhone = phone.replace(/\D/g, "");
       if (cleanPhone.length < 10) {
         setError("Please enter a valid 10-digit mobile number");
         return;
@@ -61,12 +77,67 @@ export function OtpLoginView({
     }
 
     setLoading(true);
+
+    // If Firebase Phone Auth is configured and user is using phone:
+    if (method === "phone" && isFirebaseConfigured()) {
+      try {
+        const auth = getFirebaseAuth();
+        if (!auth) throw new Error("Firebase Auth initialization failed");
+
+        if (!recaptchaVerifierRef.current) {
+          recaptchaVerifierRef.current = new RecaptchaVerifier(
+            auth,
+            "recaptcha-container",
+            {
+              size: "invisible",
+              callback: () => {
+                // reCAPTCHA solved
+              },
+            }
+          );
+        }
+
+        const formattedPhone = `+91${cleanPhone.slice(-10)}`;
+        const confirmation = await signInWithPhoneNumber(
+          auth,
+          formattedPhone,
+          recaptchaVerifierRef.current
+        );
+
+        confirmationResultRef.current = confirmation;
+        setLoading(false);
+        setStep("otp");
+        setCountdown(60);
+        setCanResend(false);
+        setTimeout(() => otpInputRefs[0].current?.focus(), 100);
+        return;
+      } catch (err: any) {
+        console.error("Firebase SMS dispatch error:", err);
+        setLoading(false);
+        // Reset recaptcha if failed
+        if (recaptchaVerifierRef.current) {
+          try {
+            recaptchaVerifierRef.current.clear();
+            recaptchaVerifierRef.current = null;
+          } catch {}
+        }
+        setError(
+          err.message?.includes("auth/invalid-phone-number")
+            ? "Invalid phone number format."
+            : err.message?.includes("auth/quota-exceeded")
+            ? "SMS quota exceeded for today. Please try again later."
+            : `Failed to dispatch SMS: ${err.message || "Please check your network."}`
+        );
+        return;
+      }
+    }
+
+    // Fallback: Instant Dev / Simulation flow
     setTimeout(() => {
       setLoading(false);
       setStep("otp");
       setCountdown(30);
       setCanResend(false);
-      // Auto-focus first digit input
       setTimeout(() => otpInputRefs[0].current?.focus(), 100);
     }, 700);
   }
@@ -77,7 +148,7 @@ export function OtpLoginView({
     nextDigits[index] = digit;
     setOtpDigits(nextDigits);
 
-    if (digit && index < 3) {
+    if (digit && index < 5) {
       otpInputRefs[index + 1].current?.focus();
     }
   }
@@ -90,31 +161,59 @@ export function OtpLoginView({
 
   function handleOtpPaste(e: React.ClipboardEvent<HTMLInputElement>) {
     e.preventDefault();
-    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 4);
+    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
     if (!pasted) return;
-    const next = ["", "", "", ""];
+    const next = ["", "", "", "", "", ""];
     for (let i = 0; i < pasted.length; i++) {
       next[i] = pasted[i];
     }
     setOtpDigits(next);
-    const nextFocusIndex = Math.min(pasted.length, 3);
+    const nextFocusIndex = Math.min(pasted.length, 5);
     otpInputRefs[nextFocusIndex].current?.focus();
   }
 
-  function handleVerifyOtp(e: React.FormEvent) {
+  async function handleVerifyOtp(e: React.FormEvent) {
     e.preventDefault();
     const entered = otpDigits.join("");
-    if (entered.length < 4) {
-      setError("Please enter the complete 4-digit OTP code");
+    if (entered.length < 6) {
+      setError("Please enter the complete 6-digit OTP code");
       return;
     }
 
     setLoading(true);
     setError(null);
 
+    // If real Firebase confirmation exists
+    if (confirmationResultRef.current) {
+      try {
+        const result = await confirmationResultRef.current.confirm(entered);
+        const fbUser = result.user;
+        setLoading(false);
+        // If user already has profile details, finish login directly
+        login(
+          fbUser.phoneNumber || `+91 ${phone.replace(/\D/g, "")}`,
+          email || undefined,
+          fullName || "Private Atelier Client"
+        );
+        if (onSuccess) {
+          onSuccess();
+        } else if (redirectUrl) {
+          window.location.href = redirectUrl;
+        } else {
+          setStep("name");
+        }
+        return;
+      } catch (err: any) {
+        setLoading(false);
+        console.error("Firebase verification error:", err);
+        setError("Invalid OTP passcode. Please check the SMS and try again.");
+        return;
+      }
+    }
+
+    // Fallback simulation mode
     setTimeout(() => {
       setLoading(false);
-      // If user provided a phone, proceed to quick name setup or complete login
       setStep("name");
     }, 600);
   }
@@ -137,39 +236,47 @@ export function OtpLoginView({
   function handleResendOtp() {
     setCountdown(30);
     setCanResend(false);
-    setOtpDigits(["", "", "", ""]);
+    setOtpDigits(["", "", "", "", "", ""]);
     otpInputRefs[0].current?.focus();
+    if (confirmationResultRef.current) {
+      // Re-trigger SMS
+      handleSendOtp({ preventDefault: () => {} } as React.FormEvent);
+    }
   }
 
   return (
     <div className="w-full max-w-md mx-auto bg-surface border border-line p-7 sm:p-9 shadow-card">
+      {/* Hidden container for invisible Google reCAPTCHA */}
+      <div id="recaptcha-container" />
+
       {/* Header */}
-      <div className="text-center pb-6 border-b border-line/60">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-3">
-          <ShieldCheck size={12} className="text-caramel" />
-          <span>Private Client Salon</span>
+      <div className="text-center">
+        <div className="w-12 h-12 mx-auto rounded-full bg-ivory border border-line/60 flex items-center justify-center text-brand-cocoa mb-4">
+          <ShieldCheck size={22} strokeWidth={1.5} />
         </div>
-        <h2 className="font-serif text-2xl sm:text-3xl text-ink font-normal leading-tight">
-          {step === "phone" && "Client Sign In"}
+        <h2 className="font-serif text-2xl sm:text-3xl font-light text-ink">
+          {step === "phone" && "Private Client Access"}
           {step === "otp" && "Verify Passcode"}
-          {step === "name" && "Welcome to Atelier"}
+          {step === "name" && "Welcome to Bazzaro"}
         </h2>
-        <p className="mt-2 text-xs sm:text-sm text-ink/65 font-sans leading-relaxed">
-          {step === "phone" && "Access your personal collection, tracked express dispatches, and private concierge."}
-          {step === "otp" && `We've sent a 4-digit code to ${method === "phone" ? `+91 ${phone}` : email}.`}
-          {step === "name" && "Please enter your name for your personalized dispatch suite."}
+        <p className="font-sans text-xs sm:text-sm text-muted mt-1.5 font-light">
+          {step === "phone" && "Instant mobile passcode login. Zero passwords to remember."}
+          {step === "otp" && `We've sent a 6-digit code to ${method === "phone" ? `+91 ${phone}` : email}.`}
+          {step === "name" && "Tell us your name so we can tailor your atelier experience."}
         </p>
       </div>
 
+      {/* Error alert */}
       {error && (
-        <div className="mt-4 p-3 bg-red/10 border border-red/25 text-red text-xs rounded font-sans">
-          {error}
+        <div className="mt-5 p-3 bg-red-50/80 border border-red-200/60 rounded text-center">
+          <p className="text-xs text-red-700 font-sans font-medium">{error}</p>
         </div>
       )}
 
-      {/* STEP 1: Enter Phone / Email */}
+      {/* STEP 1: Enter Phone Number */}
       {step === "phone" && (
         <form onSubmit={handleSendOtp} className="mt-6 space-y-5">
+          {/* Method tabs */}
           <div className="flex border-b border-line">
             <button
               type="button"
@@ -177,13 +284,13 @@ export function OtpLoginView({
                 setMethod("phone");
                 setError(null);
               }}
-              className={`flex-1 pb-2.5 text-xs uppercase tracking-wider font-medium transition-colors cursor-pointer border-b-2 flex items-center justify-center gap-2 ${
+              className={`flex-1 pb-2.5 text-xs font-sans tracking-wider uppercase transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                 method === "phone"
-                  ? "border-brand-cocoa text-brand-cocoa"
-                  : "border-transparent text-muted hover:text-ink"
+                  ? "border-b-2 border-brand-cocoa text-ink font-semibold"
+                  : "text-muted hover:text-ink"
               }`}
             >
-              <Smartphone size={14} />
+              <Smartphone size={13} />
               Mobile OTP
             </button>
             <button
@@ -192,56 +299,58 @@ export function OtpLoginView({
                 setMethod("email");
                 setError(null);
               }}
-              className={`flex-1 pb-2.5 text-xs uppercase tracking-wider font-medium transition-colors cursor-pointer border-b-2 flex items-center justify-center gap-2 ${
+              className={`flex-1 pb-2.5 text-xs font-sans tracking-wider uppercase transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                 method === "email"
-                  ? "border-brand-cocoa text-brand-cocoa"
-                  : "border-transparent text-muted hover:text-ink"
+                  ? "border-b-2 border-brand-cocoa text-ink font-semibold"
+                  : "text-muted hover:text-ink"
               }`}
             >
-              <Mail size={14} />
+              <Mail size={13} />
               Email OTP
             </button>
           </div>
 
           {method === "phone" ? (
             <div>
-              <label htmlFor="login-phone" className="block text-[11px] uppercase tracking-wider text-muted font-medium mb-1.5">
-                Mobile Number
+              <label htmlFor="client-phone" className="block text-[11px] uppercase tracking-wider text-muted font-medium mb-1.5">
+                Indian Mobile Number
               </label>
-              <div className="flex border border-line focus-within:border-brand-cocoa transition-colors bg-white">
-                <span className="px-3.5 py-3 text-sm text-ink/70 font-mono border-r border-line bg-surface/50 select-none">
-                  +91
+              <div className="flex border border-line focus-within:border-brand-cocoa bg-white transition-colors">
+                <span className="px-3.5 py-3 text-sm text-ink/70 font-sans bg-canvas/30 border-r border-line flex items-center gap-1.5 select-none">
+                  <span className="text-xs">🇮🇳</span>
+                  <span>+91</span>
                 </span>
                 <input
-                  id="login-phone"
+                  id="client-phone"
                   type="tel"
+                  inputMode="numeric"
                   maxLength={10}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                  placeholder="98765 43210"
-                  className="w-full px-3.5 py-3 text-sm text-ink font-mono outline-none bg-transparent placeholder:text-muted/50"
+                  placeholder="98110 24890"
+                  className="w-full px-3.5 py-3 text-sm text-ink outline-none bg-transparent font-mono tracking-wider placeholder:text-muted/50"
                   autoFocus
-                  required
                 />
               </div>
-              <p className="mt-1.5 text-[10px] text-muted font-sans">
-                Standard 10-digit Indian mobile number
+              <p className="text-[10px] text-muted/70 mt-1 font-sans">
+                {firebaseActive
+                  ? "Real SMS OTP enabled via Firebase Google Cloud"
+                  : "A 6-digit verification code will be sent via SMS"}
               </p>
             </div>
           ) : (
             <div>
-              <label htmlFor="login-email" className="block text-[11px] uppercase tracking-wider text-muted font-medium mb-1.5">
+              <label htmlFor="client-email-login" className="block text-[11px] uppercase tracking-wider text-muted font-medium mb-1.5">
                 Email Address
               </label>
               <input
-                id="login-email"
+                id="client-email-login"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="client@bazzaro.com"
+                placeholder="eleanor@vance.com"
                 className="w-full px-3.5 py-3 text-sm text-ink border border-line focus:border-brand-cocoa outline-none bg-white font-sans transition-colors placeholder:text-muted/50"
                 autoFocus
-                required
               />
             </div>
           )}
@@ -264,9 +373,8 @@ export function OtpLoginView({
             )}
           </button>
 
-          <div className="pt-2 text-center">
-            <span className="text-[10px] text-muted flex items-center justify-center gap-1.5">
-              <CheckCircle2 size={12} className="text-emerald-700" />
+          <div className="text-center pt-2">
+            <span className="text-[10px] text-muted/80 tracking-wide font-sans">
               Instant SMS verification · Zero passwords needed
             </span>
           </div>
@@ -279,7 +387,7 @@ export function OtpLoginView({
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="text-[11px] uppercase tracking-wider text-muted font-medium">
-                4-Digit Passcode
+                6-Digit Passcode
               </label>
               <button
                 type="button"
@@ -287,14 +395,14 @@ export function OtpLoginView({
                   setStep("phone");
                   setError(null);
                 }}
-                className="text-[11px] text-cocoa hover:text-espresso underline cursor-pointer"
+                className="text-[11px] text-brand-cocoa hover:text-ink underline cursor-pointer"
               >
                 Change {method === "phone" ? "Number" : "Email"}
               </button>
             </div>
 
-            {/* 4 Digit Boxes */}
-            <div className="flex justify-center gap-3" onPaste={handleOtpPaste}>
+            {/* 6 Digit Boxes */}
+            <div className="flex justify-center gap-2 sm:gap-2.5" onPaste={handleOtpPaste}>
               {otpDigits.map((digit, idx) => (
                 <input
                   key={idx}
@@ -305,18 +413,20 @@ export function OtpLoginView({
                   value={digit}
                   onChange={(e) => handleOtpChange(idx, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                  className="w-14 h-14 text-center font-mono text-2xl border border-line focus:border-brand-cocoa outline-none bg-white transition-colors"
+                  className="w-11 h-13 sm:w-12 sm:h-14 text-center font-mono text-xl sm:text-2xl border border-line focus:border-brand-cocoa outline-none bg-white transition-colors"
                 />
               ))}
             </div>
 
-            {/* Demo Helper Banner */}
-            <div className="mt-3.5 p-2 bg-caramel/10 border border-caramel/20 rounded text-center">
-              <p className="text-[11px] text-cocoa font-sans font-medium">
-                Demo Code: <span className="font-mono font-bold tracking-widest text-espresso">2609</span>{" "}
-                <span className="text-[10px] font-normal text-muted">(or enter any 4 digits to sign in)</span>
-              </p>
-            </div>
+            {/* Helper Banner when in simulation/dev mode */}
+            {!firebaseActive && (
+              <div className="mt-3.5 p-2 bg-[#F9D5B9]/20 border border-[#F4B38C]/40 rounded text-center">
+                <p className="text-[11px] text-brand-cocoa font-sans font-medium">
+                  Simulation Mode: <span className="font-mono font-bold tracking-widest text-ink">123456</span>{" "}
+                  <span className="text-[10px] font-normal text-muted">(enter any 6 digits to test)</span>
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="flex items-center justify-between text-xs font-sans text-muted">
@@ -324,7 +434,7 @@ export function OtpLoginView({
               <button
                 type="button"
                 onClick={handleResendOtp}
-                className="text-cocoa hover:text-espresso underline font-medium cursor-pointer"
+                className="text-brand-cocoa hover:text-ink underline font-medium cursor-pointer"
               >
                 Resend OTP Code
               </button>
