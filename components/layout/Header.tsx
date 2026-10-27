@@ -17,11 +17,6 @@ const primaryLinks = [
   { label: "Gifting", href: "/corporate-gifting" },
 ];
 
-const secondaryLinks = [
-  { label: "Blog", href: "/guides/" },
-  { label: "About", href: "/about/" },
-  { label: "Contact", href: "/contact/" },
-];
 
 const mobileLinks = [
   { label: "Shop All", href: "/shop/" },
@@ -109,47 +104,53 @@ export function Header({
 
   return (
     <>
-      {/* Slim Announcement Strip (bazzaro_design_v2.md Section 5.1) */}
+      {/* Slim, Minimalist Announcement Strip */}
       {showAnnouncement && (
-        <div className="w-full bg-[#2B211B] text-[#FFF9EF] py-2 px-4 text-center relative text-[10px] sm:text-[11px] font-sans tracking-widest uppercase flex items-center justify-center border-b border-[#3D2E24] z-50">
-          <div className="flex items-center gap-2">
-            <span className="text-citrus-lime">✦</span>
-            <span>Complimentary Insured Air Delivery Across India on Orders Above ₹999</span>
-            <span className="hidden md:inline text-white/30">•</span>
-            <span className="hidden md:inline text-[#FFF9EF]/80">18K Vermeil &amp; Handcrafted Carry</span>
-          </div>
+        <div className="w-full bg-[#2B211B] text-[#FFF9EF] py-1.5 px-4 text-center relative text-[10px] font-sans tracking-[0.2em] uppercase flex items-center justify-center border-b border-[#3D2E24] z-50">
+          <span>Complimentary Insured Delivery Across India Above ₹999</span>
           <button
             type="button"
             onClick={() => setShowAnnouncement(false)}
             aria-label="Dismiss announcement"
-            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-xs p-1 cursor-pointer"
+            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-white/50 hover:text-white text-sm p-1 leading-none cursor-pointer transition-colors"
           >
             ×
           </button>
         </div>
       )}
 
-      <header className="w-full transition-all duration-300 z-40 sticky top-0 bg-[#FFFDF8]/95 backdrop-blur-md text-[#2B211B] border-b border-[#DCCDBB]/70 shadow-[0_2px_16px_rgba(43,33,27,0.04)]">
-        <div className="w-full px-4 sm:px-6 lg:px-12 py-3.5 md:py-4.5 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center relative">
+      <header className="w-full transition-all duration-300 z-40 sticky top-0 bg-[#FFFDF8]/95 backdrop-blur-md text-[#2B211B] border-b border-[#DCCDBB]/60 shadow-[0_2px_12px_rgba(43,33,27,0.03)]">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-12 py-3 md:py-3.5 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center relative">
           {/* Mobile Menu Button (Left on mobile) */}
           <div className="md:hidden flex items-center z-10">
             <button
               type="button"
               aria-label="Toggle navigation menu"
               onClick={() => setMenuOpen(true)}
-              className="micro-label tracking-widest cursor-pointer focus:outline-none transition-colors py-1 text-[#2B211B]"
+              className="p-1.5 -ml-1 text-[#2B211B] hover:text-brand-cocoa focus:outline-none transition-colors cursor-pointer"
             >
-              Menu
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              >
+                <line x1="3" y1="7" x2="21" y2="7" />
+                <line x1="3" y1="17" x2="21" y2="17" />
+              </svg>
             </button>
           </div>
 
           {/* Navigation Left: Shopping Categories (Desktop only) */}
-          <nav aria-label="Collections" className="hidden md:flex items-center space-x-5 lg:space-x-7 justify-start min-w-0">
+          <nav aria-label="Collections" className="hidden md:flex items-center space-x-6 lg:space-x-8 justify-start min-w-0">
             {primaryLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="micro-label font-normal transition-colors duration-200 whitespace-nowrap text-[#2B211B]/80 hover:text-brand-cocoa"
+                className="text-[11px] lg:text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-200 whitespace-nowrap text-[#2B211B]/80 hover:text-[#2B211B]"
               >
                 {item.label}
               </Link>
@@ -158,40 +159,20 @@ export function Header({
 
           {/* Center Brand Mark (Guaranteed zero collision in center column) */}
           <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 md:static md:translate-x-0 md:translate-y-0 flex items-center justify-center flex-shrink-0 px-4 lg:px-8 z-0 pointer-events-auto">
-            <Link href="/" className="inline-block group py-1" aria-label="bazzaro home">
+            <Link href="/" className="inline-block group py-0.5" aria-label="bazzaro home">
               <Image
                 src="/images/bazzaro_logo_dark_v2.png"
                 alt="bazzaro — UNIQUELY YOU"
-                width={140}
-                height={46}
+                width={130}
+                height={42}
                 priority
-                className="h-6 sm:h-7 md:h-8 lg:h-8.5 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-5 sm:h-6 md:h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-102"
               />
             </Link>
           </div>
 
-          {/* Navigation Right: Editorial Links & Utilities */}
-          <div className="flex items-center justify-end space-x-3.5 sm:space-x-5 lg:space-x-6 min-w-0 z-10">
-            {/* Desktop secondary editorial links (Blog, About, Contact) */}
-            <nav aria-label="Company" className="hidden xl:flex items-center space-x-4 lg:space-x-6 mr-1">
-              {secondaryLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="micro-label font-normal transition-colors duration-200 whitespace-nowrap text-[#2B211B]/70 hover:text-brand-cocoa"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            <button
-              type="button"
-              className="micro-label font-light hidden sm:inline-flex items-center gap-1 transition-opacity text-[#2B211B]/70 hover:text-brand-cocoa"
-            >
-              <span>INR ₹</span>
-            </button>
-
+          {/* Navigation Right: Sleek Minimal Utility Icons */}
+          <div className="flex items-center justify-end space-x-1 sm:space-x-2 md:space-x-2.5 min-w-0 z-10">
             {/* Search Trigger */}
             <SearchOverlay
               trigger={(openSearch) => (
@@ -199,36 +180,23 @@ export function Header({
                   type="button"
                   onClick={openSearch}
                   aria-label="Search collection"
-                  className={`micro-label font-normal transition-colors duration-200 flex items-center gap-1.5 py-1 ${
-                    isLightBar
-                      ? "text-[#2B211B]/80 hover:text-brand-cocoa"
-                      : "text-brand-ivory hover:text-white"
-                  }`}
+                  className="p-2 text-[#2B211B]/80 hover:text-[#2B211B] transition-colors rounded-full hover:bg-black/5 cursor-pointer"
                 >
-                  <Search size={17} strokeWidth={1.5} className="md:hidden" />
-                  <span className="hidden md:inline">Search</span>
+                  <Search size={18} strokeWidth={1.6} />
                 </button>
               )}
             />
 
-            {/* Account / Sign In Trigger */}
+            {/* Account / Profile Trigger */}
             <Link
               href="/account/"
               aria-label={isLoggedIn ? `Account (${user?.fullName || "Member"})` : "Sign In"}
-              className={`micro-label font-normal transition-colors duration-200 flex items-center gap-1.5 py-1 ${
-                isLightBar
-                  ? "text-[#2B211B]/80 hover:text-brand-cocoa"
-                  : "text-brand-ivory hover:text-white"
-              }`}
+              className="p-2 text-[#2B211B]/80 hover:text-[#2B211B] transition-colors rounded-full hover:bg-black/5 relative"
             >
-              <User size={17} strokeWidth={1.5} className="md:hidden" />
-              <span className="hidden md:inline-flex items-center gap-1.5">
-                {isLoggedIn ? (
-                  <span className="font-medium text-[#2B211B]">{user?.fullName?.split(" ")[0] || "Account"}</span>
-                ) : (
-                  <span>Sign In</span>
-                )}
-              </span>
+              <User size={18} strokeWidth={1.6} />
+              {isLoggedIn && (
+                <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#58643C]" />
+              )}
             </Link>
 
             {/* Wishlist Trigger */}
@@ -236,24 +204,14 @@ export function Header({
               type="button"
               onClick={() => openCart("wishlist")}
               aria-label={`Wishlist (${wishlist.length})`}
-              className={`micro-label font-normal transition-colors duration-200 flex items-center gap-1.5 py-1 ${
-                isLightBar
-                  ? "text-[#2B211B]/80 hover:text-brand-cocoa"
-                  : "text-brand-ivory hover:text-white"
-              }`}
+              className="p-2 text-[#2B211B]/80 hover:text-[#2B211B] transition-colors rounded-full hover:bg-black/5 relative cursor-pointer"
             >
-              <span className="md:hidden relative flex items-center">
-                <Heart size={17} strokeWidth={1.5} />
-                {wishlist.length > 0 && (
-                  <span className="absolute -top-1 -right-1.5 text-[8px] font-mono leading-none px-1.5 py-0.5 rounded-full bg-brand-caramel text-white font-semibold shadow-xs">
-                    {wishlist.length}
-                  </span>
-                )}
-              </span>
-              <span className="hidden md:inline-flex items-center gap-1.5">
-                <span>Wishlist</span>
-                <span>({wishlist.length})</span>
-              </span>
+              <Heart size={18} strokeWidth={1.6} />
+              {wishlist.length > 0 && (
+                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#DE7C5A] text-white text-[9px] font-sans font-semibold flex items-center justify-center leading-none">
+                  {wishlist.length}
+                </span>
+              )}
             </button>
 
             {/* Bag Trigger */}
@@ -261,20 +219,14 @@ export function Header({
               type="button"
               onClick={() => openCart("cart")}
               aria-label={`Shopping Bag (${cartCount})`}
-              className={`micro-label font-normal transition-colors duration-200 flex items-center gap-1.5 py-1 ${
-                isLightBar
-                  ? "text-[#2B211B]/90 hover:text-brand-cocoa font-medium"
-                  : "text-brand-ivory hover:text-white"
-              }`}
+              className="p-2 text-[#2B211B] hover:text-[#DE7C5A] transition-colors rounded-full hover:bg-black/5 relative cursor-pointer"
             >
-              <span className="md:hidden flex items-center gap-1">
-                <ShoppingBag size={17} strokeWidth={1.5} />
-                <span className="text-[11px] font-mono opacity-90">({cartCount})</span>
-              </span>
-              <span className="hidden md:inline-flex items-center gap-1.5">
-                <span>Bag</span>
-                <span className="opacity-90">({cartCount})</span>
-              </span>
+              <ShoppingBag size={18} strokeWidth={1.6} />
+              {cartCount > 0 && (
+                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#2B211B] text-[#FFFDF8] text-[9px] font-sans font-semibold flex items-center justify-center leading-none">
+                  {cartCount}
+                </span>
+              )}
             </button>
           </div>
         </div>
@@ -334,9 +286,9 @@ export function Header({
           })}
         </nav>
 
-        <div className="border-t border-white/10 pt-6 text-[11px] uppercase tracking-widest text-[#FFF9EF]/60 flex items-center justify-between">
-          <span>Vol. 02 — Autumn / Winter</span>
-          <span>INR ₹</span>
+        <div className="border-t border-white/10 pt-6 text-[10px] uppercase tracking-widest text-[#FFF9EF]/60 flex items-center justify-between">
+          <span>BAZZARO ATELIER</span>
+          <span>MUMBAI &middot; PARIS</span>
         </div>
       </aside>
 
