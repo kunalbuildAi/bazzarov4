@@ -16,15 +16,8 @@ import {
   Truck,
 } from "lucide-react";
 
-// ---------------------------------------------------------------------------
-// HERO — "the pour" (see DESIGN.md)
-// One idea: each collection is poured into the frame, the mould drains, the
-// next one is already in place. The autoplay measure on the rail is the only
-// thing that moves at rest; paused, the stage is a still poster.
-// ---------------------------------------------------------------------------
-
-/** How long a collection holds the frame. The rail measure reflects this. */
-const SLIDE_MS = 5200;
+/** How long a collection holds the frame in ms. */
+const SLIDE_MS = 5000;
 
 /** Focus ring that stays legible over campaign imagery (WCAG 2.4.7 / 2.4.11). */
 const FOCUS_RING =
@@ -115,7 +108,7 @@ const SLIDES: CollectionSlide[] = [
     imageSrc: "/images/tote_campaign_wide.webp",
     imageAlt: "BAZZARO archival heavyweight canvas carryall, SS26 campaign",
     href: "/collection/archival-carry/",
-    eyebrow: "SS26 · 18oz heavyweight canvas",
+    eyebrow: "18oz Heavyweight Canvas",
     title: "Archival Carry",
     cta: "Explore collection",
     objectPosition: "object-[center_30%]",
@@ -125,7 +118,7 @@ const SLIDES: CollectionSlide[] = [
     imageSrc: "/images/joaillerie_campaign_wide.webp",
     imageAlt: "BAZZARO Solis joaillerie in 18K gold vermeil",
     href: "/collection/solis-joaillerie/",
-    eyebrow: "18K gold vermeil · Solis edit",
+    eyebrow: "18K Gold Vermeil · Atelier Edit",
     title: "Solis Joaillerie",
     cta: "Explore jewellery",
     objectPosition: "object-[center_20%]",
@@ -135,12 +128,13 @@ const SLIDES: CollectionSlide[] = [
     imageSrc: "/images/gifting_diwali.webp",
     imageAlt: "BAZZARO bespoke and corporate gifting suite",
     href: "/corporate-gifting",
-    eyebrow: "Bespoke & corporate suite",
+    eyebrow: "Bespoke & Corporate Suite",
     title: "Art of Gifting",
     cta: "Explore suites",
     objectPosition: "object-center",
   },
 ];
+
 // Trust perks
 const TRUST_PERKS = [
   {
@@ -173,131 +167,66 @@ export function AtelierHero() {
   const stageRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
-  const curtainRef = useRef<HTMLDivElement>(null);
   const segFills = useRef<Array<HTMLSpanElement | null>>([]);
   const cycle = useRef<gsap.core.Timeline | null>(null);
 
-  const busy = useRef(false);
   const indexRef = useRef(0);
-  const reducedRef = useRef(false);
-  const pausedRef = useRef(false);
   const touchStartX = useRef<number | null>(null);
-  const goRef = useRef<(target: number) => void>(() => {});
 
   const prefersReduced = () =>
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Keep refs in step with state so the autoplay cycle reads current values.
   useEffect(() => {
     indexRef.current = index;
   }, [index]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => {
-      reducedRef.current = mq.matches;
-      setReduced(mq.matches);
-    };
+    const apply = () => setReduced(mq.matches);
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
   }, []);
 
-  useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
-
-  // -------------------------------------------------------------------------
-  // The signature: the pour. Curtain rises from the bottom edge, the outgoing
-  // label lifts out ahead of it, the frame swaps behind it, it drains upward.
-  // -------------------------------------------------------------------------
   const goTo = useCallback((target: number) => {
     const total = SLIDES.length;
-    const current = indexRef.current;
     const dest = ((target % total) + total) % total;
-    if (dest === current || busy.current) return;
-
-    if (reducedRef.current) {
-      setIndex(dest);
-      return;
-    }
-
-    busy.current = true;
-
-    const outgoing = metaRef.current?.querySelectorAll<HTMLElement>("[data-meta-line]");
-    const curtain = curtainRef.current;
-    const tl = gsap.timeline({
-      onComplete: () => {
-        busy.current = false;
-      },
-    });
-
-    if (outgoing && outgoing.length > 0) {
-      tl.to(outgoing, {
-        yPercent: -115,
-        autoAlpha: 0,
-        duration: 0.32,
-        stagger: 0.04,
-        ease: "power3.in",
-      });
-    }
-
-    if (curtain) {
-      tl.to(
-        curtain,
-        { yPercent: 0, duration: 0.5, ease: "expo.inOut" },
-        outgoing && outgoing.length > 0 ? "-=0.12" : 0
-      );
-    }
-
-    tl.add(() => setIndex(dest));
-
-    if (curtain) {
-      tl.to(curtain, { yPercent: -101, duration: 0.62, ease: "expo.inOut" }, "+=0.04");
-      tl.set(curtain, { yPercent: 101 });
-    }
+    setIndex(dest);
   }, []);
 
-  useEffect(() => {
-    goRef.current = goTo;
-  }, [goTo]);
-
   // -------------------------------------------------------------------------
-  // Motion: intro settles once, the collection label settles on every change.
-  // Both read matchMedia directly so reduced-motion visitors never see a
-  // hidden first frame.
+  // Intro typography animation: subtle, luxurious entrance on page load
   // -------------------------------------------------------------------------
   useGSAP(
     () => {
-      const curtain = curtainRef.current;
-      if (curtain) gsap.set(curtain, { yPercent: 101 });
-
       const intro = introRef.current?.querySelectorAll<HTMLElement>("[data-intro-line]");
-      const reduce = prefersReduced();
+      if (prefersReduced()) {
+        if (intro) gsap.set(intro, { yPercent: 0, autoAlpha: 1 });
+        return;
+      }
 
       if (intro && intro.length > 0) {
-        if (reduce) {
-          gsap.set(intro, { yPercent: 0, autoAlpha: 1 });
-        } else {
-          gsap.fromTo(
-            intro,
-            { yPercent: 118, autoAlpha: 0 },
-            {
-              yPercent: 0,
-              autoAlpha: 1,
-              duration: 1.1,
-              stagger: 0.09,
-              ease: "expo.out",
-              delay: 0.1,
-            }
-          );
-        }
+        gsap.fromTo(
+          intro,
+          { yPercent: 80, autoAlpha: 0 },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: 0.9,
+            stagger: 0.08,
+            ease: "power3.out",
+            delay: 0.1,
+          }
+        );
       }
     },
     { scope: stageRef }
   );
 
+  // -------------------------------------------------------------------------
+  // Meta collection text animation: smooth glide in on slide change
+  // -------------------------------------------------------------------------
   useGSAP(
     () => {
       const lines = metaRef.current?.querySelectorAll<HTMLElement>("[data-meta-line]");
@@ -310,34 +239,41 @@ export function AtelierHero() {
 
       gsap.fromTo(
         lines,
-        { yPercent: 118, autoAlpha: 0 },
-        { yPercent: 0, autoAlpha: 1, duration: 0.9, stagger: 0.08, ease: "expo.out", delay: 0.22 }
+        { yPercent: 35, autoAlpha: 0 },
+        {
+          yPercent: 0,
+          autoAlpha: 1,
+          duration: 0.65,
+          stagger: 0.07,
+          ease: "power2.out",
+        }
       );
     },
     { dependencies: [index], scope: stageRef }
   );
 
   // -------------------------------------------------------------------------
-  // Autoplay: a real measure on the rail, not a decoration. Killed under
-  // reduced motion; held by the pause control.
+  // Autoplay cycle with smooth progress tracking
   // -------------------------------------------------------------------------
   useEffect(() => {
     if (reduced) return;
 
-    const fill = segFills.current[index] ?? null;
+    const fill = segFills.current[index];
     const duration = SLIDE_MS / 1000;
 
-    segFills.current.forEach((el) => {
-      if (el) gsap.set(el, { scaleX: 0 });
+    segFills.current.forEach((el, i) => {
+      if (el) gsap.set(el, { scaleX: i < index ? 1 : 0 });
     });
 
     const tl = gsap.timeline({
-      paused: pausedRef.current,
-      onComplete: () => goRef.current(indexRef.current + 1),
+      paused: paused,
+      onComplete: () => {
+        setIndex((prev) => (prev + 1) % SLIDES.length);
+      },
     });
 
     if (fill) {
-      tl.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration, ease: "none" });
+      tl.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration, ease: "linear" });
     } else {
       tl.to({}, { duration });
     }
@@ -347,18 +283,9 @@ export function AtelierHero() {
       tl.kill();
       cycle.current = null;
     };
-  }, [index, reduced]);
+  }, [index, paused, reduced]);
 
-  useEffect(() => {
-    const tl = cycle.current;
-    if (!tl) return;
-    if (paused) tl.pause();
-    else tl.resume();
-  }, [paused]);
-
-  // -------------------------------------------------------------------------
-  // Input
-  // -------------------------------------------------------------------------
+  // Touch gesture support
   const onTouchStart = (event: React.TouchEvent) => {
     touchStartX.current = event.touches[0].clientX;
   };
@@ -366,7 +293,9 @@ export function AtelierHero() {
   const onTouchEnd = (event: React.TouchEvent) => {
     if (touchStartX.current === null) return;
     const dx = touchStartX.current - event.changedTouches[0].clientX;
-    if (Math.abs(dx) > 48) goTo(indexRef.current + (dx > 0 ? 1 : -1));
+    if (Math.abs(dx) > 40) {
+      goTo(indexRef.current + (dx > 0 ? 1 : -1));
+    }
     touchStartX.current = null;
   };
 
@@ -386,7 +315,7 @@ export function AtelierHero() {
   return (
     <section className="w-full bg-[#FFFDF8] text-brand-espresso">
       {/* =========================================================================
-          SECTION 1: MOBILE ONLY (< md) CIRCULAR STORY QUICK-NAV (ABOVE THE HERO)
+          SECTION 1: MOBILE ONLY (< md) CIRCULAR STORY QUICK-NAV
          ========================================================================= */}
       <div className="md:hidden w-full border-b border-[#EADFCF]/70 bg-[#FFFDF8] py-2.5 px-3">
         <div className="flex items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth px-1">
@@ -425,8 +354,7 @@ export function AtelierHero() {
       </div>
 
       {/* =========================================================================
-          SECTION 2: THE HERO — full-bleed poster, four-corner frame.
-          Frame one is complete with JavaScript off and under reduced motion.
+          SECTION 2: THE HERO — Silky Cinematic Crossfade with Subtle Kinetic Zoom
          ========================================================================= */}
       <div
         ref={stageRef}
@@ -439,57 +367,54 @@ export function AtelierHero() {
         onKeyDown={onKeyDown}
       >
         <div className="relative w-full h-[78svh] min-h-[540px] max-h-[880px]">
-          {/* Frames. Only the current one is visible and exposed to assistive tech. */}
-          {SLIDES.map((item, i) => (
-            <div
-              key={item.id}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${SLIDES.length}: ${item.title}`}
-              aria-hidden={i === index || undefined}
-              className={`absolute inset-0 ${i === index ? "visible" : "invisible"}`}
-            >
-              <Image
-                src={item.imageSrc}
-                alt={item.imageAlt}
-                fill
-                priority={i === 0}
-                sizes="100vw"
-                className={`object-cover ${item.objectPosition}`}
-              />
-            </div>
-          ))}
+          {/* Slides: Smooth GPU-accelerated crossfade with subtle Ken Burns drift */}
+          {SLIDES.map((item, i) => {
+            const isActive = i === index;
+            return (
+              <div
+                key={item.id}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${SLIDES.length}: ${item.title}`}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-opacity duration-900 ease-in-out will-change-[opacity] ${
+                  isActive
+                    ? "opacity-100 z-10 pointer-events-auto"
+                    : "opacity-0 z-0 pointer-events-none"
+                }`}
+              >
+                <Image
+                  src={item.imageSrc}
+                  alt={item.imageAlt}
+                  fill
+                  priority={i === 0}
+                  sizes="100vw"
+                  className={`object-cover ${item.objectPosition} transition-transform duration-[6000ms] ease-out will-change-transform ${
+                    isActive ? "scale-100" : "scale-105"
+                  }`}
+                />
+              </div>
+            );
+          })}
 
-          {/* Scrim: one layer, never re-animates into a different character. */}
+          {/* Vignette & Contrast Scrims */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 z-10 pointer-events-none"
+            className="absolute inset-0 z-20 pointer-events-none"
             style={{
               background:
-                "linear-gradient(to top, rgba(43,33,27,0.84) 0%, rgba(43,33,27,0.48) 34%, rgba(43,33,27,0.14) 62%, rgba(43,33,27,0.08) 100%)",
+                "linear-gradient(to top, rgba(43,33,27,0.85) 0%, rgba(43,33,27,0.45) 35%, rgba(43,33,27,0.15) 60%, rgba(43,33,27,0.1) 100%)",
             }}
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-32 z-10 pointer-events-none"
+            className="absolute inset-x-0 top-0 h-28 z-20 pointer-events-none"
             style={{
-              background: "linear-gradient(to bottom, rgba(43,33,27,0.5), rgba(43,33,27,0))",
+              background: "linear-gradient(to bottom, rgba(43,33,27,0.45), rgba(43,33,27,0))",
             }}
           />
 
-          {/* The pour: warm metal with a meniscus on its leading edge. */}
-          <div
-            ref={curtainRef}
-            aria-hidden="true"
-            className="absolute inset-0 z-30 pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(to top, #A9855F 0%, #C9B393 42%, #E4D3BC 78%, #FFFDF8 100%)",
-              borderRadius: "100% 100% 0 0 / 3.5rem 3.5rem 0 0",
-            }}
-          />
-
-          {/* Top of the frame: origin, counter, pause */}
+          {/* Top Info Bar: Location, Counter, and Play/Pause */}
           <div className="absolute inset-x-0 top-0 z-40 flex items-start justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 pointer-events-none">
             <p className="micro-label text-[10px] sm:text-[11px] text-[#FFF9EF]/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
               Mumbai · Paris
@@ -503,24 +428,24 @@ export function AtelierHero() {
                 type="button"
                 onClick={() => setPaused((value) => !value)}
                 aria-pressed={paused}
-                className={`hero-round w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-300 active:bg-[#FFF9EF]/25 ${FOCUS_RING}`}
+                className={`hero-round w-9 h-9 sm:w-8.5 sm:h-8.5 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-300 hover:border-[#FFF9EF]/70 active:bg-[#FFF9EF]/20 cursor-pointer ${FOCUS_RING}`}
               >
                 {paused ? (
-                  <Play size={13} strokeWidth={1.5} aria-hidden="true" />
+                  <Play size={12} strokeWidth={1.5} aria-hidden="true" />
                 ) : (
-                  <Pause size={13} strokeWidth={1.5} aria-hidden="true" />
+                  <Pause size={12} strokeWidth={1.5} aria-hidden="true" />
                 )}
                 <span className="sr-only">{paused ? "Play slideshow" : "Pause slideshow"}</span>
               </button>
             </div>
           </div>
 
-          {/* Lower left: the house line, set as a poster */}
+          {/* Lower left: The house editorial line */}
           <div
             ref={introRef}
             className="absolute bottom-0 left-0 z-40 w-full max-w-[min(94vw,46rem)] px-5 pb-[4.75rem] sm:px-8 sm:pb-24 lg:px-14 lg:pb-28 pointer-events-none"
           >
-            <h1 className="font-serif font-medium text-[#FFF9EF] text-[clamp(2.9rem,10.5vw,8.5rem)] leading-[0.88] tracking-[-0.035em]">
+            <h1 className="font-serif font-medium text-[#FFF9EF] text-[clamp(2.8rem,10vw,8.5rem)] leading-[0.88] tracking-[-0.035em]">
               <span className="block overflow-hidden">
                 <span data-intro-line className="block">
                   Beyond
@@ -542,28 +467,28 @@ export function AtelierHero() {
             </span>
           </div>
 
-          {/* Lower right: the collection in the frame. Changes with the pour. */}
+          {/* Lower right: Active collection text */}
           <div
             ref={metaRef}
             className="absolute bottom-0 right-0 z-40 w-full max-w-[min(94vw,24rem)] px-5 pb-[4.75rem] sm:px-8 sm:pb-24 lg:px-14 lg:pb-28 pointer-events-none"
           >
-            <span className="block overflow-hidden">
+            <div className="overflow-hidden">
               <span
                 data-meta-line
                 className="block micro-label text-[10px] sm:text-[11px] text-[#C7AA7A]"
               >
                 {slide.eyebrow}
               </span>
-            </span>
-            <span className="block overflow-hidden mt-2 sm:mt-2.5">
+            </div>
+            <div className="overflow-hidden mt-2 sm:mt-2.5">
               <h2
                 data-meta-line
                 className="block font-serif font-medium text-[#FFF9EF] text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[0.95] tracking-[-0.02em]"
               >
                 {slide.title}
               </h2>
-            </span>
-            <span className="block overflow-hidden mt-4 sm:mt-5">
+            </div>
+            <div className="overflow-hidden mt-4 sm:mt-5">
               <Link
                 data-meta-line
                 href={slide.href}
@@ -580,20 +505,20 @@ export function AtelierHero() {
                   size={15}
                   strokeWidth={1.5}
                   aria-hidden="true"
-                  className="hero-cta__arrow"
+                  className="hero-cta__arrow transition-transform duration-300 group-hover:translate-x-1"
                 />
               </Link>
-            </span>
+            </div>
           </div>
 
-          {/* Rail: previous, next, and one numbered cast per collection */}
+          {/* Bottom Rail: Prev / Next buttons and 3 numbered progress bars */}
           <div className="absolute inset-x-0 bottom-0 z-40 flex items-end gap-4 sm:gap-6 px-5 pb-3 sm:px-8 sm:pb-4 lg:px-14 lg:pb-5">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 pointer-events-auto">
               <button
                 type="button"
                 onClick={() => goTo(indexRef.current - 1)}
                 aria-label="Previous collection"
-                className={`hero-round w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-300 active:bg-[#FFF9EF]/25 ${FOCUS_RING}`}
+                className={`hero-round w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-200 hover:border-[#FFF9EF]/70 active:bg-[#FFF9EF]/20 cursor-pointer ${FOCUS_RING}`}
               >
                 <ArrowLeft size={15} strokeWidth={1.5} aria-hidden="true" />
               </button>
@@ -601,56 +526,57 @@ export function AtelierHero() {
                 type="button"
                 onClick={() => goTo(indexRef.current + 1)}
                 aria-label="Next collection"
-                className={`hero-round w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-300 active:bg-[#FFF9EF]/25 ${FOCUS_RING}`}
+                className={`hero-round w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-200 hover:border-[#FFF9EF]/70 active:bg-[#FFF9EF]/20 cursor-pointer ${FOCUS_RING}`}
               >
                 <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
               </button>
             </div>
 
-            <div className="flex flex-1 items-end gap-3 sm:gap-6">
-              {SLIDES.map((item, i) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => goTo(i)}
-                  aria-label={`Show ${item.title}`}
-                  aria-current={i === index ? "true" : undefined}
-                  className={`group hero-seg flex-1 min-w-0 max-w-[8rem] text-left pt-3 pb-1 ${FOCUS_RING}`}
-                >
-                  <span
-                    className={`block font-sans text-[9px] tabular-nums tracking-[0.2em] transition-colors duration-300 ${
-                      i === index
-                        ? "text-[#C7AA7A]"
-                        : "text-[#FFF9EF]/55 group-hover:text-[#FFF9EF]/85"
-                    }`}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    className={`hero-seg__track mt-1.5 block h-px w-full ${
-                      i === index ? "bg-[#FFF9EF]/60" : "bg-[#FFF9EF]/25"
-                    }`}
+            <div className="flex flex-1 items-end gap-3 sm:gap-6 pointer-events-auto">
+              {SLIDES.map((item, i) => {
+                const isCurrent = i === index;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-label={`Show ${item.title}`}
+                    aria-current={isCurrent ? "true" : undefined}
+                    className={`group hero-seg flex-1 min-w-0 max-w-[8rem] text-left pt-3 pb-1 cursor-pointer ${FOCUS_RING}`}
                   >
                     <span
-                      ref={(el) => {
-                        segFills.current[i] = el;
-                      }}
-                      aria-hidden="true"
-                      className="block h-px w-full origin-left bg-[#C7AA7A]"
-                      style={{ transform: "scaleX(0)" }}
-                    />
-                  </span>
-                </button>
-              ))}
+                      className={`block font-sans text-[9px] tabular-nums tracking-[0.2em] transition-colors duration-300 ${
+                        isCurrent
+                          ? "text-[#C7AA7A] font-semibold"
+                          : "text-[#FFF9EF]/55 group-hover:text-[#FFF9EF]/85"
+                      }`}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={`hero-seg__track mt-1.5 block h-px w-full overflow-hidden ${
+                        isCurrent ? "bg-[#FFF9EF]/50" : "bg-[#FFF9EF]/20"
+                      }`}
+                    >
+                      <span
+                        ref={(el) => {
+                          segFills.current[i] = el;
+                        }}
+                        aria-hidden="true"
+                        className="block h-px w-full origin-left bg-[#C7AA7A]"
+                        style={{ transform: i < index ? "scaleX(1)" : "scaleX(0)" }}
+                      />
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
 
       {/* =========================================================================
-          TRUST ASSURANCE STRIP:
-          - MOBILE (< md): Infinite seamless luxury marquee ticker
-          - DESKTOP (>= md): Elegant 4-column divided assurance bar
+          SECTION 3: TRUST ASSURANCE STRIP
          ========================================================================= */}
       {/* Mobile Marquee (< md) */}
       <div className="md:hidden w-full overflow-hidden border-b border-[#EADFCF]/60 bg-[#FFFDF8] py-2.5 select-none">
