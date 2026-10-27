@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Zap, ShoppingBag, ShieldCheck } from "lucide-react";
 import { Product } from "@/lib/types";
 import { getSwatch } from "@/lib/colors";
 import { cn } from "@/lib/cn";
@@ -42,11 +43,18 @@ export function ProductOptions({
     window.setTimeout(() => setAdded(false), 1800);
   }
 
+  function handleInstantBuy() {
+    if (!inStock) return;
+    addItem();
+    // Direct 1-click checkout flow (Salty / GoKwik pattern)
+    window.location.href = "/checkout/";
+  }
+
   return (
     <div>
-      <div className="flex items-center justify-between py-5 border-b border-ink/15">
+      <div className="flex items-center justify-between py-5 border-b border-line/60">
         <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">
-          Color — {color}
+          Color — <span className="text-ink font-medium">{color}</span>
         </span>
         <div className="flex gap-2" role="radiogroup" aria-label="Color">
           {product.colors.map((c) => (
@@ -59,7 +67,7 @@ export function ProductOptions({
               onClick={() => setColor(c)}
               className={cn(
                 "size-6 rounded-full ring-1 ring-offset-2 ring-offset-cream transition-all",
-                color === c ? "ring-ink" : "ring-ink/15 hover:ring-ink/40"
+                color === c ? "ring-brand-cocoa scale-110" : "ring-ink/15 hover:ring-ink/40"
               )}
               style={{ backgroundColor: getSwatch(c) }}
             />
@@ -68,7 +76,7 @@ export function ProductOptions({
       </div>
 
       {product.sizes.length > 1 && (
-        <div className="flex items-center justify-between py-5 border-b border-ink/15">
+        <div className="flex items-center justify-between py-5 border-b border-line/60">
           <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">
             Size {size ? `— ${size}` : ""}
           </span>
@@ -94,33 +102,49 @@ export function ProductOptions({
         </div>
       )}
 
-      <div className="py-6">
+      {/* Dual CTA Conversion System */}
+      <div className="py-6 space-y-3">
+        {/* Instant 1-Click UPI Buy Button (Salty GoKwik Pattern) */}
+        <button
+          type="button"
+          disabled={(product.sizes.length > 1 && !size) || !inStock}
+          onClick={handleInstantBuy}
+          className="group w-full relative overflow-hidden bg-brand-cocoa hover:bg-ink text-ivory px-6 py-4 text-xs font-semibold uppercase tracking-widest transition-all duration-300 shadow-md rounded-xs flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
+        >
+          <Zap className="size-4 text-peach-light fill-peach-light animate-pulse" />
+          <span>Buy with UPI / Card · Extra 5% Off</span>
+          <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-mono normal-case tracking-normal">
+            ₹{Math.round(product.price * 0.95)}
+          </span>
+        </button>
+
+        {/* Standard Add to Bag Button */}
         <MagneticButton className="block w-full">
           <button
             type="button"
             disabled={(product.sizes.length > 1 && !size) || !inStock}
             aria-disabled={(product.sizes.length > 1 && !size) || !inStock}
             onClick={handleAdd}
-            className="w-full bg-[#806044] hover:bg-[#674c35] px-8 py-4 text-xs font-semibold uppercase tracking-widest text-[#FFF9EF] transition-colors shadow-md rounded-sm disabled:opacity-30 disabled:hover:bg-[#806044] cursor-pointer"
+            className="w-full border border-line bg-surface hover:bg-surface/80 hover:border-brand-cocoa px-8 py-3.5 text-xs font-semibold uppercase tracking-widest text-ink transition-colors shadow-2xs rounded-xs flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
-            {inStock ? (added ? "Added to Bag" : "Add to Bag") : "Sold Out"}
+            <ShoppingBag className="size-3.5 text-muted" />
+            <span>{inStock ? (added ? "Added to Bag" : "Add to Bag") : "Sold Out"}</span>
           </button>
         </MagneticButton>
-        <button
-          type="button"
-          onClick={openCart}
-          className="mt-3 w-full border border-line bg-surface/60 px-8 py-3.5 text-xs font-medium uppercase tracking-widest text-ink transition-colors hover:border-ink hover:text-brand-cocoa rounded-sm cursor-pointer"
-        >
-          View bag{cartCount > 0 ? ` (${cartCount})` : ""}
-        </button>
+
+        {/* Micro-incentive note */}
+        <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-muted">
+          <ShieldCheck className="size-3.5 text-brand-cocoa" />
+          <span>Guaranteed Safe Checkout · UPI, Credit/Debit, Netbanking & COD</span>
+        </div>
       </div>
 
       <p className="sr-only" role="status" aria-live="polite">
         {added ? `${product.name} added to bag` : ""}
       </p>
       {product.sizes.length > 1 && !size && (
-        <p className="text-[11px] text-ink/60 -mt-4 mb-2">
-          Select a size before adding to bag.
+        <p className="text-[11px] text-red-600 -mt-2 mb-2">
+          Please select a size before proceeding.
         </p>
       )}
     </div>

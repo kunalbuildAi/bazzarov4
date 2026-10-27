@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Zap } from "lucide-react";
 import { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { useStore } from "@/lib/store";
@@ -11,7 +12,7 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
 
   useEffect(() => {
     function onScroll() {
-      // Show once the user has scrolled past ~600px (past the Add to Cart button on most PDPs)
+      // Show once the user has scrolled past ~600px
       setVisible(window.scrollY > 600);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -32,23 +33,53 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
     openCart();
   }
 
+  function buyNow() {
+    addToCart({
+      productSlug: product.slug,
+      name: product.name,
+      price: product.price,
+      currency: product.currency,
+      imageSrc: image,
+      size: product.sizes[0],
+      color: product.colors[0],
+    });
+    window.location.href = "/checkout/";
+  }
+
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#FFFDF8]/95 backdrop-blur-md border-t border-line px-4 py-3 flex items-center gap-3 shadow-[0_-4px_16px_rgba(43,33,27,0.08)]">
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-ink truncate">{product.name}</p>
-        <p className="font-sans text-sm font-bold text-brand-cocoa mt-0.5">
-          {formatPrice(product.price, product.currency)}
-        </p>
+    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#FFFDF8]/95 backdrop-blur-md border-t border-line px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-[0_-4px_16px_rgba(43,33,27,0.12)]">
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-medium text-ink truncate">{product.name}</p>
+        <div className="flex items-baseline gap-2 mt-0.5">
+          <span className="font-sans text-xs font-bold text-brand-cocoa">
+            {formatPrice(product.price, product.currency)}
+          </span>
+          {product.compareAtPrice && (
+            <span className="font-sans text-[10px] text-muted line-through">
+              {formatPrice(product.compareAtPrice, product.currency)}
+            </span>
+          )}
+        </div>
       </div>
-      <button
-        type="button"
-        onClick={add}
-        className="bg-[#806044] hover:bg-[#2B211B] text-[#FFF9EF] text-xs uppercase tracking-widest font-semibold rounded-sm px-6 py-3 active:scale-95 transition-all shadow-sm shrink-0 cursor-pointer"
-      >
-        Add to Bag
-      </button>
+      <div className="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onClick={add}
+          className="border border-line bg-surface text-ink text-[10px] uppercase tracking-wider font-semibold rounded-xs px-3 py-2.5 active:scale-95 transition-all cursor-pointer"
+        >
+          Add
+        </button>
+        <button
+          type="button"
+          onClick={buyNow}
+          className="bg-brand-cocoa hover:bg-ink text-ivory text-[10px] uppercase tracking-wider font-semibold rounded-xs px-3.5 py-2.5 active:scale-95 transition-all flex items-center gap-1 shadow-sm cursor-pointer"
+        >
+          <Zap className="size-3 text-peach-light fill-peach-light" />
+          <span>Buy Now</span>
+        </button>
+      </div>
     </div>
   );
 }

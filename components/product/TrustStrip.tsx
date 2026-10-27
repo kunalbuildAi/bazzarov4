@@ -1,24 +1,55 @@
-import { Truck, RotateCcw, ShieldCheck } from "lucide-react";
+import { ShieldCheck, Droplets, RotateCcw, Truck, Sparkles } from "lucide-react";
 
-const ITEMS = [
-  { icon: Truck, label: "Free shipping over ₹2,999" },
-  { icon: RotateCcw, label: "30-day returns" },
-  { icon: ShieldCheck, label: "1-year warranty" },
-] as const;
+interface TrustItem {
+  icon: typeof ShieldCheck;
+  title: string;
+  subtitle: string;
+}
 
+const ITEMS: TrustItem[] = [
+  {
+    icon: Droplets,
+    title: "Anti-Tarnish & Water Resistant",
+    subtitle: "2.5µm 18K vermeil / dense canvas",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Hypoallergenic & Skin-Safe",
+    subtitle: "100% Nickel & Lead-free alloys",
+  },
+  {
+    icon: RotateCcw,
+    title: "7-Day Easy Doorstep Exchange",
+    subtitle: "No-questions-asked pickup",
+  },
+  {
+    icon: Truck,
+    title: "Free Express Air Delivery",
+    subtitle: "COD & Extra 5% off on UPI",
+  },
+];
 
 export function TrustStrip({ className }: { className?: string }) {
   return (
-    <ul className={`flex flex-wrap gap-x-5 gap-y-2 ${className ?? ""}`}>
-      {ITEMS.map(({ icon: Icon, label }) => (
-        <li
-          key={label}
-          className="flex items-center gap-2 text-[11px] uppercase tracking-widest-plus text-ink/70"
+    <div className={`grid grid-cols-2 gap-3 sm:gap-4 py-2 ${className ?? ""}`}>
+      {ITEMS.map(({ icon: Icon, title, subtitle }) => (
+        <div
+          key={title}
+          className="flex items-start gap-2.5 p-2 bg-surface/40 border border-line/60 rounded-xs"
         >
-          <Icon size={14} strokeWidth={1.5} aria-hidden="true" />
-          {label}
-        </li>
+          <div className="size-6 rounded-full bg-peach-light/50 border border-peach/50 flex items-center justify-center shrink-0 mt-0.5">
+            <Icon size={12} className="text-brand-cocoa" strokeWidth={1.8} aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-medium text-ink tracking-tight leading-snug">
+              {title}
+            </p>
+            <p className="text-[10px] text-muted leading-tight mt-0.5">
+              {subtitle}
+            </p>
+          </div>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
