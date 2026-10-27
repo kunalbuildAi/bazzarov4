@@ -198,7 +198,7 @@ export function CurrentObsessions() {
             <div className="flex items-center gap-2.5 text-[11px] md:text-[12px] uppercase tracking-[0.28em] font-medium text-brand-cocoa mb-3">
               <span>Popular Picks</span>
               <span className="text-brand-caramel text-xs">✦</span>
-              <span className="text-muted/60 font-normal">Best Sellers</span>
+              <span className="text-ink/70 font-normal">Best Sellers</span>
             </div>
             <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-normal tracking-tight text-ink leading-[1.08]">
               Objects in rotation.

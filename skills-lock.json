@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "awwwards": {
+      "source": "juliobsz/skills",
+      "sourceType": "github",
+      "skillPath": "awwwards/SKILL.md",
+      "computedHash": "498e1bdcce8e890cbf9404d8cd584fc46e4f2b178b110790a33f4db9683e02a0"
+    }
+  }
+}

@@ -5,14 +5,18 @@ export function SectionHeading({
   title,
   description,
   align = "left",
+  level = "h2",
   className,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   align?: "left" | "center";
+  /** Set to h1 on a page's single title heading (one h1 per page). */
+  level?: "h1" | "h2";
   className?: string;
 }) {
+  const Heading = level;
   return (
     <div
       className={cn(
@@ -29,9 +33,9 @@ export function SectionHeading({
           </span>
         </div>
       )}
-      <h2 className="serif-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-ink tracking-tight leading-[1.05]">
+      <Heading className="serif-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-ink tracking-tight leading-[1.05]">
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p className="text-sm sm:text-base text-muted font-light max-w-2xl leading-relaxed">
           {description}

@@ -48,7 +48,7 @@ export function ShopTheEdit() {
                     <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
                   </svg>
                 </div>
-                <span className="text-xs font-sans tracking-widest text-muted/70 group-hover:text-ink transition-colors duration-300">
+                <span className="text-xs font-sans tracking-widest text-ink/70 group-hover:text-ink transition-colors duration-300">
                   01
                 </span>
               </div>
@@ -89,7 +89,7 @@ export function ShopTheEdit() {
                         <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
                       </svg>
                     </div>
-                    <span className="text-xs font-sans tracking-widest text-muted/70 group-hover:text-ink transition-colors duration-300">
+                    <span className="text-xs font-sans tracking-widest text-ink/70 group-hover:text-ink transition-colors duration-300">
                       02
                     </span>
                   </div>
@@ -125,7 +125,7 @@ export function ShopTheEdit() {
                         <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
                       </svg>
                     </div>
-                    <span className="text-xs font-sans tracking-widest text-muted/70 group-hover:text-ink transition-colors duration-300">
+                    <span className="text-xs font-sans tracking-widest text-ink/70 group-hover:text-ink transition-colors duration-300">
                       03
                     </span>
                   </div>
@@ -165,7 +165,7 @@ export function ShopTheEdit() {
                         <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
                       </svg>
                     </div>
-                    <span className="text-xs font-sans tracking-widest text-muted/70 group-hover:text-ink transition-colors duration-300">
+                    <span className="text-xs font-sans tracking-widest text-ink/70 group-hover:text-ink transition-colors duration-300">
                       04
                     </span>
                   </div>

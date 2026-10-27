@@ -468,6 +468,120 @@ body {
   transform-origin: left;
 }
 
+/* Hero: primary CTA treatment — the arrow travels, the rule draws.
+   Movement lives inside @media (hover: hover) so touch never gets a stuck state;
+   every hover state is reachable on :focus-visible. */
+.hero-cta__rule {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.hero-cta__arrow {
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .hero-cta:hover .hero-cta__rule,
+  .hero-cta:focus-visible .hero-cta__rule {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .hero-cta:hover .hero-cta__arrow,
+  .hero-cta:focus-visible .hero-cta__arrow {
+    transform: translateX(5px);
+  }
+}
+
+/* Reduced motion: keep the visible state change, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta__rule {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .hero-cta__arrow {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hero round controls (pause / previous / next): the circle floods with ivory from its
+   base and the glyph inverts, so a hover reads as the pour rather than a colour swap. */
+.hero-round {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-round::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ivory);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.42s var(--ease-out-expo);
+  z-index: -1;
+}
+
+@media (hover: hover) {
+  .hero-round:hover,
+  .hero-round:focus-visible {
+    color: var(--ink);
+    border-color: var(--ivory);
+  }
+
+  .hero-round:hover::before,
+  .hero-round:focus-visible::before {
+    transform: scaleY(1);
+  }
+}
+
+/* Hero rail segments: hovering a numbered cast floods its measure with champagne. */
+.hero-seg__track {
+  position: relative;
+}
+
+.hero-seg__track::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+  background: var(--champagne);
+  opacity: 0.7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .hero-seg:hover .hero-seg__track::after,
+  .hero-seg:focus-visible .hero-seg__track::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-round::before,
+  .hero-seg__track::after {
+    transition: none;
+  }
+
+  /* No flood under reduced motion: the control answers with an instant fill / measure. */
+  .hero-round:hover,
+  .hero-round:focus-visible {
+    color: var(--ink);
+    background-color: var(--ivory);
+    border-color: var(--ivory);
+  }
+
+  .hero-seg:hover .hero-seg__track::after,
+  .hero-seg:focus-visible .hero-seg__track::after {
+    transform: scaleX(1);
+  }
+}
+
 /* Reveal motion component styling */
 .reveal {
   opacity: 1;

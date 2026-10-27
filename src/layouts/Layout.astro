@@ -9,12 +9,15 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  /** Above-the-fold image to fetch in the head, before the bundle parses. */
+  preloadImage?: string;
 }
 
 const {
   title = "BAZZARO — Beyond Ordinary | Fine Jewellery & Atelier Objects",
   description = "Jewellery & objects for everyday expression. Sculpted in liquid vermeil, crafted with stillness and tactile warmth. Curated in Mumbai & Paris.",
   ogImage = "/og-image.jpg",
+  preloadImage,
 } = Astro.props;
 
 const products = await getProductsAsync();
@@ -25,6 +28,11 @@ const featured = products
 
 const orgJson = organizationJsonLd();
 const siteJson = websiteJsonLd();
+
+// Canonical: absolute URL for this page on the configured production site.
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : undefined;
 ---
 
 <!doctype html>
@@ -34,13 +42,22 @@ const siteJson = websiteJsonLd();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-icon.png" />
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+    )}
 
     <!-- Google Fonts: Cormorant Garamond (Editorial/Display) & Manrope (Commerce/UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

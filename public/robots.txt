@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Block internal search and cart flows from the index.
+Disallow: /search
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /wishlist
+
+# Crawl the sitemap so every collection, product and guide is discoverable.
+Sitemap: https://bazzaro.com/sitemap.xml

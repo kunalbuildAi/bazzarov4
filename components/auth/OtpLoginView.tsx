@@ -332,7 +332,7 @@ export function OtpLoginView({
                   autoFocus
                 />
               </div>
-              <p className="text-[10px] text-muted/70 mt-1 font-sans">
+              <p className="text-[10px] text-ink/70 mt-1 font-sans">
                 {firebaseActive
                   ? "Real SMS OTP enabled via Firebase Google Cloud"
                   : "A 6-digit verification code will be sent via SMS"}

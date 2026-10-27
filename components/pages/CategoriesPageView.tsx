@@ -82,7 +82,7 @@ export function CategoriesPageView({
                 >
                   {category.name}
                 </Link>
-                <span className="micro-label text-muted/70">
+                <span className="micro-label text-ink/70">
                   {category.productCount} Objects
                 </span>
               </div>

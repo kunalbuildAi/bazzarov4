@@ -22,6 +22,7 @@ export function CategoryDetailPageView({
           eyebrow="Department Portfolio"
           title={category.name}
           description={category.description}
+          level="h1"
           className="mt-6 mb-8"
         />
 

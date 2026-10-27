@@ -252,7 +252,7 @@ export function Header({
               </span>
               <span className="hidden md:inline-flex items-center gap-1.5">
                 <span>Wishlist</span>
-                <span className="opacity-75">({wishlist.length})</span>
+                <span>({wishlist.length})</span>
               </span>
             </button>
 

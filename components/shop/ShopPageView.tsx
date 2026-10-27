@@ -135,6 +135,7 @@ export function ShopPageView({
           eyebrow={`${filtered.length} Products`}
           title="ALL PRODUCTS"
           description="Explore handcrafted fine jewellery in 18k gold vermeil and heavyweight organic canvas tote bags."
+          level="h1"
           className="mt-6 mb-10"
         />
 

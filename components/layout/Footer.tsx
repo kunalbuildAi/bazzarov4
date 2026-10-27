@@ -27,7 +27,7 @@ export function Footer() {
               STAY CONNECTED WITH BAZZARO
             </span>
           </div>
-          <div className="mt-2 md:mt-0 micro-label text-muted/70">
+          <div className="mt-2 md:mt-0 micro-label text-ink/70">
             NEWSLETTER &amp; EXCLUSIVE RELEASES
           </div>
         </div>
@@ -130,7 +130,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center border-t border-line/40 text-[#81756a] micro-label gap-3">
+        <div className="max-w-5xl mx-auto mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center border-t border-line/40 text-[#6B6058] micro-label gap-3">
           <span>ALL INDIA EXPRESS DELIVERY</span>
           <span>EST. 2024 · BAZZARO LIFESTYLE</span>
         </div>

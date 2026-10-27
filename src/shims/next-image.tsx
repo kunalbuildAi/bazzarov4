@@ -43,6 +43,7 @@ export default function Image({
       width={fill ? undefined : width}
       height={fill ? undefined : height}
       loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
       decoding="async"
       className={className}
       style={mergedStyle}

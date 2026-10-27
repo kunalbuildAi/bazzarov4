@@ -1,9 +1,34 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Truck, Sparkles, Award, Package } from "lucide-react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  Package,
+  Pause,
+  Play,
+  Sparkles,
+  Truck,
+} from "lucide-react";
+
+// ---------------------------------------------------------------------------
+// HERO — "the pour" (see DESIGN.md)
+// One idea: each collection is poured into the frame, the mould drains, the
+// next one is already in place. The autoplay measure on the rail is the only
+// thing that moves at rest; paused, the stage is a still poster.
+// ---------------------------------------------------------------------------
+
+/** How long a collection holds the frame. The rail measure reflects this. */
+const SLIDE_MS = 5200;
+
+/** Focus ring that stays legible over campaign imagery (WCAG 2.4.7 / 2.4.11). */
+const FOCUS_RING =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF9EF]";
 
 // Mobile-only circular category quick-navigation
 interface CategoryCircle {
@@ -73,51 +98,49 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
   },
 ];
 
-// Image Slides matching user screenshot
-interface ImageSlide {
+interface CollectionSlide {
   id: string;
   imageSrc: string;
   imageAlt: string;
   href: string;
-  eyebrow?: string;
-  title?: string;
-  cta?: string;
-  objectPosition?: string;
+  eyebrow: string;
+  title: string;
+  cta: string;
+  objectPosition: string;
 }
 
-const IMAGE_SLIDES: ImageSlide[] = [
+const SLIDES: CollectionSlide[] = [
   {
     id: "totes",
-    imageSrc: "/images/tote_campaign_wide.jpg",
-    imageAlt: "BAZZARO Archival Heavyweight Canvas Carryall",
+    imageSrc: "/images/tote_campaign_wide.webp",
+    imageAlt: "BAZZARO archival heavyweight canvas carryall, SS26 campaign",
     href: "/collection/archival-carry/",
-    eyebrow: "SS26 · 18OZ HEAVYWEIGHT CANVAS",
+    eyebrow: "SS26 · 18oz heavyweight canvas",
     title: "Archival Carry",
-    cta: "EXPLORE COLLECTION",
+    cta: "Explore collection",
     objectPosition: "object-[center_30%]",
   },
   {
     id: "joaillerie",
-    imageSrc: "/images/joaillerie_campaign_wide.jpg",
-    imageAlt: "BAZZARO Solis Joaillerie 18K Gold Vermeil",
+    imageSrc: "/images/joaillerie_campaign_wide.webp",
+    imageAlt: "BAZZARO Solis joaillerie in 18K gold vermeil",
     href: "/collection/solis-joaillerie/",
-    eyebrow: "18K GOLD VERMEIL · SOLIS EDIT",
+    eyebrow: "18K gold vermeil · Solis edit",
     title: "Solis Joaillerie",
-    cta: "EXPLORE JEWELLERY",
+    cta: "Explore jewellery",
     objectPosition: "object-[center_20%]",
   },
   {
     id: "gifting",
-    imageSrc: "/images/gifting_diwali.jpg",
-    imageAlt: "BAZZARO Luxury Bespoke & Corporate Gifting Suite",
+    imageSrc: "/images/gifting_diwali.webp",
+    imageAlt: "BAZZARO bespoke and corporate gifting suite",
     href: "/corporate-gifting",
-    eyebrow: "BESPOKE & CORPORATE SUITE",
+    eyebrow: "Bespoke & corporate suite",
     title: "Art of Gifting",
-    cta: "EXPLORE SUITES",
+    cta: "Explore suites",
     objectPosition: "object-center",
   },
 ];
-
 // Trust perks
 const TRUST_PERKS = [
   {
@@ -143,27 +166,227 @@ const TRUST_PERKS = [
 ];
 
 export function AtelierHero() {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const metaRef = useRef<HTMLDivElement>(null);
+  const curtainRef = useRef<HTMLDivElement>(null);
+  const segFills = useRef<Array<HTMLSpanElement | null>>([]);
+  const cycle = useRef<gsap.core.Timeline | null>(null);
+
+  const busy = useRef(false);
+  const indexRef = useRef(0);
+  const reducedRef = useRef(false);
+  const pausedRef = useRef(false);
   const touchStartX = useRef<number | null>(null);
+  const goRef = useRef<(target: number) => void>(() => {});
 
-  const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % IMAGE_SLIDES.length);
-  }, []);
+  const prefersReduced = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const prevSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev - 1 + IMAGE_SLIDES.length) % IMAGE_SLIDES.length);
-  }, []);
-
-  // Continuous Autoplay every 4.5 seconds (always active, never freezes)
+  // Keep refs in step with state so the autoplay cycle reads current values.
   useEffect(() => {
-    const timer = setInterval(nextSlide, 4500);
-    return () => clearInterval(timer);
-  }, [nextSlide]);
+    indexRef.current = index;
+  }, [index]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => {
+      reducedRef.current = mq.matches;
+      setReduced(mq.matches);
+    };
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
+
+  // -------------------------------------------------------------------------
+  // The signature: the pour. Curtain rises from the bottom edge, the outgoing
+  // label lifts out ahead of it, the frame swaps behind it, it drains upward.
+  // -------------------------------------------------------------------------
+  const goTo = useCallback((target: number) => {
+    const total = SLIDES.length;
+    const current = indexRef.current;
+    const dest = ((target % total) + total) % total;
+    if (dest === current || busy.current) return;
+
+    if (reducedRef.current) {
+      setIndex(dest);
+      return;
+    }
+
+    busy.current = true;
+
+    const outgoing = metaRef.current?.querySelectorAll<HTMLElement>("[data-meta-line]");
+    const curtain = curtainRef.current;
+    const tl = gsap.timeline({
+      onComplete: () => {
+        busy.current = false;
+      },
+    });
+
+    if (outgoing && outgoing.length > 0) {
+      tl.to(outgoing, {
+        yPercent: -115,
+        autoAlpha: 0,
+        duration: 0.32,
+        stagger: 0.04,
+        ease: "power3.in",
+      });
+    }
+
+    if (curtain) {
+      tl.to(
+        curtain,
+        { yPercent: 0, duration: 0.5, ease: "expo.inOut" },
+        outgoing && outgoing.length > 0 ? "-=0.12" : 0
+      );
+    }
+
+    tl.add(() => setIndex(dest));
+
+    if (curtain) {
+      tl.to(curtain, { yPercent: -101, duration: 0.62, ease: "expo.inOut" }, "+=0.04");
+      tl.set(curtain, { yPercent: 101 });
+    }
+  }, []);
+
+  useEffect(() => {
+    goRef.current = goTo;
+  }, [goTo]);
+
+  // -------------------------------------------------------------------------
+  // Motion: intro settles once, the collection label settles on every change.
+  // Both read matchMedia directly so reduced-motion visitors never see a
+  // hidden first frame.
+  // -------------------------------------------------------------------------
+  useGSAP(
+    () => {
+      const curtain = curtainRef.current;
+      if (curtain) gsap.set(curtain, { yPercent: 101 });
+
+      const intro = introRef.current?.querySelectorAll<HTMLElement>("[data-intro-line]");
+      const reduce = prefersReduced();
+
+      if (intro && intro.length > 0) {
+        if (reduce) {
+          gsap.set(intro, { yPercent: 0, autoAlpha: 1 });
+        } else {
+          gsap.fromTo(
+            intro,
+            { yPercent: 118, autoAlpha: 0 },
+            {
+              yPercent: 0,
+              autoAlpha: 1,
+              duration: 1.1,
+              stagger: 0.09,
+              ease: "expo.out",
+              delay: 0.1,
+            }
+          );
+        }
+      }
+    },
+    { scope: stageRef }
+  );
+
+  useGSAP(
+    () => {
+      const lines = metaRef.current?.querySelectorAll<HTMLElement>("[data-meta-line]");
+      if (!lines || lines.length === 0) return;
+
+      if (prefersReduced()) {
+        gsap.set(lines, { yPercent: 0, autoAlpha: 1 });
+        return;
+      }
+
+      gsap.fromTo(
+        lines,
+        { yPercent: 118, autoAlpha: 0 },
+        { yPercent: 0, autoAlpha: 1, duration: 0.9, stagger: 0.08, ease: "expo.out", delay: 0.22 }
+      );
+    },
+    { dependencies: [index], scope: stageRef }
+  );
+
+  // -------------------------------------------------------------------------
+  // Autoplay: a real measure on the rail, not a decoration. Killed under
+  // reduced motion; held by the pause control.
+  // -------------------------------------------------------------------------
+  useEffect(() => {
+    if (reduced) return;
+
+    const fill = segFills.current[index] ?? null;
+    const duration = SLIDE_MS / 1000;
+
+    segFills.current.forEach((el) => {
+      if (el) gsap.set(el, { scaleX: 0 });
+    });
+
+    const tl = gsap.timeline({
+      paused: pausedRef.current,
+      onComplete: () => goRef.current(indexRef.current + 1),
+    });
+
+    if (fill) {
+      tl.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration, ease: "none" });
+    } else {
+      tl.to({}, { duration });
+    }
+
+    cycle.current = tl;
+    return () => {
+      tl.kill();
+      cycle.current = null;
+    };
+  }, [index, reduced]);
+
+  useEffect(() => {
+    const tl = cycle.current;
+    if (!tl) return;
+    if (paused) tl.pause();
+    else tl.resume();
+  }, [paused]);
+
+  // -------------------------------------------------------------------------
+  // Input
+  // -------------------------------------------------------------------------
+  const onTouchStart = (event: React.TouchEvent) => {
+    touchStartX.current = event.touches[0].clientX;
+  };
+
+  const onTouchEnd = (event: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const dx = touchStartX.current - event.changedTouches[0].clientX;
+    if (Math.abs(dx) > 48) goTo(indexRef.current + (dx > 0 ? 1 : -1));
+    touchStartX.current = null;
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goTo(indexRef.current - 1);
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goTo(indexRef.current + 1);
+    }
+  };
+
+  const slide = SLIDES[index];
 
   return (
-    <section className="w-full bg-[#FFFDF8] text-brand-espresso select-none">
+    <section className="w-full bg-[#FFFDF8] text-brand-espresso">
       {/* =========================================================================
-          SECTION 1: MOBILE ONLY (< md) CIRCULAR STORY QUICK-NAV (ABOVE SLIDER)
+          SECTION 1: MOBILE ONLY (< md) CIRCULAR STORY QUICK-NAV (ABOVE THE HERO)
          ========================================================================= */}
       <div className="md:hidden w-full border-b border-[#EADFCF]/70 bg-[#FFFDF8] py-2.5 px-3">
         <div className="flex items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth px-1">
@@ -202,118 +425,222 @@ export function AtelierHero() {
       </div>
 
       {/* =========================================================================
-          SECTION 2: HERO SLIDER (FRAMED WITH ELEGANT EDITORIAL PADDING)
-          Exactly matching screenshot: rounded corners, proportional card height,
-          clean editorial text with underline CTA link
+          SECTION 2: THE HERO — full-bleed poster, four-corner frame.
+          Frame one is complete with JavaScript off and under reduced motion.
          ========================================================================= */}
-      <div className="w-full px-3 sm:px-6 lg:px-10 pt-2 sm:pt-4 pb-2 sm:pb-3">
-        <div
-          className="w-full relative overflow-hidden rounded-2xl sm:rounded-3xl bg-brand-espresso group shadow-sm border border-[#EADFCF]/70"
-          onTouchStart={(e) => {
-            touchStartX.current = e.touches[0].clientX;
-          }}
-          onTouchEnd={(e) => {
-            if (touchStartX.current === null) return;
-            const diff = touchStartX.current - e.changedTouches[0].clientX;
-            if (diff > 50) nextSlide();
-            if (diff < -50) prevSlide();
-            touchStartX.current = null;
-          }}
-        >
-          {/* Perfectly proportioned banner height */}
-          <div className="relative w-full h-[360px] sm:h-[420px] md:h-[480px] lg:h-[520px] overflow-hidden">
-            {/* Sliding Image Track */}
+      <div
+        ref={stageRef}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Featured collections"
+        className="relative w-full overflow-hidden bg-brand-espresso select-none"
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        onKeyDown={onKeyDown}
+      >
+        <div className="relative w-full h-[78svh] min-h-[540px] max-h-[880px]">
+          {/* Frames. Only the current one is visible and exposed to assistive tech. */}
+          {SLIDES.map((item, i) => (
             <div
-              className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+              key={item.id}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${SLIDES.length}: ${item.title}`}
+              aria-hidden={i === index || undefined}
+              className={`absolute inset-0 ${i === index ? "visible" : "invisible"}`}
             >
-              {IMAGE_SLIDES.map((slide, idx) => (
-                <Link
-                  key={slide.id}
-                  href={slide.href}
-                  aria-label={slide.imageAlt}
-                  className="w-full h-full flex-shrink-0 relative block cursor-pointer select-none group/slide"
-                >
-                  <Image
-                    src={slide.imageSrc}
-                    alt={slide.imageAlt}
-                    fill
-                    priority={idx === 0}
-                    sizes="100vw"
-                    className={`object-cover ${slide.objectPosition || "object-center"}`}
+              <Image
+                src={item.imageSrc}
+                alt={item.imageAlt}
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                className={`object-cover ${item.objectPosition}`}
+              />
+            </div>
+          ))}
+
+          {/* Scrim: one layer, never re-animates into a different character. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-10 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(43,33,27,0.84) 0%, rgba(43,33,27,0.48) 34%, rgba(43,33,27,0.14) 62%, rgba(43,33,27,0.08) 100%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-32 z-10 pointer-events-none"
+            style={{
+              background: "linear-gradient(to bottom, rgba(43,33,27,0.5), rgba(43,33,27,0))",
+            }}
+          />
+
+          {/* The pour: warm metal with a meniscus on its leading edge. */}
+          <div
+            ref={curtainRef}
+            aria-hidden="true"
+            className="absolute inset-0 z-30 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(to top, #A9855F 0%, #C9B393 42%, #E4D3BC 78%, #FFFDF8 100%)",
+              borderRadius: "100% 100% 0 0 / 3.5rem 3.5rem 0 0",
+            }}
+          />
+
+          {/* Top of the frame: origin, counter, pause */}
+          <div className="absolute inset-x-0 top-0 z-40 flex items-start justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 pointer-events-none">
+            <p className="micro-label text-[10px] sm:text-[11px] text-[#FFF9EF]/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
+              Mumbai · Paris
+            </p>
+            <div className="flex items-center gap-3 pointer-events-auto">
+              <p className="font-sans text-[11px] tabular-nums tracking-[0.18em] text-[#FFF9EF]/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
+                {String(index + 1).padStart(2, "0")}
+                <span className="text-[#FFF9EF]/45"> / {String(SLIDES.length).padStart(2, "0")}</span>
+              </p>
+              <button
+                type="button"
+                onClick={() => setPaused((value) => !value)}
+                aria-pressed={paused}
+                className={`hero-round w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-300 active:bg-[#FFF9EF]/25 ${FOCUS_RING}`}
+              >
+                {paused ? (
+                  <Play size={13} strokeWidth={1.5} aria-hidden="true" />
+                ) : (
+                  <Pause size={13} strokeWidth={1.5} aria-hidden="true" />
+                )}
+                <span className="sr-only">{paused ? "Play slideshow" : "Pause slideshow"}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Lower left: the house line, set as a poster */}
+          <div
+            ref={introRef}
+            className="absolute bottom-0 left-0 z-40 w-full max-w-[min(94vw,46rem)] px-5 pb-[4.75rem] sm:px-8 sm:pb-24 lg:px-14 lg:pb-28 pointer-events-none"
+          >
+            <h1 className="font-serif font-medium text-[#FFF9EF] text-[clamp(2.9rem,10.5vw,8.5rem)] leading-[0.88] tracking-[-0.035em]">
+              <span className="block overflow-hidden">
+                <span data-intro-line className="block">
+                  Beyond
+                </span>
+              </span>
+              <span className="block overflow-hidden">
+                <span data-intro-line className="block">
+                  Ordinary
+                </span>
+              </span>
+            </h1>
+            <span className="block overflow-hidden mt-4 sm:mt-5">
+              <span
+                data-intro-line
+                className="block font-sans font-light text-[13px] sm:text-[15px] leading-[1.55] text-[#FFF9EF]/85 max-w-[38ch]"
+              >
+                Jewellery &amp; objects for everyday expression, sculpted in liquid vermeil.
+              </span>
+            </span>
+          </div>
+
+          {/* Lower right: the collection in the frame. Changes with the pour. */}
+          <div
+            ref={metaRef}
+            className="absolute bottom-0 right-0 z-40 w-full max-w-[min(94vw,24rem)] px-5 pb-[4.75rem] sm:px-8 sm:pb-24 lg:px-14 lg:pb-28 pointer-events-none"
+          >
+            <span className="block overflow-hidden">
+              <span
+                data-meta-line
+                className="block micro-label text-[10px] sm:text-[11px] text-[#C7AA7A]"
+              >
+                {slide.eyebrow}
+              </span>
+            </span>
+            <span className="block overflow-hidden mt-2 sm:mt-2.5">
+              <h2
+                data-meta-line
+                className="block font-serif font-medium text-[#FFF9EF] text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[0.95] tracking-[-0.02em]"
+              >
+                {slide.title}
+              </h2>
+            </span>
+            <span className="block overflow-hidden mt-4 sm:mt-5">
+              <Link
+                data-meta-line
+                href={slide.href}
+                className={`hero-cta group pointer-events-auto inline-flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.2em] text-[#FFF9EF] ${FOCUS_RING}`}
+              >
+                <span className="relative">
+                  {slide.cta}
+                  <span
+                    aria-hidden="true"
+                    className="hero-cta__rule absolute left-0 -bottom-1 h-px w-full bg-[#FFF9EF]"
                   />
-
-                  {/* Minimal Editorial Text matching screenshot */}
-                  {slide.title && (
-                    <>
-                      {/* Subtle lower gradient for effortless legibility */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
-
-                      <div className="absolute bottom-6 sm:bottom-10 md:bottom-12 left-5 sm:left-8 lg:left-12 z-10 max-w-lg pointer-events-none text-left">
-                        {slide.eyebrow && (
-                          <p className="font-mono text-[8.5px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-[#FFF9EF]/90 mb-1 sm:mb-1.5 font-medium">
-                            {slide.eyebrow}
-                          </p>
-                        )}
-                        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-[#FFF9EF] leading-[1.05] mb-2 sm:mb-3">
-                          {slide.title}
-                        </h2>
-                        {slide.cta && (
-                          <span className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-sans tracking-[0.2em] uppercase text-[#FFF9EF] border-b border-[#FFF9EF]/60 pb-0.5 sm:pb-1 transition-all group-hover/slide:border-[#FFF9EF] group-hover/slide:text-white">
-                            <span>{slide.cta}</span>
-                            <span className="transition-transform duration-300 group-hover/slide:translate-x-1" aria-hidden="true">→</span>
-                          </span>
-                        )}
-                      </div>
-                    </>
-                  )}
-                </Link>
-              ))}
-            </div>
-
-            {/* Floating Chevrons (Desktop only, clearly visible and reactive) */}
-            <div className="hidden md:flex absolute inset-y-0 left-6 items-center z-20 pointer-events-none opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  prevSlide();
-                }}
-                aria-label="Previous slide"
-                className="pointer-events-auto w-12 h-12 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-white flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-              >
-                <ChevronLeft size={22} />
-              </button>
-            </div>
-
-            <div className="hidden md:flex absolute inset-y-0 right-6 items-center z-20 pointer-events-none opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  nextSlide();
-                }}
-                aria-label="Next slide"
-                className="pointer-events-auto w-12 h-12 rounded-full bg-black/40 hover:bg-black/75 backdrop-blur-md text-white flex items-center justify-center transition-all border border-white/20 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-              >
-                <ChevronRight size={22} />
-              </button>
-            </div>
-
-            {/* Minimalist Floating Bottom Progress Dots / Lines */}
-            <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 bg-black/35 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/15">
-              {IMAGE_SLIDES.map((slide, idx) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => setCurrentSlide(idx)}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={`transition-all duration-300 rounded-full cursor-pointer ${
-                    idx === currentSlide
-                      ? "w-6 sm:w-8 h-1 sm:h-1.5 bg-brand-ivory shadow-xs"
-                      : "w-1.5 sm:w-2 h-1 sm:h-1.5 bg-white/40 hover:bg-white/70"
-                  }`}
+                </span>
+                <ArrowRight
+                  size={15}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className="hero-cta__arrow"
                 />
+              </Link>
+            </span>
+          </div>
+
+          {/* Rail: previous, next, and one numbered cast per collection */}
+          <div className="absolute inset-x-0 bottom-0 z-40 flex items-end gap-4 sm:gap-6 px-5 pb-3 sm:px-8 sm:pb-4 lg:px-14 lg:pb-5">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => goTo(indexRef.current - 1)}
+                aria-label="Previous collection"
+                className={`hero-round w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-300 active:bg-[#FFF9EF]/25 ${FOCUS_RING}`}
+              >
+                <ArrowLeft size={15} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(indexRef.current + 1)}
+                aria-label="Next collection"
+                className={`hero-round w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-300 active:bg-[#FFF9EF]/25 ${FOCUS_RING}`}
+              >
+                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="flex flex-1 items-end gap-3 sm:gap-6">
+              {SLIDES.map((item, i) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-label={`Show ${item.title}`}
+                  aria-current={i === index ? "true" : undefined}
+                  className={`group hero-seg flex-1 min-w-0 max-w-[8rem] text-left pt-3 pb-1 ${FOCUS_RING}`}
+                >
+                  <span
+                    className={`block font-sans text-[9px] tabular-nums tracking-[0.2em] transition-colors duration-300 ${
+                      i === index
+                        ? "text-[#C7AA7A]"
+                        : "text-[#FFF9EF]/55 group-hover:text-[#FFF9EF]/85"
+                    }`}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className={`hero-seg__track mt-1.5 block h-px w-full ${
+                      i === index ? "bg-[#FFF9EF]/60" : "bg-[#FFF9EF]/25"
+                    }`}
+                  >
+                    <span
+                      ref={(el) => {
+                        segFills.current[i] = el;
+                      }}
+                      aria-hidden="true"
+                      className="block h-px w-full origin-left bg-[#C7AA7A]"
+                      style={{ transform: "scaleX(0)" }}
+                    />
+                  </span>
+                </button>
               ))}
             </div>
           </div>
@@ -375,10 +702,7 @@ export function AtelierHero() {
           {TRUST_PERKS.map((perk, idx) => {
             const Icon = perk.icon;
             return (
-              <div
-                key={perk.title}
-                className={`flex items-center gap-3 ${idx > 0 ? "pl-6" : ""}`}
-              >
+              <div key={perk.title} className={`flex items-center gap-3 ${idx > 0 ? "pl-6" : ""}`}>
                 <div className="w-8 h-8 rounded-full bg-brand-sand/60 flex items-center justify-center flex-shrink-0 text-brand-cocoa border border-[#DCCDBB]/60">
                   <Icon size={15} strokeWidth={1.5} />
                 </div>
