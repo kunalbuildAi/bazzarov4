@@ -19,7 +19,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: "How do I determine my ring or cuff size?",
-        a: "We provide an accurate printable sizing guide and millimeter measurements on every product dossier. Our open cuffs (such as the Solis Cuff) are gently malleable to fit wrists from 14cm to 19cm comfortably. For personalized sizing advice, consult our WhatsApp Concierge.",
+        a: "We provide an accurate printable sizing guide and millimeter measurements on every product dossier. Our earrings and huggies feature secure click-in closures engineered for comfortable, all-day earlobe wear. For personalized sizing advice, consult our WhatsApp Concierge.",
       },
       {
         q: "How should I care for and clean my vermeil pieces?",

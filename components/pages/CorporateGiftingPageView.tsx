@@ -69,7 +69,7 @@ const GIFT_SETS: GiftSet[] = [
       "Our signature festive milestone pairing: dual vermeil jewellery pieces, heavyweight weekend tote, and bespoke CEO note.",
     image: "/images/gifting_hero.jpg",
     inclusions: [
-      "Wave Form Earrings & Orbit Ring Duo",
+      "Croissant Dôme Hoops & Velvet Keepsake Box Duo",
       "Archival Heavyweight Canvas Tote Bag",
       "Handmade Seed Paper Founder Letter with Foil Logo",
       "Individual Multi-City Pan-India Home Delivery",

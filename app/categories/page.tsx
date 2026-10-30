@@ -12,7 +12,7 @@ import { productImage } from "@/lib/images";
 export const metadata: Metadata = {
   title: "Atelier Directory | BAZZARO",
   description:
-    "Explore our studio departments — Fine Liquid Vermeil Jewellery, Sculptural Rings, Everyday Pendants, and Structured Organic Canvas & Leather Totes.",
+    "Explore our studio departments — Fine Liquid Vermeil Jewellery, Chunky Hoops, Baroque Pearl Drops, and Structured Organic Canvas Totes.",
 };
 
 const categoryCampaignImages: Record<string, string> = {

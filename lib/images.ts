@@ -46,13 +46,6 @@ function findFile(slug: string): string | null {
 }
 
 const CUSTOM_IMAGE_MAP: Record<string, string[]> = {
-  "sculpted-drop-earrings": ["/images/obsessions_earrings_packshot.jpg", "/images/obsessions_earrings_worn.jpg", "/images/shop_earrings.jpg"],
-  "orbit-ring": ["/images/obsessions_orbit_ring_packshot.jpg", "/images/obsessions_orbit_ring_worn.jpg", "/images/shop_rings.jpg"],
-  "everyday-pendant": ["/images/obsessions_pendant_packshot.jpg", "/images/obsessions_pendant_worn.jpg", "/images/shop_pendants.jpg"],
-  "form-ring": ["/images/obsessions_form_ring_packshot.jpg", "/images/obsessions_form_ring_worn.jpg", "/images/shop_rings.jpg"],
-  "solis-amulet": ["/images/monograph_macro.jpg", "/images/hero_model_2k.jpg", "/images/obsessions_pendant_worn.jpg"],
-  "solis-cuff": ["/images/monograph_candid.jpg", "/images/monograph_model.jpg", "/images/moment_poster.jpg"],
-  "contour-hoops": ["/images/shop_earrings.jpg", "/images/monograph_model.jpg", "/images/obsessions_earrings_worn.jpg"],
   "archival-everyday-tote": ["/images/tote_hero.jpg", "/images/tote_packshot.jpg", "/images/shop_totes.jpg"],
 };
 

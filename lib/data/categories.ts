@@ -6,25 +6,15 @@ export const categories: Category[] = [
     slug: "jewellery",
     name: "Fine Jewellery",
     description:
-      "Sculpted molten drop earrings, brutalist vermeil bands, and talismanic amulets cast in 18K gold vermeil over recycled 925 sterling silver.",
-    seoTitle: "Fine Jewellery & Objects | BAZZARO Joaillerie",
+      "Handcrafted 18K gold vermeil hoop earrings, sculpted drops, and huggies cast in liquid vermeil over recycled 925 sterling silver.",
+    seoTitle: "Fine Jewellery & Earrings | BAZZARO Joaillerie",
     seoDescription:
-      "Explore handcrafted 18K vermeil and sterling silver jewellery by BAZZARO. Sculpted earrings, stacked rings, and talisman pendants.",
+      "Explore handcrafted 18K vermeil and sterling silver earrings by BAZZARO. Sculpted chunky hoops, baroque pearl drops, and anti-tarnish huggies.",
     subCategories: [
       {
         slug: "earrings",
-        name: "Sculpted Earrings",
-        description: "Molten drop and contour hoop earrings in 18K vermeil.",
-      },
-      {
-        slug: "rings",
-        name: "Form & Orbit Rings",
-        description: "Fluid and signet rings hand-carved in Jaipur & Paris.",
-      },
-      {
-        slug: "necklaces",
-        name: "Pendants & Chains",
-        description: "Intaglio amulets and fluid paperclip chains.",
+        name: "Earrings & Hoops",
+        description: "18K gold vermeil chunky hoops, sculpted drops, and huggies.",
       },
     ],
   },

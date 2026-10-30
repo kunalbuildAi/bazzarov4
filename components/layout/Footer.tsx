@@ -91,8 +91,8 @@ export function Footer() {
             <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Shop By Category</h3>
             <ul className="space-y-2.5 text-muted">
               <li><Link href="/category/jewellery/" className="hover:text-ink transition-colors">All Jewellery</Link></li>
-              <li><Link href="/category/jewellery/rings/" className="hover:text-ink transition-colors">Rings</Link></li>
-              <li><Link href="/category/jewellery/necklaces/" className="hover:text-ink transition-colors">Necklaces &amp; Pendants</Link></li>
+              <li><Link href="/collection/best-sellers/" className="hover:text-ink transition-colors">Best Sellers</Link></li>
+              <li><Link href="/collection/new-in/" className="hover:text-ink transition-colors">New Arrivals</Link></li>
               <li><Link href="/category/jewellery/earrings/" className="hover:text-ink transition-colors">Earrings</Link></li>
               <li><Link href="/category/canvas/" className="hover:text-ink transition-colors">Canvas Tote Bags</Link></li>
             </ul>

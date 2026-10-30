@@ -43,7 +43,7 @@ const PILLARS = [
 ];
 
 const MILESTONES = [
-  { year: "2023", title: "The Foundation", desc: "First sketches of the Solis Amulet and sculptural vermeil signets in Paris." },
+  { year: "2023", title: "The Foundation", desc: "First sketches of the Croissant Dôme hoops and sculptural vermeil talismans in Paris." },
   { year: "2024", title: "The Jaipur Atelier", desc: "Forging our direct artisan collective in Rajasthan for zero-middleman lost-wax casting." },
   { year: "2025", title: "Carry Different Launch", desc: "Debuting our 18oz architectural canvas series with custom solid brass hardware." },
   { year: "2026", title: "Beyond Ordinary", desc: "Launching our global digital maison and bespoke gifting concierge across 40+ countries." },
@@ -200,7 +200,7 @@ export default function AboutPage() {
               <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-line shadow-card">
                 <Image
                   src="/images/monograph_candid.jpg"
-                  alt="Sculptural Solis Cuff Detail"
+                  alt="Sculptural Vermeil Detail"
                   fill
                   className="object-cover"
                 />
