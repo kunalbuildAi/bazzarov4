@@ -34,6 +34,8 @@ const featured = products
 
 const orgJson = organizationJsonLd();
 const siteJson = websiteJsonLd();
+const googleSiteVerification =
+  process.env.PUBLIC_GOOGLE_SITE_VERIFICATION || "";
 
 // Canonical: absolute URL for this page on the configured production site.
 const canonicalUrl =
@@ -55,6 +57,9 @@ const extraSchemas = jsonLd
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {googleSiteVerification && (
+      <meta name="google-site-verification" content={googleSiteVerification} />
+    )}
 
     <!-- Regional & Geotargeting SEO (India Flagship & Atelier) -->
     <meta name="geo.region" content="IN-MH" />
