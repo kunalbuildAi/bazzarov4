@@ -37,7 +37,7 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
   {
     id: "all-jewellery",
     label: "All Jewellery",
-    sublabel: "18K Gold Vermeil",
+    sublabel: "Waterproof 316L Steel",
     href: "/category/jewellery/",
     imageSrc: "/images/shop_rings.jpg",
     tag: "Gold",
@@ -116,9 +116,9 @@ const SLIDES: CollectionSlide[] = [
   {
     id: "joaillerie",
     imageSrc: "/images/joaillerie_campaign_wide.webp",
-    imageAlt: "BAZZARO Solis joaillerie in 18K gold vermeil",
+    imageAlt: "BAZZARO Solis joaillerie in 316L stainless steel",
     href: "/collection/solis-joaillerie/",
-    eyebrow: "18K Gold Vermeil · Atelier Edit",
+    eyebrow: "18K PVD Gold · Stainless Steel Edit",
     title: "Solis Joaillerie",
     cta: "Explore jewellery",
     objectPosition: "object-[center_20%]",
@@ -144,7 +144,7 @@ const TRUST_PERKS = [
   },
   {
     icon: Sparkles,
-    title: "2.5µm 18K Gold Vermeil",
+    title: "Waterproof 316L Steel",
     desc: "Tarnish-resistant & skin friendly",
   },
   {
@@ -462,7 +462,7 @@ export function AtelierHero() {
                 data-intro-line
                 className="block font-sans font-light text-[13px] sm:text-[15px] leading-[1.55] text-[#FFF9EF]/85 max-w-[38ch]"
               >
-                Jewellery &amp; objects for everyday expression, sculpted in liquid vermeil.
+                Jewellery &amp; objects for everyday expression, sculpted in waterproof stainless steel.
               </span>
             </span>
           </div>

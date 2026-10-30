@@ -27,7 +27,7 @@ export default async function WishlistPage() {
               The Private Vault
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Your curated wishlist of fine vermeil talismans, sculptural cuffs, and heavyweight canvas carry.
+              Your curated wishlist of fine anti-tarnish stainless steel talismans, sculptural cuffs, and heavyweight canvas carry.
             </p>
           </div>
         </Container>

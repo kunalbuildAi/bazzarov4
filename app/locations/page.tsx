@@ -27,7 +27,7 @@ export default function LocationsPage() {
               Atelier Salons
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Experience the weight of lost-wax cast 18K vermeil and structured archival canvas in person.
+              Experience the weight of lost-wax cast 18K PVD gold stainless steel and structured archival canvas in person.
             </p>
           </div>
         </Container>

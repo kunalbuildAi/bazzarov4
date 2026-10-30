@@ -7,14 +7,14 @@ import { ArrowUpRight, Leaf, RefreshCw, Gem, Sparkles } from "lucide-react";
 const PILLARS = [
   {
     icon: Gem,
-    title: "100% Recycled 925 Silver Core",
+    title: "100% Recycled surgical stainless steel Core",
     subtitle: "RJC-Certified Precious Metallurgy",
     description:
-      "All BAZZARO vermeil pieces begin with 100% post-consumer recycled 925 sterling silver, refined in RJC-certified facilities to drastically diminish mined environmental impact.",
+      "All BAZZARO anti-tarnish stainless steel pieces begin with 100% post-consumer 316L surgical stainless steel, refined in RJC-certified facilities to drastically diminish mined environmental impact.",
   },
   {
     icon: Sparkles,
-    title: "Generous 2.5 µm 18K Vermeil",
+    title: "Generous 18K PVD gold layer",
     subtitle: "Enduring Heirloom Standard",
     description:
       "Unlike high-street flash electroplating that flakes into microplastics within months, our heavy 2.5-micron 18K gold layer is built for decades of resilient, skin-friendly daily adornment.",
@@ -85,7 +85,7 @@ export function SustainabilityPageView() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-ivory">
                 <p className="micro-label tracking-widest text-champagne/90">RESPONSIBLE JEWELLERY COUNCIL</p>
-                <p className="font-editorial-serif text-xl italic mt-1">Certified recycled 925 sterling silver metallurgy</p>
+                <p className="font-editorial-serif text-xl italic mt-1">Certified 316L surgical stainless steel metallurgy</p>
               </div>
             </div>
 
@@ -99,7 +99,7 @@ export function SustainabilityPageView() {
                   The jewellery industry has long been clouded by opaque supply chains, toxic chemical washes, and exploitative practices. BAZZARO was built on the inverse foundation: complete visibility of our sources.
                 </p>
                 <p>
-                  Every gram of silver used in our vermeil collections is refined from existing precious metal streams, reducing carbon emissions by over 80% compared to virgin mined silver. Our 18K gold layer is deposited in closed-loop bath systems that filter and recover 99.8% of process waters.
+                  Every gram of silver used in our anti-tarnish stainless steel collections is refined from existing precious metal streams, reducing carbon emissions by over 80% compared to virgin mined silver. Our 18K gold layer is deposited in closed-loop bath systems that filter and recover 99.8% of process waters.
                 </p>
                 <p>
                   In our textile division, our 18oz cotton is harvested by fair-trade cooperatives in Gujarat and spun without synthetic sizing agents or formaldehyde coatings. When you carry BAZZARO, you carry an uncompromised commitment to our planet.

@@ -36,10 +36,10 @@ const GIFT_SETS: GiftSet[] = [
     tier: "Tier I · Minimum 25 Sets",
     priceNote: "Indicative: ₹2,400 – ₹3,200 / set",
     description:
-      "Handcrafted velvet coffret featuring pure 18K vermeil earrings, hammered talisman pendant, and custom brass wax seal.",
+      "Handcrafted velvet coffret featuring pure 18K PVD gold stainless steel earrings, hammered talisman pendant, and custom brass wax seal.",
     image: "/images/gifting_diwali.jpg",
     inclusions: [
-      "2.5µm 18K Gold Vermeil Jewellery Piece",
+      "2.5µm 18K 18K PVD gold stainless steel Jewellery Piece",
       "Rigid Caramel & Cocoa Keepsake Presentation Box",
       "Brass Wax Seal with Custom Corporate Monogram",
       "Insured Doorstep Air Dispatch Across India",
@@ -66,7 +66,7 @@ const GIFT_SETS: GiftSet[] = [
     tier: "Tier III · Bespoke Milestone",
     priceNote: "Indicative: ₹3,800 – ₹5,500 / set",
     description:
-      "Our signature festive milestone pairing: dual vermeil jewellery pieces, heavyweight weekend tote, and bespoke CEO note.",
+      "Our signature festive milestone pairing: dual anti-tarnish stainless steel jewellery pieces, heavyweight weekend tote, and bespoke CEO note.",
     image: "/images/gifting_hero.jpg",
     inclusions: [
       "Croissant Dôme Hoops & Velvet Keepsake Box Duo",
@@ -146,7 +146,7 @@ export function CorporateGiftingPageView() {
 
             <p className="text-[#FFF9EF]/80 text-base sm:text-lg font-light leading-relaxed max-w-xl">
               Move beyond disposable hampers and generic gift cards. Bazzaro curates heirloom 18K
-              vermeil jewellery and 18oz organic canvas carry designed for lasting daily appreciation.
+              anti-tarnish stainless steel jewellery and 18oz organic canvas carry designed for lasting daily appreciation.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">

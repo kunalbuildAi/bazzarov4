@@ -155,7 +155,7 @@ export function organizationJsonLd() {
     logo: `${SITE}/icon.svg`,
     image: `${SITE}/images/hero_model_2k.jpg`,
     description:
-      "Modern Indian atelier crafting demi-fine 18K gold vermeil earrings and archival 18oz unbleached organic canvas carry. Solid 925 silver cores, hypoallergenic, and anti-tarnish.",
+      "Modern Indian atelier crafting waterproof 316L surgical stainless steel earrings with 18K PVD gold plating and archival 18oz organic canvas carry. 100% hypoallergenic, sweatproof, and anti-tarnish.",
     slogan: "Beyond Ordinary. Craft as Devotion.",
     currenciesAccepted: "INR",
     paymentAccepted: "Credit Card, Debit Card, UPI, Net Banking, Cash on Delivery",
@@ -171,8 +171,8 @@ export function organizationJsonLd() {
       addressCountry: "IN",
     },
     knowsAbout: [
-      "18K Gold Vermeil",
-      "925 Sterling Silver Jewellery",
+      "316L Stainless Steel",
+      "Waterproof Stainless Steel Jewellery",
       "Hypoallergenic Earrings",
       "Anti-Tarnish Jewellery",
       "Lost-Wax Casting",
@@ -200,7 +200,7 @@ export function websiteJsonLd() {
     name: "BAZZARO",
     url: SITE,
     description:
-      "Shop 18K gold vermeil earrings, chunky hoops, baroque pearl drops, and 18oz organic canvas tote bags in India.",
+      "Shop waterproof stainless steel earrings, chunky hoops, baroque pearl drops, and 18oz organic canvas tote bags in India.",
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE}/search/?q={search_term_string}`,

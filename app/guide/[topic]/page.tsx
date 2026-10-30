@@ -26,7 +26,7 @@ export async function generateMetadata({
 }
 
 const ARTICLE_IMAGES: Record<string, string> = {
-  "vermeil-care-preservation": "/images/monograph_candid.jpg",
+  "anti-tarnish stainless steel-care-preservation": "/images/monograph_candid.jpg",
   "lost-wax-casting-atelier": "/images/hero_model_2k.jpg",
   "bespoke-gifting-etiquette": "/images/gifting_diwali.jpg",
   "how-to-style-a-tote-bag": "/images/tote_hero.jpg",

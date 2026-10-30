@@ -91,11 +91,11 @@ export function PdpSections({ product }: { product: Product }) {
             <>
               <div>
                 <p className="font-medium text-ink">Is this 100% hypoallergenic for sensitive ears?</p>
-                <p className="mt-1 text-ink/70">Yes. Crafted with a certified 925 sterling silver core and thick 18K vermeil, completely free of nickel, brass, and cadmium alloys.</p>
+                <p className="mt-1 text-ink/70">Yes. Crafted with medical-grade 316L stainless steel and vacuum PVD 18K gold, 100% free of nickel, lead, and brass.</p>
               </div>
               <div>
                 <p className="font-medium text-ink">Will it tarnish or turn skin green in water?</p>
-                <p className="mt-1 text-ink/70">No. Our pieces feature an invisible anti-tarnish molecular barrier protecting against moisture and sweat. It will never turn skin green.</p>
+                <p className="mt-1 text-ink/70">No. No. 316L stainless steel is 100% waterproof, rust-proof, and sweatproof. It never oxidizes or turns skin green.</p>
               </div>
               <div>
                 <p className="font-medium text-ink">What is the shipping and return policy?</p>

@@ -23,7 +23,7 @@ const JEWELLERY_ADDONS: AddonItem[] = [
     name: "Anti-Tarnish Microfibre Lustre Cloth",
     price: 199,
     compareAtPrice: 350,
-    description: "Treated cotton flannel that restores 18K gold vermeil brilliance safely.",
+    description: "Treated cotton flannel that restores 18K 18K PVD gold stainless steel brilliance safely.",
     imageSrc: "/images/products/croissant-dome-hoops.jpg",
     productSlug: "croissant-dome-hoops",
   },
@@ -38,7 +38,7 @@ const JEWELLERY_ADDONS: AddonItem[] = [
   },
   {
     id: "addon-stacking-band",
-    name: "Riviera Ribbed Vermeil Huggies",
+    name: "Riviera Ribbed anti-tarnish stainless steel Huggies",
     price: 849,
     compareAtPrice: 1550,
     description: "Fluted micro-hoops designed to pair seamlessly in multi-pierced ears.",

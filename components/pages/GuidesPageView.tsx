@@ -7,7 +7,7 @@ import { guides } from "@/lib/data/guides";
 import { Sparkles, Clock, ArrowUpRight } from "lucide-react";
 
 const ARTICLE_IMAGES: Record<string, string> = {
-  "vermeil-care-preservation": "/images/monograph_candid.jpg",
+  "anti-tarnish stainless steel-care-preservation": "/images/monograph_candid.jpg",
   "lost-wax-casting-atelier": "/images/hero_model_2k.jpg",
   "bespoke-gifting-etiquette": "/images/gifting_diwali.jpg",
   "how-to-style-a-tote-bag": "/images/tote_hero.jpg",
@@ -31,7 +31,7 @@ export function GuidesPageView() {
               L&apos;Atelier Journal
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Dispatches on 18K vermeil metallurgy, archival canvas engineering, and thoughtful everyday rituals.
+              Dispatches on 18K PVD gold stainless steel metallurgy, archival canvas engineering, and thoughtful everyday rituals.
             </p>
           </div>
         </Container>

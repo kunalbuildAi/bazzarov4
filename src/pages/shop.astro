@@ -13,7 +13,7 @@ const [categories, products] = await Promise.all([
 const shopCollectionLd = collectionPageJsonLd({
   name: "Shop All Atelier Objects",
   description:
-    "Explore the complete BAZZARO catalog: handcrafted 18K gold vermeil earrings, chunky hoops, baroque pearl drops, and archival heavyweight canvas tote bags.",
+    "Explore the complete BAZZARO catalog: waterproof 316L stainless steel earrings, chunky hoops, baroque pearl drops, and archival heavyweight canvas tote bags.",
   url: "/shop/",
   products,
 });
@@ -25,8 +25,8 @@ const breadcrumbs = breadcrumbJsonLd([
 ---
 
 <Layout
-  title="Shop All Objects — Demi-Fine 18K Vermeil Jewellery & 18oz Totes | BAZZARO"
-  description="Explore the complete BAZZARO catalog: handcrafted 18K gold vermeil earrings, chunky hoops, baroque pearl drops, and archival heavyweight canvas tote bags."
+  title="Shop All Objects — Waterproof Stainless Steel Jewellery & 18oz Totes | BAZZARO"
+  description="Explore the complete BAZZARO catalog: waterproof 316L stainless steel earrings, chunky hoops, baroque pearl drops, and archival heavyweight canvas tote bags."
   jsonLd={[shopCollectionLd, breadcrumbs]}
 >
   <ShopPageView client:load categories={categories} products={products} />

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const POPULAR_SEARCHES = [
-  "Solis Vermeil",
+  "Solis anti-tarnish stainless steel",
   "Chunky Cuff",
   "Signet Ring",
   "18oz Canvas",
@@ -66,7 +66,7 @@ export default async function SearchPage({
               {query ? `Search: “${query}”` : "Search the Atelier"}
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Find precious 18K vermeil talismans, sculptural objects, and archival 18oz canvas silhouettes.
+              Find precious 18K PVD gold stainless steel talismans, sculptural objects, and archival 18oz canvas silhouettes.
             </p>
           </div>
         </Container>
@@ -86,7 +86,7 @@ export default async function SearchPage({
                 name="q"
                 type="search"
                 defaultValue={query}
-                placeholder="Search by piece name, vermeil, stone, or canvas…"
+                placeholder="Search by piece name, anti-tarnish stainless steel, stone, or canvas…"
                 autoFocus={Boolean(query)}
                 className="w-full bg-transparent px-4 py-4 text-sm sm:text-base text-ink focus:outline-none placeholder:text-ink/40"
               />

@@ -24,7 +24,7 @@ const localStoreSchema = {
   "@context": "https://schema.org",
   "@type": "JewelryStore",
   name: `BAZZARO ${location.city}`,
-  description: `BAZZARO demi-fine 18K gold vermeil jewellery salon and archival carry gallery in ${location.city}.`,
+  description: `BAZZARO waterproof 316L stainless steel jewellery salon and archival carry gallery in ${location.city}.`,
   url: `${SITE}/location/${location.slug}/`,
   telephone: "+91-98200-BAZZARO",
   address: {
@@ -39,7 +39,7 @@ const localStoreSchema = {
 
 <Layout
   title={`${location.city} — BAZZARO Atelier Salon | ${location.country}`}
-  description={`Private appointments, bespoke sizing, and gallery viewings at ${location.city}, ${location.country}. Discover 18K vermeil jewellery and archival canvas carry.`}
+  description={`Private appointments, bespoke sizing, and gallery viewings at ${location.city}, ${location.country}. Discover waterproof 316L stainless steel jewellery and archival canvas carry.`}
   jsonLd={[localStoreSchema, breadcrumbs]}
 >
   <LocationDetailPageView location={location} client:load />

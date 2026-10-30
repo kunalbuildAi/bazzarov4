@@ -6,7 +6,7 @@ import { Sparkles, ArrowUpRight, ShieldCheck, Gem, Package, RotateCcw } from "lu
 import { FAQ_DATA } from "@/lib/data/faq";
 
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
-  "Fine Jewellery & 18K Vermeil": Gem,
+  "Fine Jewellery & 18K PVD gold stainless steel": Gem,
   "Archival 18oz Canvas Carry": Package,
   "Corporate & Bespoke Gifting": Sparkles,
   "Insured Transit & Deliveries": ShieldCheck,
@@ -29,7 +29,7 @@ export function FAQPageView() {
               The Compendium
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Clear answers on metallurgical standards, vermeil preservation, bespoke gifting suites, and worldwide insured transit.
+              Clear answers on metallurgical standards, anti-tarnish stainless steel preservation, bespoke gifting suites, and worldwide insured transit.
             </p>
           </div>
         </Container>

@@ -48,7 +48,7 @@ export default function AccountProfilePage() {
           <span className="micro-label text-cocoa">LIFETIME ACQUISITIONS</span>
           <p className="serif-display text-3xl sm:text-4xl text-ink mt-2">{formatPrice(12450)}</p>
           <p className="text-xs text-ink/60 mt-1 font-sans">
-            3 High Vermeil &amp; Canvas Commissions
+            3 High anti-tarnish stainless steel &amp; Canvas Commissions
           </p>
         </div>
 

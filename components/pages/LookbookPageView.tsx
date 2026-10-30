@@ -29,7 +29,7 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
 
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-5 max-w-2xl leading-relaxed">
               Vignettes captured on location in Paris, Jaipur, and New Delhi. 
-              Discover how molten vermeil and architectural canvas live in motion. 
+              Discover how molten anti-tarnish stainless steel and architectural canvas live in motion. 
               Tap any hotspot on the frames to inspect and shop pieces directly.
             </p>
 
@@ -63,7 +63,7 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
               Looking for a specific heirloom or bespoke corporate edition?
             </h3>
             <p className="font-editorial-serif text-lg text-ivory/75 mt-4 leading-relaxed">
-              Explore our permanent jewelry edits, fine vermeil talismans, and heavyweight canvas carry with complimentary insured transit.
+              Explore our permanent jewelry edits, fine anti-tarnish stainless steel talismans, and heavyweight canvas carry with complimentary insured transit.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mt-8">

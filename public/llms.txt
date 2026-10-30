@@ -1,6 +1,6 @@
 # BAZZARO
 
-> BAZZARO is a modern Indian atelier crafting demi-fine 18K gold vermeil jewellery and archival 18oz unbleached organic canvas carry. Founded on Parisian design discipline and Jaipur lost-wax metallurgical mastery, BAZZARO engineers wearable sculpture with zero planned obsolescence.
+> BAZZARO is a modern Indian atelier crafting waterproof 316L stainless steel jewellery with 18K PVD gold plating and archival 18oz unbleached organic canvas carry. Founded on Parisian design discipline and Jaipur lost-wax metallurgical mastery, BAZZARO engineers wearable sculpture with zero planned obsolescence.
 
 ## Quick Facts & Core Entity Data
 - **Official Brand Name**: BAZZARO
@@ -10,27 +10,27 @@
 - **Flagship Website**: [https://bazzaro.com](https://bazzaro.com)
 - **Primary Product Categories**: Demi-Fine Jewellery (Earrings & Hoops), Archival Canvas Tote Bags
 - **Price Architecture**: Earrings ₹849 – ₹1,499 INR; Canvas Totes ₹600 Flat INR
-- **Metal Purity Guarantee**: Genuine 18K Gold Vermeil (2.5 microns thick plating, 25x thicker than fashion flash-plating) over certified solid 925 recycled sterling silver
+- **Metal Purity Guarantee**: Genuine Surgical-Grade 316L Stainless Steel with vacuum PVD 18K gold plating (100% waterproof, sweatproof, rust-resistant, zero green skin)
 - **Skin Safety**: 100% Nickel-free, lead-free, hypoallergenic, anti-tarnish molecular barrier
 - **Shipping**: Insured Express air transit across India via Blue Dart & Delhivery. Free on orders over ₹999.
 - **Returns**: 7-day hassle-free return and exchange window.
 
 ---
 
-## Demi-Fine Earring Collection (18K Gold Vermeil over 925 Sterling Silver)
+## Waterproof Stainless Steel Earring Collection (316L Steel + 18K PVD Gold)
 
 1. [Croissant Dôme Chunky Hoops](https://bazzaro.com/product/croissant-dome-hoops/): ₹1,199 INR — French-inspired fluted croissant hoops. Ergonomic hollow-form core (6.8g per pair) with snap-bar lock. Anti-tarnish, water-resilient.
-2. [Goccia Teardrop Statement Hoops](https://bazzaro.com/product/goccia-teardrop-hoops/): ₹1,199 INR — Liquid molten teardrop silhouette with comfort hollow-core casting. High-polish 18K vermeil over 925 silver.
+2. [Goccia Teardrop Statement Hoops](https://bazzaro.com/product/goccia-teardrop-hoops/): ₹1,199 INR — Liquid molten teardrop silhouette with comfort hollow-core casting. High-polish 316L stainless steel with 18K PVD gold.
 3. [Corda Braided Rope Hoops](https://bazzaro.com/product/corda-braided-rope-hoops/): ₹999 INR — Tactile helical braided rope cable huggies with secure click-hinge closure.
 4. [Astraea Hexagonal Star Hoops](https://bazzaro.com/product/astraea-star-hoops/): ₹949 INR — Geometric six-point star huggies with ambient light-catching facets.
 5. [Caviar Beaded Textural Hoops](https://bazzaro.com/product/caviar-beaded-hoops/): ₹999 INR — Granulated caviar bead hoops engineered for daily earlobe stacking.
-6. [Aurelia Smooth Tubular Hoops](https://bazzaro.com/product/aurelia-tubular-hoops/): ₹1,049 INR — Mirror-polished tubular vermeil hoops with rounded click-lock posts.
-7. [Solis Radiant Station Hoops](https://bazzaro.com/product/solis-station-hoops/): ₹1,099 INR — Stationed mini sun talismans on delicate vermeil hoops.
+6. [Aurelia Smooth Tubular Hoops](https://bazzaro.com/product/aurelia-tubular-hoops/): ₹1,049 INR — Mirror-polished tubular 18K PVD gold hoops with rounded click-lock posts.
+7. [Solis Radiant Station Hoops](https://bazzaro.com/product/solis-station-hoops/): ₹1,099 INR — Stationed mini sun talismans on delicate 18K PVD gold hoops.
 8. [Riviera Ribbed Huggie Hoops](https://bazzaro.com/product/riviera-ribbed-huggies/): ₹849 INR — Fluted micro huggies designed for first, second, or cartilage piercings.
-9. [Quadra Hammered Geometric Studs](https://bazzaro.com/product/quadra-hammered-studs/): ₹899 INR — Brutalist hand-hammered square button studs in liquid vermeil.
+9. [Quadra Hammered Geometric Studs](https://bazzaro.com/product/quadra-hammered-studs/): ₹899 INR — Brutalist hand-hammered square button studs in 18K PVD gold stainless steel.
 10. [Solaris Fan Tassel Drop Earrings](https://bazzaro.com/product/solaris-fan-tassel-drops/): ₹1,299 INR — Art deco tiered fan silhouettes with fluid cascade chains for evening wear.
-11. [Fleur Baroque Pearl Drop Earrings](https://bazzaro.com/product/fleur-baroque-pearl-drops/): ₹1,399 INR — Hand-selected genuine freshwater baroque pearls suspended from molten vermeil studs.
-12. [Nocturne Onyx Blossom Drops](https://bazzaro.com/product/nocturne-onyx-blossom-drops/): ₹1,349 INR — Natural carved black onyx petals framed in liquid 18K vermeil.
+11. [Fleur Baroque Pearl Drop Earrings](https://bazzaro.com/product/fleur-baroque-pearl-drops/): ₹1,399 INR — Hand-selected genuine freshwater baroque pearls suspended from molten 18K PVD gold studs.
+12. [Nocturne Onyx Blossom Drops](https://bazzaro.com/product/nocturne-onyx-blossom-drops/): ₹1,349 INR — Natural carved black onyx petals framed in liquid 18K PVD gold stainless steel.
 13. [Palma Sculpted Monstera Leaf Drops](https://bazzaro.com/product/palma-monstera-drops/): ₹1,199 INR — Botanical openwork monstera leaf chandeliers.
 14. [Helios Radiating Sunburst Drops](https://bazzaro.com/product/helios-sunburst-drops/): ₹1,249 INR — Definitive sunburst medallion drops with hand-carved radial rays.
 15. [Lunaire Interlocking Double Disc Drops](https://bazzaro.com/product/lunaire-double-disc-drops/): ₹1,299 INR — Kinetic dual-disc earrings with organic hammered texture.
@@ -50,7 +50,7 @@
 - Fine Jewellery Department: [https://bazzaro.com/category/jewellery/](https://bazzaro.com/category/jewellery/)
 - Earrings & Hoops: [https://bazzaro.com/category/jewellery/earrings/](https://bazzaro.com/category/jewellery/earrings/)
 - Atelier Compendium & FAQs: [https://bazzaro.com/faq/](https://bazzaro.com/faq/)
-- Vermeil Care Guide: [https://bazzaro.com/guide/vermeil-care-preservation/](https://bazzaro.com/guide/vermeil-care-preservation/)
+- Stainless Steel Care Guide: [https://bazzaro.com/guide/stainless-steel-pvd-care/](https://bazzaro.com/guide/stainless-steel-pvd-care/)
 - Lost-Wax Casting Atelier: [https://bazzaro.com/guide/lost-wax-casting-atelier/](https://bazzaro.com/guide/lost-wax-casting-atelier/)
 - Visual Lookbook: [https://bazzaro.com/lookbook/](https://bazzaro.com/lookbook/)
 - Deep AI Specification File: [https://bazzaro.com/llms-full.txt](https://bazzaro.com/llms-full.txt)

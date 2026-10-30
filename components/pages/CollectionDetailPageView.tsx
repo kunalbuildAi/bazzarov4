@@ -20,13 +20,13 @@ const COLLECTION_BANNERS: Record<
   "new-in": {
     image: "/images/hero_model_2k.jpg",
     vol: "VOLUME 01",
-    material: "18K Gold Vermeil · 18oz Duck Canvas",
+    material: "18K 18K PVD gold stainless steel · 18oz Duck Canvas",
     curatorQuote: "“Wearable sculpture and tactile objects forged for the cadence of now.”",
   },
   "solis-joaillerie": {
     image: "/images/monograph_solis.jpg",
     vol: "VOLUME 02",
-    material: "2.5 µm 18K Liquid Vermeil over 925 Recycled Silver",
+    material: "2.5 µm 18K 18K PVD gold over 925 Recycled Silver",
     curatorQuote: "“Molten talismans born from hand-carved jeweler's wax in Paris and Jaipur.”",
   },
   "best-sellers": {
@@ -44,7 +44,7 @@ const COLLECTION_BANNERS: Record<
   "everyday-essentials": {
     image: "/images/shop_rings.jpg",
     vol: "VOLUME 05",
-    material: "Minimalist Sculptural Vermeil & Archival Canvas",
+    material: "Minimalist Sculptural anti-tarnish stainless steel & Archival Canvas",
     curatorQuote: "“The quiet signatures you put on without thinking and refuse to take off.”",
   },
   "gifting-editions": {
@@ -67,7 +67,7 @@ export function CollectionDetailPageView({
   const banner = COLLECTION_BANNERS[collection.slug] || {
     image: "/images/hero_model_2k.jpg",
     vol: "ATELIER VOLUME",
-    material: "18K Vermeil & Archival Canvas",
+    material: "18K PVD gold stainless steel & Archival Canvas",
     curatorQuote: "“Curated with deliberate care in limited editions.”",
   };
 

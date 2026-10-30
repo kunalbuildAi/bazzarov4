@@ -13,11 +13,11 @@ import { Sparkles, ArrowRight, ShoppingBag } from "lucide-react";
 export const metadata: Metadata = {
   title: "Visual Lookbook — The Haute Monograph",
   description:
-    "Explore the BAZZARO Monograph. High jewellery vermeil silhouettes and archival 18oz canvas carry captured on location in Paris and Jaipur.",
+    "Explore the BAZZARO Monograph. High jewellery anti-tarnish stainless steel silhouettes and archival 18oz canvas carry captured on location in Paris and Jaipur.",
   openGraph: {
     title: "Visual Lookbook — The Haute Monograph | BAZZARO",
     description:
-      "Explore the BAZZARO Monograph. High jewellery vermeil silhouettes and archival 18oz canvas carry captured on location in Paris and Jaipur.",
+      "Explore the BAZZARO Monograph. High jewellery anti-tarnish stainless steel silhouettes and archival 18oz canvas carry captured on location in Paris and Jaipur.",
     images: [
       {
         url: "/images/hero_model_2k.jpg",
@@ -31,26 +31,26 @@ export const metadata: Metadata = {
 
 const RAW_SCENES = [
   {
-    id: "scene-solis-vermeil",
+    id: "scene-solis-anti-tarnish stainless steel",
     sceneNumber: "SCENE 01",
     label: "The Molten Solis",
     season: "Permanent Joaillerie",
     location: "Studio Saint-Germain, Paris",
     image: "/images/hero_model_2k.jpg",
     tone: "cream" as const,
-    headline: "Liquid 18K vermeil talismans, sun-drenched skin, and sculptural forms.",
+    headline: "Liquid 18K PVD gold stainless steel talismans, sun-drenched skin, and sculptural forms.",
     description:
-      "Captured in the warm afternoon glow of Saint-Germain. Sculpted lost-wax casting in solid 925 sterling silver layered with 2.5 microns of molten 18K gold. Designed to catch light dynamically as you move.",
+      "Captured in the warm afternoon glow of Saint-Germain. Sculpted lost-wax casting in solid 316L surgical stainless steel layered with 2.5 microns of molten 18K gold. Designed to catch light dynamically as you move.",
     stylingTip:
       "Pair our statement chunky hoops against an open collar linen shirt or elevate evening looks with Baroque pearl drops.",
     materials: [
-      "18K Gold Vermeil (2.5 µm thick)",
-      "Recycled 925 Sterling Silver Core",
+      "18K 18K PVD gold stainless steel (2.5 µm thick)",
+      "316L surgical stainless steel Core",
       "Hand-finished Satin Lustre",
       "Hypoallergenic & Nickel-free",
     ],
     palette: [
-      { name: "Liquid Vermeil", hex: "#C7AA7A" },
+      { name: "18K PVD gold", hex: "#C7AA7A" },
       { name: "Warm Parchment", hex: "#F4EBDD" },
       { name: "Caramel Bronze", hex: "#A9855F" },
       { name: "Deep Ink", hex: "#2B211B" },
@@ -73,7 +73,7 @@ const RAW_SCENES = [
 
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-5 max-w-2xl leading-relaxed">
               Vignettes captured on location in Paris, Jaipur, and New Delhi. 
-              Discover how molten vermeil and architectural canvas live in motion. 
+              Discover how molten anti-tarnish stainless steel and architectural canvas live in motion. 
               Tap any hotspot on the frames to inspect and shop pieces directly.
             </p>
 
@@ -109,7 +109,7 @@ const RAW_SCENES = [
               Looking for a specific heirloom or bespoke corporate edition?
             </h3>
             <p className="font-editorial-serif text-lg text-ivory/75 mt-4 leading-relaxed">
-              Explore our permanent jewelry edits, fine vermeil talismans, and heavyweight canvas carry with complimentary insured transit.
+              Explore our permanent jewelry edits, fine anti-tarnish stainless steel talismans, and heavyweight canvas carry with complimentary insured transit.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mt-8">

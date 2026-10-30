@@ -117,7 +117,7 @@ export function ContactForm() {
           >
             <option className="bg-[#FFFDF8] text-[#2B211B]">Order &amp; Delivery Tracking</option>
             <option className="bg-[#FFFDF8] text-[#2B211B]">Corporate &amp; Wedding Gifting</option>
-            <option className="bg-[#FFFDF8] text-[#2B211B]">Fine Jewellery Sizing &amp; Vermeil Care</option>
+            <option className="bg-[#FFFDF8] text-[#2B211B]">Fine Jewellery Sizing &amp; anti-tarnish stainless steel Care</option>
             <option className="bg-[#FFFDF8] text-[#2B211B]">Custom Monograms &amp; Tote Bags</option>
             <option className="bg-[#FFFDF8] text-[#2B211B]">Press &amp; Stockist Inquiries</option>
             <option className="bg-[#FFFDF8] text-[#2B211B]">General Customer Inquiry</option>

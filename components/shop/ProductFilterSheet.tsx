@@ -173,7 +173,7 @@ export function ProductFilterSheet({
               <span className="micro-label text-ink/70 block mb-3">Atelier Line</span>
               <div className="space-y-1.5">
                 {[
-                  { slug: "bazzaro-joaillerie", name: "BAZZARO Joaillerie (Fine Vermeil)" },
+                  { slug: "bazzaro-joaillerie", name: "BAZZARO Joaillerie (Fine anti-tarnish stainless steel)" },
                   { slug: "bazzaro-studio", name: "BAZZARO Studio (Canvas Carry)" },
                 ].map((house) => {
                   const isSelected = active.brand === house.slug;

@@ -11,14 +11,14 @@ const PILLARS = [
     title: "Dual Heritage Metallurgy",
     subtitle: "Parisian architecture × Jaipur gemstone mastery",
     description:
-      "Every curve is sketched in our Paris design studio and sculpted with generational master artisans in Jaipur. Hand-carved wax moulds, lost-wax casting, and liquid-thick 18K vermeil over recycled 925 sterling silver.",
+      "Every curve is sketched in our Paris design studio and sculpted with generational master artisans in Jaipur. Hand-carved wax moulds, lost-wax casting, and liquid-thick 18K PVD gold stainless steel over 316L surgical stainless steel.",
   },
   {
     num: "02",
-    title: "Liquid Gold Vermeil",
-    subtitle: "2.5 microns of 18K gold over solid sterling silver",
+    title: "Liquid 18K PVD gold stainless steel",
+    subtitle: "18K PVD gold vacuum-bonded over surgical 316L stainless steel",
     description:
-      "Unlike standard electroplating that fades within seasons, our heavy-weight 2.5-micron 18K vermeil layer is engineered for longevity. Hypoallergenic, nickel-free, and water-resilient for lifelong tactile wear.",
+      "Unlike standard electroplating that fades within seasons, our heavy-weight 2.5-micron 18K PVD gold stainless steel layer is engineered for longevity. Hypoallergenic, nickel-free, and water-resilient for lifelong tactile wear.",
   },
   {
     num: "03",
@@ -37,7 +37,7 @@ const PILLARS = [
 ];
 
 const MILESTONES = [
-  { year: "2023", title: "The Foundation", desc: "First sketches of the Croissant Dôme hoops and sculptural vermeil talismans in Paris." },
+  { year: "2023", title: "The Foundation", desc: "First sketches of the Croissant Dôme hoops and sculptural anti-tarnish stainless steel talismans in Paris." },
   { year: "2024", title: "The Jaipur Atelier", desc: "Forging our direct artisan collective in Rajasthan for zero-middleman lost-wax casting." },
   { year: "2025", title: "Carry Different Launch", desc: "Debuting our 18oz architectural canvas series with custom solid brass hardware." },
   { year: "2026", title: "Beyond Ordinary", desc: "Launching our global digital maison and bespoke gifting concierge across 40+ countries." },
@@ -61,7 +61,7 @@ export function AboutPageView() {
                 <span className="italic font-normal text-cocoa">Craft as Devotion.</span>
               </h1>
               <p className="font-editorial-serif text-xl sm:text-2xl text-ink/80 mt-6 leading-relaxed max-w-2xl">
-                BAZZARO was founded on a quiet refusal of the ephemeral. We engineer wearable sculpture, fine vermeil talismans, and archival canvas carry designed to outlive trends.
+                BAZZARO was founded on a quiet refusal of the ephemeral. We engineer wearable sculpture, fine anti-tarnish stainless steel talismans, and archival canvas carry designed to outlive trends.
               </p>
             </div>
 
@@ -94,7 +94,7 @@ export function AboutPageView() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-ivory">
                 <p className="micro-label tracking-widest text-champagne/90">ATELIER ARCHIVES</p>
-                <p className="font-editorial-serif text-xl italic mt-1">Liquid vermeil cast from hand-carved wax</p>
+                <p className="font-editorial-serif text-xl italic mt-1">18K PVD gold cast from hand-carved wax</p>
               </div>
             </div>
 
@@ -111,7 +111,7 @@ export function AboutPageView() {
                   Each BAZZARO piece begins as a sculpted wax model in our studio. Our master metal-smiths cast using the age-old lost wax method, carefully quenching and hand-finishing each piece with diamond paste to achieve our signature buttery satin sheen.
                 </p>
                 <p>
-                  Whether it is our 18K vermeil Solis Ring or an 18oz architectural cotton tote, our works are created for people who notice nuance: the weight in the hand, the satisfying snap of solid hardware, and the quiet beauty of patina over years of wear.
+                  Whether it is our 18K PVD gold stainless steel Solis Ring or an 18oz architectural cotton tote, our works are created for people who notice nuance: the weight in the hand, the satisfying snap of solid hardware, and the quiet beauty of patina over years of wear.
                 </p>
               </div>
 
@@ -190,7 +190,7 @@ export function AboutPageView() {
               <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-line shadow-card">
                 <Image
                   src="/images/monograph_candid.jpg"
-                  alt="Sculptural Vermeil Detail"
+                  alt="Sculptural anti-tarnish stainless steel Detail"
                   fill
                   className="object-cover"
                 />
@@ -213,7 +213,7 @@ export function AboutPageView() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-y lg:divide-y-0 lg:divide-x divide-white/10">
             <div className="pt-4 lg:pt-0">
               <p className="serif-display text-3xl sm:text-4xl text-champagne">2.5 µm</p>
-              <p className="micro-label text-ivory/60 mt-2">18K Liquid Vermeil</p>
+              <p className="micro-label text-ivory/60 mt-2">18K 18K PVD gold</p>
             </div>
             <div className="pt-4 lg:pt-0">
               <p className="serif-display text-3xl sm:text-4xl text-champagne">18 oz</p>
@@ -221,7 +221,7 @@ export function AboutPageView() {
             </div>
             <div className="pt-4 lg:pt-0">
               <p className="serif-display text-3xl sm:text-4xl text-champagne">100%</p>
-              <p className="micro-label text-ivory/60 mt-2">Recycled 925 Silver</p>
+              <p className="micro-label text-ivory/60 mt-2">Recycled surgical stainless steel</p>
             </div>
             <div className="pt-4 lg:pt-0">
               <p className="serif-display text-3xl sm:text-4xl text-champagne">40+</p>

@@ -12,7 +12,7 @@ import { productImage } from "@/lib/images";
 export const metadata: Metadata = {
   title: "Atelier Directory | BAZZARO",
   description:
-    "Explore our studio departments — Fine Liquid Vermeil Jewellery, Chunky Hoops, Baroque Pearl Drops, and Structured Organic Canvas Totes.",
+    "Explore our studio departments — Fine 18K PVD gold Jewellery, Chunky Hoops, Baroque Pearl Drops, and Structured Organic Canvas Totes.",
 };
 
 const categoryCampaignImages: Record<string, string> = {
@@ -46,7 +46,7 @@ export default async function CategoriesPage() {
         <SectionHeading
           eyebrow="Departments &amp; Themes"
           title="ATELIER DIRECTORY"
-          description="Objects for everyday expression. Sculpted in liquid vermeil, crafted with stillness and tactile warmth."
+          description="Objects for everyday expression. Sculpted in 18K PVD gold, crafted with stillness and tactile warmth."
           className="mt-6 mb-12"
         />
 

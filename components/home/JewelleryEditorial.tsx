@@ -87,7 +87,7 @@ export function JewelleryEditorial() {
               <div className="relative aspect-square overflow-hidden bg-[#FFFDF8]">
                 <img
                   src="/images/monograph_macro.jpg"
-                  alt="Macro photograph of hammered gold vermeil rings"
+                  alt="Macro photograph of waterproof stainless steel jewellery"
                   className="w-full h-full object-cover object-center"
                   loading="lazy"
                 />
@@ -98,7 +98,7 @@ export function JewelleryEditorial() {
               </div>
               {/* White bottom caption */}
               <div className="bg-white pt-2 pb-1 px-1 flex justify-between items-center text-[8.5px] uppercase tracking-[0.16em]">
-                <span className="font-semibold text-[#2B211B]">18K VERMEIL</span>
+                <span className="font-semibold text-[#2B211B]">316L STEEL</span>
                 <span className="text-[#8C6D4F]">HAMMERED GOLD</span>
               </div>
             </div>
@@ -167,7 +167,7 @@ export function JewelleryEditorial() {
                 </div>
               </div>
               <div className="bg-white pt-3 pb-1.5 px-1.5 flex justify-between items-center text-[10px] tracking-[0.18em] uppercase">
-                <span className="font-semibold text-[#2B211B]">18K GOLD VERMEIL</span>
+                <span className="font-semibold text-[#2B211B]">316L STAINLESS STEEL</span>
                 <span className="text-[#8C6D4F] font-medium">HAMMERED FINISH</span>
               </div>
             </div>
@@ -195,7 +195,7 @@ export function JewelleryEditorial() {
         <div className="relative z-30 w-full pt-8 md:pt-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-t border-[#2B211B]/15">
           <div className="max-w-md">
             <p className="text-xs sm:text-sm tracking-[0.04em] font-light leading-relaxed text-[#5C4A3E]">
-              Modern jewellery designed for effortless everyday wear. Sculpted in fluid 18k gold vermeil to bring
+              Modern jewellery designed for effortless everyday wear. Sculpted in waterproof 316L stainless steel to bring
               quiet luxury and timeless warmth to your style.
             </p>
           </div>

@@ -29,7 +29,7 @@ export function BrandsPageView({ brands }: { brands: Brand[] }) {
               Maisons &amp; Lines
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Distinct design charters united by molten vermeil metallurgy, sculptural forms, and archival canvas.
+              Distinct design charters united by molten anti-tarnish stainless steel metallurgy, sculptural forms, and archival canvas.
             </p>
           </div>
         </Container>

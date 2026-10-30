@@ -191,7 +191,7 @@ export function AccountProfilePageView() {
             <span className="micro-label text-cocoa">SALON PRIVILEGES</span>
             <ul className="mt-2 space-y-1.5 text-xs text-ink/75 font-sans">
               <li>✦ Priority access to seasonal atelier drops</li>
-              <li>✦ Complimentary lifetime vermeil cleaning &amp; care</li>
+              <li>✦ Complimentary lifetime anti-tarnish stainless steel cleaning &amp; care</li>
               <li>✦ Signature keepsake packaging on all dispatches</li>
             </ul>
           </div>

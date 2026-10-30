@@ -186,7 +186,7 @@ export function ProductPageView({
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-1">
                 <Fact
                   label="Core Material"
-                  value={product.material ?? (product.categorySlug === "jewellery" ? "18K Gold Vermeil (2.5µm)" : "18oz Cotton Canvas")}
+                  value={product.material ?? (product.categorySlug === "jewellery" ? "316L Stainless Steel (18K PVD Gold)" : "18oz Cotton Canvas")}
                 />
                 <Fact
                   label="Weight & Feel"
@@ -204,7 +204,7 @@ export function ProductPageView({
                   label="Closure / Post"
                   value={
                     product.categorySlug === "jewellery" || /earrings|ring|pendant/i.test(product.slug)
-                      ? (/earrings/i.test(product.slug) ? "Push-back titanium post" : "Comfort rounded profile")
+                      ? (/earrings/i.test(product.slug) ? "Surgical 316L post / secure click" : "Comfort rounded profile")
                       : "Reinforced webbing handles"
                   }
                 />

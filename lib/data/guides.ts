@@ -2,22 +2,21 @@ import { Guide } from "@/lib/types";
 
 export const guides: Guide[] = [
   {
-    slug: "vermeil-care-preservation",
-    title: "The 18K Vermeil Preservation Manual",
-    excerpt:
-      "2.5 microns of molten 18K gold over solid 925 sterling silver is built to endure. Here is how to maintain its luminous satin sheen.",
-    category: "Joaillerie Care",
+    slug: "stainless-steel-pvd-care",
+    title: "Stainless Steel & PVD Gold Care: The Anti-Tarnish Manual",
+    excerpt: "Surgical-grade 316L stainless steel bonded with vacuum PVD 18K gold is 100% waterproof and built to endure. Here is how to maintain its radiant finish.",
+    category: "Jewellery Care",
     publishedAt: "2026-06-15",
     readTime: "4 min read",
     content: [
-      "Gold vermeil is a noble, regulated luxury metallurgy: 100% recycled 925 sterling silver plated with a generous 2.5 microns of pure 18-karat gold. Unlike flash-plated brass, it does not flake or oxidize when handled with mindful intention.",
-      "The golden rule of vermeil preservation is 'last on, first off'. Put on your vermeil hoops, huggies, and drops after applying perfumes, lotions, and sunscreens. Alcohol vapors and cosmetic silicones can dull the hand-polished satin luster over time.",
-      "Never use ultrasonic cleaners with harsh chemicals or abrasive jewelers' rouges. Instead, gently buff your piece with the complimentary microfiber atelier polishing cloth provided in every box, and store each piece separately in its unbleached linen pouch to prevent surface friction.",
+      "316L surgical-grade stainless steel with vacuum PVD 18K gold plating is virtually indestructible: 100% waterproof, sweatproof, and resistant to environmental oxidation. Unlike cheap brass or fashion alloys, it will never flake, rust, or turn your skin green.",
+      "You can comfortably wear BAZZARO earrings in the shower, during high-intensity gym sessions, and through humid monsoons. PVD (Physical Vapor Deposition) creates an atomic-level bond with the steel, providing extraordinary wear resistance.",
+      "To maintain mirror luster, simply rinse with lukewarm water and mild organic soap if needed, then wipe dry with a soft cloth. Store each pair in its unbleached linen pouch when traveling to prevent scratch friction from keys or other hard items.",
     ],
   },
   {
     slug: "lost-wax-casting-atelier",
-    title: "Lost-Wax Casting: From Sculpted Wax to Solid Silver",
+    title: "Lost-Wax Casting: From Sculpted Wax to Precision Steel",
     excerpt:
       "Inside our Jaipur foundry: how our brutalist signets and molten cuffs are carved and cast by generational master metalsmiths.",
     category: "Craftsmanship",
@@ -26,7 +25,7 @@ export const guides: Guide[] = [
     content: [
       "Every BAZZARO jewellery piece begins not on a 3D printer, but in jeweler's carving wax. Our Paris designers sketch organic brutalist curves, which our Jaipur artisans carve by hand using heated steel spatulas and files.",
       "Once perfected, the wax form is encased in a ceramic investment plaster and placed in a high-temperature kiln. The wax melts away entirely — hence 'lost wax' — leaving behind a pristine negative cavity of microscopic precision.",
-      "Liquid recycled 925 sterling silver heated to over 960°C is poured into the vacuum chamber, filling every curve. After cooling, each piece is hand-chiseled, deburred, quenched, and polished with diamond paste before entering the 18K vermeil bath.",
+      "Precision surgical stainless steel heated to over 960°C is poured into the vacuum chamber, filling every curve. After cooling, each piece is hand-chiseled, deburred, quenched, and polished with diamond paste before receiving vacuum PVD 18K gold bonding.",
     ],
   },
   {
@@ -39,7 +38,7 @@ export const guides: Guide[] = [
     readTime: "4 min read",
     content: [
       "In an era overwhelmed by ephemeral plastic novelty items, executive recipients appreciate weight and silence. A thoughtful gift should feel like an heirloom from the very moment the wax seal is broken.",
-      "Our Gifting Directorate works with wedding parties and corporate executives to create custom bespoke suites: serialized vermeil talismans, hot-stamped gold foil linen boxes, and custom embroidered 18oz canvas carry.",
+      "Our Gifting Directorate works with wedding parties and corporate executives to create custom bespoke suites: waterproof 18K PVD gold talismans, hot-stamped gold foil linen boxes, and custom embroidered 18oz canvas carry.",
       "Lead time for bespoke monograms is typically 10 to 14 days. Every suite is shipped in insured tamper-evident packaging directly to recipients or presented in collective vanity trunks.",
     ],
   },

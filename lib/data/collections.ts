@@ -5,8 +5,8 @@ export const collections: Collection[] = [
   {
     slug: "new-in",
     name: "The SS26 Atelier Drop",
-    description: "The latest chapter in liquid vermeil joaillerie and architectural canvas carry. Fresh lost-wax castings and numbered limited editions.",
-    seoDescription: "Explore the newest 18K gold vermeil earrings, chunky hoops, and archival canvas carry releases at BAZZARO. Fresh lost-wax castings and numbered limited editions.",
+    description: "The latest chapter in waterproof stainless steel jewellery and architectural canvas carry. Fresh lost-wax castings and numbered limited editions.",
+    seoDescription: "Explore the newest waterproof stainless steel earrings, chunky hoops, and archival canvas carry releases at BAZZARO. Fresh lost-wax castings and numbered limited editions.",
     productSlugs: [
       "croissant-dome-hoops",
       "goccia-teardrop-hoops",
@@ -24,8 +24,8 @@ export const collections: Collection[] = [
   {
     slug: "solis-joaillerie",
     name: "The Solis Joaillerie Series",
-    description: "Hand-sculpted in liquid 18K gold vermeil over solid 925 recycled sterling silver. Lost-wax cast sun talismans, organic contour hoops, and sculptural huggies.",
-    seoDescription: "Shop the Solis Joaillerie Series in 18K gold vermeil over recycled 925 sterling silver at BAZZARO. Anti-tarnish chunky hoops, sun medallion drops, and celestial huggies.",
+    description: "Hand-sculpted in surgical 316L stainless steel with vacuum PVD 18K gold plating. Lost-wax cast sun talismans, organic contour hoops, and sculptural huggies.",
+    seoDescription: "Shop the Solis Joaillerie Series in waterproof 316L stainless steel with 18K PVD gold plating at BAZZARO. Anti-tarnish chunky hoops, sun medallion drops, and celestial huggies.",
     productSlugs: [
       "croissant-dome-hoops",
       "corda-braided-rope-hoops",

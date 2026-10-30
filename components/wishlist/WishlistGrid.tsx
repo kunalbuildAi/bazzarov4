@@ -24,7 +24,7 @@ export function WishlistGrid({ products }: { products: Product[] }) {
         <span className="foil-stamp text-xs">ATELIER VAULT</span>
         <h2 className="serif-display text-2xl sm:text-3xl text-ink mt-3">Your Vault is Empty</h2>
         <p className="font-editorial-serif text-lg text-ink/75 mt-3 leading-relaxed">
-          Curate your personal selection of fine vermeil talismans, sculptural cuffs, and archival canvas carry.
+          Curate your personal selection of fine anti-tarnish stainless steel talismans, sculptural cuffs, and archival canvas carry.
         </p>
         <div className="mt-8">
           <Link

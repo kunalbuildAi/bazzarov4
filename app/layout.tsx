@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     template: "%s | BAZZARO",
   },
   description:
-    "Jewellery & objects for everyday expression. Sculpted in liquid vermeil, crafted with stillness and tactile warmth. Curated in Mumbai & Paris.",
+    "Jewellery & objects for everyday expression. Sculpted in 18K PVD gold, crafted with stillness and tactile warmth. Curated in Mumbai & Paris.",
   openGraph: {
     siteName: "BAZZARO",
     type: "website",

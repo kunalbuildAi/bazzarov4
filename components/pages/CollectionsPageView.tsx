@@ -20,21 +20,21 @@ const COLLECTION_VISUALS: Record<
   "new-in": {
     image: "/images/hero_model_2k.jpg",
     vol: "Vol. 01",
-    materials: "18K Liquid Vermeil & 18oz Canvas",
+    materials: "18K 18K PVD gold & 18oz Canvas",
     tagline: "Latest Arrivals Collection",
     badge: "Just Released",
   },
   "solis-joaillerie": {
     image: "/images/monograph_solis.jpg",
     vol: "Vol. 02",
-    materials: "2.5 µm 18K Vermeil · 925 Silver Core",
+    materials: "18K PVD gold layer · surgical stainless steel Core",
     tagline: "Lost-Wax Cast Joaillerie",
     badge: "Haute Edition",
   },
   "best-sellers": {
     image: "/images/monograph_candid.jpg",
     vol: "Vol. 03",
-    materials: "Fine Vermeil & Archival Canvas",
+    materials: "Fine anti-tarnish stainless steel & Archival Canvas",
     tagline: "Most Coveted Atelier Icons",
     badge: "Signature",
   },
@@ -86,7 +86,7 @@ export function CollectionsPageView({
                 <span className="italic font-normal text-cocoa">Collections.</span>
               </h1>
               <p className="font-editorial-serif text-xl sm:text-2xl text-ink/80 mt-5 max-w-2xl leading-relaxed">
-                Seasonal monographs, numbered lost-wax vermeil drops, and architectural carry engineered to outlive trends.
+                Seasonal monographs, numbered lost-wax anti-tarnish stainless steel drops, and architectural carry engineered to outlive trends.
               </p>
             </div>
 
@@ -276,7 +276,7 @@ export function CollectionsPageView({
               Custom Corporate &amp; Wedding Suites
             </h2>
             <p className="font-editorial-serif text-lg sm:text-xl text-ivory/80 max-w-xl mx-auto leading-relaxed">
-              Curate a custom suite combining liquid vermeil joaillerie, personalized wax-sealed greeting cards, and 18oz archival canvas carry.
+              Curate a custom suite combining 18K PVD gold joaillerie, personalized wax-sealed greeting cards, and 18oz archival canvas carry.
             </p>
             <div className="pt-4 flex flex-wrap justify-center gap-4">
               <Link

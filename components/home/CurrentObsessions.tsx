@@ -22,18 +22,18 @@ const OBSESSIONS: ObsessionItem[] = [
   {
     id: "obs-1",
     name: "Croissant Dôme Chunky Hoops",
-    subtitle: "Fluted 18K Vermeil",
+    subtitle: "Waterproof 316L Steel",
     price: 1299,
     packshot: "/images/products/croissant-dome-hoops.jpg",
     worn: "/images/products/croissant-dome-hoops-2.jpg",
-    tag: "Vol. I · Vermeil",
+    tag: "Vol. I · 316L Steel",
     slug: "croissant-dome-hoops",
     category: "jewellery",
   },
   {
     id: "obs-2",
     name: "Goccia Teardrop Statement Hoops",
-    subtitle: "Molten 18K Vermeil",
+    subtitle: "Waterproof 316L Steel",
     price: 1199,
     packshot: "/images/products/goccia-teardrop-hoops.jpg",
     worn: "/images/products/goccia-teardrop-hoops-2.jpg",
@@ -229,7 +229,7 @@ export function CurrentObsessions() {
                     : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
                 }`}
               >
-                Fine Vermeil (4)
+                Fine anti-tarnish stainless steel (4)
               </button>
               <button
                 type="button"

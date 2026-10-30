@@ -7,14 +7,13 @@ export const brands: Brand[] = [
     name: "BAZZARO Maison",
     tagline: "Beyond Ordinary. Wearable sculpture & archival carry.",
     description:
-      "The flagship atelier line — spanning lost-wax cast 18K gold vermeil joaillerie, sculptural signet talismans, and heavyweight 18oz organic duck canvas carry.",
+      "The flagship atelier line — spanning waterproof 18K PVD gold stainless steel jewellery, sculptural signet talismans, and heavyweight 18oz organic duck canvas carry.",
   },
   {
     slug: "bazzaro-joaillerie",
     name: "BAZZARO Joaillerie",
-    tagline: "Liquid 18K vermeil on solid 925 recycled silver.",
-    description:
-      "Hand-sculpted in Paris and Jaipur. Molten chunky hoops, tactile sun medallions, and baroque pearl drops designed to command attention.",
+    tagline: "Waterproof 18K PVD gold on surgical 316L stainless steel.",
+    description: "Crafted for effortless daily wear. Waterproof chunky hoops, tactile sun medallions, and baroque pearl drops designed to outlive trends without tarnishing.",
   },
   {
     slug: "bazzaro-archival",

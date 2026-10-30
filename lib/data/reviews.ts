@@ -25,7 +25,7 @@ export const reviews: Review[] = [
     author: "Ananya M. (Bandra, Mumbai)",
     rating: 5,
     title: "Chunky yet surprisingly weightless",
-    body: "I was worried these would drag on my lobes because they look so bold and chunky in the photos, but they are hollow inside! Wore them through an 8-hour workday and dinner without feeling any pull. The 18K vermeil shine is gorgeous.",
+    body: "I was worried these would drag on my lobes because they look so bold and chunky in the photos, but they are hollow inside! Wore them through an 8-hour workday and dinner without feeling any pull. The 18K 18K PVD gold shine is gorgeous.",
     date: "2026-10-14",
     verified: true,
     helpful: 28
@@ -35,7 +35,7 @@ export const reviews: Review[] = [
     productSlug: "croissant-dome-hoops",
     author: "Dr. Rohini K. (Indiranagar, Bengaluru)",
     rating: 5,
-    title: "True anti-tarnish vermeil",
+    title: "True anti-tarnish 18K PVD gold",
     body: "Been wearing these continuously for 3 weeks through hot gym sessions and humid Bangalore weather. No green marks, no flaking. The click closure is very secure too.",
     date: "2026-10-22",
     verified: true,
@@ -146,7 +146,7 @@ export const reviews: Review[] = [
     author: "Natasha C. (Goa)",
     rating: 5,
     title: "Waterproof test passed",
-    body: "Forgot to take them off before showering multiple times; no discolouration whatsoever. True quality vermeil.",
+    body: "Forgot to take them off before showering multiple times; no discolouration whatsoever. True quality 18K PVD gold.",
     date: "2026-10-20",
     verified: true,
     helpful: 13
@@ -366,7 +366,7 @@ export const reviews: Review[] = [
     author: "Preeti D. (Pune)",
     rating: 5,
     title: "My signature talisman",
-    body: "Subtle cosmic symbolism and impeccable vermeil finish. Stays secure all day.",
+    body: "Subtle cosmic symbolism and impeccable 18K PVD gold finish. Stays secure all day.",
     date: "2026-10-24",
     verified: true,
     helpful: 14

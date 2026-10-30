@@ -111,7 +111,7 @@ export default function CheckoutPage() {
           <span className="foil-stamp text-xs">CLIENT SANCTUARY</span>
           <h1 className="serif-display text-3xl mt-3 text-ink">Your Selection is Empty</h1>
           <p className="font-editorial-serif text-lg text-ink/70 mt-3 leading-relaxed">
-            Please add fine vermeil joaillerie or archival carry before entering the checkout salon.
+            Please add fine anti-tarnish stainless steel joaillerie or archival carry before entering the checkout salon.
           </p>
           <div className="mt-8">
             <Link

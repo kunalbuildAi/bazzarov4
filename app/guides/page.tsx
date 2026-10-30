@@ -10,11 +10,11 @@ import { Sparkles, Clock, ArrowUpRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "L'Atelier Journal & Guides — BAZZARO",
   description:
-    "Metallurgical insights, 18K vermeil preservation, styling notes, and material archives from the BAZZARO editorial desk.",
+    "Metallurgical insights, 18K PVD gold stainless steel preservation, styling notes, and material archives from the BAZZARO editorial desk.",
 };
 
 const ARTICLE_IMAGES: Record<string, string> = {
-  "vermeil-care-preservation": "/images/monograph_candid.jpg",
+  "anti-tarnish stainless steel-care-preservation": "/images/monograph_candid.jpg",
   "lost-wax-casting-atelier": "/images/hero_model_2k.jpg",
   "bespoke-gifting-etiquette": "/images/gifting_diwali.jpg",
   "how-to-style-a-tote-bag": "/images/tote_hero.jpg",
@@ -38,7 +38,7 @@ export default function GuidesPage() {
               L&apos;Atelier Journal
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Dispatches on 18K vermeil metallurgy, archival canvas engineering, and thoughtful everyday rituals.
+              Dispatches on 18K PVD gold stainless steel metallurgy, archival canvas engineering, and thoughtful everyday rituals.
             </p>
           </div>
         </Container>

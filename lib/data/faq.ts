@@ -10,35 +10,31 @@ export interface FAQCategory {
 
 export const FAQ_DATA: FAQCategory[] = [
   {
-    category: "Fine Jewellery & 18K Vermeil",
+    category: "Stainless Steel & 18K PVD Gold Jewellery",
     items: [
       {
-        q: "What is 18K Gold Vermeil and how does it differ from regular gold plating?",
-        a: "Gold vermeil is a regulated luxury standard. While ordinary fashion jewellery consists of flash-plated brass with only 0.1–0.2 microns of gold, BAZZARO vermeil features a core of solid 925 recycled sterling silver layered with a generous 2.5 microns of genuine 18-karat gold. It offers the heirloom weight, hypoallergenic safety, and lasting radiance of fine gold at accessible atelier pricing.",
+        q: "What material is BAZZARO jewellery crafted from?",
+        a: "All BAZZARO jewellery is crafted from surgical-grade 316L stainless steel bonded with advanced vacuum PVD (Physical Vapor Deposition) 18K gold plating. It is 100% waterproof, sweatproof, rust-resistant, hypoallergenic, and will never turn your skin green.",
       },
       {
-        q: "Are BAZZARO earrings hypoallergenic and safe for sensitive ears?",
-        a: "Yes, 100%. All BAZZARO earrings are crafted with a solid 925 sterling silver base and 18K gold vermeil plating, completely free of nickel, lead, cadmium, and brass alloys. They are dermatologically tested and safe for sensitive, easily irritated earlobes.",
+        q: "How does 18K PVD Gold Plating compare to ordinary gold plating?",
+        a: "Standard flash gold plating on cheap brass or alloy wears off in weeks. Vacuum PVD (Physical Vapor Deposition) is an industrial high-vacuum coating process that vaporizes 18K gold and molecularly bonds it to 316L stainless steel. The result is a finish up to 10 times more scratch-resistant and durable than standard electroplating.",
       },
       {
-        q: "Will 18K gold vermeil earrings tarnish or turn skin green?",
-        a: "No. Unlike cheap brass or copper alloy jewellery that oxidizes and causes green discoloration on skin, genuine 18K vermeil on solid 925 silver does not turn green. In addition, BAZZARO applies a clear, skin-safe anti-tarnish molecular barrier that shields against humidity, perspiration, and environmental oxidation.",
+        q: "Can I wear BAZZARO earrings in the shower, pool, or gym?",
+        a: "Yes, 100%. Our 316L stainless steel pieces are fully waterproof and sweatproof. You can shower, swim, work out, and apply perfumes or lotions without worrying about tarnishing, fading, or corrosion.",
       },
       {
-        q: "Can I wear BAZZARO earrings in the shower or during workouts?",
-        a: "Our vermeil pieces are water-resilient and sweat-resistant. While occasional splashes or rain will not harm them, we advise removing your jewellery before swimming in chlorinated pools, hot sulfur baths, or applying alcohol-based perfumes to preserve the high-polish satin finish over decades.",
+        q: "Will BAZZARO stainless steel earrings turn my skin green?",
+        a: "Never. Green skin discoloration occurs when cheap copper or brass alloys oxidize upon contact with skin sweat. BAZZARO jewellery contains zero copper, brass, or cheap base alloys. Surgical 316L stainless steel is biologically inert and will never discolor your skin.",
       },
       {
-        q: "Are BAZZARO pieces hallmarked and certified?",
-        a: "Yes. Every piece of joaillerie is laser-hallmarked with our official Maison seal and '925' purity mark confirming certified sterling silver core integrity. Each order includes a serialized Certificate of Authenticity specifying metal purity and provenance.",
+        q: "Are BAZZARO earrings safe for sensitive earlobes?",
+        a: "Yes, absolutely. 316L stainless steel is medical and surgical grade—the exact grade used in surgical tools and piercing studs. It is completely nickel-free, lead-free, and hypoallergenic, making it ideal for easily irritated or sensitive ears.",
       },
       {
-        q: "How should I care for and clean my vermeil pieces?",
-        a: "To preserve your piece's molten luster, avoid direct contact with alcohol-based perfumes, chlorinated pools, and abrasive cleansers. Gently buff with the complimentary microfiber atelier polishing cloth provided in every box. Store individually in your linen keepsake pouch when not worn.",
-      },
-      {
-        q: "Do you offer a replating or restoration concierge?",
-        a: "Yes. We stand behind our creations for life. If after years of continuous wear you wish to restore the liquid 18K gold vermeil coat, our Jaipur atelier provides an archival dip-replating service at modest atelier cost.",
+        q: "How should I clean and care for my stainless steel jewellery?",
+        a: "Because 316L stainless steel is naturally rust-proof and tough, maintenance is effortless. Simply rinse with warm water and mild soap if needed, then wipe dry with a soft cloth. Store in your complimentary linen pouch when traveling.",
       },
     ],
   },
@@ -64,7 +60,7 @@ export const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         q: "Can we order bespoke gifting suites for Diwali, weddings, or corporate milestones?",
-        a: "Absolutely. Our Gifting Directorate curates signature suites combining vermeil objet, personalized wax-sealed greeting scrolls, and custom debossed archival totes. We cater to orders ranging from 25 to 5,000+ units.",
+        a: "Absolutely. Our Gifting Directorate curates signature suites combining waterproof stainless steel jewellery, personalized wax-sealed greeting scrolls, and custom debossed archival totes. We cater to orders ranging from 25 to 5,000+ units.",
       },
       {
         q: "Are company monograms and custom foils available?",
@@ -77,7 +73,7 @@ export const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         q: "What are your delivery timelines and courier partners?",
-        a: "Orders are prepared within 24 hours at our fulfillment salon and dispatched via insured air express (Blue Dart / Delhivery). Pan-India delivery takes 2–4 business days. International deliveries to over 40 countries take 4–7 business days.",
+        a: "Orders are prepared within 24 hours at our fulfillment salon and dispatched via insured air express (Blue Dart / Delhivery). Pan-India delivery takes 2–4 business days. International deliveries take 4–7 business days.",
       },
       {
         q: "Is shipping insured against loss or damage?",
@@ -107,4 +103,3 @@ export const FAQ_DATA: FAQCategory[] = [
 export function getAllFaqItems(): { q: string; a: string }[] {
   return FAQ_DATA.flatMap((c) => c.items);
 }
-

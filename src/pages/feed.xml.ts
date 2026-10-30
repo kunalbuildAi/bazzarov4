@@ -86,7 +86,7 @@ ${additionalImages.join("\n")}
   <channel>
     <title>BAZZARO Official Store Product Feed</title>
     <link>${SITE}</link>
-    <description>Official Google Merchant Center Product Feed for BAZZARO Demi-Fine Jewellery &amp; Archival Carry</description>
+    <description>Official Google Merchant Center Product Feed for BAZZARO Waterproof Stainless Steel Jewellery &amp; Archival Carry</description>
 ${itemsXml}
   </channel>
 </rss>`;

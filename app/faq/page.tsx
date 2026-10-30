@@ -7,17 +7,17 @@ import { Sparkles, HelpCircle, ArrowUpRight, ShieldCheck, Gem, Package, RotateCc
 export const metadata: Metadata = {
   title: "FAQ & Atelier Compendium — BAZZARO",
   description:
-    "Everything you need to know regarding 18K vermeil jewellery care, archival canvas maintenance, insured shipping, bespoke gifting, and hallmark authenticity.",
+    "Everything you need to know regarding 18K PVD gold stainless steel jewellery care, archival canvas maintenance, insured shipping, bespoke gifting, and hallmark authenticity.",
 };
 
 const FAQ_SECTIONS = [
   {
-    category: "Fine Jewellery & 18K Vermeil",
+    category: "Fine Jewellery & 18K PVD gold stainless steel",
     icon: Gem,
     items: [
       {
-        q: "What is 18K Gold Vermeil and how does it differ from regular gold plating?",
-        a: "Gold vermeil is a regulated luxury standard. While ordinary fashion jewellery consists of flash-plated brass with only 0.1–0.2 microns of gold, BAZZARO vermeil features a core of solid 925 recycled sterling silver layered with a generous 2.5 microns of genuine 18-karat gold. It offers the heirloom weight, hypoallergenic safety, and lasting radiance of fine gold at accessible atelier pricing.",
+        q: "What is 18K 18K PVD gold stainless steel and how does it differ from regular gold plating?",
+        a: "18K PVD gold stainless steel is a regulated luxury standard. While ordinary fashion jewellery consists of flash-plated brass with only 0.1–0.2 microns of gold, BAZZARO anti-tarnish stainless steel features a core of solid 925 recycled sterling silver layered with a generous 2.5 microns of genuine 18-karat gold. It offers the heirloom weight, hypoallergenic safety, and lasting radiance of fine gold at accessible atelier pricing.",
       },
       {
         q: "Are BAZZARO pieces hallmarked and certified?",
@@ -28,12 +28,12 @@ const FAQ_SECTIONS = [
         a: "We provide an accurate printable sizing guide and millimeter measurements on every product dossier. Our open cuffs (such as the Solis Cuff) are gently malleable to fit wrists from 14cm to 19cm comfortably. For personalized sizing advice, consult our WhatsApp Concierge.",
       },
       {
-        q: "How should I care for and clean my vermeil pieces?",
+        q: "How should I care for and clean my anti-tarnish stainless steel pieces?",
         a: "To preserve your piece's molten luster, avoid direct contact with alcohol-based perfumes, chlorinated pools, and abrasive cleansers. Gently buff with the complimentary microfiber atelier polishing cloth provided in every box. Store individually in your linen keepsake pouch when not worn.",
       },
       {
         q: "Do you offer a replating or restoration concierge?",
-        a: "Yes. We stand behind our creations for life. If after years of continuous wear you wish to restore the liquid 18K gold vermeil coat, our Jaipur atelier provides an archival dip-replating service at modest atelier cost.",
+        a: "Yes. We stand behind our creations for life. If after years of continuous wear you wish to restore the liquid 18K 18K PVD gold stainless steel coat, our Jaipur atelier provides an archival dip-replating service at modest atelier cost.",
       },
     ],
   },
@@ -61,7 +61,7 @@ const FAQ_SECTIONS = [
     items: [
       {
         q: "Can we order bespoke gifting suites for Diwali, weddings, or corporate milestones?",
-        a: "Absolutely. Our Gifting Directorate curates signature suites combining vermeil objet, personalized wax-sealed greeting scrolls, and custom debossed archival totes. We cater to orders ranging from 25 to 5,000+ units.",
+        a: "Absolutely. Our Gifting Directorate curates signature suites combining anti-tarnish stainless steel objet, personalized wax-sealed greeting scrolls, and custom debossed archival totes. We cater to orders ranging from 25 to 5,000+ units.",
       },
       {
         q: "Are company monograms and custom foils available?",
@@ -120,7 +120,7 @@ export default function FAQPage() {
               The Compendium
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Clear answers on metallurgical standards, vermeil preservation, bespoke gifting suites, and worldwide insured transit.
+              Clear answers on metallurgical standards, anti-tarnish stainless steel preservation, bespoke gifting suites, and worldwide insured transit.
             </p>
           </div>
         </Container>

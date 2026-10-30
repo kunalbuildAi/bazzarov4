@@ -136,7 +136,7 @@ export default async function ShopPage({
         <SectionHeading
           eyebrow={`${filtered.length} Object${filtered.length === 1 ? "" : "s"} In Rotation`}
           title="ALL OBJECTS"
-          description="Curated daily in numbered drops. Fine liquid vermeil jewellery, tactile canvas totes, and atelier editions."
+          description="Curated daily in numbered drops. Fine 18K PVD gold jewellery, tactile canvas totes, and atelier editions."
           className="mt-6 mb-10"
         />
 

@@ -10,7 +10,7 @@ const ITEMS: TrustItem[] = [
   {
     icon: Droplets,
     title: "Anti-Tarnish & Water Resistant",
-    subtitle: "2.5µm 18K vermeil / dense canvas",
+    subtitle: "316L stainless steel / dense canvas",
   },
   {
     icon: ShieldCheck,
