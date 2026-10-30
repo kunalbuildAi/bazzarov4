@@ -9,17 +9,35 @@ import { ToteBagsShowcase } from "@/components/home/ToteBagsShowcase";
 import { TheMoment } from "@/components/home/TheMoment";
 import { CorporateGifting } from "@/components/home/CorporateGifting";
 import { getProductsAsync } from "@/lib/data/products";
+import { faqJsonLd } from "@/lib/jsonld";
 
 const allProducts = await getProductsAsync();
 const toteProducts = allProducts.filter(
   (p) => p.slug.includes("tote") || p.categorySlug !== "jewellery"
 );
+
+// High-value AEO / GEO Homepage FAQ Schema
+const homeFaqSchema = faqJsonLd([
+  {
+    q: "What is BAZZARO jewellery made of?",
+    a: "BAZZARO jewellery is crafted from thick 18K gold vermeil (2.5 microns) layered over a certified core of solid 925 recycled sterling silver. It is 100% nickel-free, hypoallergenic, and sealed with an anti-tarnish molecular barrier.",
+  },
+  {
+    q: "What products does BAZZARO offer?",
+    a: "BAZZARO specializes in demi-fine 18K gold vermeil earrings (chunky hoops, baroque pearl drops, huggies) and archival 18oz unbleached organic cotton canvas tote bags at a flat rate of ₹600.",
+  },
+  {
+    q: "Does BAZZARO ship across India?",
+    a: "Yes. BAZZARO provides insured express air shipping across India via Blue Dart and Delhivery with average delivery in 2–4 business days. Free shipping on orders over ₹999.",
+  },
+]);
 ---
 
 <Layout
-  title="BAZZARO — Beyond Ordinary | Fine Jewellery & Atelier Objects"
-  description="Jewellery & objects for everyday expression. Sculpted in liquid vermeil, crafted with stillness and tactile warmth. Curated in Mumbai & Paris."
+  title="BAZZARO — Beyond Ordinary | Demi-Fine 18K Vermeil Jewellery & 18oz Carry"
+  description="Modern Indian atelier crafting demi-fine 18K gold vermeil earrings, chunky hoops, and archival 18oz organic canvas carry. Solid 925 silver cores, hypoallergenic, and anti-tarnish."
   preloadImage="/images/tote_campaign_wide.webp"
+  jsonLd={[homeFaqSchema]}
 >
   <div class="w-full flex flex-col bg-canvas text-ink overflow-x-hidden">
     <AtelierHero client:load />

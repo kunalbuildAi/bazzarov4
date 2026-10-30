@@ -3,16 +3,31 @@ import Layout from "../layouts/Layout.astro";
 import { ShopPageView } from "@/components/shop/ShopPageView";
 import { getCategoriesAsync } from "@/lib/data/categories";
 import { getProductsAsync } from "@/lib/data/products";
+import { collectionPageJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 const [categories, products] = await Promise.all([
   getCategoriesAsync(),
   getProductsAsync(),
 ]);
+
+const shopCollectionLd = collectionPageJsonLd({
+  name: "Shop All Atelier Objects",
+  description:
+    "Explore the complete BAZZARO catalog: handcrafted 18K gold vermeil earrings, chunky hoops, baroque pearl drops, and archival heavyweight canvas tote bags.",
+  url: "/shop/",
+  products,
+});
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Shop All", href: "/shop/" },
+]);
 ---
 
 <Layout
-  title="Shop All Objects (₹600) | BAZZARO"
-  description="Shop the full BAZZARO canvas art tote collection — 100% heavyweight cotton canvas screenprinted totes at ₹600 flat."
+  title="Shop All Objects — Demi-Fine 18K Vermeil Jewellery & 18oz Totes | BAZZARO"
+  description="Explore the complete BAZZARO catalog: handcrafted 18K gold vermeil earrings, chunky hoops, baroque pearl drops, and archival heavyweight canvas tote bags."
+  jsonLd={[shopCollectionLd, breadcrumbs]}
 >
   <ShopPageView client:load categories={categories} products={products} />
 </Layout>

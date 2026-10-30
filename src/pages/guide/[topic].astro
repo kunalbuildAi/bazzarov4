@@ -2,6 +2,7 @@
 import Layout from "@/src/layouts/Layout.astro";
 import { guides, getGuide } from "@/lib/data/guides";
 import { GuideDetailPageView } from "@/components/pages/GuideDetailPageView";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 export function getStaticPaths() {
   return guides.map((g) => ({
@@ -12,11 +13,19 @@ export function getStaticPaths() {
 
 const { topic } = Astro.params;
 const { guide } = Astro.props;
+
+const articleSchema = articleJsonLd(guide);
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Guides & Atelier Journal", href: "/guides/" },
+  { label: guide.title, href: `/guide/${guide.slug}/` },
+]);
 ---
 
 <Layout
   title={`${guide.title} — L'Atelier Journal | BAZZARO`}
   description={guide.excerpt}
+  jsonLd={[articleSchema, breadcrumbs]}
 >
   <GuideDetailPageView guide={guide} client:load />
 </Layout>

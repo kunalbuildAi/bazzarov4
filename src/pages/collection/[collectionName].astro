@@ -6,6 +6,7 @@ import {
   getCollectionAsync,
 } from "@/lib/data/collections";
 import { getProductsAsync } from "@/lib/data/products";
+import { collectionPageJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 export async function getStaticPaths() {
   const collections = await getCollectionsAsync();
@@ -30,11 +31,25 @@ const allCollections = await getCollectionsAsync();
 const otherCollections = allCollections
   .filter((c) => c.slug !== collection.slug)
   .slice(0, 3);
+
+const collectionSchema = collectionPageJsonLd({
+  name: collection.name,
+  description: collection.seoDescription || collection.description,
+  url: `/collection/${collection.slug}/`,
+  products: collectionProducts,
+});
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Collections", href: "/collections/" },
+  { label: collection.name, href: `/collection/${collection.slug}/` },
+]);
 ---
 
 <Layout
   title={`${collection.name} — BAZZARO Atelier`}
   description={collection.seoDescription || collection.description}
+  jsonLd={[collectionSchema, breadcrumbs]}
 >
   <CollectionDetailPageView
     collection={collection}

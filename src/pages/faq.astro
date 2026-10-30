@@ -1,11 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { FAQPageView } from "@/components/pages/FAQPageView";
+import { getAllFaqItems } from "@/lib/data/faq";
+import { faqJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+
+const allFaqs = getAllFaqItems();
+const faqSchema = faqJsonLd(allFaqs);
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "FAQ & Compendium", href: "/faq/" },
+]);
 ---
 
 <Layout
-  title="FAQ & Atelier Compendium — BAZZARO"
-  description="Everything you need to know regarding 18K vermeil jewellery care, archival canvas maintenance, insured shipping, bespoke gifting, and hallmark authenticity."
+  title="FAQ & Atelier Compendium — 18K Vermeil Care, Shipping & Specs | BAZZARO"
+  description="Official BAZZARO answers on 18K gold vermeil metallurgy, anti-tarnish care, hypoallergenic testing, express pan-India insured shipping, and lifetime warranty."
+  jsonLd={[faqSchema, breadcrumbs]}
 >
   <FAQPageView />
 </Layout>

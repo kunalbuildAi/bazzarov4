@@ -6,6 +6,7 @@ import {
   getCategoryAsync,
 } from "@/lib/data/categories";
 import { getProductsByCategoryAsync } from "@/lib/data/products";
+import { collectionPageJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 export async function getStaticPaths() {
   const categories = await getCategoriesAsync();
@@ -25,11 +26,25 @@ if (!category || !sub) {
 }
 
 const productList = await getProductsByCategoryAsync(category.slug, sub.slug);
+
+const collectionSchema = collectionPageJsonLd({
+  name: `${sub.name} — ${category.name}`,
+  description: `Discover handcrafted ${sub.name.toLowerCase()} in our ${category.name} atelier. ${sub.description}`,
+  url: `/category/${category.slug}/${sub.slug}/`,
+  products: productList,
+});
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: category.name, href: `/category/${category.slug}/` },
+  { label: sub.name, href: `/category/${category.slug}/${sub.slug}/` },
+]);
 ---
 
 <Layout
   title={`${sub.name} — ${category.name} | BAZZARO`}
   description={`Discover handcrafted ${sub.name.toLowerCase()} in our ${category.name} atelier. ${sub.description}`}
+  jsonLd={[collectionSchema, breadcrumbs]}
 >
   <SubCategoryDetailPageView
     category={category}

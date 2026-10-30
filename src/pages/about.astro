@@ -1,11 +1,18 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { AboutPageView } from "@/components/pages/AboutPageView";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "About the Maison", href: "/about/" },
+]);
 ---
 
 <Layout
   title="About the Maison — The Atelier & Craft | BAZZARO"
   description="Discover BAZZARO — fine jewellery and artisanal carry born between Parisian restraint and Jaipur's master metallurgy. Beyond Ordinary."
+  jsonLd={[breadcrumbs]}
 >
   <AboutPageView />
 </Layout>

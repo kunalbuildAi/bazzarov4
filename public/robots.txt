@@ -1,12 +1,60 @@
+# ========================================================
+# BAZZARO Robots Protocol & AI Crawler Directives
+# Modernized for SEO, Generative Engine Optimization (GEO),
+# and Answer Engine Optimization (AEO).
+# ========================================================
+
+# General Search Engines (Google, Bing, DuckDuckGo)
 User-agent: *
 Allow: /
-
-# Block internal search and cart flows from the index.
 Disallow: /search
 Disallow: /cart
 Disallow: /checkout
 Disallow: /account
 Disallow: /wishlist
 
-# Crawl the sitemap so every collection, product and guide is discoverable.
-Sitemap: https://bazzaro.com/sitemap.xml
+# Generative AI Answer Engines (Perplexity, SearchGPT, Claude, Gemini)
+User-agent: GPTBot
+Allow: /
+Disallow: /search
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /wishlist
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /search
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /wishlist
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /search
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /wishlist
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+# Sitemap Index (Generated statically by Astro)
+Sitemap: https://bazzaro.com/sitemap-index.xml
+
+# LLMs Text Directives (GEO Knowledge Architecture)
+# https://llmstxt.org/
+# Machine-readable brand context, metallurgy specs, and product catalog:
+# https://bazzaro.com/llms.txt
+# https://bazzaro.com/llms-full.txt

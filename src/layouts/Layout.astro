@@ -11,13 +11,19 @@ interface Props {
   ogImage?: string;
   /** Above-the-fold image to fetch in the head, before the bundle parses. */
   preloadImage?: string;
+  /** Custom structured data for Google / Perplexity / SearchGPT rich snippets */
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  /** Explicit canonical URL if needed */
+  canonical?: string;
 }
 
 const {
-  title = "BAZZARO — Beyond Ordinary | Fine Jewellery & Atelier Objects",
-  description = "Jewellery & objects for everyday expression. Sculpted in liquid vermeil, crafted with stillness and tactile warmth. Curated in Mumbai & Paris.",
+  title = "BAZZARO — Beyond Ordinary | Demi-Fine 18K Vermeil Jewellery & 18oz Carry",
+  description = "Modern Indian atelier crafting demi-fine 18K gold vermeil earrings, chunky hoops, and archival 18oz organic canvas carry. Solid 925 silver cores, hypoallergenic, and anti-tarnish.",
   ogImage = "/og-image.jpg",
   preloadImage,
+  jsonLd,
+  canonical,
 } = Astro.props;
 
 const products = await getProductsAsync();
@@ -30,9 +36,15 @@ const orgJson = organizationJsonLd();
 const siteJson = websiteJsonLd();
 
 // Canonical: absolute URL for this page on the configured production site.
-const canonicalUrl = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site).href
-  : undefined;
+const canonicalUrl =
+  canonical ||
+  (Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined);
+
+const extraSchemas = jsonLd
+  ? Array.isArray(jsonLd)
+    ? jsonLd
+    : [jsonLd]
+  : [];
 ---
 
 <!doctype html>
@@ -43,15 +55,30 @@ const canonicalUrl = Astro.site
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Regional & Geotargeting SEO (India Flagship & Atelier) -->
+    <meta name="geo.region" content="IN-MH" />
+    <meta name="geo.placename" content="Mumbai" />
+    <meta name="geo.position" content="19.0760;72.8777" />
+    <meta name="ICBM" content="19.0760, 72.8777" />
+
+    <!-- OpenGraph Metadata -->
+    <meta property="og:site_name" content="BAZZARO" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@bazzaro_official" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+
+    <!-- Icons & Apple Manifest -->
     <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-icon.png" />
@@ -67,8 +94,14 @@ const canonicalUrl = Astro.site
       rel="stylesheet"
     />
 
+    <!-- Core Entity Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(orgJson)} />
     <script type="application/ld+json" set:html={JSON.stringify(siteJson)} />
+
+    <!-- Page Specific Structured Data (Product, Breadcrumbs, FAQ, Article, Collection) -->
+    {extraSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body class="min-h-screen flex flex-col bg-canvas text-ink font-sans selection:bg-brand-caramel selection:text-brand-ivory overflow-x-clip">
     <StoreAppShell client:load featured={featured}>
