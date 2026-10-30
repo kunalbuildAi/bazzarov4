@@ -5,36 +5,6 @@ const oneSize = ["One Size"];
 
 export const products: Product[] = [
   {
-    slug: "sculpted-drop-earrings",
-    name: "Sculpted Drop Earrings",
-    price: 1299,
-    compareAtPrice: 2200,
-    currency: "INR",
-    categorySlug: "jewellery",
-    subCategorySlug: "earrings",
-    brandSlug: "bazzaro-joaillerie",
-    description: "Single batch lost-wax cast drop earrings in molten 18K gold vermeil over recycled 925 sterling silver. Tactile, organic contour that catches light dynamically.",
-    details: [
-      "Liquid 18K vermeil (2.5 µm thickness)",
-      "Recycled 925 sterling silver core",
-      "Lost-wax hand-carved mould",
-      "Hypoallergenic titanium post",
-      "Satin-brushed warm lustre"
-    ],
-    material: "18K Gold Vermeil over 925 Silver",
-    dimensions: "34 × 18 mm",
-    sizes: ["One Size"],
-    colors: ["Molten 18K Gold"],
-    imageTone: "cream",
-    isNew: true,
-    stock: 24,
-    rating: 5.0,
-    reviewCount: 42,
-    bestFor: ["Evening Wear", "Daily Statement", "Gifting"],
-    seoTitle: "Sculpted Drop Earrings in 18K Vermeil | BAZZARO Joaillerie",
-    seoDescription: "Shop the Sculpted Drop Earrings handcrafted in 18K gold vermeil over recycled 925 sterling silver at BAZZARO."
-  },
-  {
     slug: "orbit-ring",
     name: "Orbit Ring",
     price: 899,
@@ -176,34 +146,6 @@ export const products: Product[] = [
     bestFor: ["Tailored Blazers", "Evening Drama"],
     seoTitle: "Sculptural Solis Cuff in 18K Vermeil | BAZZARO",
     seoDescription: "Discover the Sculptural Solis Cuff in lost-wax cast 18K vermeil at BAZZARO."
-  },
-  {
-    slug: "contour-hoops",
-    name: "Molten Contour Hoops",
-    price: 1650,
-    compareAtPrice: 2500,
-    currency: "INR",
-    categorySlug: "jewellery",
-    subCategorySlug: "earrings",
-    brandSlug: "bazzaro-joaillerie",
-    description: "Architectural chunky hoops with an undulating, organic cross-section that flatters every facial contour.",
-    details: [
-      "Diameter: 24mm",
-      "Secure click-in closure",
-      "Lightweight hollow-core casting",
-      "Hypoallergenic & nickel-free"
-    ],
-    material: "18K Gold Vermeil over 925 Silver",
-    dimensions: "24 × 8 mm",
-    sizes: ["One Size"],
-    colors: ["Liquid Gold"],
-    imageTone: "cream",
-    stock: 22,
-    rating: 4.9,
-    reviewCount: 35,
-    bestFor: ["Daily Elevation", "Chic Minimalist"],
-    seoTitle: "Molten Contour Hoops | BAZZARO Joaillerie",
-    seoDescription: "Shop Molten Contour Hoops in 18K gold vermeil at BAZZARO."
   },
   {
     slug: "croissant-dome-hoops",

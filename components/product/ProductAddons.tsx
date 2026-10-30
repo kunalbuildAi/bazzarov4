@@ -24,8 +24,8 @@ const JEWELLERY_ADDONS: AddonItem[] = [
     price: 199,
     compareAtPrice: 350,
     description: "Treated cotton flannel that restores 18K gold vermeil brilliance safely.",
-    imageSrc: "/images/products/sculpted-drop-earrings.png",
-    productSlug: "sculpted-drop-earrings",
+    imageSrc: "/images/products/croissant-dome-hoops.jpg",
+    productSlug: "croissant-dome-hoops",
   },
   {
     id: "addon-travel-roll",

@@ -21,13 +21,13 @@ interface ObsessionItem {
 const OBSESSIONS: ObsessionItem[] = [
   {
     id: "obs-1",
-    name: "Sculpted Drop Earrings",
-    subtitle: "Single Batch Sculpt",
+    name: "Croissant Dôme Chunky Hoops",
+    subtitle: "Fluted 18K Vermeil",
     price: 1299,
-    packshot: "/images/obsessions_earrings_packshot.jpg",
-    worn: "/images/obsessions_earrings_worn.jpg",
+    packshot: "/images/products/croissant-dome-hoops.jpg",
+    worn: "/images/products/croissant-dome-hoops-2.jpg",
     tag: "Vol. I · Vermeil",
-    slug: "sculpted-drop-earrings",
+    slug: "croissant-dome-hoops",
     category: "jewellery",
   },
   {
