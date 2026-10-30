@@ -2,13 +2,19 @@
 import Layout from "../../layouts/Layout.astro";
 import { CollectionsPageView } from "@/components/pages/CollectionsPageView";
 import { getCollectionsAsync } from "@/lib/data/collections";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 const collections = await getCollectionsAsync();
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Collections", href: "/collections/" },
+]);
 ---
 
 <Layout
-  title="The Atelier Portfolios & Collections — BAZZARO"
-  description="Curated fine jewellery vermeil series, numbered lost-wax castings, and archival 18oz canvas carry. Explore the BAZZARO collections."
+  title="Curated Collections — New In, Best Sellers & Gifting | BAZZARO"
+  description="Discover BAZZARO curated collections: The SS26 Atelier Drop, Solis Joaillerie, Best Selling Chunky Hoops, and Bespoke Gifting Suites."
+  jsonLd={[breadcrumbs]}
 >
   <CollectionsPageView collections={collections} />
 </Layout>

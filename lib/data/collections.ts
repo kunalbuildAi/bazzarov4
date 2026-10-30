@@ -6,7 +6,7 @@ export const collections: Collection[] = [
     slug: "new-in",
     name: "The SS26 Atelier Drop",
     description: "The latest chapter in liquid vermeil joaillerie and architectural canvas carry. Fresh lost-wax castings and numbered limited editions.",
-    seoDescription: "Explore the newest fine jewellery vermeil and archival canvas carry releases at BAZZARO.",
+    seoDescription: "Explore the newest 18K gold vermeil earrings, chunky hoops, and archival canvas carry releases at BAZZARO. Fresh lost-wax castings and numbered limited editions.",
     productSlugs: [
       "croissant-dome-hoops",
       "goccia-teardrop-hoops",
@@ -24,8 +24,8 @@ export const collections: Collection[] = [
   {
     slug: "solis-joaillerie",
     name: "The Solis Joaillerie Series",
-    description: "Hand-sculpted in liquid 18K gold vermeil over solid 925 recycled sterling silver. Lost-wax cast sun talismans, organic contour rings, and sculptural cuffs.",
-    seoDescription: "Shop the Solis Joaillerie Series in 18K gold vermeil over recycled 925 sterling silver at BAZZARO.",
+    description: "Hand-sculpted in liquid 18K gold vermeil over solid 925 recycled sterling silver. Lost-wax cast sun talismans, organic contour hoops, and sculptural huggies.",
+    seoDescription: "Shop the Solis Joaillerie Series in 18K gold vermeil over recycled 925 sterling silver at BAZZARO. Anti-tarnish chunky hoops, sun medallion drops, and celestial huggies.",
     productSlugs: [
       "croissant-dome-hoops",
       "corda-braided-rope-hoops",
@@ -50,7 +50,7 @@ export const collections: Collection[] = [
     slug: "best-sellers",
     name: "Most Coveted Atelier Icons",
     description: "Our definitive signatures loved by clients worldwide. From the iconic Croissant Dôme Hoops to the 18oz Archival Carry Tote.",
-    seoDescription: "Shop bestselling fine jewellery and architectural canvas objects at BAZZARO.",
+    seoDescription: "Discover BAZZARO's most-loved icons: Croissant Dôme chunky hoops, Goccia teardrop earrings, Fleur baroque pearl drops, and the 18oz Archival Carry Tote.",
     productSlugs: [
       "croissant-dome-hoops",
       "goccia-teardrop-hoops",

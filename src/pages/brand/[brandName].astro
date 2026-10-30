@@ -25,11 +25,18 @@ let brandProducts = await getProductsByBrandAsync(brand.slug);
 if (brandProducts.length === 0) {
   brandProducts = await getProductsAsync();
 }
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Brands", href: "/brands/" },
+  { label: brand.name, href: `/brand/${brand.slug}/` },
+]);
 ---
 
 <Layout
   title={`${brand.name} — BAZZARO`}
   description={`${brand.tagline} Discover the dedicated collection at BAZZARO.`}
->
+ jsonLd={[breadcrumbs]}>
   <BrandDetailPageView brand={brand} brandProducts={brandProducts} />
 </Layout>

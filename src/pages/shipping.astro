@@ -1,11 +1,18 @@
 ---
-import Layout from "@/src/layouts/Layout.astro";
+import Layout from "../layouts/Layout.astro";
 import { ShippingPageView } from "@/components/pages/ShippingPageView";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Shipping & Returns", href: "/shipping/" },
+]);
 ---
 
 <Layout
-  title="Complimentary Shipping & Returns | BAZZARO"
-  description="Complimentary insured air transit across India, global delivery timelines, and our 14-day atelier exchange policy."
+  title="Free Insured Express Shipping & 7-Day Returns Across India | BAZZARO"
+  description="Enjoy free insured express air delivery across India on orders over ₹999. Fast 2-4 day transit via Blue Dart and Delhivery with our 7-day hassle-free return policy."
+  jsonLd={[breadcrumbs]}
 >
-  <ShippingPageView client:load />
+  <ShippingPageView />
 </Layout>

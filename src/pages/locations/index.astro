@@ -1,12 +1,19 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import { LocationsPageView } from "@/components/pages/LocationsPageView";
+import Layout from "@/src/layouts/Layout.astro";
 import { locations } from "@/lib/data/locations";
+import { LocationsPageView } from "@/components/pages/LocationsPageView";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Atelier Salons", href: "/locations/" },
+]);
 ---
 
 <Layout
-  title="Atelier Salons & Locations — BAZZARO"
-  description="Visit the BAZZARO private salons, flagship spaces, and partner galleries across India."
+  title="Atelier Salons & Showrooms — Mumbai, Bengaluru, New Delhi | BAZZARO"
+  description="Visit the BAZZARO private salons, flagship spaces, and gallery viewings in Kala Ghoda (Mumbai), Indiranagar (Bengaluru), and Hauz Khas (New Delhi)."
+  jsonLd={[breadcrumbs]}
 >
-  <LocationsPageView locations={locations} />
+  <LocationsPageView locations={locations} client:load />
 </Layout>

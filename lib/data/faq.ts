@@ -107,3 +107,4 @@ export const FAQ_DATA: FAQCategory[] = [
 export function getAllFaqItems(): { q: string; a: string }[] {
   return FAQ_DATA.flatMap((c) => c.items);
 }
+

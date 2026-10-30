@@ -1,11 +1,18 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { ContactPageView } from "@/components/pages/ContactPageView";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Contact Concierge", href: "/contact/" },
+]);
 ---
 
 <Layout
-  title="Concierge & Contact | BAZZARO"
-  description="Direct client care, jewellery sizing, and corporate gifting concierges at BAZZARO."
+  title="Contact Atelier Concierge & Client Support | BAZZARO"
+  description="Connect with the BAZZARO concierge in Mumbai for jewellery styling, ring sizing guidance, order tracking, and bespoke corporate gifting inquiries."
+  jsonLd={[breadcrumbs]}
 >
-  <ContactPageView client:load />
+  <ContactPageView />
 </Layout>

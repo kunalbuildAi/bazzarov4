@@ -1,11 +1,17 @@
 ---
 import Layout from "@/src/layouts/Layout.astro";
 import { TermsPageView } from "@/components/pages/TermsPageView";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Terms of Service", href: "/terms/" },
+]);
 ---
 
 <Layout
   title="Terms of Service & Atelier Conditions | BAZZARO"
   description="Terms of purchase, hallmarking authenticity guarantees, and limited edition commission guidelines at BAZZARO."
->
+ jsonLd={[breadcrumbs]}>
   <TermsPageView client:load />
 </Layout>

@@ -1,11 +1,18 @@
 ---
-import Layout from "@/src/layouts/Layout.astro";
+import Layout from "../layouts/Layout.astro";
 import { SustainabilityPageView } from "@/components/pages/SustainabilityPageView";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Sustainability & Metallurgy", href: "/sustainability/" },
+]);
 ---
 
 <Layout
-  title="Conscious Craft & Metallurgy — BAZZARO"
-  description="Learn about BAZZARO's metallurgical integrity: recycled 925 sterling silver, RJC-certified 18K vermeil, 18oz GOTS canvas, and circular lifetime repair."
+  title="Sustainable Jewellery & Recycled 925 Silver Metallurgy | BAZZARO"
+  description="Explore BAZZARO's sustainable metallurgy: 100% recycled 925 sterling silver, ethical 18K gold vermeil, zero nickel alloys, and GOTS-certified 18oz organic canvas."
+  jsonLd={[breadcrumbs]}
 >
-  <SustainabilityPageView client:load />
+  <SustainabilityPageView />
 </Layout>

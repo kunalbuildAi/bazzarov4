@@ -1,11 +1,17 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { CorporateGiftingPageView } from "@/components/pages/CorporateGiftingPageView";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Corporate Gifting", href: "/corporate-gifting/" },
+]);
 ---
 
 <Layout
-  title="Corporate & Festive Gifting Suite — B2B Bespoke Gifts | BAZZARO"
-  description="Heirloom 18K vermeil jewellery and 18oz organic canvas carry for corporate recognition and Diwali gifting. Custom wax seal branding and all-India white-glove dispatch."
->
+  title="Luxury Corporate Gifting & Festive Hampers Mumbai, Delhi, Bangalore | BAZZARO"
+  description="Bespoke luxury corporate gifting hampers featuring 18K vermeil jewellery, personalized wax seals, and unbleached organic canvas carry. White-glove pan-India dispatch."
+ jsonLd={[breadcrumbs]}>
   <CorporateGiftingPageView client:load />
 </Layout>

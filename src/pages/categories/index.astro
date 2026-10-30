@@ -27,11 +27,17 @@ const categoryData = await Promise.all(
     };
   })
 );
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Categories", href: "/categories/" },
+]);
 ---
 
 <Layout
-  title="Atelier Directory | BAZZARO"
-  description="Explore our studio departments — Fine Liquid Vermeil Jewellery, Chunky Hoops, Baroque Pearl Drops, and Structured Organic Canvas Totes."
->
+  title="Browse Departments — Anti-Tarnish Earrings & Canvas Totes | BAZZARO"
+  description="Browse the BAZZARO atelier departments: Anti-tarnish 18K gold vermeil earrings, chunky hoops, baroque pearl drops, and aesthetic canvas tote bags at ₹600."
+ jsonLd={[breadcrumbs]}>
   <CategoriesPageView categoryData={categoryData} />
 </Layout>

@@ -170,11 +170,17 @@ const scenes: LookbookScene[] = RAW_SCENES.map((rawScene) => {
     items,
   };
 });
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Visual Lookbook", href: "/lookbook/" },
+]);
 ---
 
 <Layout
-  title="Visual Lookbook — The Haute Monograph | BAZZARO"
-  description="Explore the BAZZARO Monograph. High jewellery vermeil silhouettes and archival 18oz canvas carry captured on location in Paris and Jaipur."
->
+  title="Visual Lookbook — Demi-Fine Vermeil & Archival Carry | BAZZARO"
+  description="Explore the BAZZARO Haute Monograph: Sculptural 18K gold vermeil earrings and 18oz unbleached canvas carry captured on location in Paris and Jaipur."
+ jsonLd={[breadcrumbs]}>
   <LookbookPageView client:load scenes={scenes} />
 </Layout>

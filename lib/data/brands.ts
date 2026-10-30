@@ -14,7 +14,7 @@ export const brands: Brand[] = [
     name: "BAZZARO Joaillerie",
     tagline: "Liquid 18K vermeil on solid 925 recycled silver.",
     description:
-      "Hand-sculpted in Paris and Jaipur. Molten cuffs, tactile sun amulets, and architectural signets designed to command attention.",
+      "Hand-sculpted in Paris and Jaipur. Molten chunky hoops, tactile sun medallions, and baroque pearl drops designed to command attention.",
   },
   {
     slug: "bazzaro-archival",

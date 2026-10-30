@@ -1,11 +1,17 @@
 ---
 import Layout from "@/src/layouts/Layout.astro";
 import { PrivacyPageView } from "@/components/pages/PrivacyPageView";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Privacy Policy", href: "/privacy/" },
+]);
 ---
 
 <Layout
   title="Privacy & Data Stewardship | BAZZARO"
   description="BAZZARO Maison privacy charter, client discretion, and personal data stewardship practices in India and worldwide."
->
+ jsonLd={[breadcrumbs]}>
   <PrivacyPageView client:load />
 </Layout>

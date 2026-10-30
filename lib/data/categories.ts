@@ -7,9 +7,8 @@ export const categories: Category[] = [
     name: "Fine Jewellery",
     description:
       "Handcrafted 18K gold vermeil hoop earrings, sculpted drops, and huggies cast in liquid vermeil over recycled 925 sterling silver.",
-    seoTitle: "Fine Jewellery & Earrings | BAZZARO Joaillerie",
-    seoDescription:
-      "Explore handcrafted 18K vermeil and sterling silver earrings by BAZZARO. Sculpted chunky hoops, baroque pearl drops, and anti-tarnish huggies.",
+    seoTitle: "Anti-Tarnish Demi-Fine Jewellery & Earrings | BAZZARO Joaillerie",
+    seoDescription: "Shop handcrafted 18K gold vermeil earrings, chunky hoops, and baroque pearl drops. Solid 925 sterling silver, 100% hypoallergenic, and anti-tarnish in India.",
     subCategories: [
       {
         slug: "earrings",
@@ -23,9 +22,8 @@ export const categories: Category[] = [
     name: "Canvas Totes",
     description:
       "100% heavyweight cotton canvas art-print totes at ₹600 — durable, spacious, and screen-printed by BAZZARO.",
-    seoTitle: "Canvas Tote Bags (₹600) | BAZZARO",
-    seoDescription:
-      "Shop 100% heavyweight cotton canvas tote bags at BAZZARO for ₹600. Reinforced construction, spacious 38x40cm volume, and fade-resistant art prints.",
+    seoTitle: "Aesthetic Canvas Tote Bags Online India (₹600) | BAZZARO",
+    seoDescription: "Shop 100% heavyweight cotton canvas tote bags at BAZZARO for ₹600. Durable aesthetic prints, reinforced stitching, spacious 38x40cm volume, and fast shipping.",
     subCategories: [
       {
         slug: "everyday",
@@ -39,9 +37,8 @@ export const categories: Category[] = [
     name: "Botanical & Floral",
     description:
       "Vintage botanical studies, rose illustrations, and loose wildflower meadows printed on cream canvas for ₹600.",
-    seoTitle: "Botanical & Floral Canvas Totes (₹600) | BAZZARO",
-    seoDescription:
-      "Discover botanical and floral canvas tote bags for ₹600 at BAZZARO. Featuring vintage roses, blush blooms, and wildflowers on natural cotton.",
+    seoTitle: "Vintage Botanical & Floral Canvas Totes (₹600) | BAZZARO",
+    seoDescription: "Shop aesthetic vintage floral and botanical canvas tote bags for ₹600 at BAZZARO. Featuring vintage roses, blush blooms, and wildflowers on natural cotton.",
     subCategories: [
       {
         slug: "everyday",
@@ -55,9 +52,8 @@ export const categories: Category[] = [
     name: "Anime & Manga",
     description:
       "Bold anime linework and dynamic manga storyboard panels on heavy cream canvas for ₹600.",
-    seoTitle: "Anime & Manga Canvas Totes (₹600) | BAZZARO",
-    seoDescription:
-      "Shop anime and manga illustration canvas totes for ₹600 at BAZZARO. Bold Japanese art prints on durable cotton canvas.",
+    seoTitle: "Anime & Manga Canvas Tote Bags India (₹600) | BAZZARO",
+    seoDescription: "Discover collectible anime and manga aesthetic canvas totes for ₹600 at BAZZARO. Bold Japanese art prints on durable cotton canvas with fast pan-India delivery.",
     subCategories: [
       {
         slug: "everyday",
@@ -71,9 +67,8 @@ export const categories: Category[] = [
     name: "Graphic & Art",
     description:
       "Whimsical penguins, mindful statements, wizarding iconography, and artist sketchbook prints for ₹600.",
-    seoTitle: "Graphic & Illustrated Canvas Totes (₹600) | BAZZARO",
-    seoDescription:
-      "Explore graphic and illustrated canvas totes for ₹600 at BAZZARO. Slogan prints, penguin parade, and sketchbook art on heavy cotton.",
+    seoTitle: "Graphic Print & Slogan Canvas Totes (₹600) | BAZZARO",
+    seoDescription: "Explore graphic art and slogan canvas totes for ₹600 at BAZZARO. Slogan prints, penguin parade, and sketchbook art on heavy cotton canvas with fast shipping.",
     subCategories: [
       {
         slug: "everyday",

@@ -2,6 +2,7 @@
 import Layout from "@/src/layouts/Layout.astro";
 import { locations, getLocation } from "@/lib/data/locations";
 import { LocationDetailPageView } from "@/components/pages/LocationDetailPageView";
+import { breadcrumbJsonLd, SITE } from "@/lib/jsonld";
 
 export function getStaticPaths() {
   return locations.map((loc) => ({
@@ -12,11 +13,34 @@ export function getStaticPaths() {
 
 const { city } = Astro.params;
 const { location } = Astro.props;
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Salons", href: "/locations/" },
+  { label: location.city, href: `/location/${location.slug}/` },
+]);
+
+const localStoreSchema = {
+  "@context": "https://schema.org",
+  "@type": "JewelryStore",
+  name: `BAZZARO ${location.city}`,
+  description: `BAZZARO demi-fine 18K gold vermeil jewellery salon and archival carry gallery in ${location.city}.`,
+  url: `${SITE}/location/${location.slug}/`,
+  telephone: "+91-98200-BAZZARO",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: location.address,
+    addressCountry: "IN",
+  },
+  openingHours: "Mo,Tu,We,Th,Fr,Sa 11:00-20:00",
+  priceRange: "₹₹",
+};
 ---
 
 <Layout
-  title={`${location.city} — BAZZARO Atelier Salon`}
-  description={`Private appointments, bespoke sizing, and gallery viewings at ${location.city}, ${location.country}.`}
+  title={`${location.city} — BAZZARO Atelier Salon | ${location.country}`}
+  description={`Private appointments, bespoke sizing, and gallery viewings at ${location.city}, ${location.country}. Discover 18K vermeil jewellery and archival canvas carry.`}
+  jsonLd={[localStoreSchema, breadcrumbs]}
 >
   <LocationDetailPageView location={location} client:load />
 </Layout>

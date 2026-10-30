@@ -1,11 +1,18 @@
 ---
 import Layout from "@/src/layouts/Layout.astro";
 import { GuidesPageView } from "@/components/pages/GuidesPageView";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+const breadcrumbs = breadcrumbJsonLd([
+  { label: "Home", href: "/" },
+  { label: "Guides & Atelier Journal", href: "/guides/" },
+]);
 ---
 
 <Layout
-  title="L'Atelier Journal & Guides — BAZZARO"
-  description="Metallurgical insights, 18K vermeil preservation, styling notes, and material archives from the BAZZARO editorial desk."
+  title="Jewellery Care & Styling Guides — L'Atelier Journal | BAZZARO"
+  description="Expert editorial guides on 18K gold vermeil preservation, anti-tarnish cleaning, lost-wax casting, and how to style chunky hoops and canvas carry."
+  jsonLd={[breadcrumbs]}
 >
   <GuidesPageView client:load />
 </Layout>
