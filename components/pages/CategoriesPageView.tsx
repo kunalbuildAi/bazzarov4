@@ -24,7 +24,7 @@ export function CategoriesPageView({
         <SectionHeading
           eyebrow="Departments &amp; Themes"
           title="ATELIER DIRECTORY"
-          description="Objects for everyday expression. Sculpted in 18K PVD gold, crafted with stillness and tactile warmth."
+          description="Objects for everyday expression. Sculpted in stainless steel, crafted with stillness and tactile warmth."
           className="mt-6 mb-12"
         />
 

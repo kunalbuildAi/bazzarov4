@@ -20,13 +20,13 @@ const COLLECTION_BANNERS: Record<
   "new-in": {
     image: "/images/hero_model_2k.jpg",
     vol: "VOLUME 01",
-    material: "18K 18K PVD gold stainless steel · 18oz Duck Canvas",
+    material: "316L surgical stainless steel · 18oz Duck Canvas",
     curatorQuote: "“Wearable sculpture and tactile objects forged for the cadence of now.”",
   },
   "solis-joaillerie": {
     image: "/images/monograph_solis.jpg",
     vol: "VOLUME 02",
-    material: "2.5 µm 18K 18K PVD gold over 925 Recycled Silver",
+    material: "Surgical 316L Stainless Steel",
     curatorQuote: "“Molten talismans born from hand-carved jeweler's wax in Paris and Jaipur.”",
   },
   "best-sellers": {
@@ -67,7 +67,7 @@ export function CollectionDetailPageView({
   const banner = COLLECTION_BANNERS[collection.slug] || {
     image: "/images/hero_model_2k.jpg",
     vol: "ATELIER VOLUME",
-    material: "18K PVD gold stainless steel & Archival Canvas",
+    material: "316L stainless steel & Archival Canvas",
     curatorQuote: "“Curated with deliberate care in limited editions.”",
   };
 

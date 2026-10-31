@@ -91,7 +91,7 @@ export function SearchPageView({ initialProducts }: SearchPageViewProps) {
               {trimmed ? `Search: “${trimmed}”` : "Search the Atelier"}
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Find precious 18K PVD gold stainless steel talismans, sculptural objects, and archival 18oz canvas silhouettes.
+              Find precious 316L stainless steel talismans, sculptural objects, and archival 18oz canvas silhouettes.
             </p>
           </div>
         </Container>

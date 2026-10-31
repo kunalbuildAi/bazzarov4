@@ -11,14 +11,14 @@ const PILLARS = [
     title: "Dual Heritage Metallurgy",
     subtitle: "Parisian architecture × Jaipur gemstone mastery",
     description:
-      "Every curve is sketched in our Paris design studio and sculpted with generational master artisans in Jaipur. Hand-carved wax moulds, lost-wax casting, and liquid-thick 18K PVD gold stainless steel over 316L surgical stainless steel.",
+      "Every curve is sketched in our Paris design studio and sculpted with generational master artisans in Jaipur. Hand-carved wax moulds, lost-wax casting, and liquid-thick waterproof 316L stainless steel over 316L surgical stainless steel.",
   },
   {
     num: "02",
-    title: "Liquid 18K PVD gold stainless steel",
-    subtitle: "18K PVD gold vacuum-bonded over surgical 316L stainless steel",
+    title: "Liquid waterproof 316L stainless steel",
+    subtitle: "316L stainless steel vacuum-bonded over surgical 316L stainless steel",
     description:
-      "Unlike standard electroplating that fades within seasons, our heavy-weight 2.5-micron 18K PVD gold stainless steel layer is engineered for longevity. Hypoallergenic, nickel-free, and water-resilient for lifelong tactile wear.",
+      "Unlike standard electroplating that fades within seasons, our heavy-weight 2.5-micron waterproof 316L stainless steel layer is engineered for longevity. Hypoallergenic, nickel-free, and water-resilient for lifelong tactile wear.",
   },
   {
     num: "03",
@@ -94,7 +94,7 @@ export function AboutPageView() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-ivory">
                 <p className="micro-label tracking-widest text-champagne/90">ATELIER ARCHIVES</p>
-                <p className="font-editorial-serif text-xl italic mt-1">18K PVD gold cast from hand-carved wax</p>
+                <p className="font-editorial-serif text-xl italic mt-1">316L stainless steel cast from hand-carved wax</p>
               </div>
             </div>
 
@@ -111,7 +111,7 @@ export function AboutPageView() {
                   Each BAZZARO piece begins as a sculpted wax model in our studio. Our master metal-smiths cast using the age-old lost wax method, carefully quenching and hand-finishing each piece with diamond paste to achieve our signature buttery satin sheen.
                 </p>
                 <p>
-                  Whether it is our 18K PVD gold stainless steel Solis Ring or an 18oz architectural cotton tote, our works are created for people who notice nuance: the weight in the hand, the satisfying snap of solid hardware, and the quiet beauty of patina over years of wear.
+                  Whether it is our waterproof 316L stainless steel Solis Ring or an 18oz architectural cotton tote, our works are created for people who notice nuance: the weight in the hand, the satisfying snap of solid hardware, and the quiet beauty of patina over years of wear.
                 </p>
               </div>
 
@@ -213,7 +213,7 @@ export function AboutPageView() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-y lg:divide-y-0 lg:divide-x divide-white/10">
             <div className="pt-4 lg:pt-0">
               <p className="serif-display text-3xl sm:text-4xl text-champagne">2.5 µm</p>
-              <p className="micro-label text-ivory/60 mt-2">18K 18K PVD gold</p>
+              <p className="micro-label text-ivory/60 mt-2">316L 316L stainless steel</p>
             </div>
             <div className="pt-4 lg:pt-0">
               <p className="serif-display text-3xl sm:text-4xl text-champagne">18 oz</p>

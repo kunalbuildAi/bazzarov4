@@ -38,7 +38,7 @@ export function CorporateGifting() {
               </h2>
               <p className="font-sans text-sm sm:text-base text-[#FFFDF8]/75 font-light leading-relaxed max-w-md">
                 Move past generic hampers and disposable tokens. Bazzaro designs lasting presentation
-                suites pairing our 18K 18K PVD gold stainless steel jewellery and organic canvas bags, crafted to remain
+                suites pairing our 316L surgical stainless steel jewellery and organic canvas bags, crafted to remain
                 treasured long after the occasion.
               </p>
             </div>
@@ -112,7 +112,7 @@ export function CorporateGifting() {
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
                   src="/images/gifting_hero.jpg"
-                  alt="Bazzaro luxury presentation box with 18K PVD gold stainless steel jewellery, canvas tote, brass bookmark and wax seal envelope"
+                  alt="Bazzaro luxury presentation box with 316L stainless steel jewellery, canvas tote, brass bookmark and wax seal envelope"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.015]"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"

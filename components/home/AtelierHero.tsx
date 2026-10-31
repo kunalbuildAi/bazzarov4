@@ -118,7 +118,7 @@ const SLIDES: CollectionSlide[] = [
     imageSrc: "/images/joaillerie_campaign_wide.webp",
     imageAlt: "BAZZARO Solis joaillerie in 316L stainless steel",
     href: "/collection/solis-joaillerie/",
-    eyebrow: "18K PVD Gold · Stainless Steel Edit",
+    eyebrow: "316L stainless steel · Stainless Steel Edit",
     title: "Solis Joaillerie",
     cta: "Explore jewellery",
     objectPosition: "object-[center_20%]",

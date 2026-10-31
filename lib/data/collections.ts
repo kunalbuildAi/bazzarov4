@@ -24,8 +24,8 @@ export const collections: Collection[] = [
   {
     slug: "solis-joaillerie",
     name: "The Solis Joaillerie Series",
-    description: "Hand-sculpted in surgical 316L stainless steel with vacuum PVD 18K gold plating. Lost-wax cast sun talismans, organic contour hoops, and sculptural huggies.",
-    seoDescription: "Shop the Solis Joaillerie Series in waterproof 316L stainless steel with 18K PVD gold plating at BAZZARO. Anti-tarnish chunky hoops, sun medallion drops, and celestial huggies.",
+    description: "Hand-sculpted in surgical 316L stainless steel with vacuum PVD stainless steel plating. Lost-wax cast sun talismans, organic contour hoops, and sculptural huggies.",
+    seoDescription: "Shop the Solis Joaillerie Series in waterproof Surgical 316L Stainless Steel at BAZZARO. Anti-tarnish chunky hoops, sun medallion drops, and celestial huggies.",
     productSlugs: [
       "croissant-dome-hoops",
       "corda-braided-rope-hoops",

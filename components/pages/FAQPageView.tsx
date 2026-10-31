@@ -6,7 +6,7 @@ import { Sparkles, ArrowUpRight, ShieldCheck, Gem, Package, RotateCcw } from "lu
 import { FAQ_DATA } from "@/lib/data/faq";
 
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
-  "Fine Jewellery & 18K PVD gold stainless steel": Gem,
+  "Fine Jewellery & waterproof 316L stainless steel": Gem,
   "Archival 18oz Canvas Carry": Package,
   "Corporate & Bespoke Gifting": Sparkles,
   "Insured Transit & Deliveries": ShieldCheck,

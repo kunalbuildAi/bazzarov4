@@ -106,7 +106,7 @@ export function ShopTheEdit() {
                   <div className="editorial-img-container aspect-[4/3] relative w-full">
                     <Image
                       src="/images/shop_pendants.jpg"
-                      alt="Minimalist 18K PVD gold stainless steel pendant on sunlit collarbone"
+                      alt="Minimalist 316L stainless steel pendant on sunlit collarbone"
                       className="editorial-img"
                       fill
                       sizes="(max-width: 640px) 100vw, 30vw"

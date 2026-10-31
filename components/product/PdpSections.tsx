@@ -91,7 +91,7 @@ export function PdpSections({ product }: { product: Product }) {
             <>
               <div>
                 <p className="font-medium text-ink">Is this 100% hypoallergenic for sensitive ears?</p>
-                <p className="mt-1 text-ink/70">Yes. Crafted with medical-grade 316L stainless steel and vacuum PVD 18K gold, 100% free of nickel, lead, and brass.</p>
+                <p className="mt-1 text-ink/70">Yes. Crafted with medical-grade 316L stainless steel and vacuum PVD stainless steel, 100% free of nickel, lead, and brass.</p>
               </div>
               <div>
                 <p className="font-medium text-ink">Will it tarnish or turn skin green in water?</p>

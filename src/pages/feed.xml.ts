@@ -57,7 +57,7 @@ export const GET: APIRoute = async () => {
       const colorValue = product.colors?.length
         ? product.colors.join("/")
         : isJewellery
-        ? "Gold"
+        ? "Gold-Tone"
         : "Natural Cream";
       const weightValue = isJewellery ? "0.08 kg" : "0.35 kg";
 

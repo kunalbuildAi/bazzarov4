@@ -20,14 +20,14 @@ const COLLECTION_VISUALS: Record<
   "new-in": {
     image: "/images/hero_model_2k.jpg",
     vol: "Vol. 01",
-    materials: "18K 18K PVD gold & 18oz Canvas",
+    materials: "316L stainless steel & 18oz Canvas",
     tagline: "Latest Arrivals Collection",
     badge: "Just Released",
   },
   "solis-joaillerie": {
     image: "/images/monograph_solis.jpg",
     vol: "Vol. 02",
-    materials: "18K PVD gold layer · surgical stainless steel Core",
+    materials: "stainless steel layer · surgical stainless steel Core",
     tagline: "Lost-Wax Cast Joaillerie",
     badge: "Haute Edition",
   },
@@ -276,7 +276,7 @@ export function CollectionsPageView({
               Custom Corporate &amp; Wedding Suites
             </h2>
             <p className="font-editorial-serif text-lg sm:text-xl text-ivory/80 max-w-xl mx-auto leading-relaxed">
-              Curate a custom suite combining 18K PVD gold joaillerie, personalized wax-sealed greeting cards, and 18oz archival canvas carry.
+              Curate a custom suite combining stainless steel joaillerie, personalized wax-sealed greeting cards, and 18oz archival canvas carry.
             </p>
             <div className="pt-4 flex flex-wrap justify-center gap-4">
               <Link

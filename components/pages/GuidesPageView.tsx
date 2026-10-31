@@ -31,7 +31,7 @@ export function GuidesPageView() {
               L&apos;Atelier Journal
             </h1>
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Dispatches on 18K PVD gold stainless steel metallurgy, archival canvas engineering, and thoughtful everyday rituals.
+              Dispatches on 316L stainless steel metallurgy, archival canvas engineering, and thoughtful everyday rituals.
             </p>
           </div>
         </Container>

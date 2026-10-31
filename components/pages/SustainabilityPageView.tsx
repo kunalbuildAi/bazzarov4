@@ -14,10 +14,10 @@ const PILLARS = [
   },
   {
     icon: Sparkles,
-    title: "Generous 18K PVD gold layer",
+    title: "Generous 316L stainless steel layer",
     subtitle: "Enduring Heirloom Standard",
     description:
-      "Unlike high-street flash electroplating that flakes into microplastics within months, our heavy 2.5-micron 18K gold layer is built for decades of resilient, skin-friendly daily adornment.",
+      "Unlike high-street flash electroplating that flakes into microplastics within months, our heavy 2.5-micron stainless steel layer is built for decades of resilient, skin-friendly daily adornment.",
   },
   {
     icon: Leaf,
@@ -99,7 +99,7 @@ export function SustainabilityPageView() {
                   The jewellery industry has long been clouded by opaque supply chains, toxic chemical washes, and exploitative practices. BAZZARO was built on the inverse foundation: complete visibility of our sources.
                 </p>
                 <p>
-                  Every gram of silver used in our anti-tarnish stainless steel collections is refined from existing precious metal streams, reducing carbon emissions by over 80% compared to virgin mined silver. Our 18K gold layer is deposited in closed-loop bath systems that filter and recover 99.8% of process waters.
+                  Every gram of silver used in our anti-tarnish stainless steel collections is refined from existing precious metal streams, reducing carbon emissions by over 80% compared to virgin mined silver. Our stainless steel layer is deposited in closed-loop bath systems that filter and recover 99.8% of process waters.
                 </p>
                 <p>
                   In our textile division, our 18oz cotton is harvested by fair-trade cooperatives in Gujarat and spun without synthetic sizing agents or formaldehyde coatings. When you carry BAZZARO, you carry an uncompromised commitment to our planet.

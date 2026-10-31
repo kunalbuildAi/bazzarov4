@@ -36,10 +36,10 @@ const GIFT_SETS: GiftSet[] = [
     tier: "Tier I · Minimum 25 Sets",
     priceNote: "Indicative: ₹2,400 – ₹3,200 / set",
     description:
-      "Handcrafted velvet coffret featuring pure 18K PVD gold stainless steel earrings, hammered talisman pendant, and custom brass wax seal.",
+      "Handcrafted velvet coffret featuring pure 316L stainless steel earrings, hammered talisman pendant, and custom brass wax seal.",
     image: "/images/gifting_diwali.jpg",
     inclusions: [
-      "2.5µm 18K 18K PVD gold stainless steel Jewellery Piece",
+      "2.5µm 316L surgical stainless steel Jewellery Piece",
       "Rigid Caramel & Cocoa Keepsake Presentation Box",
       "Brass Wax Seal with Custom Corporate Monogram",
       "Insured Doorstep Air Dispatch Across India",
@@ -145,7 +145,7 @@ export function CorporateGiftingPageView() {
             </h1>
 
             <p className="text-[#FFF9EF]/80 text-base sm:text-lg font-light leading-relaxed max-w-xl">
-              Move beyond disposable hampers and generic gift cards. Bazzaro curates heirloom 18K
+              Move beyond disposable hampers and generic gift cards. Bazzaro curates heirloom 316L
               anti-tarnish stainless steel jewellery and 18oz organic canvas carry designed for lasting daily appreciation.
             </p>
 

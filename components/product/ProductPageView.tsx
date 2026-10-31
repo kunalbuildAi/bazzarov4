@@ -186,7 +186,7 @@ export function ProductPageView({
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-1">
                 <Fact
                   label="Core Material"
-                  value={product.material ?? (product.categorySlug === "jewellery" ? "316L Stainless Steel (18K PVD Gold)" : "18oz Cotton Canvas")}
+                  value={product.material ?? (product.categorySlug === "jewellery" ? "316L Stainless Steel (316L stainless steel)" : "18oz Cotton Canvas")}
                 />
                 <Fact
                   label="Weight & Feel"

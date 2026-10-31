@@ -7,12 +7,12 @@ export const brands: Brand[] = [
     name: "BAZZARO Maison",
     tagline: "Beyond Ordinary. Wearable sculpture & archival carry.",
     description:
-      "The flagship atelier line — spanning waterproof 18K PVD gold stainless steel jewellery, sculptural signet talismans, and heavyweight 18oz organic duck canvas carry.",
+      "The flagship atelier line — spanning waterproof waterproof 316L stainless steel jewellery, sculptural signet talismans, and heavyweight 18oz organic duck canvas carry.",
   },
   {
     slug: "bazzaro-joaillerie",
     name: "BAZZARO Joaillerie",
-    tagline: "Waterproof 18K PVD gold on surgical 316L stainless steel.",
+    tagline: "Waterproof 316L stainless steel on surgical 316L stainless steel.",
     description: "Crafted for effortless daily wear. Waterproof chunky hoops, tactile sun medallions, and baroque pearl drops designed to outlive trends without tarnishing.",
   },
   {

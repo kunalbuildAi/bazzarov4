@@ -23,7 +23,7 @@ const JEWELLERY_ADDONS: AddonItem[] = [
     name: "Anti-Tarnish Microfibre Lustre Cloth",
     price: 199,
     compareAtPrice: 350,
-    description: "Treated cotton flannel that restores 18K 18K PVD gold stainless steel brilliance safely.",
+    description: "Treated cotton flannel that restores 316L surgical stainless steel brilliance safely.",
     imageSrc: "/images/products/croissant-dome-hoops.jpg",
     productSlug: "croissant-dome-hoops",
   },

@@ -5,14 +5,14 @@ export const categories: Category[] = [
   {
     slug: "jewellery",
     name: "Fine Jewellery",
-    description: "Handcrafted 18K PVD gold plated stainless steel hoop earrings, sculpted drops, and huggies. 100% waterproof, hypoallergenic, and anti-tarnish.",
+    description: "Handcrafted 316L stainless steel plated stainless steel hoop earrings, sculpted drops, and huggies. 100% waterproof, hypoallergenic, and anti-tarnish.",
     seoTitle: "Anti-Tarnish Stainless Steel Jewellery & Earrings | BAZZARO",
-    seoDescription: "Shop waterproof 316L stainless steel earrings and chunky hoops plated in 18K PVD gold. 100% hypoallergenic, sweatproof, and anti-tarnish in India.",
+    seoDescription: "Shop waterproof 316L stainless steel earrings and chunky hoops plated in 316L stainless steel. 100% hypoallergenic, sweatproof, and anti-tarnish in India.",
     subCategories: [
       {
         slug: "earrings",
         name: "Earrings & Hoops",
-        description: "Waterproof 18K PVD gold plated 316L stainless steel chunky hoops, sculpted drops, and huggies.",
+        description: "Waterproof 316L stainless steel plated 316L stainless steel chunky hoops, sculpted drops, and huggies.",
       },
     ],
   },

@@ -148,8 +148,8 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
               Sculptural Earring Editions.
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#5C4A3E] mt-3 leading-relaxed max-w-xl">
-              Engineered with hypoallergenic 316L stainless steel and vacuum PVD 18K gold.
-              Featherlight hollow form, anti-tarnish, sweatproof, and guaranteed zero green skin.
+              Engineered with medical-grade 316L surgical stainless steel.
+              Featherlight hollow form, 100% waterproof, sweatproof, and guaranteed zero green skin.
             </p>
           </div>
 
@@ -265,3 +265,4 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
     </section>
   );
 }
+

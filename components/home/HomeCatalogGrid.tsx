@@ -168,3 +168,4 @@ export function HomeCatalogGrid({ products }: HomeCatalogGridProps) {
     </section>
   );
 }
+
