@@ -30,8 +30,8 @@ function findFile(slug: string): string | null {
       if (fs.existsSync(file)) {
         try {
           const stats = fs.statSync(file);
-          // Stand-in generated SVGs converted to JPG are ~25KB. Real studio photos are >35KB.
-          if (stats.size > 35000) {
+          // Any valid product photo file over 5KB
+          if (stats.size > 5000) {
             return `/images/products/${slug}${ext}`;
           }
         } catch {
@@ -62,8 +62,7 @@ export function productImages(slug: string): string[] {
   if (primary) images.push(primary);
   for (let i = 2; i <= 8; i++) {
     const shot = findFile(`${slug}-${i}`);
-    if (!shot) break;
-    images.push(shot);
+    if (shot) images.push(shot);
   }
   imageCache.set(slug, images);
   return images;

@@ -38,9 +38,28 @@ export const GET: APIRoute = async () => {
         ? "Apparel & Accessories > Jewelry > Earrings"
         : "Apparel & Accessories > Handbags > Tote Bags";
 
-      const priceStr = `${product.price.toFixed(2)} INR`;
+      // Google Merchant Center Price logic:
+      // If an item is on sale, <g:price> is the regular (original) price, and <g:sale_price> is the lower discounted price.
+      // <g:sale_price> MUST be strictly less than <g:price>.
+      const hasDiscount = Boolean(
+        product.compareAtPrice && product.compareAtPrice > product.price
+      );
+      const regularPrice = hasDiscount
+        ? product.compareAtPrice!
+        : product.price;
+      const salePrice = product.price;
+
+      const regularPriceStr = `${regularPrice.toFixed(2)} INR`;
+      const salePriceStr = `${salePrice.toFixed(2)} INR`;
       const availability = product.stock === 0 ? "out_of_stock" : "in_stock";
       const shippingPrice = product.price >= 999 ? "0.00 INR" : "99.00 INR";
+      const sizeValue = product.sizes?.length ? product.sizes[0] : (product.dimensions || "One Size");
+      const colorValue = product.colors?.length
+        ? product.colors.join("/")
+        : isJewellery
+        ? "Gold"
+        : "Natural Cream";
+      const weightValue = isJewellery ? "0.08 kg" : "0.35 kg";
 
       return `    <item>
       <g:id>${escapeXml(product.slug)}</g:id>
@@ -48,28 +67,24 @@ export const GET: APIRoute = async () => {
       <g:description>${escapeXml(product.description)}</g:description>
       <g:link>${SITE}/product/${product.slug}/</g:link>
       <g:image_link>${escapeXml(mainImage)}</g:image_link>
-${additionalImages.join("\n")}
+${additionalImages.length ? additionalImages.join("\n") + "\n" : ""}\
       <g:availability>${availability}</g:availability>
-      <g:price>${priceStr}</g:price>
-      ${
-        product.compareAtPrice && product.compareAtPrice > product.price
-          ? `<g:sale_price>${priceStr}</g:sale_price>`
-          : ""
-      }
+      <g:price>${regularPriceStr}</g:price>
+      ${hasDiscount ? `<g:sale_price>${salePriceStr}</g:sale_price>` : ""}
       <g:brand>BAZZARO</g:brand>
       <g:condition>new</g:condition>
       <g:google_product_category>${googleCategory}</g:google_product_category>
       <g:product_type>${escapeXml(productType)}</g:product_type>
       <g:mpn>BAZ-${product.slug.toUpperCase()}</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:age_group>adult</g:age_group>
+      <g:gender>unisex</g:gender>
+      <g:size>${escapeXml(sizeValue)}</g:size>
+      <g:color>${escapeXml(colorValue)}</g:color>
+      <g:shipping_weight>${weightValue}</g:shipping_weight>
       ${
         product.material
           ? `<g:material>${escapeXml(product.material)}</g:material>`
-          : ""
-      }
-      ${
-        product.colors?.length
-          ? `<g:color>${escapeXml(product.colors.join("/"))}</g:color>`
           : ""
       }
       <g:shipping>
