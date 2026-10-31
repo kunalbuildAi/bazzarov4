@@ -117,7 +117,7 @@ export default async function Image({
               fontFamily: "sans-serif",
             }}
           >
-            bazzaro.com
+            bazzaro.in
           </div>
         </div>
       </div>

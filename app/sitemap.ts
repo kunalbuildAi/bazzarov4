@@ -6,7 +6,7 @@ import { getCollectionsAsync } from "@/lib/data/collections";
 import { guides } from "@/lib/data/guides";
 import { locations } from "@/lib/data/locations";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bazzaro.com";
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bazzaro.in";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, products, brands, collections] = await Promise.all([

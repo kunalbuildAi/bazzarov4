@@ -221,7 +221,7 @@ export function OtpLoginView({
   function handleCompleteLogin(e: React.FormEvent) {
     e.preventDefault();
     const finalPhone = method === "phone" ? `+91 ${phone.replace(/\D/g, "")}` : "+91 98110 24890";
-    const finalEmail = method === "email" ? email : (email || "client@bazzaro.com");
+    const finalEmail = method === "email" ? email : (email || "client@bazzaro.in");
     const finalName = fullName.trim() || "Atelier Private Client";
 
     login(finalPhone, finalEmail, finalName);
@@ -491,7 +491,7 @@ export function OtpLoginView({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="client@bazzaro.com"
+                placeholder="client@bazzaro.in"
                 className="w-full px-3.5 py-3 text-sm text-ink border border-line focus:border-brand-cocoa outline-none bg-white font-sans transition-colors placeholder:text-muted/50"
               />
             </div>

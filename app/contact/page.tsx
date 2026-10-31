@@ -73,8 +73,8 @@ export default function ContactPage() {
                     CUSTOMER CARE &amp; ORDERS
                   </span>
                   <p className="font-sans font-medium text-sm text-ink mt-1">
-                    <a href="mailto:concierge@bazzaro.com" className="hover:text-brand-cocoa transition-colors">
-                      concierge@bazzaro.com
+                    <a href="mailto:concierge@bazzaro.in" className="hover:text-brand-cocoa transition-colors">
+                      concierge@bazzaro.in
                     </a>
                   </p>
                   <p className="text-xs text-ink/70 mt-0.5">Order modifications, tracking, product care questions.</p>
@@ -86,8 +86,8 @@ export default function ContactPage() {
                     CORPORATE &amp; WEDDING GIFTING
                   </span>
                   <p className="font-sans font-medium text-sm text-ink mt-1">
-                    <a href="mailto:gifting@bazzaro.com" className="hover:text-brand-cocoa transition-colors">
-                      gifting@bazzaro.com
+                    <a href="mailto:gifting@bazzaro.in" className="hover:text-brand-cocoa transition-colors">
+                      gifting@bazzaro.in
                     </a>
                   </p>
                   <p className="text-xs text-ink/70 mt-0.5">Custom gift boxes, personalized notes, bulk orders.</p>

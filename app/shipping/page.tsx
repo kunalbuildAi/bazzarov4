@@ -85,7 +85,7 @@ export default function ShippingPage() {
               We want you to treasure your BAZZARO edition for life. If a piece does not suit you, request an exchange or credit within 14 days of delivery.
             </p>
             <p className="mt-2">
-              To initiate a return, email <a href="mailto:concierge@bazzaro.com" className="text-cocoa underline">concierge@bazzaro.com</a> or message our WhatsApp desk with your Order ID. Our logistics team will arrange a complimentary insured courier pickup.
+              To initiate a return, email <a href="mailto:concierge@bazzaro.in" className="text-cocoa underline">concierge@bazzaro.in</a> or message our WhatsApp desk with your Order ID. Our logistics team will arrange a complimentary insured courier pickup.
             </p>
           </section>
         </div>

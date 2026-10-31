@@ -132,7 +132,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const current = authStore.getSnapshot();
       const newUser: UserProfile = {
         phone,
-        email: email || current?.email || "client@bazzaro.com",
+        email: email || current?.email || "client@bazzaro.in",
         fullName: name || current?.fullName || "Private Atelier Client",
         memberSince: current?.memberSince || "2026",
         tier: current?.tier || "Tier I Client",
@@ -247,7 +247,7 @@ export function useAuth(): AuthContextValue {
       const current = authStore.getSnapshot();
       const newUser: UserProfile = {
         phone,
-        email: email || current?.email || "client@bazzaro.com",
+        email: email || current?.email || "client@bazzaro.in",
         fullName: name || current?.fullName || "Private Atelier Client",
         memberSince: current?.memberSince || "2026",
         tier: current?.tier || "Tier I Client",

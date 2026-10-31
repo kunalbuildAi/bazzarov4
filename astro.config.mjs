@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const site = process.env.PUBLIC_SITE_URL || "https://bazzaro.com";
+const site = process.env.PUBLIC_SITE_URL || "https://bazzaro.in";
 
 export default defineConfig({
   output: "static",

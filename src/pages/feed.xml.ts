@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { getProductsAsync } from "@/lib/data/products";
 import { productImages } from "@/lib/images";
 
-const SITE = "https://bazzaro.com";
+const SITE = "https://bazzaro.in";
 
 function escapeXml(unsafe: string): string {
   return unsafe

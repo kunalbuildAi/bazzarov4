@@ -123,8 +123,8 @@ export function Footer() {
             <div className="space-y-2 text-muted">
               <p>Handcrafted premium jewellery and heavy canvas bags.</p>
               <p>Free delivery on orders above ₹999 across India.</p>
-              <a href="mailto:support@bazzaro.com" className="text-brand-cocoa underline hover:text-ink block pt-2">
-                support@bazzaro.com
+              <a href="mailto:support@bazzaro.in" className="text-brand-cocoa underline hover:text-ink block pt-2">
+                support@bazzaro.in
               </a>
             </div>
           </div>

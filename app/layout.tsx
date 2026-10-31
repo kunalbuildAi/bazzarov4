@@ -35,7 +35,7 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bazzaro.com"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bazzaro.in"
   ),
   title: {
     default: "BAZZARO — Beyond Ordinary | Fine Jewellery & Atelier Objects",

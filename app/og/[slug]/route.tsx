@@ -7,7 +7,7 @@ export const alt = "BAZZARO product";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bazzaro.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bazzaro.in";
 
 export async function generateImageMetadata({
   params,

@@ -3,7 +3,7 @@ import { Review } from "@/lib/data/reviews";
 
 export const SITE =
   (typeof process !== "undefined" && process?.env?.PUBLIC_SITE_URL) ||
-  "https://bazzaro.com";
+  "https://bazzaro.in";
 
 export interface ProductJsonLdInput {
   product: Product;
@@ -182,7 +182,7 @@ export function organizationJsonLd() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      email: "concierge@bazzaro.com",
+      email: "concierge@bazzaro.in",
       availableLanguage: ["English", "Hindi"],
       areaServed: "IN",
     },

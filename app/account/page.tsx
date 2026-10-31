@@ -26,7 +26,7 @@ export default function AccountProfilePage() {
           </div>
           <div className="flex justify-between items-center py-2 border-b border-line/60">
             <dt className="text-cocoa/80 text-xs uppercase tracking-widest-plus">Registered Email</dt>
-            <dd className="font-medium text-ink">client@bazzaro.com</dd>
+            <dd className="font-medium text-ink">client@bazzaro.in</dd>
           </div>
           <div className="flex justify-between items-center py-2 border-b border-line/60">
             <dt className="text-cocoa/80 text-xs uppercase tracking-widest-plus">Member Since</dt>

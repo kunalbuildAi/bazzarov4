@@ -37,7 +37,7 @@ export async function generateStaticParams() {
   return list.map((p) => ({ productName: p.slug }));
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bazzaro.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bazzaro.in";
 
 export async function generateMetadata({
   params,
