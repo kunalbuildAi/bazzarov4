@@ -13,6 +13,25 @@ Disallow: /checkout
 Disallow: /account
 Disallow: /wishlist
 
+# Google Merchant Center & Google Shopping Crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Storebot-Google
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+
+User-agent: Google-InspectionTool
+Allow: /
+
 # Generative AI Answer Engines (Perplexity, SearchGPT, Claude, Gemini)
 User-agent: GPTBot
 Allow: /
