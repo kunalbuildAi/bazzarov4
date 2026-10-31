@@ -166,10 +166,28 @@ export function organizationJsonLd() {
     },
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Colaba Causeway, Fort",
       addressLocality: "Mumbai",
       addressRegion: "Maharashtra",
+      postalCode: "400001",
       addressCountry: "IN",
     },
+    telephone: "+91-98200-11223",
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "10:00",
+        closes: "20:00",
+      },
+    ],
     knowsAbout: [
       "316L Stainless Steel",
       "Waterproof Stainless Steel Jewellery",
