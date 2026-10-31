@@ -1,17 +1,22 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { AtelierHero } from "@/components/home/AtelierHero";
-import { ShopTheEdit } from "@/components/home/ShopTheEdit";
+import { JewelleryShowcase } from "@/components/home/JewelleryShowcase";
+import { ToteBagsShowcase } from "@/components/home/ToteBagsShowcase";
+import { HomeCatalogGrid } from "@/components/home/HomeCatalogGrid";
 import { CurrentObsessions } from "@/components/home/CurrentObsessions";
+import { ShopTheEdit } from "@/components/home/ShopTheEdit";
 import { JewelleryEditorial } from "@/components/home/JewelleryEditorial";
 import { ToteBagsEditorial } from "@/components/home/ToteBagsEditorial";
-import { ToteBagsShowcase } from "@/components/home/ToteBagsShowcase";
 import { TheMoment } from "@/components/home/TheMoment";
 import { CorporateGifting } from "@/components/home/CorporateGifting";
 import { getProductsAsync } from "@/lib/data/products";
 import { faqJsonLd } from "@/lib/jsonld";
 
 const allProducts = await getProductsAsync();
+const jewelleryProducts = allProducts.filter(
+  (p) => p.categorySlug === "jewellery"
+);
 const toteProducts = allProducts.filter(
   (p) => p.slug.includes("tote") || p.categorySlug !== "jewellery"
 );
@@ -41,11 +46,23 @@ const homeFaqSchema = faqJsonLd([
 >
   <div class="w-full flex flex-col bg-canvas text-ink overflow-x-hidden">
     <AtelierHero client:load />
-    <ShopTheEdit />
+
+    {/* Section 1: All 17 Waterproof Earrings with Category Tabs */}
+    <JewelleryShowcase client:visible products={jewelleryProducts} />
+
+    {/* Section 2: Hand-curated Trending Obsessions */}
     <CurrentObsessions client:visible />
+
+    {/* Section 3: All 17 Canvas Art Totes with Category Tabs */}
+    <ToteBagsShowcase client:visible products={toteProducts} />
+
+    {/* Section 4: The Complete 34-Piece Catalog 4-Column Grid with Filters */}
+    <HomeCatalogGrid client:visible products={allProducts} />
+
+    {/* Section 5: Editorial Visual Storytelling */}
+    <ShopTheEdit />
     <JewelleryEditorial />
     <ToteBagsEditorial />
-    <ToteBagsShowcase client:visible products={toteProducts} />
     <TheMoment />
     <CorporateGifting />
   </div>
