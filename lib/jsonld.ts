@@ -148,7 +148,7 @@ export function productJsonLd({
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": ["Organization", "OnlineStore", "JewelryStore"],
+    "@type": ["Organization", "OnlineStore"],
     name: "BAZZARO",
     legalName: "BAZZARO Atelier Privé",
     url: SITE,
