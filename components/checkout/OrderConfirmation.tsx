@@ -25,7 +25,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
         </p>
         <Link
           href="/account/orders/"
-          className="mt-6 inline-block bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-7 py-3 hover:bg-cocoa transition-colors"
+          className="mt-6 inline-block bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-brand px-7 py-3 hover:bg-cocoa transition-colors"
         >
           View Client Suite Orders
         </Link>
@@ -135,7 +135,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
           <div className="pt-4 border-t border-line">
             <Link
               href="/account/orders/"
-              className="flex items-center justify-center gap-2 w-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-8 py-4 hover:bg-cocoa transition-all duration-300 font-semibold"
+              className="flex items-center justify-center gap-2 w-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-brand px-8 py-4 hover:bg-cocoa transition-all duration-300 font-semibold"
             >
               <span>Inspect in Client Suite</span>
               <ArrowRight size={14} />

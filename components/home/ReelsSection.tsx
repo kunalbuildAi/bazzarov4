@@ -282,7 +282,7 @@ export function ReelsSection() {
 
               {/* Top Bar: Badge & Handle */}
               <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
-                <span className="rounded-full bg-canvas/90 px-2.5 py-0.5 text-micro font-medium tracking-wider uppercase text-ink">
+                <span className="rounded-brand bg-canvas/90 px-2.5 py-0.5 text-micro font-medium tracking-wider uppercase text-ink">
                   {reel.badge}
                 </span>
                 <span className="text-[11px] font-medium text-ivory/90 drop-">

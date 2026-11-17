@@ -145,7 +145,7 @@ export function CheckoutPageView() {
           <div className="mt-8">
             <Link
               href="/shop/"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-brand bg-brand-cocoa text-ivory text-xs uppercase tracking-widest-plus hover:bg-brand-espresso transition-all font-semibold"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-brand bg-brand-cocoa text-ivory text-xs uppercase tracking-widest-plus hover:bg-ink transition-all font-semibold"
             >
               <span>Explore Collection</span>
               <ArrowUpRight size={14} />
@@ -174,7 +174,7 @@ export function CheckoutPageView() {
             <span className="foil-stamp text-xs">INSURED ATELIER TRANSIT</span>
             <h1 className="font-serif text-3xl sm:text-5xl text-ink mt-1">Checkout Sanctuary</h1>
           </div>
-          <div className="flex items-center gap-2 text-xs font-sans tabular-nums text-cocoa bg-caramel/10 px-3.5 py-1 rounded-full border border-caramel/25">
+          <div className="flex items-center gap-2 text-xs font-sans tabular-nums text-cocoa bg-caramel/10 px-3.5 py-1 rounded-brand border border-caramel/25">
             <Lock size={12} className="text-caramel" />
             <span>256-Bit Encrypted TLS</span>
           </div>
@@ -218,7 +218,7 @@ export function CheckoutPageView() {
                 </div>
                 <Link
                   href="/account/"
-                  className="text-micro uppercase font-sans tracking-widest px-3 py-1.5 rounded-full border border-line text-ink hover:border-ink transition-colors shrink-0"
+                  className="text-micro uppercase font-sans tracking-widest px-3 py-1.5 rounded-brand border border-line text-ink hover:border-ink transition-colors shrink-0"
                 >
                   Sign In
                 </Link>
@@ -334,7 +334,7 @@ export function CheckoutPageView() {
                     Atelier Privilege: 5% Additional Saving on Prepaid Dispatches
                   </span>
                 </div>
-                <span className="text-micro uppercase font-sans tabular-nums px-2 py-0.5 rounded-full bg-caramel text-ivory font-bold shrink-0">
+                <span className="text-micro uppercase font-sans tabular-nums px-2 py-0.5 rounded-brand bg-caramel text-ivory font-bold shrink-0">
                   SAVE 5%
                 </span>
               </div>
@@ -365,7 +365,7 @@ export function CheckoutPageView() {
                           <CreditCard size={16} className="text-cocoa" />
                           <span>Prepaid Online (UPI / GPay / Cards / Netbanking)</span>
                         </label>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-2.5 py-0.5 text-micro font-bold uppercase tracking-wider text-success">
+                        <span className="inline-flex items-center gap-1 rounded-brand bg-success/15 px-2.5 py-0.5 text-micro font-bold uppercase tracking-wider text-success">
                           ✓ 5% Off Deducted
                         </span>
                       </div>
@@ -467,7 +467,7 @@ export function CheckoutPageView() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-brand-cocoa text-ivory text-xs uppercase tracking-widest rounded-brand px-8 py-4 hover:bg-brand-espresso transition-all duration-300 disabled:opacity-50 font-semibold cursor-pointer flex items-center justify-center gap-2"
+              className="w-full bg-brand-cocoa text-ivory text-xs uppercase tracking-widest rounded-brand px-8 py-4 hover:bg-ink transition-all duration-300 disabled:opacity-50 font-semibold cursor-pointer flex items-center justify-center gap-2"
             >
               <Lock size={14} className="text-champagne" />
               <span>
@@ -502,7 +502,7 @@ export function CheckoutPageView() {
                           className="object-cover"
                         />
                       ) : null}
-                      <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-espresso px-1 text-micro text-ivory">
+                      <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-brand bg-espresso px-1 text-micro text-ivory">
                         {item.qty}
                       </span>
                     </div>

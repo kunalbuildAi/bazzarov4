@@ -21,7 +21,7 @@ export function BrandsPageView({ brands }: { brands: Brand[] }) {
           <Breadcrumbs items={[{ label: "Maisons & Lines" }]} />
 
           <div className="mt-8 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
                             <span>Atelier Divisions</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">

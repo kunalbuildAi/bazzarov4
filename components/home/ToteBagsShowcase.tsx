@@ -173,7 +173,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
                 key={pill.key}
                 type="button"
                 onClick={() => setActiveFilter(pill.key)}
-                className={`px-4 py-1.5 rounded-full text-xs font-sans uppercase tracking-[0.16em] whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                className={`px-4 py-1.5 rounded-brand text-xs font-sans uppercase tracking-[0.16em] whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
                     ? "bg-ink text-surface font-semibold "
                     : "bg-white/80 hover:bg-white text-ink/75 hover:text-ink border border-ink/15"

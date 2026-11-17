@@ -17,14 +17,14 @@ export function NotFoundPageView() {
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link
             href="/"
-            className="px-8 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all duration-300 font-medium inline-flex items-center gap-2"
+            className="px-8 py-3.5 rounded-brand bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all duration-300 font-medium inline-flex items-center gap-2"
           >
             <span>Return to Maison</span>
             <ArrowRight size={13} />
           </Link>
           <Link
             href="/shop/"
-            className="px-8 py-3.5 rounded-full border border-line bg-surface text-ink text-xs uppercase tracking-widest-plus hover:border-caramel transition-colors"
+            className="px-8 py-3.5 rounded-brand border border-line bg-surface text-ink text-xs uppercase tracking-widest-plus hover:border-caramel transition-colors"
           >
             Browse Catalogue
           </Link>

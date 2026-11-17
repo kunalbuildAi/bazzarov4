@@ -113,7 +113,7 @@ export function ProductOptions({
         >
           <Zap className="size-4 text-champagne fill-champagne" />
           <span>Buy with UPI / Card · Extra 5% Off</span>
-          <span className="text-micro bg-white/20 px-2 py-0.5 rounded-full font-sans tabular-nums normal-case tracking-normal">
+          <span className="text-micro bg-white/20 px-2 py-0.5 rounded-brand font-sans tabular-nums normal-case tracking-normal">
             ₹{Math.round(product.price * 0.95)}
           </span>
         </button>

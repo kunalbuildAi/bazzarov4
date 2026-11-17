@@ -19,7 +19,7 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
           />
 
           <div className="mt-8 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
                             <span>{location.country} · Atelier Salon</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
@@ -84,7 +84,7 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
             <div className="pt-4 border-t border-line flex flex-wrap gap-4">
               <Link
                 href="/contact/"
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-colors"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-brand bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-colors"
               >
                 Book Appointment
                 <ArrowUpRight size={13} />

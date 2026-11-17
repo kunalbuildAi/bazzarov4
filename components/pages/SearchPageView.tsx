@@ -81,7 +81,7 @@ export function SearchPageView({ initialProducts }: SearchPageViewProps) {
           <Breadcrumbs items={[{ label: "Search" }]} />
 
           <div className="mt-8 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
                             <span>
                 {trimmed ? `${results.length} result${results.length === 1 ? "" : "s"} found` : "Catalogue Index"}
               </span>
@@ -114,7 +114,7 @@ export function SearchPageView({ initialProducts }: SearchPageViewProps) {
               />
               <button
                 type="submit"
-                className="mr-2 px-6 py-2.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-colors"
+                className="mr-2 px-6 py-2.5 rounded-brand bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-colors"
               >
                 Search
               </button>
@@ -128,7 +128,7 @@ export function SearchPageView({ initialProducts }: SearchPageViewProps) {
                 key={item}
                 type="button"
                 onClick={() => handleSuggestionClick(item)}
-                className="text-xs px-3 py-1 rounded-full bg-surface border border-line/80 text-ink/75 hover:border-caramel hover:text-espresso transition-colors cursor-pointer"
+                className="text-xs px-3 py-1 rounded-brand bg-surface border border-line/80 text-ink/75 hover:border-caramel hover:text-espresso transition-colors cursor-pointer"
               >
                 {item}
               </button>
@@ -146,7 +146,7 @@ export function SearchPageView({ initialProducts }: SearchPageViewProps) {
             <div className="mt-8 flex justify-center gap-4">
               <Link
                 href="/shop/"
-                className="px-8 py-3 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-colors"
+                className="px-8 py-3 rounded-brand bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-colors"
               >
                 Browse All Creations
               </Link>

@@ -212,9 +212,9 @@ export function CurrentObsessions() {
               <button
                 type="button"
                 onClick={() => setActiveFilter("all")}
-                className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
+                className={`px-3.5 py-1 rounded-brand text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
                   activeFilter === "all"
-                    ? "bg-brand-espresso text-surface font-semibold "
+                    ? "bg-ink text-surface font-semibold "
                     : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
                 }`}
               >
@@ -223,9 +223,9 @@ export function CurrentObsessions() {
               <button
                 type="button"
                 onClick={() => setActiveFilter("jewellery")}
-                className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
+                className={`px-3.5 py-1 rounded-brand text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
                   activeFilter === "jewellery"
-                    ? "bg-brand-espresso text-surface font-semibold "
+                    ? "bg-ink text-surface font-semibold "
                     : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
                 }`}
               >
@@ -234,9 +234,9 @@ export function CurrentObsessions() {
               <button
                 type="button"
                 onClick={() => setActiveFilter("totes")}
-                className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
+                className={`px-3.5 py-1 rounded-brand text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
                   activeFilter === "totes"
-                    ? "bg-brand-espresso text-surface font-semibold "
+                    ? "bg-ink text-surface font-semibold "
                     : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
                 }`}
               >

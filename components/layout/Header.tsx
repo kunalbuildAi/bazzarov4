@@ -208,7 +208,7 @@ export function Header({
             >
               <Heart size={18} strokeWidth={1.6} />
               {wishlist.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-coral text-white text-micro font-sans font-semibold flex items-center justify-center leading-none">
+                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-brand bg-coral text-white text-micro font-sans font-semibold flex items-center justify-center leading-none">
                   {wishlist.length}
                 </span>
               )}
@@ -223,7 +223,7 @@ export function Header({
             >
               <ShoppingBag size={18} strokeWidth={1.6} />
               {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-ink text-surface text-micro font-sans font-semibold flex items-center justify-center leading-none">
+                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-brand bg-ink text-surface text-micro font-sans font-semibold flex items-center justify-center leading-none">
                   {cartCount}
                 </span>
               )}
@@ -277,7 +277,7 @@ export function Header({
               >
                 <span>{item.label}</span>
                 {isAccount && isLoggedIn && (
-                  <span className="text-micro font-sans tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-champagne/20 text-champagne border border-champagne/30 font-normal">
+                  <span className="text-micro font-sans tracking-widest uppercase px-2.5 py-0.5 rounded-brand bg-champagne/20 text-champagne border border-champagne/30 font-normal">
                     {user?.fullName?.split(" ")[0] || "Active"}
                   </span>
                 )}

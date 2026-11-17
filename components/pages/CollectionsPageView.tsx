@@ -77,7 +77,7 @@ export function CollectionsPageView({
 
           <div className="mt-8 grid lg:grid-cols-[1.3fr_0.9fr] gap-10 items-end">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
                                 <span>Featured Collections</span>
               </div>
               <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[0.98] tracking-tight">
@@ -141,7 +141,7 @@ export function CollectionsPageView({
 
               <div className="p-8 sm:p-12 lg:p-16 flex flex-col justify-between h-full space-y-6">
                 <div>
-                  <span className="text-xs font-sans tabular-nums px-3 py-1 rounded-full bg-caramel/15 text-cocoa font-medium">
+                  <span className="text-xs font-sans tabular-nums px-3 py-1 rounded-brand bg-caramel/15 text-cocoa font-medium">
                     {COLLECTION_VISUALS[featured.slug]?.badge || "Featured"}
                   </span>
                   <h2 className="font-serif text-3xl sm:text-5xl text-ink mt-4 leading-tight">
@@ -161,7 +161,7 @@ export function CollectionsPageView({
                 <div>
                   <Link
                     href={`/collection/${featured.slug}/`}
-                    className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all duration-300 font-medium group"
+                    className="inline-flex items-center gap-2 px-8 py-4 rounded-brand bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all duration-300 font-medium group"
                   >
                     <span>Explore This Chapter</span>
                     <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -212,10 +212,10 @@ export function CollectionsPageView({
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
                       
                       <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                        <span className="micro-label text-micro tracking-widest px-2.5 py-1 rounded-full bg-surface/90 text-ink border border-line">
+                        <span className="micro-label text-micro tracking-widest px-2.5 py-1 rounded-brand bg-surface/90 text-ink border border-line">
                           {meta.vol}
                         </span>
-                        <span className="micro-label text-micro tracking-widest px-2.5 py-1 rounded-full bg-espresso/80 text-ivory">
+                        <span className="micro-label text-micro tracking-widest px-2.5 py-1 rounded-brand bg-espresso/80 text-ivory">
                           {col.productSlugs.length} Objects
                         </span>
                       </div>
@@ -279,14 +279,14 @@ export function CollectionsPageView({
             <div className="pt-4 flex flex-wrap justify-center gap-4">
               <Link
                 href="/collection/gifting-editions/"
-                className="px-8 py-3.5 rounded-full bg-caramel text-ivory text-xs uppercase tracking-widest-plus hover:bg-champagne hover:text-espresso transition-all font-medium inline-flex items-center gap-2"
+                className="px-8 py-3.5 rounded-brand bg-caramel text-ivory text-xs uppercase tracking-widest-plus hover:bg-champagne hover:text-espresso transition-all font-medium inline-flex items-center gap-2"
               >
                 <span>View Gifting Edition</span>
                 <ArrowRight size={13} />
               </Link>
               <Link
                 href="/contact/"
-                className="px-8 py-3.5 rounded-full border border-white/20 text-ivory text-xs uppercase tracking-widest-plus hover:bg-white/10 transition-colors"
+                className="px-8 py-3.5 rounded-brand border border-white/20 text-ivory text-xs uppercase tracking-widest-plus hover:bg-white/10 transition-colors"
               >
                 Inquire with Concierge
               </Link>

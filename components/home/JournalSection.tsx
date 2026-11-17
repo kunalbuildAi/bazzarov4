@@ -34,7 +34,7 @@ export function JournalSection() {
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <span className="absolute top-3 left-3 rounded-full bg-canvas/95 px-3 py-1 text-micro font-medium tracking-widest uppercase text-ink">
+              <span className="absolute top-3 left-3 rounded-brand bg-canvas/95 px-3 py-1 text-micro font-medium tracking-widest uppercase text-ink">
                 {guide.category}
               </span>
             </Link>

@@ -52,7 +52,7 @@ export function AboutPageView() {
 
           <div className="mt-8 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-end">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
                                 <span>Chapter 00 · The Maison Story</span>
               </div>
               <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[1.02] tracking-tight">
@@ -117,7 +117,7 @@ export function AboutPageView() {
               <div className="pt-4 flex flex-wrap items-center gap-6">
                 <Link
                   href="/collections/"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-brand bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all duration-300"
                 >
                   Explore Editions
                   <ArrowUpRight size={14} />

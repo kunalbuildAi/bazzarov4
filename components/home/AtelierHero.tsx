@@ -313,7 +313,7 @@ export function AtelierHero() {
   const slide = SLIDES[index];
 
   return (
-    <section className="w-full bg-surface text-brand-espresso">
+    <section className="w-full bg-surface text-ink">
       {/* =========================================================================
           SECTION 1: MOBILE ONLY (< md) CIRCULAR STORY QUICK-NAV
          ========================================================================= */}
@@ -339,7 +339,7 @@ export function AtelierHero() {
                 </div>
 
                 {cat.tag && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-brand-espresso text-brand-ivory font-sans text-micro uppercase tracking-wider px-1.5 py-0.2 rounded-full font-semibold whitespace-nowrap">
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-ink text-ivory font-sans text-micro uppercase tracking-wider px-1.5 py-0.2 rounded-brand font-semibold whitespace-nowrap">
                     {cat.tag}
                   </span>
                 )}
@@ -361,7 +361,7 @@ export function AtelierHero() {
         role="region"
         aria-roledescription="carousel"
         aria-label="Featured collections"
-        className="relative w-full overflow-hidden bg-brand-espresso select-none"
+        className="relative w-full overflow-hidden bg-ink select-none"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         onKeyDown={onKeyDown}
@@ -589,7 +589,7 @@ export function AtelierHero() {
                   <div className="w-5 h-5 rounded-full bg-sand/60 flex items-center justify-center text-brand-cocoa border border-line/60">
                     <Icon size={11} strokeWidth={1.5} />
                   </div>
-                  <span className="font-sans text-micro font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
+                  <span className="font-sans text-micro font-semibold text-ink tracking-wider uppercase whitespace-nowrap">
                     {perk.title}
                   </span>
                   <span className="text-micro text-ink/60 whitespace-nowrap">
@@ -608,7 +608,7 @@ export function AtelierHero() {
                   <div className="w-5 h-5 rounded-full bg-sand/60 flex items-center justify-center text-brand-cocoa border border-line/60">
                     <Icon size={11} strokeWidth={1.5} />
                   </div>
-                  <span className="font-sans text-micro font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
+                  <span className="font-sans text-micro font-semibold text-ink tracking-wider uppercase whitespace-nowrap">
                     {perk.title}
                   </span>
                   <span className="text-micro text-ink/60 whitespace-nowrap">
@@ -633,7 +633,7 @@ export function AtelierHero() {
                   <Icon size={15} strokeWidth={1.5} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h4 className="micro-label text-[11px] font-semibold text-brand-espresso tracking-wider uppercase truncate">
+                  <h4 className="micro-label text-[11px] font-semibold text-ink tracking-wider uppercase truncate">
                     {perk.title}
                   </h4>
                   <p className="text-micro text-ink/70 tracking-wide mt-0.5 truncate">

@@ -18,7 +18,7 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
           <Breadcrumbs items={[{ label: "The Lookbook Monograph" }]} />
 
           <div className="mt-8 max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-4">
                             <span>Chapter 06 · The Visual Monograph</span>
             </div>
 
@@ -68,14 +68,14 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
             <div className="flex flex-wrap items-center gap-4 mt-8">
               <Link
                 href="/shop/"
-                className="px-8 py-3.5 rounded-full bg-caramel text-ivory text-xs uppercase tracking-widest-plus hover:bg-champagne hover:text-espresso transition-all flex items-center gap-2 font-medium"
+                className="px-8 py-3.5 rounded-brand bg-caramel text-ivory text-xs uppercase tracking-widest-plus hover:bg-champagne hover:text-espresso transition-all flex items-center gap-2 font-medium"
               >
                 <ShoppingBag size={14} />
                 <span>Explore All Creations</span>
               </Link>
               <Link
                 href="/collections/"
-                className="px-8 py-3.5 rounded-full border border-white/20 text-ivory text-xs uppercase tracking-widest-plus hover:bg-white/10 transition-all flex items-center gap-2"
+                className="px-8 py-3.5 rounded-brand border border-white/20 text-ivory text-xs uppercase tracking-widest-plus hover:bg-white/10 transition-all flex items-center gap-2"
               >
                 <span>Browse Curations</span>
                 <ArrowRight size={14} />

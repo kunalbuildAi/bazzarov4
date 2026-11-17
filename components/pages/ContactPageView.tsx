@@ -13,7 +13,7 @@ export function ContactPageView() {
           <Breadcrumbs items={[{ label: "Concierge & Contact" }]} />
 
           <div className="mt-8 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-caramel/15 border border-brand-caramel/30 text-brand-cocoa micro-label font-medium">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-brand-caramel/15 border border-brand-caramel/30 text-brand-cocoa micro-label font-medium">
                             <span>Customer Care Desk</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight text-ink">
@@ -36,7 +36,7 @@ export function ContactPageView() {
                     <MessageSquare size={13} />
                     INSTANT ASSISTANCE
                   </span>
-                  <span className="text-micro uppercase font-sans px-2.5 py-0.5 rounded-full bg-brand-caramel/20 text-brand-cocoa font-semibold">
+                  <span className="text-micro uppercase font-sans px-2.5 py-0.5 rounded-brand bg-brand-caramel/20 text-brand-cocoa font-semibold">
                     Fastest
                   </span>
                 </div>
@@ -48,7 +48,7 @@ export function ContactPageView() {
                   href="https://wa.me/919999999999?text=Hello%20BAZZARO%2C%20I%20would%20like%20assistance%20with%20an%20order."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-cocoa text-white text-xs uppercase tracking-widest-plus hover:bg-brand-espresso transition-colors font-medium"
+                  className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-brand bg-brand-cocoa text-white text-xs uppercase tracking-widest-plus hover:bg-ink transition-colors font-medium"
                 >
                   Start WhatsApp Chat
                 </a>

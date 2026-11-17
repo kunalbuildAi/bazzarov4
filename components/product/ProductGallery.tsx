@@ -133,12 +133,12 @@ export function ProductGallery({
               {/* Floating Micro Badge / Index */}
               <div className="absolute top-3.5 inset-x-3.5 z-10 flex items-center justify-between pointer-events-none">
                 {i === 0 ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-canvas/90 border border-ink/10 text-micro uppercase tracking-[0.18em] text-ink/80 font-medium">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-brand bg-canvas/90 border border-ink/10 text-micro uppercase tracking-[0.18em] text-ink/80 font-medium">
                     
                     <span>Studio Art</span>
                   </span>
                 ) : (
-                  <span className="text-micro font-sans tabular-nums tracking-widest text-ink/60 bg-canvas/80 px-2 py-0.5 rounded-full border border-ink/10">
+                  <span className="text-micro font-sans tabular-nums tracking-widest text-ink/60 bg-canvas/80 px-2 py-0.5 rounded-brand border border-ink/10">
                     {shot.indexStr}
                   </span>
                 )}
@@ -214,7 +214,7 @@ export function ProductGallery({
 
           {/* Top Overlays */}
           <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between pointer-events-none">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-canvas/90 border border-ink/10 text-micro uppercase tracking-[0.16em] text-ink/80 font-medium">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-brand bg-canvas/90 border border-ink/10 text-micro uppercase tracking-[0.16em] text-ink/80 font-medium">
               Studio Edition
             </span>
             <button

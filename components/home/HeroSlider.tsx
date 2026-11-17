@@ -294,7 +294,7 @@ export function HeroSlider() {
                 <div className="absolute inset-0 bg-gradient-to-r from-ink/30 via-transparent to-transparent pointer-events-none hidden lg:block" />
 
                 {/* Slide contextual details pill */}
-                <div className="absolute top-5 right-5 z-20 hidden sm:inline-flex items-center gap-2 rounded-full bg-canvas/90 px-3.5 py-1.5 text-micro font-medium tracking-wide text-ink border border-line">
+                <div className="absolute top-5 right-5 z-20 hidden sm:inline-flex items-center gap-2 rounded-brand bg-canvas/90 px-3.5 py-1.5 text-micro font-medium tracking-wide text-ink border border-line">
                   <span className="h-1.5 w-1.5 rounded-full bg-red" />
                   <span>{slide.materialBadge}</span>
                 </div>

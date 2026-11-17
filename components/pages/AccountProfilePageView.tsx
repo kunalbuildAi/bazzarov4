@@ -52,7 +52,7 @@ export function AccountProfilePageView() {
               <h2 className="font-serif text-2xl text-ink mt-1">Atelier Membership</h2>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs px-3 py-1 rounded-full bg-caramel/15 border border-caramel/30 text-cocoa font-sans tabular-nums">
+              <span className="text-xs px-3 py-1 rounded-brand bg-caramel/15 border border-caramel/30 text-cocoa font-sans tabular-nums">
                 Active Session
               </span>
               <button
@@ -98,7 +98,7 @@ export function AccountProfilePageView() {
               <div className="flex items-center gap-3 pt-2">
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-brand-espresso text-ivory text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-ink text-ivory text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer"
                 >
                   <Check size={14} />
                   Save Changes

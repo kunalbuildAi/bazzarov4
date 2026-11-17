@@ -30,7 +30,7 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
           />
 
           <div className="mt-8">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-4">
                             <span>{guide.category}</span>
             </div>
 
@@ -96,7 +96,7 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
 
           <Link
             href="/shop/"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-brand bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-colors"
           >
             <span>Explore Collections</span>
             <ArrowUpRight size={13} />

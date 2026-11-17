@@ -21,7 +21,7 @@ export function FAQPageView() {
           <Breadcrumbs items={[{ label: "Atelier Compendium & FAQ" }]} />
 
           <div className="mt-8 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
                             <span>Questions &amp; Specifications</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
@@ -82,13 +82,13 @@ export function FAQPageView() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="mailto:concierge@bazzaro.in"
-                className="px-6 py-3 bg-ink text-ivory text-xs uppercase tracking-widest rounded-full hover:bg-ink/90 transition-colors"
+                className="px-6 py-3 bg-ink text-ivory text-xs uppercase tracking-widest rounded-brand hover:bg-ink/90 transition-colors"
               >
                 Email Concierge
               </a>
               <Link
                 href="/contact/"
-                className="px-6 py-3 border border-line text-ink text-xs uppercase tracking-widest rounded-full hover:border-ink transition-colors"
+                className="px-6 py-3 border border-line text-ink text-xs uppercase tracking-widest rounded-brand hover:border-ink transition-colors"
               >
                 Contact Salon
               </Link>

@@ -83,7 +83,7 @@ export function CollectionDetailPageView({
 
           <div className="mt-8 grid lg:grid-cols-[1.25fr_0.85fr] gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-4">
                                 <span>{banner.vol} · Curated Portfolio</span>
               </div>
 

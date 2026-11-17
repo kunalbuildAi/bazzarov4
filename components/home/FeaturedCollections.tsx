@@ -65,7 +65,7 @@ export function FeaturedCollections() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent pointer-events-none" />
 
-            <span className="absolute top-4 left-4 rounded-full bg-canvas/90 px-3.5 py-1 text-micro font-medium tracking-wide text-ink border border-line">
+            <span className="absolute top-4 left-4 rounded-brand bg-canvas/90 px-3.5 py-1 text-micro font-medium tracking-wide text-ink border border-line">
               {col.badge}
             </span>
           </div>

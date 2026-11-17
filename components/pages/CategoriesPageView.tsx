@@ -54,7 +54,7 @@ export function CategoriesPageView({
                       <span className="micro-label text-micro text-ivory/60 block mb-1">
                         Department
                       </span>
-                      <h2 className="font-serif text-xl sm:text-2xl tracking-wide leading-tight group-hover:text-brand-champagne transition-colors">
+                      <h2 className="font-serif text-xl sm:text-2xl tracking-wide leading-tight group-hover:text-champagne transition-colors">
                         {category.name}
                       </h2>
                     </div>

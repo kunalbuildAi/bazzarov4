@@ -93,7 +93,7 @@ export function HomeCatalogGrid({ products }: HomeCatalogGridProps) {
             </span>
             <Link
               href="/shop/"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium px-5 py-3 rounded-full bg-ink text-ivory hover:bg-brand-cocoa transition-colors"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium px-5 py-3 rounded-brand bg-ink text-ivory hover:bg-brand-cocoa transition-colors"
             >
               <span>View Full Shop</span>
               <ArrowRight size={14} />
@@ -111,7 +111,7 @@ export function HomeCatalogGrid({ products }: HomeCatalogGridProps) {
                   key={tab.key}
                   type="button"
                   onClick={() => handleTabChange(tab.key)}
-                  className={`px-4 sm:px-5 py-2.5 rounded-full text-xs font-sans tracking-[0.1em] uppercase whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                  className={`px-4 sm:px-5 py-2.5 rounded-brand text-xs font-sans tracking-[0.1em] uppercase whitespace-nowrap transition-all duration-200 cursor-pointer ${
                     isActive
                       ? "bg-ink text-ivory font-medium "
                       : "bg-white/80 text-ink/70 border border-ink/15 hover:border-ink/40 hover:text-ink"
@@ -143,7 +143,7 @@ export function HomeCatalogGrid({ products }: HomeCatalogGridProps) {
             <button
               type="button"
               onClick={handleLoadMore}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-ink bg-transparent hover:bg-ink text-ink hover:text-ivory text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 cursor-pointer active:scale-98"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-brand border border-ink bg-transparent hover:bg-ink text-ink hover:text-ivory text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 cursor-pointer active:scale-98"
             >
               <span>Load More Creations</span>
               <span className="text-micro opacity-70">

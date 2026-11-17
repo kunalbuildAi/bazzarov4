@@ -95,10 +95,10 @@ export function CategoryGrid() {
 
             {/* Top Badges */}
             <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
-              <span className="inline-flex items-center gap-1 rounded-full bg-canvas/95 px-3 py-1 text-micro font-medium tracking-wide text-ink border border-line">
+              <span className="inline-flex items-center gap-1 rounded-brand bg-canvas/95 px-3 py-1 text-micro font-medium tracking-wide text-ink border border-line">
                 {cat.badge}
               </span>
-              <span className="rounded-full bg-ink/85 px-2.5 py-1 text-micro font-sans tabular-nums font-medium tracking-wide text-ivory border border-line/20">
+              <span className="rounded-brand bg-ink/85 px-2.5 py-1 text-micro font-sans tabular-nums font-medium tracking-wide text-ivory border border-line/20">
                 ₹600
               </span>
             </div>

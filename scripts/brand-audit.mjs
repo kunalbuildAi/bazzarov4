@@ -52,6 +52,26 @@ for (const abs of files) {
   });
 }
 
+// Orphan colors: a color utility naming a token that is not defined renders nothing, and the build still passes.
+const cssSrc = existsSync(join(ROOT, tokensFile)) ? readFileSync(join(ROOT, tokensFile), "utf8") : "";
+const defined = new Set([...cssSrc.matchAll(/--color-([a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+["white", "black", "transparent", "current", "inherit"].forEach((c) => defined.add(c));
+const NOT_COLOR = /^(?:xs|sm|md|lg|xl|[2-9]xl|base|left|right|center|justify|start|end|wrap|nowrap|balance|pretty|ellipsis|clip|top|bottom|t|b|l|r|x|y|tl|tr|bl|br|micro|none|solid|dashed|dotted|double|hidden|auto|cover|contain|fixed|local|scroll|opacity|origin|inset|uppercase|lowercase|capitalize|normal|underline|overline|line-through|offset-.+|gradient.*|shadow|clamp|collapse|spacing)$/;
+const colorRe = /(?<![\w-])(?:bg|text|border|from|via|to|ring|fill|stroke|divide|outline|decoration|accent|caret)-([a-z]+(?:-[a-z]+)*)(?:\/\d+)?(?![\w[-])/g;
+hits["orphan-color"] = [];
+hits["pill"] = [];
+for (const abs of files) {
+  const f = norm(abs);
+  if (!/\.(tsx|astro)$/.test(f)) continue;
+  readFileSync(abs, "utf8").split(/\r?\n/).forEach((l, i) => {
+    for (const m of l.matchAll(colorRe)) {
+      if (!defined.has(m[1]) && !NOT_COLOR.test(m[1])) hits["orphan-color"].push(`${f}:${i + 1} (${m[0]})`);
+    }
+    if (/\brounded-full\b/.test(l) && /\bp[xy]-\d/.test(l)) hits["pill"].push(`${f}:${i + 1}`);
+  });
+}
+rules.push({ id: "orphan-color" }, { id: "pill" });
+
 // Structural checks.
 const structural = [];
 if (existsSync(join(ROOT, "lib/data/reviews.ts"))) structural.push("lib/data/reviews.ts still exists (generated reviews)");

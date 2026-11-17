@@ -29,7 +29,7 @@ export function WishlistGrid({ products }: { products: Product[] }) {
         <div className="mt-8">
           <Link
             href="/shop/"
-            className="inline-flex items-center gap-2 bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-8 py-3.5 hover:bg-cocoa transition-all duration-300"
+            className="inline-flex items-center gap-2 bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-brand px-8 py-3.5 hover:bg-cocoa transition-all duration-300"
           >
                         <span>Explore the Collections</span>
           </Link>
@@ -64,7 +64,7 @@ export function WishlistGrid({ products }: { products: Product[] }) {
           <span className="micro-label text-cocoa">
             {items.length} SAVED CREATION{items.length === 1 ? "" : "S"}
           </span>
-          <span className="text-xs px-2.5 py-0.5 rounded-full bg-caramel/15 text-cocoa font-sans">
+          <span className="text-xs px-2.5 py-0.5 rounded-brand bg-caramel/15 text-cocoa font-sans">
             Vault Active
           </span>
         </div>
@@ -73,7 +73,7 @@ export function WishlistGrid({ products }: { products: Product[] }) {
           <button
             type="button"
             onClick={shareList}
-            className="inline-flex items-center gap-2 micro-label text-cocoa hover:text-espresso transition-colors cursor-pointer py-1.5 px-3 rounded-full border border-line bg-surface hover:border-caramel/40"
+            className="inline-flex items-center gap-2 micro-label text-cocoa hover:text-espresso transition-colors cursor-pointer py-1.5 px-3 rounded-brand border border-line bg-surface hover:border-caramel/40"
           >
             {shareState === "copied" ? (
               <>

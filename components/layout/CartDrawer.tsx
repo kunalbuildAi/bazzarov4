@@ -319,7 +319,7 @@ export function CartDrawer({
             <Link
               href="/checkout/"
               onClick={onClose}
-              className="block w-full text-center bg-brand-cocoa text-white text-xs uppercase tracking-widest rounded-brand px-8 py-3.5 hover:bg-brand-espresso active:scale-[0.99] transition-all font-semibold cursor-pointer"
+              className="block w-full text-center bg-brand-cocoa text-white text-xs uppercase tracking-widest rounded-brand px-8 py-3.5 hover:bg-ink active:scale-[0.99] transition-all font-semibold cursor-pointer"
             >
               Proceed to Checkout →
             </Link>

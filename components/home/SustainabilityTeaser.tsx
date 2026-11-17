@@ -18,7 +18,7 @@ export function SustainabilityTeaser() {
           <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent pointer-events-none" />
 
           {/* Floating Craft Badge */}
-          <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-canvas/95 px-4 py-1.5 text-micro font-medium tracking-wide text-ink border border-line">
+          <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-brand bg-canvas/95 px-4 py-1.5 text-micro font-medium tracking-wide text-ink border border-line">
             <Leaf size={13} className="text-red shrink-0" />
             <span className="font-sans tabular-nums uppercase tracking-wider">100% Unbleached Cotton Duck</span>
           </div>

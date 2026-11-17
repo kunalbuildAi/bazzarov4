@@ -140,7 +140,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
               <span>WATERPROOF JOAILLERIE</span>
               <span aria-hidden className="inline-block h-3 w-px bg-champagne align-middle" />
               <span className="text-ink/60 font-normal">316L Surgical Stainless Steel</span>
-              <span className="inline-flex items-center gap-1 text-micro bg-brand-cocoa/10 text-brand-cocoa px-2 py-0.5 rounded-full font-medium tracking-normal">
+              <span className="inline-flex items-center gap-1 text-micro bg-brand-cocoa/10 text-brand-cocoa px-2 py-0.5 rounded-brand font-medium tracking-normal">
                 <Droplets size={11} /> 100% Shower-Safe
               </span>
             </div>
@@ -194,7 +194,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
                 key={pill.key}
                 type="button"
                 onClick={() => setActiveFilter(pill.key)}
-                className={`px-4 py-2 rounded-full text-xs font-sans tracking-[0.1em] uppercase whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                className={`px-4 py-2 rounded-brand text-xs font-sans tracking-[0.1em] uppercase whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
                     ? "bg-ink text-ivory font-medium "
                     : "bg-white/80 text-ink/70 border border-ink/15 hover:border-ink/40 hover:text-ink"

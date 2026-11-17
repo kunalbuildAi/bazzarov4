@@ -146,7 +146,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink text-ivory text-xs uppercase tracking-widest-plus rounded-full px-9 py-4 hover:bg-brand-cocoa transition-all duration-300 disabled:opacity-50 cursor-pointer font-semibold"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink text-ivory text-xs uppercase tracking-widest-plus rounded-brand px-9 py-4 hover:bg-brand-cocoa transition-all duration-300 disabled:opacity-50 cursor-pointer font-semibold"
         >
           {submitting ? (
             "Sending Message…"

@@ -155,7 +155,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                 setActiveHotspot(null);
               }}
               className={cn(
-                "px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all whitespace-nowrap",
+                "px-3.5 py-1.5 rounded-brand text-xs font-medium tracking-wide transition-all whitespace-nowrap",
                 activeFilter === "all"
                   ? "bg-ink text-ivory "
                   : "bg-sand/50 text-ink/70 hover:bg-sand hover:text-ink"
@@ -172,7 +172,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                   setActiveHotspot(null);
                 }}
                 className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all whitespace-nowrap flex items-center gap-1.5",
+                  "px-3.5 py-1.5 rounded-brand text-xs font-medium tracking-wide transition-all whitespace-nowrap flex items-center gap-1.5",
                   activeFilter === scene.id
                     ? "bg-ink text-ivory "
                     : "bg-sand/50 text-ink/70 hover:bg-sand hover:text-ink"
@@ -181,7 +181,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                 <span>{scene.label}</span>
                 <span
                   className={cn(
-                    "text-micro px-1.5 py-0.5 rounded-full",
+                    "text-micro px-1.5 py-0.5 rounded-brand",
                     activeFilter === scene.id
                       ? "bg-canvas/20 text-ivory"
                       : "bg-ink/10 text-ink/60"

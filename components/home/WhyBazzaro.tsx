@@ -80,7 +80,7 @@ export function WhyBazzaro() {
               {item.title}
             </h3>
 
-            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sand/60 border border-ink/10 px-3 py-1 text-micro font-sans text-ink/80 font-medium">
+            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-brand bg-sand/60 border border-ink/10 px-3 py-1 text-micro font-sans text-ink/80 font-medium">
               <CheckCircle2 size={11} className="text-red shrink-0" />
               <span>{item.specification}</span>
             </div>

@@ -46,7 +46,7 @@ export function Footer() {
 
           {/* Underline-Only Subscription Form */}
           {status === "success" ? (
-            <div className="p-4 bg-brand-ivory text-brand-cocoa border border-brand-caramel/40 text-center max-w-md mx-auto">
+            <div className="p-4 bg-ivory text-brand-cocoa border border-brand-caramel/40 text-center max-w-md mx-auto">
               <p className="micro-label font-semibold text-xs text-brand-cocoa">
                 Welcome to the Bazzaro Atelier dispatches.
               </p>
