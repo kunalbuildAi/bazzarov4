@@ -11,7 +11,7 @@ export function ShopTheEdit() {
           <div className="flex items-center gap-3">
             <span className="text-xs uppercase tracking-[0.28em] text-muted font-sans font-medium">02</span>
             <span className="w-1.5 h-1.5 rounded-full bg-brand-caramel/60 inline-block"></span>
-            <h2 className="serif-display text-2xl lg:text-3xl font-light tracking-wide text-ink">
+            <h2 className="font-serif text-2xl lg:text-3xl font-light tracking-wide text-ink">
               SHOP THE EDIT
             </h2>
           </div>
@@ -41,7 +41,7 @@ export function ShopTheEdit() {
 
               <div className="pt-6 pb-2 flex items-center justify-between border-b border-line/60">
                 <div className="flex items-center gap-2.5">
-                  <span className="category-title serif-display text-2xl lg:text-3xl font-light tracking-wide text-ink">
+                  <span className="category-title font-serif text-2xl lg:text-3xl font-light tracking-wide text-ink">
                     EARRINGS
                   </span>
                   <svg className="sparkle-icon w-3.5 h-3.5 text-brand-caramel" viewBox="0 0 24 24" fill="currentColor">
@@ -74,7 +74,7 @@ export function ShopTheEdit() {
                       sizes="(max-width: 640px) 100vw, 30vw"
                     />
                     <div className="absolute top-4 left-4 pointer-events-none z-10">
-                      <span className="text-[10px] font-sans tracking-[0.25em] text-ink/70 uppercase bg-canvas/40 px-2 py-0.5 backdrop-blur-[2px]">
+                      <span className="text-micro font-sans tracking-[0.25em] text-ink/70 uppercase bg-canvas/40 px-2 py-0.5 backdrop-blur-[2px]">
                         Macro
                       </span>
                     </div>
@@ -82,7 +82,7 @@ export function ShopTheEdit() {
 
                   <div className="pt-5 pb-2 flex items-center justify-between border-b border-line/60">
                     <div className="flex items-center gap-2.5">
-                      <span className="category-title serif-display text-xl lg:text-2xl font-light tracking-wide text-ink">
+                      <span className="category-title font-serif text-xl lg:text-2xl font-light tracking-wide text-ink">
                         CHUNKY HOOPS
                       </span>
                       <svg className="sparkle-icon w-3 h-3 text-brand-caramel" viewBox="0 0 24 24" fill="currentColor">
@@ -112,13 +112,13 @@ export function ShopTheEdit() {
                       sizes="(max-width: 640px) 100vw, 30vw"
                     />
                     <div className="absolute top-4 left-4 pointer-events-none z-10">
-                      <span className="text-[10px] font-sans tracking-[0.25em] text-ivory/80 uppercase">Most Loved</span>
+                      <span className="text-micro font-sans tracking-[0.25em] text-ivory/80 uppercase">Most Loved</span>
                     </div>
                   </div>
 
                   <div className="pt-5 pb-2 flex items-center justify-between border-b border-line/60">
                     <div className="flex items-center gap-2.5">
-                      <span className="category-title serif-display text-xl lg:text-2xl font-light tracking-wide text-ink">
+                      <span className="category-title font-serif text-xl lg:text-2xl font-light tracking-wide text-ink">
                         BEST SELLERS
                       </span>
                       <svg className="sparkle-icon w-3 h-3 text-brand-caramel" viewBox="0 0 24 24" fill="currentColor">
@@ -150,7 +150,7 @@ export function ShopTheEdit() {
                       sizes="(max-width: 1024px) 100vw, 40vw"
                     />
                     <div className="absolute bottom-5 left-5 pointer-events-none z-10">
-                      <span className="text-[10px] font-sans tracking-[0.25em] text-ivory/90 uppercase bg-ink/40 px-2.5 py-1 backdrop-blur-sm">
+                      <span className="text-micro font-sans tracking-[0.25em] text-ivory/90 uppercase bg-ink/40 px-2.5 py-1 backdrop-blur-sm">
                         Carried &amp; Lived
                       </span>
                     </div>
@@ -158,7 +158,7 @@ export function ShopTheEdit() {
 
                   <div className="pt-5 pb-2 flex items-center justify-between border-b border-line/60">
                     <div className="flex items-center gap-2.5">
-                      <span className="category-title serif-display text-2xl lg:text-3xl font-light tracking-wide text-ink">
+                      <span className="category-title font-serif text-2xl lg:text-3xl font-light tracking-wide text-ink">
                         TOTE BAGS
                       </span>
                       <svg className="sparkle-icon w-3.5 h-3.5 text-brand-caramel" viewBox="0 0 24 24" fill="currentColor">

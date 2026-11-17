@@ -27,10 +27,10 @@ export function GuidesPageView() {
               <Sparkles size={11} className="text-caramel" />
               <span>Editorial Journal</span>
             </div>
-            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+            <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               L&apos;Atelier Journal
             </h1>
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+            <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
               Dispatches on 316L stainless steel metallurgy, archival canvas engineering, and thoughtful everyday rituals.
             </p>
           </div>
@@ -56,14 +56,14 @@ export function GuidesPageView() {
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                    <span className="absolute bottom-3.5 left-4 text-ivory micro-label text-[10px] tracking-widest">
+                    <span className="absolute bottom-3.5 left-4 text-ivory micro-label text-micro tracking-widest">
                       {guide.category}
                     </span>
                   </div>
 
                   <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 text-xs text-cocoa font-mono mb-2">
+                      <div className="flex items-center gap-2 text-xs text-cocoa font-sans tabular-nums mb-2">
                         <Clock size={12} className="text-caramel" />
                         <span>{guide.readTime}</span>
                         <span>·</span>
@@ -75,7 +75,7 @@ export function GuidesPageView() {
                         </span>
                       </div>
 
-                      <h2 className="serif-display text-xl text-ink group-hover:text-cocoa transition-colors leading-snug">
+                      <h2 className="font-serif text-xl text-ink group-hover:text-cocoa transition-colors leading-snug">
                         {guide.title}
                       </h2>
                       <p className="text-xs sm:text-sm text-ink/70 mt-3 font-sans leading-relaxed">
@@ -84,7 +84,7 @@ export function GuidesPageView() {
                     </div>
 
                     <div className="mt-6 pt-4 border-t border-line/60 flex items-center justify-between text-xs text-cocoa">
-                      <span className="micro-label text-[10px]">Read Dispatch</span>
+                      <span className="micro-label text-micro">Read Dispatch</span>
                       <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
                   </div>

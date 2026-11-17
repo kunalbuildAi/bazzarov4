@@ -29,9 +29,9 @@ export function AccountOrdersPageView() {
         <div className="flex items-center justify-between pb-4 border-b border-line">
           <div>
             <span className="foil-stamp text-xs uppercase tracking-widest">ORDER HISTORY</span>
-            <h2 className="serif-display text-2xl text-ink mt-1">My Orders &amp; Dispatches</h2>
+            <h2 className="font-serif text-2xl text-ink mt-1">My Orders &amp; Dispatches</h2>
           </div>
-          <span className="text-xs text-cocoa font-mono">
+          <span className="text-xs text-cocoa font-sans tabular-nums">
             {orders.length} {orders.length === 1 ? "Order" : "Orders"}
           </span>
         </div>
@@ -41,13 +41,13 @@ export function AccountOrdersPageView() {
             <div className="w-12 h-12 rounded-full bg-caramel/10 border border-caramel/25 flex items-center justify-center text-cocoa mx-auto mb-4">
               <Package size={22} />
             </div>
-            <h3 className="serif-display text-xl text-ink">No Dispatches Yet</h3>
+            <h3 className="font-serif text-xl text-ink">No Dispatches Yet</h3>
             <p className="text-sm text-ink/65 mt-2 max-w-md mx-auto">
               Your personal jewellery and canvas commissions will be tracked here with live air express updates.
             </p>
             <Link
               href="/shop/"
-              className="mt-6 inline-block bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] text-xs uppercase tracking-widest-plus rounded-full px-8 py-3.5 transition-colors font-serif shadow-xs"
+              className="mt-6 inline-block bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] text-xs uppercase tracking-widest-plus rounded-full px-8 py-3.5 transition-colors font-sans shadow-xs"
             >
               Explore Collection
             </Link>
@@ -62,10 +62,10 @@ export function AccountOrdersPageView() {
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-line/60">
                   <div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm font-semibold text-ink">{order.id}</span>
+                      <span className="font-sans tabular-nums text-sm font-semibold text-ink">{order.id}</span>
                       <span
                         className={cn(
-                          "text-[10px] uppercase font-mono tracking-wider px-2.5 py-0.5 rounded-full border",
+                          "text-micro uppercase font-sans tracking-wider px-2.5 py-0.5 rounded-full border",
                           order.status === "delivered" && "bg-emerald-50 text-emerald-800 border-emerald-200",
                           order.status === "shipped" && "bg-caramel/15 text-cocoa border-caramel/30",
                           order.status === "processing" && "bg-amber-50 text-amber-800 border-amber-200"
@@ -85,8 +85,8 @@ export function AccountOrdersPageView() {
                   </div>
 
                   <div className="text-right">
-                    <span className="micro-label text-cocoa/70 text-[10px]">TOTAL DISPATCH</span>
-                    <p className="serif-display text-lg text-ink font-medium">
+                    <span className="micro-label text-cocoa/70 text-micro">TOTAL DISPATCH</span>
+                    <p className="font-serif text-lg text-ink font-medium">
                       {formatPrice(order.total, order.currency)}
                     </p>
                   </div>
@@ -105,7 +105,7 @@ export function AccountOrdersPageView() {
                         )}
                         <span className="text-cocoa text-xs ml-2">Qty {item.qty}</span>
                       </div>
-                      <span className="font-mono text-xs text-ink/80">
+                      <span className="font-sans tabular-nums text-xs text-ink/80">
                         {formatPrice(item.price * item.qty, item.currency)}
                       </span>
                     </li>

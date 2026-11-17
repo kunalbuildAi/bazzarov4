@@ -18,13 +18,13 @@ export function MarqueeBand() {
     >
       <div className="marquee-track">
         <span
-          className="font-display text-sm md:text-base tracking-[0.14em] uppercase pr-10 shrink-0 font-normal text-cream/90"
+          className="font-sans text-sm md:text-base tracking-[0.14em] uppercase pr-10 shrink-0 font-normal text-cream/90"
           aria-hidden="true"
         >
           {line.repeat(3)}
         </span>
         <span
-          className="font-display text-sm md:text-base tracking-[0.14em] uppercase pr-10 shrink-0 font-normal text-cream/90"
+          className="font-sans text-sm md:text-base tracking-[0.14em] uppercase pr-10 shrink-0 font-normal text-cream/90"
           aria-hidden="true"
         >
           {line.repeat(3)}

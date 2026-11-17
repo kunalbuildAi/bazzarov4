@@ -357,7 +357,7 @@ export function CurrentObsessions() {
 
                   {/* Editorial badge note */}
                   {item.tag && (
-                    <span className="absolute bottom-4 left-4 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-ink bg-peach-light/95 border border-peach/50 backdrop-blur-sm px-2.5 py-1 z-10 pointer-events-none shadow-2xs">
+                    <span className="absolute bottom-4 left-4 text-micro uppercase tracking-[0.2em] font-sans font-medium text-ink bg-peach-light/95 border border-peach/50 backdrop-blur-sm px-2.5 py-1 z-10 pointer-events-none shadow-2xs">
                       {item.tag}
                     </span>
                   )}
@@ -404,7 +404,7 @@ export function CurrentObsessions() {
               style={{ width: `${Math.max(25, scrollProgress)}%` }}
             />
           </div>
-          <span className="text-[10px] uppercase tracking-widest text-muted">
+          <span className="text-micro uppercase tracking-widest text-muted">
             Drag, swipe, or use arrows
           </span>
         </div>

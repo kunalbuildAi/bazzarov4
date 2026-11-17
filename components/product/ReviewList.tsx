@@ -18,7 +18,7 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
       className="mt-12 border-t border-ink/15 pt-10"
     >
       <div className="flex items-baseline justify-between mb-6">
-        <h2 id="reviews-heading" className="font-display text-2xl md:text-3xl">
+        <h2 id="reviews-heading" className="font-serif text-2xl md:text-3xl">
           Reviews
         </h2>
         <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">

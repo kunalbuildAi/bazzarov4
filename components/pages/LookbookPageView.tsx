@@ -23,11 +23,11 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
               <span>Chapter 06 · The Visual Monograph</span>
             </div>
 
-            <h1 className="serif-display text-4xl sm:text-6xl md:text-7xl text-ink font-normal leading-[1.03]">
+            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl text-ink font-normal leading-[1.03]">
               The Haute Monograph
             </h1>
 
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-5 max-w-2xl leading-relaxed">
+            <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-5 max-w-2xl leading-relaxed">
               Vignettes from our editorial studio archives. 
               Discover how waterproof 316L stainless steel and archival organic canvas live in motion. 
               Tap any hotspot on the frames to inspect and shop pieces directly.
@@ -59,10 +59,10 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
             <span className="micro-label text-champagne block mb-2">
               BEYOND THE MONOGRAPH
             </span>
-            <h3 className="serif-display text-3xl sm:text-4xl text-ivory font-normal leading-tight">
+            <h3 className="font-serif text-3xl sm:text-4xl text-ivory font-normal leading-tight">
               Looking for a specific heirloom or bespoke corporate edition?
             </h3>
-            <p className="font-editorial-serif text-lg text-ivory/75 mt-4 leading-relaxed">
+            <p className="font-serif text-lg text-ivory/75 mt-4 leading-relaxed">
               Explore our permanent jewelry edits, fine anti-tarnish stainless steel talismans, and heavyweight canvas carry with complimentary insured transit.
             </p>
 

@@ -118,12 +118,12 @@ export function QuickView({
                   className="object-cover"
                 />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-[10px] uppercase tracking-widest text-ink/50 p-6 text-center">
+                <div className="absolute inset-0 flex items-center justify-center text-micro uppercase tracking-widest text-ink/50 p-6 text-center">
                   {product.name}
                 </div>
               )}
               {hasDiscount && (
-                <span className="absolute top-3 left-3 bg-brand-caramel text-white text-[9px] uppercase tracking-wider font-medium px-2 py-0.5 shadow-xs">
+                <span className="absolute top-3 left-3 bg-brand-caramel text-white text-micro uppercase tracking-wider font-medium px-2 py-0.5 shadow-xs">
                   -{discountPercent}%
                 </span>
               )}
@@ -133,7 +133,7 @@ export function QuickView({
             <div className="p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <div className="flex items-start justify-between gap-3 mb-2">
-                  <p className="micro-label text-[9px] text-muted tracking-[0.22em] uppercase">
+                  <p className="micro-label text-micro text-muted tracking-[0.22em] uppercase">
                     {product.categorySlug.replace(/-/g, " ")}
                   </p>
                   <button
@@ -159,12 +159,12 @@ export function QuickView({
                     {formatPrice(product.price, product.currency)}
                   </span>
                   {product.compareAtPrice && (
-                    <span className="font-serif text-sm text-muted/60 line-through">
+                    <span className="font-sans tabular-nums text-sm text-muted/60 line-through">
                       {formatPrice(product.compareAtPrice, product.currency)}
                     </span>
                   )}
                   {hasDiscount && (
-                    <span className="text-[10px] font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 border border-emerald-200">
+                    <span className="text-micro font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 border border-emerald-200">
                       Save {formatPrice(product.compareAtPrice! - product.price, product.currency)}
                     </span>
                   )}
@@ -183,7 +183,7 @@ export function QuickView({
                 {/* Color Selector */}
                 {product.colors && product.colors.length > 0 && (
                   <div className="mt-5 pt-4 border-t border-line/60">
-                    <p className="text-[10px] uppercase tracking-wider text-muted mb-2 font-medium">
+                    <p className="text-micro uppercase tracking-wider text-muted mb-2 font-medium">
                       Finish / Color — <span className="text-ink">{color}</span>
                     </p>
                     <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
@@ -196,7 +196,7 @@ export function QuickView({
                           aria-label={c}
                           onClick={() => setColor(c)}
                           className={cn(
-                            "px-3 py-1 text-[11px] border transition-all cursor-pointer font-serif",
+                            "px-3 py-1 text-[11px] border transition-all cursor-pointer font-sans",
                             color === c
                               ? "border-brand-cocoa bg-brand-cocoa text-[#FAF6F0]"
                               : "border-line bg-surface text-ink hover:border-brand-cocoa/50"
@@ -212,7 +212,7 @@ export function QuickView({
                 {/* Size Selector */}
                 {product.sizes && product.sizes.length > 1 && (
                   <div className="mt-4">
-                    <p className="text-[10px] uppercase tracking-wider text-muted mb-2 font-medium">
+                    <p className="text-micro uppercase tracking-wider text-muted mb-2 font-medium">
                       Size — <span className="text-ink">{size}</span>
                     </p>
                     <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
@@ -225,7 +225,7 @@ export function QuickView({
                           aria-label={s}
                           onClick={() => setSize(s)}
                           className={cn(
-                            "px-3 py-1 text-[11px] border transition-all cursor-pointer font-serif",
+                            "px-3 py-1 text-[11px] border transition-all cursor-pointer font-sans",
                             size === s
                               ? "border-brand-cocoa bg-brand-cocoa text-[#FAF6F0]"
                               : "border-line bg-surface text-ink hover:border-brand-cocoa/50"
@@ -245,7 +245,7 @@ export function QuickView({
                   type="button"
                   onClick={handleAdd}
                   disabled={!inStock}
-                  className="w-full bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] text-[11px] uppercase tracking-[0.2em] py-3.5 transition-colors disabled:opacity-30 cursor-pointer font-serif font-medium shadow-xs"
+                  className="w-full bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] text-[11px] uppercase tracking-[0.2em] py-3.5 transition-colors disabled:opacity-30 cursor-pointer font-sans font-medium shadow-xs"
                 >
                   {inStock ? "Add to Bag" : "Sold Out"}
                 </button>
@@ -253,7 +253,7 @@ export function QuickView({
                 <Link
                   href={`/product/${product.slug}/`}
                   onClick={() => setOpen(false)}
-                  className="w-full text-center border border-[#2B211B]/25 hover:border-[#2B211B] text-ink hover:text-brand-cocoa text-[10.5px] uppercase tracking-[0.2em] py-2.5 transition-colors font-serif"
+                  className="w-full text-center border border-[#2B211B]/25 hover:border-[#2B211B] text-ink hover:text-brand-cocoa text-micro uppercase tracking-[0.2em] py-2.5 transition-colors font-sans"
                 >
                   View Full Product Details →
                 </Link>

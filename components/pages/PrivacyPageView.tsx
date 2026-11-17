@@ -11,10 +11,10 @@ export function PrivacyPageView() {
           <span className="micro-label text-caramel tracking-widest-plus">
             MAISON CHARTER · CLIENT DISCRETION
           </span>
-          <h1 className="serif-display text-3xl sm:text-5xl text-espresso mt-2">
+          <h1 className="font-serif text-3xl sm:text-5xl text-espresso mt-2">
             Privacy &amp; Data Stewardship
           </h1>
-          <p className="text-xs font-mono text-muted mt-3">
+          <p className="text-xs font-sans tabular-nums text-muted mt-3">
             Effective Date: Autumn / Winter 2026 · Rev. 04.2
           </p>
         </header>
@@ -62,7 +62,7 @@ export function PrivacyPageView() {
             <p>
               Patrons maintain full rights to inspect, update, or request the irrevocable deletion of their profile and order history from our marketing ledger. For inquiries or data assistance, contact our Concierge Desk at:
             </p>
-            <div className="mt-4 p-4 border border-line bg-surface rounded-none font-mono text-xs text-cocoa">
+            <div className="mt-4 p-4 border border-line bg-surface rounded-none font-sans text-xs text-cocoa">
               <p>Email: concierge@bazzaro.in</p>
               <p className="mt-1">Studio Coordinates: BAZZARO Atelier, Karnataka, India</p>
             </div>

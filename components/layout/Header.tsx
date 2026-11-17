@@ -106,7 +106,7 @@ export function Header({
     <>
       {/* Slim, Minimalist Announcement Strip */}
       {showAnnouncement && (
-        <div className="w-full bg-[#2B211B] text-[#FFF9EF] py-1.5 px-4 text-center relative text-[10px] font-sans tracking-[0.2em] uppercase flex items-center justify-center border-b border-[#3D2E24] z-50">
+        <div className="w-full bg-[#2B211B] text-[#FFF9EF] py-1.5 px-4 text-center relative text-micro font-sans tracking-[0.2em] uppercase flex items-center justify-center border-b border-[#3D2E24] z-50">
           <span>Complimentary Insured Delivery Across India Above ₹999</span>
           <button
             type="button"
@@ -208,7 +208,7 @@ export function Header({
             >
               <Heart size={18} strokeWidth={1.6} />
               {wishlist.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#DE7C5A] text-white text-[9px] font-sans font-semibold flex items-center justify-center leading-none">
+                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#DE7C5A] text-white text-micro font-sans font-semibold flex items-center justify-center leading-none">
                   {wishlist.length}
                 </span>
               )}
@@ -223,7 +223,7 @@ export function Header({
             >
               <ShoppingBag size={18} strokeWidth={1.6} />
               {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#2B211B] text-[#FFFDF8] text-[9px] font-sans font-semibold flex items-center justify-center leading-none">
+                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#2B211B] text-[#FFFDF8] text-micro font-sans font-semibold flex items-center justify-center leading-none">
                   {cartCount}
                 </span>
               )}
@@ -277,7 +277,7 @@ export function Header({
               >
                 <span>{item.label}</span>
                 {isAccount && isLoggedIn && (
-                  <span className="text-[10px] font-sans tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-[#C7AA7A]/20 text-[#C7AA7A] border border-[#C7AA7A]/30 font-normal">
+                  <span className="text-micro font-sans tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-[#C7AA7A]/20 text-[#C7AA7A] border border-[#C7AA7A]/30 font-normal">
                     {user?.fullName?.split(" ")[0] || "Active"}
                   </span>
                 )}
@@ -286,7 +286,7 @@ export function Header({
           })}
         </nav>
 
-        <div className="border-t border-white/10 pt-6 text-[10px] uppercase tracking-widest text-[#FFF9EF]/60 flex items-center justify-between">
+        <div className="border-t border-white/10 pt-6 text-micro uppercase tracking-widest text-[#FFF9EF]/60 flex items-center justify-between">
           <span>BAZZARO ATELIER</span>
           <span>EST. INDIA</span>
         </div>

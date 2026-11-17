@@ -34,10 +34,10 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
               <Sparkles size={11} className="text-caramel" />
               <span>{isLoggedIn && firstName ? `Private Client · ${firstName}` : "Private Client Salon"}</span>
             </div>
-            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+            <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               {isLoggedIn && firstName ? `Welcome, ${firstName}` : "Client Suite"}
             </h1>
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+            <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
               {isLoggedIn
                 ? "Manage your personal collection, tracked express dispatches, and private atelier preferences."
                 : "Sign in with your mobile number to view personal commissions and express courier status."}
@@ -50,7 +50,7 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
         <div className="grid lg:grid-cols-[240px_1fr] gap-10 lg:gap-14 items-start">
           <nav aria-label="Account Suite Navigation" className="lg:sticky lg:top-28">
             <div className="bg-surface rounded-2xl p-5 border border-line shadow-card space-y-1">
-              <span className="micro-label text-cocoa/70 px-3 py-2 block text-[10px]">
+              <span className="micro-label text-cocoa/70 px-3 py-2 block text-micro">
                 CLIENT SERVICES
               </span>
               {NAV.map((item) => {
@@ -86,7 +86,7 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
 
             <div className="mt-6 p-5 rounded-2xl bg-espresso text-ivory border border-white/10 text-xs">
               <span className="micro-label text-champagne">VIP LIAISON</span>
-              <p className="font-editorial-serif text-sm mt-1 text-ivory/80">
+              <p className="font-sans text-sm mt-1 text-ivory/80">
                 Need priority sizing or custom gifting engraving?
               </p>
               <Link

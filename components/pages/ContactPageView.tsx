@@ -17,10 +17,10 @@ export function ContactPageView() {
               <Sparkles size={11} className="text-brand-cocoa" />
               <span>Customer Care Desk</span>
             </div>
-            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight text-ink">
+            <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight text-ink">
               Concierge &amp; Contact
             </h1>
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/80 mt-4 leading-relaxed">
+            <p className="font-serif text-xl sm:text-2xl text-ink/80 mt-4 leading-relaxed">
               Have a question about ring sizing, product care, or bespoke gifting? Our team is here to assist you.
             </p>
           </div>
@@ -37,11 +37,11 @@ export function ContactPageView() {
                     <MessageSquare size={13} />
                     INSTANT ASSISTANCE
                   </span>
-                  <span className="text-[10px] uppercase font-mono px-2.5 py-0.5 rounded-full bg-brand-caramel/20 text-brand-cocoa font-semibold">
+                  <span className="text-micro uppercase font-sans px-2.5 py-0.5 rounded-full bg-brand-caramel/20 text-brand-cocoa font-semibold">
                     Fastest
                   </span>
                 </div>
-                <h3 className="serif-display text-xl text-ink mt-3">WhatsApp Concierge</h3>
+                <h3 className="font-serif text-xl text-ink mt-3">WhatsApp Concierge</h3>
                 <p className="text-xs sm:text-sm text-ink/75 mt-2 font-sans leading-relaxed">
                   Direct styling advice, gift packaging previews, and fast order updates directly via WhatsApp.
                 </p>
@@ -100,7 +100,7 @@ export function ContactPageView() {
                   <MapPin size={12} />
                   SALON APPOINTMENTS
                 </span>
-                <h4 className="serif-display text-xl text-[#FFF9EF] mt-2">Private Salons by Appointment</h4>
+                <h4 className="font-serif text-xl text-[#FFF9EF] mt-2">Private Salons by Appointment</h4>
                 <p className="text-xs text-[#FFF9EF]/85 mt-2 font-sans leading-relaxed">
                   Private viewings of fine jewellery and bridal suites available at our partner boutique salons in Mumbai and New Delhi.
                 </p>

@@ -56,11 +56,11 @@ export function AboutPageView() {
                 <Sparkles size={11} className="text-caramel" />
                 <span>Chapter 00 · The Maison Story</span>
               </div>
-              <h1 className="serif-display text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[1.02] tracking-tight">
+              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[1.02] tracking-tight">
                 Beyond Ordinary. <br />
                 <span className="italic font-normal text-cocoa">Craft as Devotion.</span>
               </h1>
-              <p className="font-editorial-serif text-xl sm:text-2xl text-ink/80 mt-6 leading-relaxed max-w-2xl">
+              <p className="font-serif text-xl sm:text-2xl text-ink/80 mt-6 leading-relaxed max-w-2xl">
                 BAZZARO was founded on a quiet refusal of the ephemeral. We engineer wearable sculpture, fine anti-tarnish stainless steel talismans, and archival canvas carry designed to outlive trends.
               </p>
             </div>
@@ -94,13 +94,13 @@ export function AboutPageView() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-ivory">
                 <p className="micro-label tracking-widest text-champagne/90">ATELIER ARCHIVES</p>
-                <p className="font-editorial-serif text-xl italic mt-1">Surgical 316L stainless steel everyday jewellery</p>
+                <p className="font-serif text-xl italic mt-1">Surgical 316L stainless steel everyday jewellery</p>
               </div>
             </div>
 
             <div className="space-y-6 md:pl-6">
               <span className="micro-label text-cocoa">OUR PHILOSOPHY</span>
-              <h2 className="serif-display text-3xl sm:text-5xl leading-tight">
+              <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
                 Where sculptured form meets enduring strength.
               </h2>
               <div className="space-y-4 text-sm sm:text-base text-ink/75 font-sans leading-relaxed">
@@ -139,8 +139,8 @@ export function AboutPageView() {
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="micro-label text-caramel">TENETS OF INTEGRITY</span>
-            <h2 className="serif-display text-3xl sm:text-5xl mt-3">Four Pillars of the Atelier</h2>
-            <p className="font-editorial-serif text-lg text-ink/70 mt-3">
+            <h2 className="font-serif text-3xl sm:text-5xl mt-3">Four Pillars of the Atelier</h2>
+            <p className="font-serif text-lg text-ink/70 mt-3">
               Uncompromising standards from raw ore to your keepsake box.
             </p>
           </div>
@@ -152,8 +152,8 @@ export function AboutPageView() {
                 className="bg-surface rounded-2xl p-7 border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <span className="serif-display text-2xl text-caramel font-light">{p.num}</span>
-                  <h3 className="serif-display text-xl text-ink mt-3">{p.title}</h3>
+                  <span className="font-serif text-2xl text-caramel font-light">{p.num}</span>
+                  <h3 className="font-serif text-xl text-ink mt-3">{p.title}</h3>
                   <p className="micro-label text-cocoa/80 mt-1">{p.subtitle}</p>
                   <p className="text-xs sm:text-sm text-ink/70 mt-4 leading-relaxed font-sans">
                     {p.description}
@@ -170,14 +170,14 @@ export function AboutPageView() {
           <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-12 items-center">
             <div className="space-y-6">
               <span className="micro-label text-caramel">CHRONOLOGY</span>
-              <h2 className="serif-display text-3xl sm:text-5xl leading-tight">
+              <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
                 From an intimate sketchbook to a global atelier.
               </h2>
               <div className="space-y-6 mt-8">
                 {MILESTONES.map((m) => (
                   <div key={m.year} className="flex gap-5 border-l-2 border-caramel/40 pl-5">
                     <div>
-                      <span className="serif-display text-lg text-cocoa font-medium">{m.year}</span>
+                      <span className="font-serif text-lg text-cocoa font-medium">{m.year}</span>
                       <h4 className="font-sans font-semibold text-sm text-ink">{m.title}</h4>
                       <p className="text-xs text-ink/70 mt-1 leading-relaxed">{m.desc}</p>
                     </div>
@@ -212,19 +212,19 @@ export function AboutPageView() {
         <Container>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-y lg:divide-y-0 lg:divide-x divide-white/10">
             <div className="pt-4 lg:pt-0">
-              <p className="serif-display text-3xl sm:text-4xl text-champagne">2.5 µm</p>
+              <p className="font-serif text-3xl sm:text-4xl text-champagne">2.5 µm</p>
               <p className="micro-label text-ivory/60 mt-2">316L 316L stainless steel</p>
             </div>
             <div className="pt-4 lg:pt-0">
-              <p className="serif-display text-3xl sm:text-4xl text-champagne">18 oz</p>
+              <p className="font-serif text-3xl sm:text-4xl text-champagne">18 oz</p>
               <p className="micro-label text-ivory/60 mt-2">Organic Duck Canvas</p>
             </div>
             <div className="pt-4 lg:pt-0">
-              <p className="serif-display text-3xl sm:text-4xl text-champagne">100%</p>
+              <p className="font-serif text-3xl sm:text-4xl text-champagne">100%</p>
               <p className="micro-label text-ivory/60 mt-2">Recycled surgical stainless steel</p>
             </div>
             <div className="pt-4 lg:pt-0">
-              <p className="serif-display text-3xl sm:text-4xl text-champagne">40+</p>
+              <p className="font-serif text-3xl sm:text-4xl text-champagne">40+</p>
               <p className="micro-label text-ivory/60 mt-2">Countries Delivered</p>
             </div>
           </div>

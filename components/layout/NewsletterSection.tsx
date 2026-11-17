@@ -50,7 +50,7 @@ export function NewsletterSection() {
   return (
     <div className="grid md:grid-cols-[1fr_1.2fr] gap-8 md:gap-16 p-8 md:p-12 border-b border-ink/15">
       <div>
-        <h2 className="font-display text-4xl md:text-5xl">Subscribe</h2>
+        <h2 className="font-serif text-4xl md:text-5xl">Subscribe</h2>
         <p className="text-sm text-ink/60 mt-3">
           Sign up to our newsletter and get 15% off your first order.
         </p>

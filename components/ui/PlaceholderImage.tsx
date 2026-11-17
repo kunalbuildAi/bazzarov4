@@ -88,7 +88,7 @@ export function PlaceholderImage({
           </div>
           <span
             className={cn(
-              "absolute bottom-3 left-3 right-3 text-[10px] uppercase tracking-widest-plus",
+              "absolute bottom-3 left-3 right-3 text-micro uppercase tracking-widest-plus",
               isBlack ? "text-cream/60" : "text-ink/60"
             )}
           >
@@ -97,7 +97,7 @@ export function PlaceholderImage({
           {dimensions && (
             <span
               className={cn(
-                "absolute top-3 right-3 text-[10px] tabular-nums tracking-widest-plus",
+                "absolute top-3 right-3 text-micro tabular-nums tracking-widest-plus",
                 isBlack ? "text-cream/60" : "text-ink/60"
               )}
             >

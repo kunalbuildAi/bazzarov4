@@ -69,7 +69,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "h-12 px-4 text-left align-middle micro-label text-[10px] text-cocoa font-semibold tracking-widest-plus [&:has([role=checkbox])]:pr-0",
+      "h-12 px-4 text-left align-middle micro-label text-micro text-cocoa font-semibold tracking-widest-plus [&:has([role=checkbox])]:pr-0",
       className
     )}
     {...props}

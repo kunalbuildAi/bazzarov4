@@ -328,11 +328,11 @@ export function OtpLoginView({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                   placeholder="98110 24890"
-                  className="w-full px-3.5 py-3 text-sm text-ink outline-none bg-transparent font-mono tracking-wider placeholder:text-muted/50"
+                  className="w-full px-3.5 py-3 text-sm text-ink outline-none bg-transparent font-sans tabular-nums tracking-wider placeholder:text-muted/50"
                   autoFocus
                 />
               </div>
-              <p className="text-[10px] text-ink/70 mt-1 font-sans">
+              <p className="text-micro text-ink/70 mt-1 font-sans">
                 {firebaseActive
                   ? "Real SMS OTP enabled via Firebase Google Cloud"
                   : "A 6-digit verification code will be sent via SMS"}
@@ -358,7 +358,7 @@ export function OtpLoginView({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] font-serif text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] font-sans text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
           >
             {loading ? (
               <span className="inline-flex items-center gap-2">
@@ -374,7 +374,7 @@ export function OtpLoginView({
           </button>
 
           <div className="text-center pt-2">
-            <span className="text-[10px] text-muted/80 tracking-wide font-sans">
+            <span className="text-micro text-muted/80 tracking-wide font-sans">
               Instant SMS verification · Zero passwords needed
             </span>
           </div>
@@ -413,7 +413,7 @@ export function OtpLoginView({
                   value={digit}
                   onChange={(e) => handleOtpChange(idx, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                  className="w-11 h-13 sm:w-12 sm:h-14 text-center font-mono text-xl sm:text-2xl border border-line focus:border-brand-cocoa outline-none bg-white transition-colors"
+                  className="w-11 h-13 sm:w-12 sm:h-14 text-center font-sans tabular-nums text-xl sm:text-2xl border border-line focus:border-brand-cocoa outline-none bg-white transition-colors"
                 />
               ))}
             </div>
@@ -422,8 +422,8 @@ export function OtpLoginView({
             {!firebaseActive && (
               <div className="mt-3.5 p-2 bg-[#F9D5B9]/20 border border-[#F4B38C]/40 rounded text-center">
                 <p className="text-[11px] text-brand-cocoa font-sans font-medium">
-                  Simulation Mode: <span className="font-mono font-bold tracking-widest text-ink">123456</span>{" "}
-                  <span className="text-[10px] font-normal text-muted">(enter any 6 digits to test)</span>
+                  Simulation Mode: <span className="font-sans tabular-nums font-bold tracking-widest text-ink">123456</span>{" "}
+                  <span className="text-micro font-normal text-muted">(enter any 6 digits to test)</span>
                 </p>
               </div>
             )}
@@ -439,14 +439,14 @@ export function OtpLoginView({
                 Resend OTP Code
               </button>
             ) : (
-              <span>Resend code in <strong className="text-ink font-mono">{countdown}s</strong></span>
+              <span>Resend code in <strong className="text-ink font-sans tabular-nums">{countdown}s</strong></span>
             )}
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] font-serif text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] font-sans text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
           >
             {loading ? (
               <span className="inline-flex items-center gap-2">
@@ -499,7 +499,7 @@ export function OtpLoginView({
 
           <button
             type="submit"
-            className="w-full py-3.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] font-serif text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer shadow-xs flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] font-sans text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer shadow-xs flex items-center justify-center gap-2"
           >
             <span>Enter Private Client Suite</span>
             <ArrowRight size={14} />

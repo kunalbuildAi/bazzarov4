@@ -156,7 +156,7 @@ export function DialogTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
-      className={cn("serif-display text-2xl font-light text-ink tracking-wide", className)}
+      className={cn("font-serif text-2xl font-light text-ink tracking-wide", className)}
       {...props}
     />
   );
@@ -168,7 +168,7 @@ export function DialogDescription({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("font-editorial-serif text-sm text-ink/70 leading-relaxed mt-1", className)}
+      className={cn("font-sans text-sm text-ink/70 leading-relaxed mt-1", className)}
       {...props}
     />
   );

@@ -18,10 +18,10 @@ export function LocationsPageView({ locations }: { locations: Location[] }) {
               <Sparkles size={11} className="text-caramel" />
               <span>Private Salons</span>
             </div>
-            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+            <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               Atelier Salons
             </h1>
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+            <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
               Experience the weight of lost-wax cast 316L stainless steel and structured archival canvas in person.
             </p>
           </div>
@@ -39,16 +39,16 @@ export function LocationsPageView({ locations }: { locations: Location[] }) {
                       <MapPin size={12} />
                       {loc.country}
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-caramel/15 text-cocoa">
+                    <span className="text-micro font-sans px-2 py-0.5 rounded bg-caramel/15 text-cocoa">
                       Atelier Salon
                     </span>
                   </div>
 
-                  <h2 className="serif-display text-2xl text-ink mt-4">{loc.city}</h2>
+                  <h2 className="font-serif text-2xl text-ink mt-4">{loc.city}</h2>
                   <p className="font-sans text-sm text-ink/75 mt-2 leading-relaxed">
                     {loc.address}
                   </p>
-                  <p className="font-mono text-xs text-cocoa mt-1">{loc.postcode}</p>
+                  <p className="font-sans tabular-nums text-xs text-cocoa mt-1">{loc.postcode}</p>
 
                   <div className="mt-5 pt-4 border-t border-line/60 flex items-center gap-2 text-xs text-ink/70">
                     <Clock size={13} className="text-caramel shrink-0" />

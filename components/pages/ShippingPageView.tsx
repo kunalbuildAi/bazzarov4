@@ -12,10 +12,10 @@ export function ShippingPageView() {
           <span className="micro-label text-caramel tracking-widest-plus">
             INSURED TRANSIT · 14-DAY ATELIER GUARANTEE
           </span>
-          <h1 className="serif-display text-3xl sm:text-5xl text-espresso mt-2">
+          <h1 className="font-serif text-3xl sm:text-5xl text-espresso mt-2">
             Shipping &amp; Returns
           </h1>
-          <p className="text-xs font-mono text-muted mt-3">
+          <p className="text-xs font-sans text-muted mt-3">
             Complimentary Insured Air Courier on All Domestic Commissions
           </p>
         </header>
@@ -24,7 +24,7 @@ export function ShippingPageView() {
           <div className="p-5 border border-line bg-surface flex items-start gap-4">
             <Truck className="h-5 w-5 text-caramel shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-serif text-base text-espresso font-medium">Complimentary Air Express</h3>
+              <h3 className="font-serif text-lg text-espresso font-medium">Complimentary Air Express</h3>
               <p className="text-xs text-ink/70 mt-1">2–4 business days delivery across metros via BlueDart Apex Air.</p>
             </div>
           </div>
@@ -32,7 +32,7 @@ export function ShippingPageView() {
           <div className="p-5 border border-line bg-surface flex items-start gap-4">
             <ShieldCheck className="h-5 w-5 text-cocoa shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-serif text-base text-espresso font-medium">100% Insured Transit</h3>
+              <h3 className="font-serif text-lg text-espresso font-medium">100% Insured Transit</h3>
               <p className="text-xs text-ink/70 mt-1">Every jewel and canvas carry edition is fully insured from studio to doorstep.</p>
             </div>
           </div>
@@ -40,7 +40,7 @@ export function ShippingPageView() {
           <div className="p-5 border border-line bg-surface flex items-start gap-4">
             <RotateCcw className="h-5 w-5 text-caramel shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-serif text-base text-espresso font-medium">14-Day Atelier Exchanges</h3>
+              <h3 className="font-serif text-lg text-espresso font-medium">14-Day Atelier Exchanges</h3>
               <p className="text-xs text-ink/70 mt-1">Hassle-free doorstep collection for unworn pieces in original wax packaging.</p>
             </div>
           </div>
@@ -48,7 +48,7 @@ export function ShippingPageView() {
           <div className="p-5 border border-line bg-surface flex items-start gap-4">
             <Clock className="h-5 w-5 text-cocoa shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-serif text-base text-espresso font-medium">Real-Time SMS &amp; WhatsApp</h3>
+              <h3 className="font-serif text-lg text-espresso font-medium">Real-Time SMS &amp; WhatsApp</h3>
               <p className="text-xs text-ink/70 mt-1">Direct dispatch notifications with live airway bill tracking links.</p>
             </div>
           </div>

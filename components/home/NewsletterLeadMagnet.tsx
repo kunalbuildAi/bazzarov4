@@ -16,11 +16,11 @@ export function NewsletterLeadMagnet() {
   return (
     <section className="relative overflow-hidden bg-ink text-cream rounded-sm p-8 sm:p-14 lg:p-20 grain">
       <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6">
-        <span className="inline-block text-[11px] font-mono uppercase tracking-[0.25em] text-red font-semibold">
+        <span className="inline-block text-[11px] font-sans uppercase tracking-[0.25em] text-red font-semibold">
           Exclusive Invitation
         </span>
 
-        <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-cream">
+        <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-cream">
           Get 15% off your first order + early access to drops.
         </h2>
 
@@ -32,7 +32,7 @@ export function NewsletterLeadMagnet() {
           <div className="flex items-center justify-center gap-3 p-5 rounded-sm bg-cream/10 border border-cream/20 text-cream animate-fadeIn max-w-md mx-auto">
             <CheckCircle2 size={20} className="text-red shrink-0" />
             <span className="text-sm font-medium">
-              Welcome to the circle. Use code <strong className="text-red font-mono">BAZZARO15</strong> at checkout.
+              Welcome to the circle. Use code <strong className="text-red font-sans tabular-nums">BAZZARO15</strong> at checkout.
             </span>
           </div>
         ) : (

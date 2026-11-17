@@ -25,10 +25,10 @@ export function FAQPageView() {
               <Sparkles size={11} className="text-caramel" />
               <span>Questions &amp; Specifications</span>
             </div>
-            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+            <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               The Compendium
             </h1>
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+            <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
               Clear answers on metallurgical standards, anti-tarnish stainless steel preservation, bespoke gifting suites, and worldwide insured transit.
             </p>
           </div>
@@ -46,7 +46,7 @@ export function FAQPageView() {
                     <div className="w-8 h-8 rounded-full bg-caramel/15 border border-caramel/25 flex items-center justify-center text-cocoa">
                       <Icon size={16} />
                     </div>
-                    <h2 className="serif-display text-2xl sm:text-3xl text-ink">
+                    <h2 className="font-serif text-2xl sm:text-3xl text-ink">
                       {sec.category}
                     </h2>
                   </div>
@@ -57,9 +57,9 @@ export function FAQPageView() {
                         key={item.q}
                         className="bg-surface rounded-xl p-6 border border-line shadow-card hover:border-caramel/40 transition-colors"
                       >
-                        <h3 className="font-medium text-base text-ink leading-snug">
+                        <p className="font-sans font-medium text-base text-ink leading-snug">
                           {item.q}
-                        </h3>
+                        </p>
                         <p className="mt-3 text-sm text-ink/70 leading-relaxed font-sans font-light">
                           {item.a}
                         </p>
@@ -74,7 +74,7 @@ export function FAQPageView() {
           {/* Need help footer card */}
           <div className="mt-20 border border-line bg-surface rounded-2xl p-8 md:p-12 text-center max-w-2xl mx-auto shadow-card">
             <span className="micro-label text-cocoa">ATELIER CONCIERGE</span>
-            <h3 className="serif-display text-2xl md:text-3xl mt-2 text-ink">
+            <h3 className="font-serif text-2xl md:text-3xl mt-2 text-ink">
               Have a Specific Inquiry?
             </h3>
             <p className="text-sm text-ink/70 mt-3 font-light leading-relaxed">

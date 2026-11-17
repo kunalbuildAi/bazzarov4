@@ -65,17 +65,17 @@ export function FeaturedCollections() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent pointer-events-none" />
 
-            <span className="absolute top-4 left-4 rounded-full bg-cream/90 backdrop-blur-md px-3.5 py-1 text-[10px] font-medium tracking-wide text-ink border border-cream shadow-sm">
+            <span className="absolute top-4 left-4 rounded-full bg-cream/90 backdrop-blur-md px-3.5 py-1 text-micro font-medium tracking-wide text-ink border border-cream shadow-sm">
               {col.badge}
             </span>
           </div>
 
           <div className="flex flex-col justify-between flex-1 p-6 sm:p-8 bg-cream border-t border-ink/10">
             <div>
-              <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-red">
+              <span className="text-micro uppercase tracking-[0.2em] font-medium text-red">
                 {col.subtitle}
               </span>
-              <h3 className="font-display text-2xl sm:text-3xl text-ink tracking-tight mt-1.5 group-hover:text-red transition-colors">
+              <h3 className="font-serif text-2xl sm:text-3xl text-ink tracking-tight mt-1.5 group-hover:text-red transition-colors">
                 {col.title}
               </h3>
               <p className="mt-3 text-sm text-ink/70 leading-relaxed max-w-lg">

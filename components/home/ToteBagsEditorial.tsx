@@ -55,9 +55,9 @@ export function ToteBagsEditorial() {
         <div className="md:hidden w-full pt-8 pb-4">
           {/* Upper Section: Typography + Overlapping Hero Photo */}
           <div className="relative min-h-[350px] sm:min-h-[420px] w-full">
-            {/* Layer 1: Giant Bodoni Typography */}
+            {/* Layer 1: giant serif type */}
             <div className="relative z-0 select-none pointer-events-none pt-4 pr-12">
-              <h2 className="font-serif-display text-[18vw] leading-[0.84] tracking-[-0.04em] text-[#2B211B] uppercase font-normal">
+              <h2 className="font-serif text-[18vw] leading-[0.84] tracking-[-0.04em] text-[#2B211B] uppercase font-normal">
                 <span className="block">CARRY</span>
                 <span className="block tracking-[-0.03em] pl-1 text-[#2B211B]">
                   FORWARD
@@ -76,7 +76,7 @@ export function ToteBagsEditorial() {
                 className="w-full h-full object-cover object-center filter contrast-[1.02] brightness-[0.98]"
                 loading="eager"
               />
-              <div className="absolute bottom-0 inset-x-0 bg-[#34241B]/85 backdrop-blur-md px-3 py-2 text-[9px] uppercase tracking-[0.22em] text-[#FFF9EF] font-medium border-t border-white/10">
+              <div className="absolute bottom-0 inset-x-0 bg-[#34241B]/85 backdrop-blur-md px-3 py-2 text-micro uppercase tracking-[0.22em] text-[#FFF9EF] font-medium border-t border-white/10">
                 THE ARCHIVAL TOTE
               </div>
             </div>
@@ -94,12 +94,12 @@ export function ToteBagsEditorial() {
                   loading="lazy"
                 />
                 {/* Circular star badge */}
-                <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#DE7C5A] text-[#FFFDF8] flex items-center justify-center text-[9px] shadow-sm">
+                <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#DE7C5A] text-[#FFFDF8] flex items-center justify-center text-micro shadow-sm">
                   ✦
                 </div>
               </div>
               {/* White bottom caption */}
-              <div className="bg-white pt-2 pb-1 px-1 flex justify-between items-center text-[8.5px] uppercase tracking-[0.16em]">
+              <div className="bg-white pt-2 pb-1 px-1 flex justify-between items-center text-micro uppercase tracking-[0.16em]">
                 <span className="font-semibold text-[#2B211B]">ORGANIC CANVAS</span>
                 <span className="text-[#BF4E28]">₹2,100</span>
               </div>
@@ -113,7 +113,7 @@ export function ToteBagsEditorial() {
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
               />
-              <div className="absolute bottom-2.5 left-2.5 text-[8.5px] uppercase tracking-[0.2em] text-[#FFF9EF] font-medium drop-shadow-md">
+              <div className="absolute bottom-2.5 left-2.5 text-micro uppercase tracking-[0.2em] text-[#FFF9EF] font-medium drop-shadow-md">
                 16&quot; LAPTOP CAPACITY
               </div>
             </div>
@@ -127,7 +127,7 @@ export function ToteBagsEditorial() {
         <div className="hidden md:block relative w-full my-auto py-10 lg:py-16 min-h-[640px] lg:min-h-[720px]">
           {/* LAYER 1: BEHIND TYPOGRAPHY */}
           <div className="relative z-0 select-none pointer-events-none">
-            <h2 className="font-serif-display text-[12.5vw] lg:text-[142px] leading-[0.82] tracking-[-0.04em] text-[#2B211B] uppercase font-normal">
+            <h2 className="font-serif text-[12.5vw] lg:text-[142px] leading-[0.82] tracking-[-0.04em] text-[#2B211B] uppercase font-normal">
               <span className="block">CARRY</span>
               <span className="block tracking-[-0.03em] pl-[5vw] lg:pl-20 text-[#2B211B]">
                 FORWARD<span className="text-[#DE7C5A] inline-block transform translate-x-3">.</span>
@@ -148,7 +148,7 @@ export function ToteBagsEditorial() {
                 loading="eager"
               />
               <div className="absolute inset-0 border border-white/20 pointer-events-none"></div>
-              <div className="absolute bottom-4 left-4 bg-[#34241B]/85 backdrop-blur-md px-3.5 py-2 text-[10px] uppercase tracking-[0.25em] text-[#FFF9EF] font-medium border border-white/15">
+              <div className="absolute bottom-4 left-4 bg-[#34241B]/85 backdrop-blur-md px-3.5 py-2 text-micro uppercase tracking-[0.25em] text-[#FFF9EF] font-medium border border-white/15">
                 THE ARCHIVAL EVERYDAY TOTE
               </div>
             </div>
@@ -167,11 +167,11 @@ export function ToteBagsEditorial() {
                   className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                <div className="absolute top-3 right-3 bg-[#DE7C5A] text-[#FFF9EF] w-6 h-6 rounded-full flex items-center justify-center text-[10px] shadow-sm">
+                <div className="absolute top-3 right-3 bg-[#DE7C5A] text-[#FFF9EF] w-6 h-6 rounded-full flex items-center justify-center text-micro shadow-sm">
                   ✦
                 </div>
               </div>
-              <div className="bg-white pt-3 pb-1.5 px-1.5 flex justify-between items-center text-[10px] tracking-[0.18em] uppercase">
+              <div className="bg-white pt-3 pb-1.5 px-1.5 flex justify-between items-center text-micro tracking-[0.18em] uppercase">
                 <span className="font-semibold text-[#2B211B] group-hover:text-brand-cocoa transition-colors">
                   THE EVERYDAY CARRY
                 </span>
@@ -189,7 +189,7 @@ export function ToteBagsEditorial() {
                 className="w-full h-full object-cover object-center filter saturate-[1.05]"
                 loading="lazy"
               />
-              <div className="absolute bottom-3 left-3 text-[9px] uppercase tracking-[0.22em] text-[#FFF9EF] drop-shadow-md font-medium">
+              <div className="absolute bottom-3 left-3 text-micro uppercase tracking-[0.22em] text-[#FFF9EF] drop-shadow-md font-medium">
                 NATURAL MOVEMENT &amp; DRAPE
               </div>
             </div>

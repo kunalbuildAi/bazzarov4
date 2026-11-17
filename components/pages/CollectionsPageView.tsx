@@ -81,11 +81,11 @@ export function CollectionsPageView({
                 <Sparkles size={11} className="text-caramel" />
                 <span>Featured Collections</span>
               </div>
-              <h1 className="serif-display text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[0.98] tracking-tight">
+              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[0.98] tracking-tight">
                 Curated <br />
                 <span className="italic font-normal text-cocoa">Collections.</span>
               </h1>
-              <p className="font-editorial-serif text-xl sm:text-2xl text-ink/80 mt-5 max-w-2xl leading-relaxed">
+              <p className="font-serif text-xl sm:text-2xl text-ink/80 mt-5 max-w-2xl leading-relaxed">
                 Seasonal monographs, numbered lost-wax anti-tarnish stainless steel drops, and architectural carry engineered to outlive trends.
               </p>
             </div>
@@ -117,7 +117,7 @@ export function CollectionsPageView({
                 FEATURED MONOGRAPH
               </span>
               <span className="text-line">—</span>
-              <span className="text-xs font-mono text-cocoa">CHAPTER 01</span>
+              <span className="text-xs font-sans tabular-nums text-cocoa">CHAPTER 01</span>
             </div>
 
             <div className="bg-surface rounded-3xl overflow-hidden border border-line shadow-card grid lg:grid-cols-[1.1fr_0.9fr] items-center">
@@ -132,10 +132,10 @@ export function CollectionsPageView({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-ivory">
-                  <span className="micro-label text-champagne text-[10px] tracking-widest">
+                  <span className="micro-label text-champagne text-micro tracking-widest">
                     {COLLECTION_VISUALS[featured.slug]?.vol || "VOL. 01"} · NUMBERED DROP
                   </span>
-                  <p className="font-editorial-serif text-2xl italic mt-1">
+                  <p className="font-serif text-2xl italic mt-1">
                     {COLLECTION_VISUALS[featured.slug]?.materials}
                   </p>
                 </div>
@@ -143,17 +143,17 @@ export function CollectionsPageView({
 
               <div className="p-8 sm:p-12 lg:p-16 flex flex-col justify-between h-full space-y-6">
                 <div>
-                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-caramel/15 text-cocoa font-medium">
+                  <span className="text-xs font-sans tabular-nums px-3 py-1 rounded-full bg-caramel/15 text-cocoa font-medium">
                     {COLLECTION_VISUALS[featured.slug]?.badge || "Featured"}
                   </span>
-                  <h2 className="serif-display text-3xl sm:text-5xl text-ink mt-4 leading-tight">
+                  <h2 className="font-serif text-3xl sm:text-5xl text-ink mt-4 leading-tight">
                     {featured.name}
                   </h2>
-                  <p className="font-editorial-serif text-lg sm:text-xl text-ink/75 mt-4 leading-relaxed">
+                  <p className="font-serif text-lg sm:text-xl text-ink/75 mt-4 leading-relaxed">
                     {featured.description}
                   </p>
 
-                  <div className="mt-6 pt-6 border-t border-line/60 flex items-center gap-4 text-xs font-mono text-cocoa">
+                  <div className="mt-6 pt-6 border-t border-line/60 flex items-center gap-4 text-xs font-sans tabular-nums text-cocoa">
                     <span>{featured.productSlugs.length} Curated Objects</span>
                     <span>·</span>
                     <span>Insured Air Transit</span>
@@ -180,9 +180,9 @@ export function CollectionsPageView({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-4 border-b border-line">
             <div>
               <span className="micro-label text-caramel">ARCHIVAL EDITIONS</span>
-              <h2 className="serif-display text-3xl sm:text-4xl text-ink mt-1">The Atelier Directory</h2>
+              <h2 className="font-serif text-3xl sm:text-4xl text-ink mt-1">The Atelier Directory</h2>
             </div>
-            <p className="text-xs font-mono text-cocoa">
+            <p className="text-xs font-sans tabular-nums text-cocoa">
               {collections.length} Total Curated Chapters
             </p>
           </div>
@@ -214,19 +214,19 @@ export function CollectionsPageView({
                       <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                       
                       <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                        <span className="micro-label text-[10px] tracking-widest px-2.5 py-1 rounded-full bg-surface/90 text-ink backdrop-blur-sm border border-line">
+                        <span className="micro-label text-micro tracking-widest px-2.5 py-1 rounded-full bg-surface/90 text-ink backdrop-blur-sm border border-line">
                           {meta.vol}
                         </span>
-                        <span className="micro-label text-[10px] tracking-widest px-2.5 py-1 rounded-full bg-espresso/80 text-ivory backdrop-blur-sm">
+                        <span className="micro-label text-micro tracking-widest px-2.5 py-1 rounded-full bg-espresso/80 text-ivory backdrop-blur-sm">
                           {col.productSlugs.length} Objects
                         </span>
                       </div>
 
                       <div className="absolute bottom-3.5 left-4 right-4 text-ivory">
-                        <span className="micro-label text-champagne text-[9px] tracking-widest block">
+                        <span className="micro-label text-champagne text-micro tracking-widest block">
                           MATERIALITY
                         </span>
-                        <p className="font-editorial-serif text-sm italic truncate">
+                        <p className="font-sans text-sm italic truncate">
                           {meta.materials}
                         </p>
                       </div>
@@ -235,13 +235,13 @@ export function CollectionsPageView({
                     <div className="p-7 flex-1 flex flex-col justify-between space-y-4">
                       <div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-cocoa">
+                          <span className="text-micro font-sans uppercase tracking-wider text-cocoa">
                             {meta.badge}
                           </span>
                           <span className="text-caramel text-xs">✦</span>
                         </div>
 
-                        <h3 className="serif-display text-2xl text-ink mt-2 group-hover:text-cocoa transition-colors leading-snug">
+                        <h3 className="font-serif text-2xl text-ink mt-2 group-hover:text-cocoa transition-colors leading-snug">
                           {col.name}
                         </h3>
 
@@ -251,7 +251,7 @@ export function CollectionsPageView({
                       </div>
 
                       <div className="pt-4 border-t border-line/60 flex items-center justify-between text-xs text-cocoa">
-                        <span className="micro-label text-[10px] group-hover:text-espresso transition-colors">
+                        <span className="micro-label text-micro group-hover:text-espresso transition-colors">
                           Inspect Edition
                         </span>
                         <ArrowUpRight
@@ -272,10 +272,10 @@ export function CollectionsPageView({
         <Container>
           <div className="max-w-3xl mx-auto text-center space-y-4">
             <span className="micro-label text-champagne">BESPOKE CURATION</span>
-            <h2 className="serif-display text-3xl sm:text-5xl leading-tight">
+            <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
               Custom Corporate &amp; Wedding Suites
             </h2>
-            <p className="font-editorial-serif text-lg sm:text-xl text-ivory/80 max-w-xl mx-auto leading-relaxed">
+            <p className="font-serif text-lg sm:text-xl text-ivory/80 max-w-xl mx-auto leading-relaxed">
               Curate a custom suite combining stainless steel joaillerie, personalized wax-sealed greeting cards, and 18oz archival canvas carry.
             </p>
             <div className="pt-4 flex flex-wrap justify-center gap-4">

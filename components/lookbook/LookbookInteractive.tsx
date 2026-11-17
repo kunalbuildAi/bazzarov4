@@ -182,7 +182,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                 <span>{scene.label}</span>
                 <span
                   className={cn(
-                    "text-[10px] px-1.5 py-0.5 rounded-full",
+                    "text-micro px-1.5 py-0.5 rounded-full",
                     activeFilter === scene.id
                       ? "bg-cream/20 text-cream"
                       : "bg-ink/10 text-ink/60"
@@ -226,14 +226,14 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-ink/10">
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tracking-widest-plus uppercase bg-red/10 text-red border border-red/20">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-micro font-bold tracking-widest-plus uppercase bg-red/10 text-red border border-red/20">
                       {scene.sceneNumber}
                     </span>
                     <span className="text-[11px] uppercase tracking-widest-plus text-ink/50">
                       {scene.season}
                     </span>
                   </div>
-                  <h2 className="font-display text-3xl md:text-5xl tracking-tight text-ink mt-2">
+                  <h2 className="font-serif text-3xl md:text-5xl tracking-tight text-ink mt-2">
                     {scene.label}
                   </h2>
                 </div>
@@ -346,7 +346,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
 
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-[9px] uppercase tracking-widest-plus font-bold text-red">
+                              <span className="text-micro uppercase tracking-widest-plus font-bold text-red">
                                 Bazzaro Atelier
                               </span>
                               <button
@@ -361,7 +361,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
 
                             <Link
                               href={`/product/${activeItem.slug}/`}
-                              className="block font-display text-sm text-ink hover:text-red transition-colors truncate mt-0.5"
+                              className="block font-sans text-sm text-ink hover:text-red transition-colors truncate mt-0.5"
                             >
                               {activeItem.name}
                             </Link>
@@ -376,7 +376,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                                     {formatPrice(activeItem.compareAtPrice, activeItem.currency)}
                                   </span>
                                 )}
-                              <span className="text-[9px] font-bold uppercase text-red bg-red/10 px-1 py-0.2 rounded">
+                              <span className="text-micro font-bold uppercase text-red bg-red/10 px-1 py-0.2 rounded">
                                 50% Off
                               </span>
                             </div>
@@ -432,10 +432,10 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
 
                     {/* Bottom Frame Badge */}
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-cream/90 pointer-events-none">
-                      <span className="font-mono bg-ink/70 backdrop-blur-md px-2.5 py-1 rounded">
+                      <span className="font-sans tabular-nums bg-ink/70 backdrop-blur-md px-2.5 py-1 rounded">
                         {scene.items.length} Shoppable Pieces in this Scene
                       </span>
-                      <span className="hidden sm:inline bg-ink/70 backdrop-blur-md px-2.5 py-1 rounded font-mono">
+                      <span className="hidden sm:inline bg-ink/70 backdrop-blur-md px-2.5 py-1 rounded font-sans tabular-nums">
                         100% 16oz Heavyweight Canvas
                       </span>
                     </div>
@@ -445,7 +445,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                 {/* Editorial Narrative & Pieces Shelf */}
                 <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
                   <div>
-                    <h3 className="font-display text-xl md:text-2xl text-ink leading-snug">
+                    <h3 className="font-serif text-xl md:text-2xl text-ink leading-snug">
                       &ldquo;{scene.headline}&rdquo;
                     </h3>
                     <p className="text-sm text-ink/75 mt-3 leading-relaxed">
@@ -456,7 +456,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                     <div className="mt-5 p-3.5 bg-cream-dark/50 rounded-brand border border-ink/10 flex items-start gap-3">
                       <Sparkles size={16} className="text-red shrink-0 mt-0.5" />
                       <div>
-                        <span className="text-[10px] uppercase font-bold tracking-widest-plus text-ink/60 block">
+                        <span className="text-micro uppercase font-bold tracking-widest-plus text-ink/60 block">
                           Styling Direction
                         </span>
                         <p className="text-xs text-ink/80 mt-0.5 leading-relaxed">
@@ -468,7 +468,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                     {/* Palette & Craft Badges */}
                     <div className="mt-6 pt-5 border-t border-ink/10 grid grid-cols-2 gap-4">
                       <div>
-                        <span className="text-[10px] uppercase tracking-widest-plus text-ink/50 font-bold block mb-2">
+                        <span className="text-micro uppercase tracking-widest-plus text-ink/50 font-bold block mb-2">
                           Scene Palette
                         </span>
                         <div className="flex items-center gap-2">
@@ -484,7 +484,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                       </div>
 
                       <div>
-                        <span className="text-[10px] uppercase tracking-widest-plus text-ink/50 font-bold block mb-1">
+                        <span className="text-micro uppercase tracking-widest-plus text-ink/50 font-bold block mb-1">
                           Craft Specs
                         </span>
                         <span className="text-xs text-ink/80 font-medium">
@@ -501,7 +501,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                         <Layers size={13} />
                         Featured Pieces
                       </span>
-                      <span className="text-xs text-ink/50 font-mono">
+                      <span className="text-xs text-ink/50 font-sans tabular-nums">
                         ₹600 each
                       </span>
                     </div>
@@ -555,7 +555,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                                     itemSlug: item.slug,
                                   });
                                 }}
-                                className="px-2 py-1 text-[10px] uppercase tracking-wider rounded border border-ink/20 text-ink/60 hover:text-ink hover:border-ink transition-colors"
+                                className="px-2 py-1 text-micro uppercase tracking-wider rounded border border-ink/20 text-ink/60 hover:text-ink hover:border-ink transition-colors"
                               >
                                 Locate
                               </button>
@@ -582,10 +582,10 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                     {/* Bundle Action: Add Entire Look */}
                     <div className="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between gap-3">
                       <div>
-                        <span className="text-[10px] uppercase font-bold tracking-widest-plus text-ink/50 block">
+                        <span className="text-micro uppercase font-bold tracking-widest-plus text-ink/50 block">
                           Curated Set ({scene.items.length} pieces)
                         </span>
-                        <span className="text-sm font-display font-semibold text-ink">
+                        <span className="text-sm font-sans font-semibold text-ink">
                           {formatPrice(totalLookPrice)} Total
                         </span>
                       </div>
@@ -628,7 +628,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
             <div className="size-9 rounded-full bg-cream flex items-center justify-center text-red border border-ink/10 mb-3">
               <ShieldCheck size={18} />
             </div>
-            <h4 className="font-display text-lg text-ink">
+            <h4 className="font-serif text-lg text-ink">
               100% Unbleached Heavyweight Cotton
             </h4>
             <p className="text-xs text-ink/70 leading-relaxed">
@@ -640,7 +640,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
             <div className="size-9 rounded-full bg-cream flex items-center justify-center text-red border border-ink/10 mb-3">
               <Truck size={18} />
             </div>
-            <h4 className="font-display text-lg text-ink">
+            <h4 className="font-serif text-lg text-ink">
               Complimentary Shipping
             </h4>
             <p className="text-xs text-ink/70 leading-relaxed">
@@ -652,7 +652,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
             <div className="size-9 rounded-full bg-cream flex items-center justify-center text-red border border-ink/10 mb-3">
               <RotateCcw size={18} />
             </div>
-            <h4 className="font-display text-lg text-ink">
+            <h4 className="font-serif text-lg text-ink">
               Limited Edition Runs
             </h4>
             <p className="text-xs text-ink/70 leading-relaxed">

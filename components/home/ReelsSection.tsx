@@ -229,7 +229,7 @@ export function ReelsSection() {
           </div>
           <h2
             id="heading-studio-reels"
-            className="font-display text-3xl sm:text-4xl lg:text-5xl text-ink mt-2 tracking-tight"
+            className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ink mt-2 tracking-tight"
           >
             Reels in Motion
           </h2>
@@ -284,7 +284,7 @@ export function ReelsSection() {
 
               {/* Top Bar: Badge & Handle */}
               <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
-                <span className="rounded-full bg-cream/90 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-medium tracking-wider uppercase text-ink">
+                <span className="rounded-full bg-cream/90 backdrop-blur-md px-2.5 py-0.5 text-micro font-medium tracking-wider uppercase text-ink">
                   {reel.badge}
                 </span>
                 <span className="text-[11px] font-medium text-cream/90 drop-shadow-sm">
@@ -336,7 +336,7 @@ export function ReelsSection() {
                     <p className="text-[11px] font-medium text-ink truncate leading-tight">
                       {reel.product.name}
                     </p>
-                    <p className="text-[10px] text-ink/70 leading-tight">
+                    <p className="text-micro text-ink/70 leading-tight">
                       {formatPrice(reel.product.price, reel.product.currency)}
                     </p>
 
@@ -444,14 +444,14 @@ export function ReelsSection() {
               {/* Top Controls: Author & Audio toggle */}
               <div className="absolute top-6 inset-x-3.5 flex items-center justify-between z-30">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-full bg-red text-cream text-[11px] font-display flex items-center justify-center font-bold">
+                  <div className="w-7 h-7 rounded-full bg-red text-cream text-[11px] font-sans flex items-center justify-center font-bold">
                     B
                   </div>
                   <div>
                     <span className="text-xs font-medium text-cream block leading-tight">
                       {activeReel.author}
                     </span>
-                    <span className="text-[10px] text-cream/70 block leading-tight">
+                    <span className="text-micro text-cream/70 block leading-tight">
                       {activeReel.badge}
                     </span>
                   </div>
@@ -496,7 +496,7 @@ export function ReelsSection() {
                     <ShoppingBag size={12} />
                     <span>Featured in Reel</span>
                   </span>
-                  <span className="text-[10px] text-ink/60 uppercase tracking-wider">
+                  <span className="text-micro text-ink/60 uppercase tracking-wider">
                     In Stock
                   </span>
                 </div>
@@ -514,10 +514,10 @@ export function ReelsSection() {
                 <p className="text-[11px] uppercase tracking-wider text-ink/60 font-medium">
                   {activeReel.product.category}
                 </p>
-                <h3 className="font-display text-lg text-ink font-medium mt-0.5">
+                <h3 className="font-serif text-lg text-ink font-medium mt-0.5">
                   {activeReel.product.name}
                 </h3>
-                <p className="font-display text-base text-ink mt-1 font-semibold">
+                <p className="font-sans text-base text-ink mt-1 font-semibold">
                   {formatPrice(activeReel.product.price, activeReel.product.currency)}
                 </p>
 
@@ -533,7 +533,7 @@ export function ReelsSection() {
                   <ArrowUpRight size={14} />
                 </Link>
 
-                <p className="text-[10px] text-center text-ink/60">
+                <p className="text-micro text-center text-ink/60">
                   Free domestic shipping & 30-day returns
                 </p>
               </div>

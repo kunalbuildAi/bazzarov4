@@ -135,10 +135,10 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
           {/* Navigation Controls & Arrow Buttons */}
           <div className="flex items-center justify-between sm:justify-end gap-5">
             <div className="hidden sm:flex flex-col items-end text-right">
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#5C4A3E] font-medium">
+              <span className="text-micro uppercase tracking-[0.22em] text-[#5C4A3E] font-medium">
                 {filteredProducts.length} Objects Available
               </span>
-              <span className="text-[10px] text-[#2B211B]/50 font-sans mt-0.5">
+              <span className="text-micro text-[#2B211B]/50 font-sans mt-0.5">
                 Drag or scroll to browse
               </span>
             </div>
@@ -209,7 +209,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
               <span className="w-8 h-8 rounded-full bg-[#FAF2E8] text-[#DE7C5A] flex items-center justify-center text-sm">
                 ✦
               </span>
-              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#58643C]">
+              <span className="text-micro uppercase tracking-[0.2em] font-semibold text-[#58643C]">
                 ₹600 FLAT
               </span>
             </div>
@@ -242,7 +242,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
                 style={{ width: `${Math.max(20, scrollProgress)}%` }}
               />
             </div>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#5C4A3E]">
+            <span className="text-micro uppercase tracking-[0.2em] text-[#5C4A3E]">
               Swipe or drag to explore
             </span>
           </div>

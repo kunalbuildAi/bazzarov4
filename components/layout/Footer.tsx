@@ -34,7 +34,7 @@ export function Footer() {
 
         {/* Centerpiece Editorial Invitation */}
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-          <h2 className="font-editorial-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#2B211B] leading-none mb-6">
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#2B211B] leading-none mb-6">
             THE ORDINARY CAN WAIT.{" "}
             <span className="inline-block text-[#C7AA7A] font-light align-baseline ml-1 transform hover:rotate-45 transition-transform duration-500 cursor-default select-none">
               ✦
@@ -88,7 +88,7 @@ export function Footer() {
         {/* Directory Columns */}
         <div className="max-w-5xl mx-auto mt-16 pt-12 border-t border-line/60 grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
           <div>
-            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Shop By Category</h3>
+            <p className="micro-label text-brand-cocoa mb-4 font-semibold">Shop By Category</p>
             <ul className="space-y-2.5 text-muted">
               <li><Link href="/category/jewellery/" className="hover:text-ink transition-colors">All Jewellery</Link></li>
               <li><Link href="/collection/best-sellers/" className="hover:text-ink transition-colors">Best Sellers</Link></li>
@@ -99,7 +99,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Company &amp; Gifting</h3>
+            <p className="micro-label text-brand-cocoa mb-4 font-semibold">Company &amp; Gifting</p>
             <ul className="space-y-2.5 text-muted">
               <li><Link href="/corporate-gifting" className="hover:text-ink transition-colors">Corporate Gifting</Link></li>
               <li><Link href="/corporate-gifting" className="hover:text-ink transition-colors">Festive Gift Boxes</Link></li>
@@ -109,7 +109,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Customer Support</h3>
+            <p className="micro-label text-brand-cocoa mb-4 font-semibold">Customer Support</p>
             <ul className="space-y-2.5 text-muted">
               <li><Link href="/contact" className="hover:text-ink transition-colors">Contact Us</Link></li>
               <li><Link href="/shipping" className="hover:text-ink transition-colors">Free Shipping Info</Link></li>
@@ -119,7 +119,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="micro-label text-brand-cocoa mb-4 font-semibold">Get In Touch</h3>
+            <p className="micro-label text-brand-cocoa mb-4 font-semibold">Get In Touch</p>
             <div className="space-y-2 text-muted">
               <p>Handcrafted premium jewellery and heavy canvas bags.</p>
               <p>Free delivery on orders above ₹999 across India.</p>
@@ -201,7 +201,7 @@ export function Footer() {
               className="hover:text-white transition-opacity duration-200 opacity-80 flex items-center gap-1"
             >
               <span>Concierge (WhatsApp)</span>
-              <span className="text-[10px] text-[#FFF9EF]/70">↗</span>
+              <span className="text-micro text-[#FFF9EF]/70">↗</span>
             </a>
           </nav>
         </div>
@@ -214,7 +214,7 @@ export function Footer() {
             </div>
 
             {/* Payment Emblems */}
-            <div className="flex items-center space-x-3 opacity-70 hover:opacity-90 transition-opacity select-none text-[10px] tracking-wider text-[#FFF9EF]">
+            <div className="flex items-center space-x-3 opacity-70 hover:opacity-90 transition-opacity select-none text-micro tracking-wider text-[#FFF9EF]">
               <span className="border border-[#FFF9EF]/30 px-2 py-0.5">UPI</span>
               <span className="border border-[#FFF9EF]/30 px-2 py-0.5">RUPAY</span>
               <span className="border border-[#FFF9EF]/30 px-2 py-0.5">VISA</span>

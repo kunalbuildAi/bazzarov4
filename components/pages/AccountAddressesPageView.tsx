@@ -60,9 +60,9 @@ export function AccountAddressesPageView() {
         <div className="flex items-center justify-between pb-4 border-b border-line">
           <div>
             <span className="foil-stamp text-xs uppercase tracking-widest">DISPATCH DIRECTORY</span>
-            <h2 className="serif-display text-2xl text-ink mt-1">Saved Addresses</h2>
+            <h2 className="font-serif text-2xl text-ink mt-1">Saved Addresses</h2>
           </div>
-          <span className="text-xs text-cocoa font-mono">
+          <span className="text-xs text-cocoa font-sans tabular-nums">
             {addresses.length} {addresses.length === 1 ? "Address" : "Addresses"} Saved
           </span>
         </div>
@@ -87,19 +87,19 @@ export function AccountAddressesPageView() {
                     <button
                       type="button"
                       onClick={() => setDefaultAddress(addr.id)}
-                      className="text-[10px] uppercase tracking-wider text-muted hover:text-brand-cocoa cursor-pointer"
+                      className="text-micro uppercase tracking-wider text-muted hover:text-brand-cocoa cursor-pointer"
                     >
                       Set as Default
                     </button>
                   )}
                   {addr.isDefault && (
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-caramel/15 text-cocoa">
+                    <span className="text-micro font-sans px-2 py-0.5 rounded bg-caramel/15 text-cocoa">
                       Primary
                     </span>
                   )}
                 </div>
 
-                <h3 className="font-sans font-semibold text-base text-ink mt-3">{addr.fullName}</h3>
+                <p className="font-sans font-semibold text-base text-ink mt-3">{addr.fullName}</p>
                 <p className="text-xs sm:text-sm text-ink/75 mt-2 font-sans leading-relaxed">
                   {addr.addressLine1}
                   {addr.addressLine2 && <><br />{addr.addressLine2}</>}
@@ -108,11 +108,11 @@ export function AccountAddressesPageView() {
                   <br />
                   India
                 </p>
-                <p className="text-xs text-cocoa font-mono mt-3">{addr.phone}</p>
+                <p className="text-xs text-cocoa font-sans tabular-nums mt-3">{addr.phone}</p>
               </div>
 
               <div className="mt-5 pt-4 border-t border-line/60 flex items-center justify-between text-xs">
-                <span className="text-[10px] text-ink/50 flex items-center gap-1">
+                <span className="text-micro text-ink/50 flex items-center gap-1">
                   <ShieldCheck size={12} className="text-caramel" />
                   Insured Air Zone
                 </span>
@@ -156,7 +156,7 @@ export function AccountAddressesPageView() {
         {showAddForm && (
           <div className="bg-surface rounded-2xl p-6 sm:p-7 border border-line shadow-card mt-6">
             <div className="flex items-center justify-between pb-4 border-b border-line mb-5">
-              <h3 className="serif-display text-lg text-ink">New Delivery Address</h3>
+              <h3 className="font-serif text-lg text-ink">New Delivery Address</h3>
               <button
                 type="button"
                 onClick={() => setShowAddForm(false)}
@@ -190,7 +190,7 @@ export function AccountAddressesPageView() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3.5 py-2.5 border border-line focus:border-brand-cocoa outline-none bg-white text-ink text-sm font-mono"
+                    className="w-full px-3.5 py-2.5 border border-line focus:border-brand-cocoa outline-none bg-white text-ink text-sm font-sans tabular-nums"
                     required
                   />
                 </div>
@@ -260,7 +260,7 @@ export function AccountAddressesPageView() {
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value.replace(/\D/g, ""))}
                     placeholder="110003"
-                    className="w-full px-3.5 py-2.5 border border-line focus:border-brand-cocoa outline-none bg-white text-ink text-sm font-mono"
+                    className="w-full px-3.5 py-2.5 border border-line focus:border-brand-cocoa outline-none bg-white text-ink text-sm font-sans tabular-nums"
                     required
                   />
                 </div>
@@ -281,7 +281,7 @@ export function AccountAddressesPageView() {
               <div className="flex items-center gap-3 pt-3">
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] text-xs uppercase tracking-wider font-serif flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-5 py-2.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <Check size={14} />
                   Save Address
@@ -289,7 +289,7 @@ export function AccountAddressesPageView() {
                 <button
                   type="button"
                   onClick={() => setShowAddForm(false)}
-                  className="px-4 py-2.5 border border-line text-xs uppercase tracking-wider font-serif text-muted hover:text-ink cursor-pointer"
+                  className="px-4 py-2.5 border border-line text-xs uppercase tracking-wider font-sans text-muted hover:text-ink cursor-pointer"
                 >
                   Cancel
                 </button>

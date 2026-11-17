@@ -32,10 +32,10 @@ export function SubCategoryDetailPageView({
               <Sparkles size={11} className="text-caramel" />
               <span>{category.name} · Curated Edit</span>
             </div>
-            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+            <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               {sub.name}
             </h1>
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+            <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
               {sub.description}
             </p>
             <div className="mt-6 flex items-center gap-3 micro-label text-cocoa">

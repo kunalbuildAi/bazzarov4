@@ -44,7 +44,7 @@ export function TrustStrip({ className }: { className?: string }) {
             <p className="text-[11px] font-medium text-ink tracking-tight leading-snug">
               {title}
             </p>
-            <p className="text-[10px] text-muted leading-tight mt-0.5">
+            <p className="text-micro text-muted leading-tight mt-0.5">
               {subtitle}
             </p>
           </div>

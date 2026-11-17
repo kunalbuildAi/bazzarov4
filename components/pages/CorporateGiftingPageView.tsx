@@ -134,12 +134,12 @@ export function CorporateGiftingPageView() {
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 border border-[#C7AA7A]/40 text-[#C7AA7A] text-[10px] sm:text-[11px] font-mono uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 border border-[#C7AA7A]/40 text-[#C7AA7A] text-micro sm:text-[11px] font-sans uppercase tracking-widest">
               <span>✦</span>
               <span>B2B Bespoke Suite · Diwali &amp; Annual Milestone</span>
             </div>
 
-            <h1 className="font-editorial-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight">
               Gifts your team <br />
               <span className="italic font-light text-[#C7AA7A]">will actually keep.</span>
             </h1>
@@ -198,10 +198,10 @@ export function CorporateGiftingPageView() {
       {/* 2. THREE CORE USE CASES */}
       <section className="py-16 sm:py-20 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto border-b border-[#EADFCF]/70">
         <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-          <p className="text-xs font-mono uppercase tracking-widest text-brand-caramel">
+          <p className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
             Designed for Meaningful Recognition
           </p>
-          <h2 className="font-editorial-serif text-3xl sm:text-4xl font-normal text-brand-espresso">
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-brand-espresso">
             Built for occasions that matter.
           </h2>
         </div>
@@ -211,7 +211,7 @@ export function CorporateGiftingPageView() {
             <div className="w-10 h-10 rounded-full bg-[#A9855F]/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
               01
             </div>
-            <h3 className="font-editorial-serif text-xl font-medium text-brand-espresso">
+            <h3 className="font-serif text-xl font-medium text-brand-espresso">
               Employee Festive Diwali Gifts
             </h3>
             <p className="text-sm text-brand-espresso/75 leading-relaxed font-light">
@@ -224,7 +224,7 @@ export function CorporateGiftingPageView() {
             <div className="w-10 h-10 rounded-full bg-[#A9855F]/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
               02
             </div>
-            <h3 className="font-editorial-serif text-xl font-medium text-brand-espresso">
+            <h3 className="font-serif text-xl font-medium text-brand-espresso">
               Client &amp; Partner Appreciation
             </h3>
             <p className="text-sm text-brand-espresso/75 leading-relaxed font-light">
@@ -237,7 +237,7 @@ export function CorporateGiftingPageView() {
             <div className="w-10 h-10 rounded-full bg-[#A9855F]/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
               03
             </div>
-            <h3 className="font-editorial-serif text-xl font-medium text-brand-espresso">
+            <h3 className="font-serif text-xl font-medium text-brand-espresso">
               Executive &amp; Founder Milestones
             </h3>
             <p className="text-sm text-brand-espresso/75 leading-relaxed font-light">
@@ -252,10 +252,10 @@ export function CorporateGiftingPageView() {
       <section id="gift-sets" className="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-[#EADFCF]/70 pb-6 gap-4">
           <div>
-            <p className="text-xs font-mono uppercase tracking-widest text-brand-caramel">
+            <p className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
               Catalogue Formats
             </p>
-            <h2 className="font-editorial-serif text-3xl sm:text-4xl font-normal text-brand-espresso mt-1">
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-brand-espresso mt-1">
               Curated Corporate Suites
             </h2>
           </div>
@@ -273,17 +273,17 @@ export function CorporateGiftingPageView() {
               <div>
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-sand">
                   <Image src={set.image} alt={set.title} fill className="object-cover" />
-                  <span className="absolute top-3 left-3 bg-[#2B211B]/85 text-[#FFF9EF] font-mono text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full">
+                  <span className="absolute top-3 left-3 bg-[#2B211B]/85 text-[#FFF9EF] font-sans tabular-nums text-micro uppercase tracking-wider px-2.5 py-1 rounded-full">
                     {set.tier}
                   </span>
                 </div>
 
                 <div className="p-6 space-y-4">
                   <div>
-                    <h3 className="font-editorial-serif text-xl font-medium text-brand-espresso">
+                    <h3 className="font-serif text-xl font-medium text-brand-espresso">
                       {set.title}
                     </h3>
-                    <p className="font-mono text-xs text-brand-cocoa font-semibold mt-1">
+                    <p className="font-sans tabular-nums text-xs text-brand-cocoa font-semibold mt-1">
                       {set.priceNote}
                     </p>
                   </div>
@@ -293,7 +293,7 @@ export function CorporateGiftingPageView() {
                   </p>
 
                   <div className="pt-2 border-t border-[#EADFCF] space-y-2">
-                    <p className="text-[10px] font-mono uppercase tracking-wider text-brand-espresso/50">
+                    <p className="text-micro font-sans tabular-nums uppercase tracking-wider text-brand-espresso/50">
                       Inclusions:
                     </p>
                     {set.inclusions.map((inc) => (
@@ -327,10 +327,10 @@ export function CorporateGiftingPageView() {
       >
         <div className="max-w-4xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-12 space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-brand-caramel">
+            <span className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
               Step-by-Step Quote Configurator
             </span>
-            <h2 className="font-editorial-serif text-3xl sm:text-4xl font-normal text-brand-espresso">
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-brand-espresso">
               Request Your Custom B2B Proposal
             </h2>
             <p className="text-xs text-brand-espresso/70 leading-relaxed">
@@ -344,12 +344,12 @@ export function CorporateGiftingPageView() {
               <div className="w-16 h-16 rounded-full bg-[#48624A]/15 text-[#48624A] flex items-center justify-center mx-auto text-3xl">
                 ✓
               </div>
-              <h3 className="font-editorial-serif text-2xl font-medium text-brand-espresso">
+              <h3 className="font-serif text-2xl font-medium text-brand-espresso">
                 Quotation Request Received
               </h3>
               <p className="text-sm text-brand-espresso/80 max-w-md mx-auto leading-relaxed">
                 Thank you, <strong>{name}</strong> from <strong>{company}</strong>. Reference ID:{" "}
-                <span className="font-mono font-bold text-brand-cocoa">BZ-CORP-9482</span>. Your
+                <span className="font-sans tabular-nums font-bold text-brand-cocoa">BZ-CORP-9482</span>. Your
                 assigned corporate concierge will email your custom proposal to{" "}
                 <strong>{email}</strong> within 4 business hours.
               </p>
@@ -368,7 +368,7 @@ export function CorporateGiftingPageView() {
             >
               {/* STEP 1: SELECT GIFT SET */}
               <div className="space-y-3">
-                <label className="block text-xs font-mono uppercase tracking-wider text-brand-espresso/70">
+                <label className="block text-xs font-sans uppercase tracking-wider text-brand-espresso/70">
                   1. Preferred Gift Suite
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -384,7 +384,7 @@ export function CorporateGiftingPageView() {
                       }`}
                     >
                       <p className="font-semibold text-xs text-brand-espresso">{s.title}</p>
-                      <p className="text-[10px] text-brand-cocoa mt-0.5">{s.tier}</p>
+                      <p className="text-micro text-brand-cocoa mt-0.5">{s.tier}</p>
                     </button>
                   ))}
                 </div>
@@ -393,7 +393,7 @@ export function CorporateGiftingPageView() {
               {/* STEP 2: QUANTITY & BUDGET BAND */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="block text-xs font-mono uppercase tracking-wider text-brand-espresso/70">
+                  <label className="block text-xs font-sans uppercase tracking-wider text-brand-espresso/70">
                     2. Estimated Quantity Band
                   </label>
                   <select
@@ -409,7 +409,7 @@ export function CorporateGiftingPageView() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-xs font-mono uppercase tracking-wider text-brand-espresso/70">
+                  <label className="block text-xs font-sans uppercase tracking-wider text-brand-espresso/70">
                     3. Target Budget Per Gift (INR)
                   </label>
                   <select
@@ -542,10 +542,10 @@ export function CorporateGiftingPageView() {
       {/* 5. 5-STEP SIMPLE FULFILLMENT PROCESS */}
       <section className="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
         <div className="text-center max-w-xl mx-auto mb-14 space-y-3">
-          <p className="text-xs font-mono uppercase tracking-widest text-brand-caramel">
+          <p className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
             Seamless Execution
           </p>
-          <h2 className="font-editorial-serif text-3xl sm:text-4xl font-normal text-brand-espresso">
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-brand-espresso">
             How Corporate Gifting Works
           </h2>
         </div>
@@ -559,8 +559,8 @@ export function CorporateGiftingPageView() {
             { step: "05", title: "White-Glove Air", desc: "Insured home dispatch across 19,000+ PINs" },
           ].map((item) => (
             <div key={item.step} className="p-6 bg-[#FAF5ED] rounded-xl border border-[#DCCDBB]/60 space-y-2">
-              <span className="font-mono text-xl font-bold text-brand-caramel block">{item.step}</span>
-              <h4 className="font-editorial-serif text-base font-semibold text-brand-espresso">
+              <span className="font-sans tabular-nums text-xl font-bold text-brand-caramel block">{item.step}</span>
+              <h4 className="font-sans text-base font-semibold text-brand-espresso">
                 {item.title}
               </h4>
               <p className="text-[11px] text-brand-espresso/70 leading-relaxed font-light">
@@ -573,7 +573,7 @@ export function CorporateGiftingPageView() {
 
       {/* 6. FAQ ACCORDION */}
       <section className="py-16 sm:py-20 px-6 sm:px-10 lg:px-16 max-w-4xl mx-auto border-t border-[#EADFCF]/70">
-        <h2 className="font-editorial-serif text-3xl font-normal text-center text-brand-espresso mb-10">
+        <h2 className="font-serif text-3xl font-normal text-center text-brand-espresso mb-10">
           Frequently Asked Questions
         </h2>
 

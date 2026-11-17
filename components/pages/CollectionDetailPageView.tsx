@@ -89,19 +89,19 @@ export function CollectionDetailPageView({
                 <span>{banner.vol} · Curated Portfolio</span>
               </div>
 
-              <h1 className="serif-display text-4xl sm:text-6xl md:text-7xl leading-[1.02] tracking-tight text-ink">
+              <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl leading-[1.02] tracking-tight text-ink">
                 {collection.name}
               </h1>
 
-              <p className="font-editorial-serif text-xl sm:text-2xl text-ink/80 mt-5 leading-relaxed max-w-2xl">
+              <p className="font-serif text-xl sm:text-2xl text-ink/80 mt-5 leading-relaxed max-w-2xl">
                 {collection.description}
               </p>
 
-              <p className="font-editorial-serif text-lg text-cocoa italic mt-4">
+              <p className="font-serif text-lg text-cocoa italic mt-4">
                 {banner.curatorQuote}
               </p>
 
-              <div className="mt-8 pt-6 border-t border-line/60 flex flex-wrap items-center gap-6 text-xs font-mono text-cocoa">
+              <div className="mt-8 pt-6 border-t border-line/60 flex flex-wrap items-center gap-6 text-xs font-sans tabular-nums text-cocoa">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-caramel" />
                   <span>{collectionProducts.length} Objects Curated</span>
@@ -124,10 +124,10 @@ export function CollectionDetailPageView({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-ivory">
-                <span className="micro-label text-champagne text-[9px] tracking-widest block">
+                <span className="micro-label text-champagne text-micro tracking-widest block">
                   ATELIER PROVENANCE
                 </span>
-                <p className="font-editorial-serif text-lg italic truncate">
+                <p className="font-serif text-lg italic truncate">
                   Waterproof Surgical 316L Stainless Steel
                 </p>
               </div>
@@ -141,7 +141,7 @@ export function CollectionDetailPageView({
           <span className="micro-label text-cocoa">
             ALL OBJECTS IN THIS EDITION ({collectionProducts.length})
           </span>
-          <span className="text-xs font-mono text-cocoa/70">
+          <span className="text-xs font-sans tabular-nums text-cocoa/70">
             Lost-Wax Cast &amp; Hand-Screened
           </span>
         </div>
@@ -154,7 +154,7 @@ export function CollectionDetailPageView({
           <div className="flex items-center justify-between mb-8">
             <div>
               <span className="micro-label text-caramel">CONTINUE BROWSING</span>
-              <h3 className="serif-display text-2xl text-ink mt-1">Other Atelier Portfolios</h3>
+              <h3 className="font-serif text-2xl text-ink mt-1">Other Atelier Portfolios</h3>
             </div>
             <Link
               href="/collections/"
@@ -171,8 +171,8 @@ export function CollectionDetailPageView({
                 href={`/collection/${col.slug}/`}
                 className="group bg-surface rounded-2xl p-6 border border-line shadow-card hover:border-caramel/40 transition-colors block"
               >
-                <span className="text-[10px] font-mono uppercase text-cocoa">Portfolio</span>
-                <h4 className="serif-display text-xl text-ink mt-2 group-hover:text-cocoa transition-colors">
+                <span className="text-micro font-sans uppercase text-cocoa">Portfolio</span>
+                <h4 className="font-serif text-xl text-ink mt-2 group-hover:text-cocoa transition-colors">
                   {col.name}
                 </h4>
                 <p className="text-xs text-ink/65 mt-2 line-clamp-2 font-sans">

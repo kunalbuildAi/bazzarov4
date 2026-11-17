@@ -11,7 +11,7 @@ function Badge({
   ...props
 }: BadgeProps) {
   const base =
-    "inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 micro-label text-[10px] font-medium tracking-widest-plus transition-colors";
+    "inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 micro-label text-micro font-medium tracking-widest-plus transition-colors";
 
   const variants: Record<string, string> = {
     default: "bg-espresso text-ivory",

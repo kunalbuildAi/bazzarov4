@@ -48,11 +48,11 @@ export function SustainabilityPageView() {
                 <Sparkles size={11} className="text-caramel" />
                 <span>Environmental &amp; Artisan Ethics</span>
               </div>
-              <h1 className="serif-display text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[1.02] tracking-tight">
+              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[1.02] tracking-tight">
                 Sustainable by Weight, <br />
                 <span className="italic font-normal text-cocoa">Not by Trend.</span>
               </h1>
-              <p className="font-editorial-serif text-xl sm:text-2xl text-ink/80 mt-6 leading-relaxed max-w-2xl">
+              <p className="font-serif text-xl sm:text-2xl text-ink/80 mt-6 leading-relaxed max-w-2xl">
                 We design with the quiet patience of true craft. Every piece of surgical steel and organic canvas roll is chosen for circular longevity and ethical stewardship.
               </p>
             </div>
@@ -85,13 +85,13 @@ export function SustainabilityPageView() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-ivory">
                 <p className="micro-label tracking-widest text-champagne/90">RESPONSIBLE JEWELLERY COUNCIL</p>
-                <p className="font-editorial-serif text-xl italic mt-1">Certified 316L surgical stainless steel metallurgy</p>
+                <p className="font-serif text-xl italic mt-1">Certified 316L surgical stainless steel metallurgy</p>
               </div>
             </div>
 
             <div className="space-y-6 md:pl-6">
               <span className="micro-label text-cocoa">ETHICAL PRINCIPLES</span>
-              <h2 className="serif-display text-3xl sm:text-5xl leading-tight">
+              <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
                 Crafting with radical transparency from mine to atelier.
               </h2>
               <div className="space-y-4 text-sm sm:text-base text-ink/75 font-sans leading-relaxed">
@@ -114,8 +114,8 @@ export function SustainabilityPageView() {
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="micro-label text-caramel">STANDARDS &amp; INTEGRITY</span>
-            <h2 className="serif-display text-3xl sm:text-5xl mt-3">Four Commitments to the Earth</h2>
-            <p className="font-editorial-serif text-lg text-ink/70 mt-3">
+            <h2 className="font-serif text-3xl sm:text-5xl mt-3">Four Commitments to the Earth</h2>
+            <p className="font-serif text-lg text-ink/70 mt-3">
               Built into every design specification and foundry partnership.
             </p>
           </div>
@@ -132,7 +132,7 @@ export function SustainabilityPageView() {
                     <div className="w-10 h-10 rounded-full bg-caramel/15 border border-caramel/25 flex items-center justify-center text-cocoa mb-4">
                       <Icon size={18} />
                     </div>
-                    <h3 className="serif-display text-xl text-ink">{p.title}</h3>
+                    <h3 className="font-serif text-xl text-ink">{p.title}</h3>
                     <p className="micro-label text-cocoa/80 mt-1">{p.subtitle}</p>
                     <p className="text-xs sm:text-sm text-ink/70 mt-4 leading-relaxed font-sans">
                       {p.description}
@@ -150,7 +150,7 @@ export function SustainabilityPageView() {
           <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
             <div className="space-y-6">
               <span className="micro-label text-caramel">ZERO-PLASTIC INITIATIVE</span>
-              <h2 className="serif-display text-3xl sm:text-5xl leading-tight">
+              <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
                 Presentation boxes you will never want to discard.
               </h2>
               <p className="text-sm sm:text-base text-ink/75 font-sans leading-relaxed">
@@ -182,8 +182,8 @@ export function SustainabilityPageView() {
       <section className="py-16 bg-espresso text-ivory text-center">
         <Container className="max-w-3xl">
           <span className="micro-label text-champagne">JOIN THE SLOW REVOLUTION</span>
-          <h3 className="serif-display text-3xl sm:text-4xl mt-3">Invest in Pieces Built to Endure</h3>
-          <p className="font-editorial-serif text-lg text-ivory/75 mt-3">
+          <h3 className="font-serif text-3xl sm:text-4xl mt-3">Invest in Pieces Built to Endure</h3>
+          <p className="font-serif text-lg text-ivory/75 mt-3">
             Explore our permanent joaillerie editions and archival canvas carry silhouettes.
           </p>
           <div className="mt-8 flex justify-center gap-4">

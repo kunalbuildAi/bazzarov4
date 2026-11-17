@@ -107,15 +107,15 @@ export function ProductGallery({
         {/* Zara Editorial Meta */}
         <div className="flex items-center justify-between pb-1 text-ink/60">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono tracking-widest uppercase text-ink/50">
+            <span className="text-micro font-sans tracking-widest uppercase text-ink/50">
               Studio Photography
             </span>
-            <span className="text-[10px] font-mono text-ink/30">/</span>
-            <span className="text-[10px] font-mono tracking-widest uppercase text-ink/70">
+            <span className="text-micro font-sans text-ink/30">/</span>
+            <span className="text-micro font-sans tabular-nums tracking-widest uppercase text-ink/70">
               {shots.length} Views
             </span>
           </div>
-          <span className="text-[10px] font-mono tracking-widest uppercase text-ink/40">
+          <span className="text-micro font-sans tracking-widest uppercase text-ink/40">
             Click to inspect high-res
           </span>
         </div>
@@ -134,12 +134,12 @@ export function ProductGallery({
               {/* Floating Micro Badge / Index */}
               <div className="absolute top-3.5 inset-x-3.5 z-10 flex items-center justify-between pointer-events-none">
                 {i === 0 ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-[9px] uppercase tracking-[0.18em] text-ink/80 font-medium shadow-xs">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-micro uppercase tracking-[0.18em] text-ink/80 font-medium shadow-xs">
                     <Sparkles size={10} className="text-red" />
                     <span>Studio Art</span>
                   </span>
                 ) : (
-                  <span className="text-[9px] font-mono tracking-widest text-ink/60 bg-cream/80 backdrop-blur-sm px-2 py-0.5 rounded-full border border-ink/10">
+                  <span className="text-micro font-sans tabular-nums tracking-widest text-ink/60 bg-cream/80 backdrop-blur-sm px-2 py-0.5 rounded-full border border-ink/10">
                     {shot.indexStr}
                   </span>
                 )}
@@ -169,8 +169,8 @@ export function ProductGallery({
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center text-ink/40 gap-2">
-                  <span className="font-display text-xl">{product.name}</span>
-                  <span className="text-[10px] uppercase tracking-widest">
+                  <span className="font-serif text-xl">{product.name}</span>
+                  <span className="text-micro uppercase tracking-widest">
                     View {i + 1}
                   </span>
                 </div>
@@ -207,7 +207,7 @@ export function ProductGallery({
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center text-ink/40 gap-2">
-                  <span className="font-display text-2xl">{product.name}</span>
+                  <span className="font-serif text-2xl">{product.name}</span>
                 </div>
               )}
             </div>
@@ -215,7 +215,7 @@ export function ProductGallery({
 
           {/* Top Overlays */}
           <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between pointer-events-none">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-[9px] uppercase tracking-[0.16em] text-ink/80 font-medium">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-micro uppercase tracking-[0.16em] text-ink/80 font-medium">
               Studio Edition
             </span>
             <button
@@ -249,7 +249,7 @@ export function ProductGallery({
             ))}
           </div>
 
-          <span className="text-[10px] font-mono tracking-widest text-ink/60 uppercase shrink-0">
+          <span className="text-micro font-sans tabular-nums tracking-widest text-ink/60 uppercase shrink-0">
             {String(activeSlide + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}
           </span>
         </div>
@@ -272,8 +272,8 @@ export function ProductGallery({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
-              <span className="font-display text-lg tracking-wide">{product.name}</span>
-              <span className="text-[11px] font-mono tracking-widest text-cream/50 uppercase">
+              <span className="font-serif text-lg tracking-wide">{product.name}</span>
+              <span className="text-[11px] font-sans tabular-nums tracking-widest text-cream/50 uppercase">
                 [{String(lightboxIndex + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}]
               </span>
             </div>
@@ -289,7 +289,7 @@ export function ProductGallery({
                 >
                   <ZoomOut size={15} />
                 </button>
-                <span className="px-2 text-[11px] font-mono tabular-nums text-cream/80">
+                <span className="px-2 text-[11px] font-sans tabular-nums text-cream/80">
                   {Math.round(lightboxZoom * 100)}%
                 </span>
                 <button

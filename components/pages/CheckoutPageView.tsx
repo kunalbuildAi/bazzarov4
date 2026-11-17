@@ -138,7 +138,7 @@ export function CheckoutPageView() {
       <div className="bg-canvas min-h-screen text-ink flex items-center justify-center p-6">
         <div className="bg-surface rounded-2xl p-10 sm:p-14 border border-line shadow-card text-center max-w-md w-full">
           <span className="text-xs uppercase tracking-widest text-brand-cocoa font-medium">Checkout</span>
-          <h1 className="serif-display text-3xl mt-2 text-ink">Your Bag is Empty</h1>
+          <h1 className="font-serif text-3xl mt-2 text-ink">Your Bag is Empty</h1>
           <p className="text-sm text-muted mt-2">
             You have no items in your shopping bag yet.
           </p>
@@ -172,9 +172,9 @@ export function CheckoutPageView() {
         <div className="flex flex-wrap items-baseline justify-between gap-4 mt-4 pb-6 border-b border-line">
           <div>
             <span className="foil-stamp text-xs">INSURED ATELIER TRANSIT</span>
-            <h1 className="serif-display text-3xl sm:text-5xl text-ink mt-1">Checkout Sanctuary</h1>
+            <h1 className="font-serif text-3xl sm:text-5xl text-ink mt-1">Checkout Sanctuary</h1>
           </div>
-          <div className="flex items-center gap-2 text-xs font-mono text-cocoa bg-caramel/10 px-3.5 py-1 rounded-full border border-caramel/25">
+          <div className="flex items-center gap-2 text-xs font-sans tabular-nums text-cocoa bg-caramel/10 px-3.5 py-1 rounded-full border border-caramel/25">
             <Lock size={12} className="text-caramel" />
             <span>256-Bit Encrypted TLS</span>
           </div>
@@ -193,14 +193,14 @@ export function CheckoutPageView() {
                     <div className="text-xs font-semibold text-[#2B211B] truncate">
                       Signed in as {user?.fullName || "Member"}
                     </div>
-                    <div className="text-[11px] text-[#2B211B]/60 truncate font-mono">
+                    <div className="text-[11px] text-[#2B211B]/60 truncate font-sans tabular-nums">
                       {user?.phone ? `+91 ${user.phone}` : user?.email} · Default dispatch details pre-filled
                     </div>
                   </div>
                 </div>
                 <Link
                   href="/account/"
-                  className="text-[10px] uppercase font-sans tracking-widest text-[#93592B] hover:text-[#2B211B] font-semibold shrink-0"
+                  className="text-micro uppercase font-sans tracking-widest text-[#93592B] hover:text-[#2B211B] font-semibold shrink-0"
                 >
                   Manage
                 </Link>
@@ -218,7 +218,7 @@ export function CheckoutPageView() {
                 </div>
                 <Link
                   href="/account/"
-                  className="text-[10px] uppercase font-sans tracking-widest px-3 py-1.5 rounded-full border border-[#DCCDBB] text-[#2B211B] hover:border-[#2B211B] transition-colors shrink-0"
+                  className="text-micro uppercase font-sans tracking-widest px-3 py-1.5 rounded-full border border-[#DCCDBB] text-[#2B211B] hover:border-[#2B211B] transition-colors shrink-0"
                 >
                   Sign In
                 </Link>
@@ -233,7 +233,7 @@ export function CheckoutPageView() {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <label className="block sm:col-span-2">
-                  <span className="micro-label text-cocoa text-[10px]">Email Dispatch Address *</span>
+                  <span className="micro-label text-cocoa text-micro">Email Dispatch Address *</span>
                   <input
                     type="email"
                     required
@@ -245,7 +245,7 @@ export function CheckoutPageView() {
                   />
                 </label>
                 <label className="block sm:col-span-2">
-                  <span className="micro-label text-cocoa text-[10px]">Recipient Full Name *</span>
+                  <span className="micro-label text-cocoa text-micro">Recipient Full Name *</span>
                   <input
                     type="text"
                     required
@@ -267,7 +267,7 @@ export function CheckoutPageView() {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <label className="block sm:col-span-2">
-                  <span className="micro-label text-cocoa text-[10px]">Street Address &amp; Suite *</span>
+                  <span className="micro-label text-cocoa text-micro">Street Address &amp; Suite *</span>
                   <input
                     type="text"
                     required
@@ -279,7 +279,7 @@ export function CheckoutPageView() {
                   />
                 </label>
                 <label className="block">
-                  <span className="micro-label text-cocoa text-[10px]">City *</span>
+                  <span className="micro-label text-cocoa text-micro">City *</span>
                   <input
                     type="text"
                     required
@@ -291,7 +291,7 @@ export function CheckoutPageView() {
                   />
                 </label>
                 <label className="block">
-                  <span className="micro-label text-cocoa text-[10px]">Pincode / Postal Code *</span>
+                  <span className="micro-label text-cocoa text-micro">Pincode / Postal Code *</span>
                   <input
                     type="text"
                     required
@@ -303,7 +303,7 @@ export function CheckoutPageView() {
                   />
                 </label>
                 <label className="block sm:col-span-2">
-                  <span className="micro-label text-cocoa text-[10px]">Country *</span>
+                  <span className="micro-label text-cocoa text-micro">Country *</span>
                   <select
                     required
                     value={form.country}
@@ -325,7 +325,7 @@ export function CheckoutPageView() {
             <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-line/60">
                 <span className="micro-label text-caramel">03 · PAYMENT METHOD</span>
-                <span className="text-xs text-caramel font-mono font-medium">⚡ 5% Instant Savings</span>
+                <span className="text-xs text-caramel font-sans tabular-nums font-medium">⚡ 5% Instant Savings</span>
               </div>
 
               <div className="flex items-center justify-between gap-3 p-4 rounded-xl bg-caramel/10 border border-caramel/30 text-cocoa">
@@ -335,7 +335,7 @@ export function CheckoutPageView() {
                     Atelier Privilege: 5% Additional Saving on Prepaid Dispatches
                   </span>
                 </div>
-                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-caramel text-ivory font-bold shrink-0">
+                <span className="text-micro uppercase font-sans tabular-nums px-2 py-0.5 rounded-full bg-caramel text-ivory font-bold shrink-0">
                   SAVE 5%
                 </span>
               </div>
@@ -366,7 +366,7 @@ export function CheckoutPageView() {
                           <CreditCard size={16} className="text-cocoa" />
                           <span>Prepaid Online (UPI / GPay / Cards / Netbanking)</span>
                         </label>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-micro font-bold uppercase tracking-wider text-emerald-800">
                           ✓ 5% Off Deducted
                         </span>
                       </div>
@@ -378,7 +378,7 @@ export function CheckoutPageView() {
                         <div className="mt-4 pt-4 border-t border-line/60 space-y-4">
                           <div className="grid sm:grid-cols-[1fr_120px_80px] gap-4">
                             <label className="block sm:col-span-3">
-                              <span className="micro-label text-cocoa text-[10px]">Card Number or UPI ID</span>
+                              <span className="micro-label text-cocoa text-micro">Card Number or UPI ID</span>
                               <input
                                 type="text"
                                 value={form.cardNumber}
@@ -389,7 +389,7 @@ export function CheckoutPageView() {
                               />
                             </label>
                             <label className="block sm:col-span-2">
-                              <span className="micro-label text-cocoa text-[10px]">Expiry (MM / YY)</span>
+                              <span className="micro-label text-cocoa text-micro">Expiry (MM / YY)</span>
                               <input
                                 type="text"
                                 value={form.expiry}
@@ -400,7 +400,7 @@ export function CheckoutPageView() {
                               />
                             </label>
                             <label className="block">
-                              <span className="micro-label text-cocoa text-[10px]">CVC</span>
+                              <span className="micro-label text-cocoa text-micro">CVC</span>
                               <input
                                 type="text"
                                 value={form.cvc}
@@ -446,7 +446,7 @@ export function CheckoutPageView() {
                           <Banknote size={16} className="text-cocoa" />
                           <span>Cash on Delivery (COD)</span>
                         </label>
-                        <span className="text-[10px] uppercase font-mono tracking-wider text-ink/50">
+                        <span className="text-micro uppercase font-sans tracking-wider text-ink/50">
                           Standard
                         </span>
                       </div>
@@ -482,9 +482,9 @@ export function CheckoutPageView() {
               <div className="flex items-center justify-between pb-4 border-b border-line">
                 <div>
                   <span className="text-xs uppercase tracking-widest text-brand-cocoa font-medium">SUMMARY</span>
-                  <h2 className="serif-display text-xl text-ink mt-0.5">Order Details</h2>
+                  <h2 className="font-serif text-xl text-ink mt-0.5">Order Details</h2>
                 </div>
-                <span className="text-xs text-cocoa font-mono">
+                <span className="text-xs text-cocoa font-sans tabular-nums">
                   {cart.length} Item{cart.length === 1 ? "" : "s"}
                 </span>
               </div>
@@ -503,19 +503,19 @@ export function CheckoutPageView() {
                           className="object-cover"
                         />
                       ) : null}
-                      <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-espresso px-1 text-[10px] text-ivory">
+                      <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-espresso px-1 text-micro text-ivory">
                         {item.qty}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-ink font-medium truncate text-sm">{item.name}</p>
                       {(item.color || item.size) && (
-                        <p className="micro-label text-cocoa/80 text-[10px] mt-0.5">
+                        <p className="micro-label text-cocoa/80 text-micro mt-0.5">
                           {[item.color, item.size].filter(Boolean).join(" · ")}
                         </p>
                       )}
                     </div>
-                    <span className="font-mono text-xs text-ink/85 whitespace-nowrap">
+                    <span className="font-sans tabular-nums text-xs text-ink/85 whitespace-nowrap">
                       {formatPrice(item.price * item.qty, item.currency)}
                     </span>
                   </li>
@@ -525,12 +525,12 @@ export function CheckoutPageView() {
               <dl className="space-y-2.5 text-sm font-sans pt-2">
                 <div className="flex justify-between text-ink/75">
                   <dt>Subtotal</dt>
-                  <dd className="font-mono">{formatPrice(subtotal)}</dd>
+                  <dd className="font-sans tabular-nums">{formatPrice(subtotal)}</dd>
                 </div>
 
                 <div className="flex justify-between text-ink/75">
                   <dt>Shipping (Insured Express Delivery)</dt>
-                  <dd className="font-mono">{subtotal >= 2999 ? "Free" : formatPrice(SHIPPING)}</dd>
+                  <dd className="font-sans tabular-nums">{subtotal >= 2999 ? "Free" : formatPrice(SHIPPING)}</dd>
                 </div>
 
                 {isOnline && onlineDiscount > 0 ? (
@@ -539,18 +539,18 @@ export function CheckoutPageView() {
                       <Sparkles size={13} className="text-emerald-700" />
                       <span>Online Discount (5% OFF)</span>
                     </dt>
-                    <dd className="font-mono">-{formatPrice(onlineDiscount)}</dd>
+                    <dd className="font-sans tabular-nums">-{formatPrice(onlineDiscount)}</dd>
                   </div>
                 ) : null}
 
                 <div className="flex justify-between text-ink/75">
                   <dt>GST (Included)</dt>
-                  <dd className="font-mono">{formatPrice(tax)}</dd>
+                  <dd className="font-sans tabular-nums">{formatPrice(tax)}</dd>
                 </div>
 
                 <div className="flex justify-between items-baseline border-t border-line pt-4 mt-2">
-                  <dt className="serif-display text-lg text-ink">Total Amount</dt>
-                  <dd className="serif-display text-2xl text-brand-cocoa font-semibold">
+                  <dt className="font-serif text-lg text-ink">Total Amount</dt>
+                  <dd className="font-serif text-2xl text-brand-cocoa font-semibold">
                     {formatPrice(total)}
                   </dd>
                 </div>

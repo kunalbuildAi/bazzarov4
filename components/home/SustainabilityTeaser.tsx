@@ -18,17 +18,17 @@ export function SustainabilityTeaser() {
           <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent pointer-events-none" />
 
           {/* Floating Craft Badge */}
-          <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-cream/95 backdrop-blur-md px-4 py-1.5 text-[10px] font-medium tracking-wide text-ink shadow-sm border border-cream">
+          <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-cream/95 backdrop-blur-md px-4 py-1.5 text-micro font-medium tracking-wide text-ink shadow-sm border border-cream">
             <Leaf size={13} className="text-red shrink-0" />
-            <span className="font-mono uppercase tracking-wider">100% Unbleached Cotton Duck</span>
+            <span className="font-sans tabular-nums uppercase tracking-wider">100% Unbleached Cotton Duck</span>
           </div>
 
           {/* Floating Quote Stamp */}
           <div className="absolute bottom-5 left-5 right-5 p-4 rounded-sm bg-ink/75 backdrop-blur-md border border-cream/15 text-cream">
-            <p className="font-serif italic text-sm text-cream/90">
+            <p className="font-sans italic text-sm text-cream/90">
               &ldquo;One product, crafted without synthetic shortcuts or planned obsolescence.&rdquo;
             </p>
-            <span className="block mt-1 text-[10px] uppercase font-mono tracking-widest text-cream/50">
+            <span className="block mt-1 text-micro uppercase font-sans tracking-widest text-cream/50">
               BAZZARO Atelier Studio · Est. India
             </span>
           </div>
@@ -39,14 +39,14 @@ export function SustainabilityTeaser() {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-red" />
-              <span className="text-[10px] uppercase tracking-[0.24em] text-red font-medium">
+              <span className="text-micro uppercase tracking-[0.24em] text-red font-medium">
                 Environmental Charter
               </span>
             </div>
 
             <h2
               id="heading-crafted-purpose"
-              className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[0.95] tracking-tight text-ink"
+              className="font-serif text-3xl sm:text-4xl lg:text-5xl leading-[0.95] tracking-tight text-ink"
             >
               Crafted With Purpose.
               <br />
@@ -61,20 +61,20 @@ export function SustainabilityTeaser() {
           {/* Quick Metrics Strip */}
           <div className="grid grid-cols-3 gap-3 sm:gap-4 py-4 border-y border-ink/10">
             <div className="p-3 bg-cream-dark/30 rounded-sm border border-ink/5">
-              <span className="font-display text-2xl sm:text-3xl text-ink font-normal">100%</span>
-              <p className="text-[10px] uppercase tracking-wider text-ink/60 mt-1 font-mono">
+              <span className="font-serif text-2xl sm:text-3xl text-ink font-normal">100%</span>
+              <p className="text-micro uppercase tracking-wider text-ink/60 mt-1 font-sans">
                 Natural Cotton
               </p>
             </div>
             <div className="p-3 bg-cream-dark/30 rounded-sm border border-ink/5">
-              <span className="font-display text-2xl sm:text-3xl text-ink font-normal">0%</span>
-              <p className="text-[10px] uppercase tracking-wider text-ink/60 mt-1 font-mono">
+              <span className="font-serif text-2xl sm:text-3xl text-ink font-normal">0%</span>
+              <p className="text-micro uppercase tracking-wider text-ink/60 mt-1 font-sans">
                 Plastic Fibers
               </p>
             </div>
             <div className="p-3 bg-cream-dark/30 rounded-sm border border-ink/5">
-              <span className="font-display text-2xl sm:text-3xl text-ink font-normal">₹600</span>
-              <p className="text-[10px] uppercase tracking-wider text-ink/60 mt-1 font-mono">
+              <span className="font-serif text-2xl sm:text-3xl text-ink font-normal">₹600</span>
+              <p className="text-micro uppercase tracking-wider text-ink/60 mt-1 font-sans">
                 Direct Value
               </p>
             </div>

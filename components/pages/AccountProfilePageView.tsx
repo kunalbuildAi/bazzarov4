@@ -49,10 +49,10 @@ export function AccountProfilePageView() {
           <div className="flex items-center justify-between pb-6 border-b border-line">
             <div>
               <span className="foil-stamp text-xs uppercase tracking-widest">{user?.tier || "TIER I CLIENT"}</span>
-              <h2 className="serif-display text-2xl text-ink mt-1">Atelier Membership</h2>
+              <h2 className="font-serif text-2xl text-ink mt-1">Atelier Membership</h2>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs px-3 py-1 rounded-full bg-caramel/15 border border-caramel/30 text-cocoa font-mono">
+              <span className="text-xs px-3 py-1 rounded-full bg-caramel/15 border border-caramel/30 text-cocoa font-sans tabular-nums">
                 Active Session
               </span>
               <button
@@ -98,7 +98,7 @@ export function AccountProfilePageView() {
               <div className="flex items-center gap-3 pt-2">
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-brand-espresso text-ivory text-xs uppercase tracking-wider font-serif flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-4 py-2 bg-brand-espresso text-ivory text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <Check size={14} />
                   Save Changes
@@ -106,7 +106,7 @@ export function AccountProfilePageView() {
                 <button
                   type="button"
                   onClick={() => setEditing(false)}
-                  className="px-4 py-2 border border-line text-xs uppercase tracking-wider font-serif text-muted hover:text-ink cursor-pointer"
+                  className="px-4 py-2 border border-line text-xs uppercase tracking-wider font-sans text-muted hover:text-ink cursor-pointer"
                 >
                   <X size={14} />
                   Cancel
@@ -138,7 +138,7 @@ export function AccountProfilePageView() {
                   <Phone size={13} className="text-caramel" />
                   Primary Mobile (OTP Verified)
                 </dt>
-                <dd className="font-mono text-ink font-medium">{user?.phone}</dd>
+                <dd className="font-sans tabular-nums text-ink font-medium">{user?.phone}</dd>
               </div>
 
               <div className="flex justify-between items-center py-2 border-b border-line/60">
@@ -179,7 +179,7 @@ export function AccountProfilePageView() {
         <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card grid sm:grid-cols-2 gap-6">
           <div>
             <span className="micro-label text-cocoa">TOTAL COMMISSIONS</span>
-            <p className="serif-display text-3xl sm:text-4xl text-ink mt-2">
+            <p className="font-serif text-3xl sm:text-4xl text-ink mt-2">
               {formatPrice(totalSpent > 0 ? totalSpent : 12450)}
             </p>
             <p className="text-xs text-ink/60 mt-1 font-sans">

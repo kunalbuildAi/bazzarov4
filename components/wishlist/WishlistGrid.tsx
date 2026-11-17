@@ -22,8 +22,8 @@ export function WishlistGrid({ products }: { products: Product[] }) {
           <Heart size={24} className="stroke-[1.5]" />
         </div>
         <span className="foil-stamp text-xs">ATELIER VAULT</span>
-        <h2 className="serif-display text-2xl sm:text-3xl text-ink mt-3">Your Vault is Empty</h2>
-        <p className="font-editorial-serif text-lg text-ink/75 mt-3 leading-relaxed">
+        <h2 className="font-serif text-2xl sm:text-3xl text-ink mt-3">Your Vault is Empty</h2>
+        <p className="font-serif text-lg text-ink/75 mt-3 leading-relaxed">
           Curate your personal selection of fine anti-tarnish stainless steel talismans, sculptural cuffs, and archival canvas carry.
         </p>
         <div className="mt-8">
@@ -65,7 +65,7 @@ export function WishlistGrid({ products }: { products: Product[] }) {
           <span className="micro-label text-cocoa">
             {items.length} SAVED CREATION{items.length === 1 ? "" : "S"}
           </span>
-          <span className="text-xs px-2.5 py-0.5 rounded-full bg-caramel/15 text-cocoa font-mono">
+          <span className="text-xs px-2.5 py-0.5 rounded-full bg-caramel/15 text-cocoa font-sans">
             Vault Active
           </span>
         </div>

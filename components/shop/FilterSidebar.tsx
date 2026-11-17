@@ -149,9 +149,9 @@ function FilterGroup({
 }) {
   return (
     <div className="mb-8">
-      <h3 className="micro-label text-ink/50 mb-3 tracking-widest-plus">
+      <p className="micro-label text-ink/50 mb-3 tracking-widest-plus">
         {label}
-      </h3>
+      </p>
       <div className="space-y-0.5">{children}</div>
     </div>
   );

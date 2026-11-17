@@ -34,20 +34,20 @@ export function JournalSection() {
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <span className="absolute top-3 left-3 rounded-full bg-cream/95 backdrop-blur-md px-3 py-1 text-[10px] font-medium tracking-widest uppercase text-ink shadow-xs">
+              <span className="absolute top-3 left-3 rounded-full bg-cream/95 backdrop-blur-md px-3 py-1 text-micro font-medium tracking-widest uppercase text-ink shadow-xs">
                 {guide.category}
               </span>
             </Link>
 
             <div className="p-6">
-              <div className="flex items-center gap-2 text-[11px] text-ink/50 mb-2.5 font-mono">
+              <div className="flex items-center gap-2 text-[11px] text-ink/50 mb-2.5 font-sans tabular-nums">
                 <Clock size={12} className="text-red" />
                 <span>{guide.readTime}</span>
                 <span>·</span>
                 <span>Atelier Journal</span>
               </div>
 
-              <h3 className="font-display text-xl sm:text-2xl text-ink leading-snug group-hover:text-red transition-colors">
+              <h3 className="font-serif text-xl sm:text-2xl text-ink leading-snug group-hover:text-red transition-colors">
                 <Link href={`/guide/${guide.slug}/`}>
                   {guide.title}
                 </Link>

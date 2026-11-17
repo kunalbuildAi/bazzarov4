@@ -44,7 +44,7 @@ export function CorporateGifting() {
             {/* Structured Value Inclusions */}
             <div className="grid grid-cols-2 gap-6 pt-4 border-t border-[#FFFDF8]/10">
               <div>
-                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#C7AA7A] font-medium block mb-1">
+                <span className="text-micro font-sans uppercase tracking-[0.2em] text-[#C7AA7A] font-medium block mb-1">
                   01 · Presentation
                 </span>
                 <h4 className="text-sm font-medium text-[#FFFDF8] mb-0.5">Custom Rigid Boxes</h4>
@@ -54,7 +54,7 @@ export function CorporateGifting() {
               </div>
 
               <div>
-                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#C7AA7A] font-medium block mb-1">
+                <span className="text-micro font-sans uppercase tracking-[0.2em] text-[#C7AA7A] font-medium block mb-1">
                   02 · Identity
                 </span>
                 <h4 className="text-sm font-medium text-[#FFFDF8] mb-0.5">Bespoke Branding</h4>
@@ -64,7 +64,7 @@ export function CorporateGifting() {
               </div>
 
               <div>
-                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#C7AA7A] font-medium block mb-1">
+                <span className="text-micro font-sans uppercase tracking-[0.2em] text-[#C7AA7A] font-medium block mb-1">
                   03 · Curation
                 </span>
                 <h4 className="text-sm font-medium text-[#FFFDF8] mb-0.5">Dual-Object Pairing</h4>
@@ -74,7 +74,7 @@ export function CorporateGifting() {
               </div>
 
               <div>
-                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#C7AA7A] font-medium block mb-1">
+                <span className="text-micro font-sans uppercase tracking-[0.2em] text-[#C7AA7A] font-medium block mb-1">
                   04 · Logistics
                 </span>
                 <h4 className="text-sm font-medium text-[#FFFDF8] mb-0.5">Multi-City Delivery</h4>
@@ -122,7 +122,7 @@ export function CorporateGifting() {
                 <span className="font-sans font-light">
                   The Signature Presentation Suite · Rigid gift box, brass wax seal, and archival stationery
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#C7AA7A] font-medium whitespace-nowrap">
+                <span className="text-micro uppercase tracking-[0.2em] text-[#C7AA7A] font-medium whitespace-nowrap">
                   Sample sets available
                 </span>
               </div>

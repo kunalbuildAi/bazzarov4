@@ -255,7 +255,7 @@ function ProductCardItem({
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center text-[10px] uppercase tracking-widest text-ink/50">
+            <div className="absolute inset-0 flex items-center justify-center text-micro uppercase tracking-widest text-ink/50">
               {product.name}
             </div>
           )}
@@ -270,12 +270,12 @@ function ProductCardItem({
         {/* Badges: top-left */}
         <div className="absolute top-3.5 left-3.5 flex flex-col items-start gap-1.5 pointer-events-none z-20">
           {product.isNew && (
-            <span className="micro-label bg-peach-light/95 backdrop-blur-sm px-2 py-0.5 text-[9px] text-ink border border-peach/50 font-semibold shadow-2xs">
+            <span className="micro-label bg-peach-light/95 backdrop-blur-sm px-2 py-0.5 text-micro text-ink border border-peach/50 font-semibold shadow-2xs">
               New
             </span>
           )}
           {(product.isSale || hasDiscount) && (
-            <span className="micro-label bg-brand-cocoa/95 backdrop-blur-sm px-2 py-0.5 text-[9px] text-ivory border border-brand-cocoa font-semibold shadow-2xs">
+            <span className="micro-label bg-brand-cocoa/95 backdrop-blur-sm px-2 py-0.5 text-micro text-ivory border border-brand-cocoa font-semibold shadow-2xs">
               {discountPercent > 0 ? `-${discountPercent}%` : "Sale"}
             </span>
           )}
@@ -294,7 +294,7 @@ function ProductCardItem({
                 className="flex-1 h-9 bg-[#FFFDF8]/95 hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FFFDF8] border border-[#2B211B]/15 hover:border-[#2B211B] px-2.5 sm:px-3 flex items-center justify-between shadow-xs transition-colors duration-200 cursor-pointer"
                 aria-label={`View quick details for ${product.name}`}
               >
-                <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.16em] uppercase font-semibold whitespace-nowrap">
+                <span className="font-sans text-micro sm:text-[11px] tracking-[0.16em] uppercase font-semibold whitespace-nowrap">
                   VIEW DETAILS
                 </span>
                 <span className="text-xs font-light opacity-75 shrink-0 ml-1">+</span>
@@ -319,12 +319,12 @@ function ProductCardItem({
       </div>
 
       <div className="p-3.5 sm:p-4 bg-surface border-t border-line/40 pointer-events-none">
-        <p className="micro-label text-[9px] text-muted tracking-[0.2em] uppercase truncate">
+        <p className="micro-label text-micro text-muted tracking-[0.2em] uppercase truncate">
           {product.categorySlug.replace(/-/g, " ")}
         </p>
-        <h3 className="mt-1 font-sans text-[14px] sm:text-[15px] font-medium leading-snug tracking-normal text-ink group-hover:text-brand-cocoa transition-colors line-clamp-1">
+        <p className="mt-1 font-sans text-[14px] sm:text-[15px] font-medium leading-snug tracking-normal text-ink group-hover:text-brand-cocoa transition-colors line-clamp-1">
           {product.name}
-        </h3>
+        </p>
         <div className="mt-2 flex items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2">
             <span className="font-sans text-sm sm:text-base font-semibold text-ink">
@@ -337,7 +337,7 @@ function ProductCardItem({
             )}
           </div>
           {product.colors && product.colors.length > 1 && (
-            <span className="text-[10px] text-muted font-sans font-light">
+            <span className="text-micro text-muted font-sans font-light">
               {product.colors.length} shades
             </span>
           )}

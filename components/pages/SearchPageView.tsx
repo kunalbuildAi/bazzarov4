@@ -87,10 +87,10 @@ export function SearchPageView({ initialProducts }: SearchPageViewProps) {
                 {trimmed ? `${results.length} result${results.length === 1 ? "" : "s"} found` : "Catalogue Index"}
               </span>
             </div>
-            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+            <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               {trimmed ? `Search: “${trimmed}”` : "Search the Atelier"}
             </h1>
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+            <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
               Find precious 316L stainless steel talismans, sculptural objects, and archival 18oz canvas silhouettes.
             </p>
           </div>
@@ -123,7 +123,7 @@ export function SearchPageView({ initialProducts }: SearchPageViewProps) {
           </form>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="micro-label text-cocoa text-[10px] mr-1">SUGGESTIONS:</span>
+            <span className="micro-label text-cocoa text-micro mr-1">SUGGESTIONS:</span>
             {POPULAR_SEARCHES.map((item) => (
               <button
                 key={item}
@@ -140,8 +140,8 @@ export function SearchPageView({ initialProducts }: SearchPageViewProps) {
         {trimmed && results.length === 0 ? (
           <div className="bg-surface rounded-2xl p-12 text-center border border-line shadow-card max-w-xl mx-auto my-8">
             <span className="foil-stamp text-xs">NO EXACT MATCH</span>
-            <h2 className="serif-display text-2xl text-ink mt-3">No Pieces Found</h2>
-            <p className="font-editorial-serif text-lg text-ink/75 mt-3 leading-relaxed">
+            <h2 className="font-serif text-2xl text-ink mt-3">No Pieces Found</h2>
+            <p className="font-serif text-lg text-ink/75 mt-3 leading-relaxed">
               We couldn&apos;t find an exact match for &ldquo;{trimmed}&rdquo;. Explore our permanent catalogue or connect with our concierge.
             </p>
             <div className="mt-8 flex justify-center gap-4">

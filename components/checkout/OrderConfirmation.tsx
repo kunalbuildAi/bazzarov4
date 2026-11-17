@@ -19,7 +19,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
     return (
       <div className="bg-surface rounded-2xl p-12 text-center border border-line shadow-card max-w-md mx-auto my-12">
         <span className="foil-stamp text-xs">DISPATCH DIRECTORY</span>
-        <h2 className="serif-display text-2xl text-ink mt-3">Commission Found</h2>
+        <h2 className="font-serif text-2xl text-ink mt-3">Commission Found</h2>
         <p className="text-sm text-ink/70 mt-3 font-sans">
           You can inspect your recorded dispatches directly in your client suite.
         </p>
@@ -45,10 +45,10 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
           <Check size={28} strokeWidth={2} aria-hidden="true" />
         </div>
         <span className="foil-stamp text-xs">COMMISSION SEALED</span>
-        <h1 className="serif-display text-3xl sm:text-5xl mt-3 text-ink">
+        <h1 className="font-serif text-3xl sm:text-5xl mt-3 text-ink">
           The Maison Welcomes You
         </h1>
-        <p className="font-editorial-serif text-lg sm:text-xl text-ink/75 mt-3 max-w-lg mx-auto leading-relaxed">
+        <p className="font-serif text-lg sm:text-xl text-ink/75 mt-3 max-w-lg mx-auto leading-relaxed">
           Your commission has been registered at our atelier. A signed dispatch dossier and tracked air waybill will arrive in your inbox shortly.
         </p>
       </section>
@@ -60,9 +60,9 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
           <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-line">
             <div>
               <span className="micro-label text-caramel">OFFICIAL DISPATCH REFERENCE</span>
-              <h2 className="serif-display text-2xl text-ink mt-1">{order.id}</h2>
+              <h2 className="font-serif text-2xl text-ink mt-1">{order.id}</h2>
             </div>
-            <span className="text-xs font-mono text-cocoa">
+            <span className="text-xs font-sans tabular-nums text-cocoa">
               {new Date(order.placedAt).toLocaleDateString("en-US", {
                 year: "numeric",
                 month: "long",
@@ -81,7 +81,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
                   )}
                   <span className="text-ink/60 text-xs ml-2">× {item.qty}</span>
                 </div>
-                <span className="font-mono text-xs text-ink/80">
+                <span className="font-sans tabular-nums text-xs text-ink/80">
                   {formatPrice(item.price * item.qty, order.currency)}
                 </span>
               </li>
@@ -95,20 +95,20 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
                   <Sparkles size={13} />
                   <span>Online Concession (5% Applied)</span>
                 </span>
-                <span className="font-mono">-{formatPrice(order.discount, order.currency)}</span>
+                <span className="font-sans tabular-nums">-{formatPrice(order.discount, order.currency)}</span>
               </div>
             ) : null}
 
             <div className="flex justify-between items-baseline text-xs text-ink/65">
               <span>Settlement Channel</span>
-              <span className="font-mono text-ink">
+              <span className="font-sans text-ink">
                 {order.paymentMethod === "online" ? "Prepaid Online (Secured)" : "Cash on Delivery"}
               </span>
             </div>
 
             <div className="flex justify-between items-baseline pt-3 border-t border-line/60">
               <span className="micro-label text-cocoa">Total Registered</span>
-              <span className="serif-display text-2xl text-ink font-semibold">
+              <span className="font-serif text-2xl text-ink font-semibold">
                 {formatPrice(order.total, order.currency)}
               </span>
             </div>
@@ -123,7 +123,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
         {/* What Happens Next Card */}
         <aside className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
           <span className="micro-label text-caramel">DISPATCH PROTOCOL</span>
-          <h3 className="serif-display text-xl text-ink">What Happens Next</h3>
+          <h3 className="font-serif text-xl text-ink">What Happens Next</h3>
 
           <div className="space-y-4">
             <NextStep icon={Package} title="Atelier Inspection" hint="Hand-inspected, ultrasonic cleaned, and sealed in our rigid keepsake box." />
@@ -149,7 +149,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
         <section className="pt-10 border-t border-line">
           <div className="mb-8">
             <span className="micro-label text-caramel">MORE FROM THE MAISON</span>
-            <h2 className="serif-display text-2xl sm:text-4xl text-ink mt-2">Pieces to Accompany Your Order</h2>
+            <h2 className="font-serif text-2xl sm:text-4xl text-ink mt-2">Pieces to Accompany Your Order</h2>
           </div>
           <ProductGrid products={recommended} />
         </section>

@@ -35,11 +35,11 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
               <span>{guide.category}</span>
             </div>
 
-            <h1 className="serif-display text-3xl sm:text-5xl md:text-6xl text-ink leading-[1.08]">
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-ink leading-[1.08]">
               {guide.title}
             </h1>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-mono text-cocoa pt-4 border-t border-line/60">
+            <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-sans tabular-nums text-cocoa pt-4 border-t border-line/60">
               <div className="flex items-center gap-1.5">
                 <Clock size={12} className="text-caramel" />
                 <span>{guide.readTime}</span>
@@ -74,7 +74,7 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
         </div>
 
         {/* Lead Excerpt */}
-        <p className="font-editorial-serif text-2xl sm:text-3xl text-ink/85 italic leading-relaxed pb-8 border-b border-line">
+        <p className="font-serif text-2xl sm:text-3xl text-ink/85 italic leading-relaxed pb-8 border-b border-line">
           “{guide.excerpt}”
         </p>
 

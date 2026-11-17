@@ -59,7 +59,7 @@ export function ProductFilterSheet({
           <SlidersHorizontal className="h-3.5 w-3.5" />
           <span>Filters</span>
           {activeCount > 0 && (
-            <Badge variant="caramel" className="h-4 px-1.5 text-[9px]">
+            <Badge variant="caramel" className="h-4 px-1.5 text-micro">
               {activeCount}
             </Badge>
           )}
@@ -89,7 +89,7 @@ export function ProductFilterSheet({
                   <Link
                     href={hrefFor({ category: undefined })}
                     onClick={() => setOpen(false)}
-                    className="text-[10px] text-caramel hover:underline uppercase tracking-wider"
+                    className="text-micro text-caramel hover:underline uppercase tracking-wider"
                   >
                     Reset
                   </Link>
@@ -146,8 +146,8 @@ export function ProductFilterSheet({
                       : "border-line bg-surface text-ink hover:border-line/90"
                   )}
                 >
-                  <span className="block font-serif text-sm">New In</span>
-                  <span className="micro-label text-[9px] text-muted block mt-0.5">Fresh Studio Release</span>
+                  <span className="block font-sans text-sm">New In</span>
+                  <span className="micro-label text-micro text-muted block mt-0.5">Fresh Studio Release</span>
                 </Link>
 
                 <Link
@@ -160,8 +160,8 @@ export function ProductFilterSheet({
                       : "border-line bg-surface text-ink hover:border-line/90"
                   )}
                 >
-                  <span className="block font-serif text-sm">Atelier Specials</span>
-                  <span className="micro-label text-[9px] text-muted block mt-0.5">Curated Archive Pricing</span>
+                  <span className="block font-sans text-sm">Atelier Specials</span>
+                  <span className="micro-label text-micro text-muted block mt-0.5">Curated Archive Pricing</span>
                 </Link>
               </div>
             </div>

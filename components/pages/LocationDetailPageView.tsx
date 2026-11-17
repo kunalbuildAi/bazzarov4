@@ -23,10 +23,10 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
               <Sparkles size={11} className="text-caramel" />
               <span>{location.country} · Atelier Salon</span>
             </div>
-            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+            <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               {location.city}
             </h1>
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+            <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
               Private viewings, bespoke ring sizing, and personal consultations by appointment.
             </p>
           </div>
@@ -46,8 +46,8 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
             <div className="absolute bottom-5 left-5 text-ivory">
-              <span className="micro-label text-champagne text-[10px]">PRIVATE SALON APPOINTMENT</span>
-              <p className="font-editorial-serif text-lg mt-0.5">By Invitation &amp; Reservation</p>
+              <span className="micro-label text-champagne text-micro">PRIVATE SALON APPOINTMENT</span>
+              <p className="font-serif text-lg mt-0.5">By Invitation &amp; Reservation</p>
             </div>
           </div>
 
@@ -56,16 +56,16 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
 
             <div className="space-y-6 text-sm font-sans">
               <div>
-                <span className="micro-label text-cocoa flex items-center gap-1.5 text-[10px]">
+                <span className="micro-label text-cocoa flex items-center gap-1.5 text-micro">
                   <MapPin size={12} />
                   SALON ADDRESS
                 </span>
                 <p className="text-ink font-medium mt-1">{location.address}</p>
-                <p className="text-cocoa font-mono text-xs">{location.postcode}, {location.country}</p>
+                <p className="text-cocoa font-sans tabular-nums text-xs">{location.postcode}, {location.country}</p>
               </div>
 
               <div className="pt-4 border-t border-line/60">
-                <span className="micro-label text-cocoa flex items-center gap-1.5 text-[10px]">
+                <span className="micro-label text-cocoa flex items-center gap-1.5 text-micro">
                   <Clock size={12} />
                   HOURS OF OPERATION
                 </span>
@@ -73,7 +73,7 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
               </div>
 
               <div className="pt-4 border-t border-line/60">
-                <span className="micro-label text-cocoa flex items-center gap-1.5 text-[10px]">
+                <span className="micro-label text-cocoa flex items-center gap-1.5 text-micro">
                   <Mail size={12} />
                   CONCIERGE CONTACT
                 </span>

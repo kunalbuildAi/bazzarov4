@@ -34,10 +34,10 @@ export function BrandDetailPageView({
                 <Sparkles size={11} className="text-caramel" />
                 <span>{brand.tagline}</span>
               </div>
-              <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+              <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
                 {brand.name}
               </h1>
-              <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+              <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
                 {brand.description}
               </p>
             </div>
@@ -61,7 +61,7 @@ export function BrandDetailPageView({
           <span className="micro-label text-cocoa">
             {brandProducts.length} Atelier Creation{brandProducts.length === 1 ? "" : "s"}
           </span>
-          <span className="text-xs font-mono text-cocoa/70">Signature Atelier Series</span>
+          <span className="text-xs font-sans text-cocoa/70">Signature Atelier Series</span>
         </div>
 
         <Reveal>

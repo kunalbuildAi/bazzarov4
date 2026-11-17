@@ -33,7 +33,7 @@ export function SectionHeading({
           </span>
         </div>
       )}
-      <Heading className="serif-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-ink tracking-tight leading-[1.05]">
+      <Heading className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-ink tracking-tight leading-[1.05]">
         {title}
       </Heading>
       {description && (

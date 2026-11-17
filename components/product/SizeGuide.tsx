@@ -57,7 +57,7 @@ export function SizeGuide({
         className="w-full max-w-[520px] bg-cream rounded-brand border border-ink/15 outline-none"
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-ink/15">
-          <h2 className="font-display text-xl">Size guide</h2>
+          <h2 className="font-serif text-xl">Size guide</h2>
           <button
             type="button"
             onClick={onClose}

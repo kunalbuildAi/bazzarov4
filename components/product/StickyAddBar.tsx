@@ -57,7 +57,7 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
             {formatPrice(product.price, product.currency)}
           </span>
           {product.compareAtPrice && (
-            <span className="font-sans text-[10px] text-muted line-through">
+            <span className="font-sans text-micro text-muted line-through">
               {formatPrice(product.compareAtPrice, product.currency)}
             </span>
           )}
@@ -67,14 +67,14 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
         <button
           type="button"
           onClick={add}
-          className="border border-line bg-surface text-ink text-[10px] uppercase tracking-wider font-semibold rounded-xs px-3 py-2.5 active:scale-95 transition-all cursor-pointer"
+          className="border border-line bg-surface text-ink text-micro uppercase tracking-wider font-semibold rounded-xs px-3 py-2.5 active:scale-95 transition-all cursor-pointer"
         >
           Add
         </button>
         <button
           type="button"
           onClick={buyNow}
-          className="bg-brand-cocoa hover:bg-ink text-ivory text-[10px] uppercase tracking-wider font-semibold rounded-xs px-3.5 py-2.5 active:scale-95 transition-all flex items-center gap-1 shadow-sm cursor-pointer"
+          className="bg-brand-cocoa hover:bg-ink text-ivory text-micro uppercase tracking-wider font-semibold rounded-xs px-3.5 py-2.5 active:scale-95 transition-all flex items-center gap-1 shadow-sm cursor-pointer"
         >
           <Zap className="size-3 text-peach-light fill-peach-light" />
           <span>Buy Now</span>

@@ -37,7 +37,7 @@ export function EditorialBanner({
         <span className="text-[11px] uppercase tracking-widest-plus text-red">
           {eyebrow}
         </span>
-        <h2 className="font-display text-4xl md:text-5xl mt-3 leading-[1.05]">{title}</h2>
+        <h2 className="font-serif text-4xl md:text-5xl mt-3 leading-[1.05]">{title}</h2>
         <p className="text-sm text-ink/60 mt-4">{description}</p>
         <Link
           href={href}

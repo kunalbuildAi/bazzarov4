@@ -67,20 +67,20 @@ export function WhyBazzaro() {
               <span className="flex size-11 items-center justify-center rounded-full bg-ink text-cream transition-colors duration-300 group-hover:bg-red">
                 <item.icon size={20} strokeWidth={1.75} />
               </span>
-              <span className="text-[10px] uppercase font-mono tracking-widest text-ink/40 font-medium">
+              <span className="text-micro uppercase font-sans tabular-nums tracking-widest text-ink/40 font-medium">
                 Pillar · 0{idx + 1}
               </span>
             </div>
 
-            <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-red block">
+            <span className="text-micro uppercase tracking-[0.2em] font-medium text-red block">
               {item.tag}
             </span>
 
-            <h3 className="font-display text-2xl text-ink tracking-tight mt-1.5 group-hover:text-red transition-colors">
+            <h3 className="font-serif text-2xl text-ink tracking-tight mt-1.5 group-hover:text-red transition-colors">
               {item.title}
             </h3>
 
-            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-cream-dark/60 border border-ink/10 px-3 py-1 text-[10px] font-mono text-ink/80 font-medium">
+            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-cream-dark/60 border border-ink/10 px-3 py-1 text-micro font-sans text-ink/80 font-medium">
               <CheckCircle2 size={11} className="text-red shrink-0" />
               <span>{item.specification}</span>
             </div>
@@ -91,7 +91,7 @@ export function WhyBazzaro() {
           </div>
 
           {/* Bottom subtle rule */}
-          <div className="mt-6 pt-3.5 border-t border-ink/10 flex items-center justify-between text-[10px] text-ink/50 uppercase tracking-widest font-mono">
+          <div className="mt-6 pt-3.5 border-t border-ink/10 flex items-center justify-between text-micro text-ink/50 uppercase tracking-widest font-sans">
             <span>BAZZARO ATELIER</span>
             <span>GUARANTEED QUALITY</span>
           </div>

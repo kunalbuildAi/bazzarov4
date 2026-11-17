@@ -133,7 +133,7 @@ export function SearchOverlay({
                   if (e.key === "Enter") submit();
                 }}
                 placeholder="Search totes, materials, colors…"
-                className="flex-1 bg-transparent text-2xl md:text-3xl font-display focus:outline-none placeholder:text-ink/40"
+                className="flex-1 bg-transparent text-2xl md:text-3xl font-serif focus:outline-none placeholder:text-ink/40"
                 aria-controls="search-results"
                 aria-autocomplete="list"
               />
@@ -152,9 +152,9 @@ export function SearchOverlay({
             <div className="mx-auto max-w-[920px] px-4 md:px-8 py-6">
               {!q.trim() && (
                 <p className="text-sm text-ink/60">
-                  Try <kbd className="font-mono text-[11px] bg-cream-dark px-1.5 py-0.5 rounded-brand">botanical</kbd>{" "}
+                  Try <kbd className="font-sans text-[11px] bg-cream-dark px-1.5 py-0.5 rounded-brand">botanical</kbd>{" "}
                   or{" "}
-                  <kbd className="font-mono text-[11px] bg-cream-dark px-1.5 py-0.5 rounded-brand">anime</kbd>
+                  <kbd className="font-sans text-[11px] bg-cream-dark px-1.5 py-0.5 rounded-brand">anime</kbd>
                 </p>
               )}
 

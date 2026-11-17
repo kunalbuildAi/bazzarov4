@@ -95,16 +95,16 @@ export function CategoryGrid() {
 
             {/* Top Badges */}
             <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
-              <span className="inline-flex items-center gap-1 rounded-full bg-cream/95 backdrop-blur-md px-3 py-1 text-[10px] font-medium tracking-wide text-ink border border-cream shadow-xs">
+              <span className="inline-flex items-center gap-1 rounded-full bg-cream/95 backdrop-blur-md px-3 py-1 text-micro font-medium tracking-wide text-ink border border-cream shadow-xs">
                 {cat.badge}
               </span>
-              <span className="rounded-full bg-ink/75 backdrop-blur-md px-2.5 py-1 text-[10px] font-mono font-medium tracking-wide text-cream border border-cream/20 shadow-xs">
+              <span className="rounded-full bg-ink/75 backdrop-blur-md px-2.5 py-1 text-micro font-sans tabular-nums font-medium tracking-wide text-cream border border-cream/20 shadow-xs">
                 ₹600
               </span>
             </div>
 
             {/* Bottom floating edition pill */}
-            <div className="absolute bottom-3 left-4 text-cream/90 text-[10px] font-mono tracking-widest uppercase">
+            <div className="absolute bottom-3 left-4 text-cream/90 text-micro font-sans tabular-nums tracking-widest uppercase">
               {cat.itemCount}
             </div>
           </div>
@@ -112,11 +112,11 @@ export function CategoryGrid() {
           {/* Editorial Content Card */}
           <div className="flex flex-col justify-between flex-1 p-5 sm:p-6 bg-cream border-t border-ink/10">
             <div>
-              <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-red block">
+              <span className="text-micro uppercase tracking-[0.2em] font-medium text-red block">
                 {cat.subtitle}
               </span>
               <div className="flex items-center justify-between gap-3 mt-1.5">
-                <h3 className="font-display text-2xl text-ink tracking-tight group-hover:text-red transition-colors">
+                <h3 className="font-serif text-2xl text-ink tracking-tight group-hover:text-red transition-colors">
                   {cat.title}
                 </h3>
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition-all duration-300 group-hover:bg-red group-hover:text-cream group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -129,7 +129,7 @@ export function CategoryGrid() {
             </div>
 
             {/* Bottom atelier strip */}
-            <div className="mt-5 pt-3.5 border-t border-ink/10 flex items-center justify-between text-[10px] text-ink/60 uppercase tracking-widest font-medium">
+            <div className="mt-5 pt-3.5 border-t border-ink/10 flex items-center justify-between text-micro text-ink/60 uppercase tracking-widest font-medium">
               <span>100% Cotton Canvas</span>
               <span className="text-ink font-semibold group-hover:text-red transition-colors">
                 Explore Edits →

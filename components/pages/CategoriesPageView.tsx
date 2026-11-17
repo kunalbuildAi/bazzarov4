@@ -44,17 +44,17 @@ export function CategoriesPageView({
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2B211B]/80 via-[#2B211B]/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
                   <div className="absolute top-3 left-3 z-10">
-                    <span className="micro-label text-[9px] text-ivory bg-[#2B211B]/80 backdrop-blur-sm px-2.5 py-1 border border-white/10">
+                    <span className="micro-label text-micro text-ivory bg-[#2B211B]/80 backdrop-blur-sm px-2.5 py-1 border border-white/10">
                       Vol. {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
 
                   <div className="absolute bottom-4 inset-x-4 flex items-end justify-between text-ivory z-10">
                     <div>
-                      <span className="micro-label text-[9px] text-ivory/60 block mb-1">
+                      <span className="micro-label text-micro text-ivory/60 block mb-1">
                         Department
                       </span>
-                      <h2 className="serif-display text-xl sm:text-2xl tracking-wide leading-tight group-hover:text-brand-champagne transition-colors">
+                      <h2 className="font-serif text-xl sm:text-2xl tracking-wide leading-tight group-hover:text-brand-champagne transition-colors">
                         {category.name}
                       </h2>
                     </div>
@@ -78,7 +78,7 @@ export function CategoriesPageView({
               <div className="flex items-baseline justify-between mb-2">
                 <Link
                   href={`/category/${category.slug}/`}
-                  className="serif-display text-2xl text-ink hover:text-brand-cocoa transition-colors"
+                  className="font-serif text-2xl text-ink hover:text-brand-cocoa transition-colors"
                 >
                   {category.name}
                 </Link>

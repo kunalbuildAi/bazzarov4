@@ -81,7 +81,7 @@ export function ProductPageView({
               <div className="flex items-start justify-between gap-5">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-peach-light/80 border border-peach/80 text-[9px] uppercase tracking-widest text-brand-cocoa font-semibold rounded-xs">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-peach-light/80 border border-peach/80 text-micro uppercase tracking-widest text-brand-cocoa font-semibold rounded-xs">
                       <span className="size-1.5 rounded-full bg-brand-cocoa animate-pulse" />
                       In Atelier · Ships Tomorrow
                     </span>
@@ -89,7 +89,7 @@ export function ProductPageView({
                       {brand ? brand.name : category?.name ?? "Bazzaro Atelier"}
                     </p>
                   </div>
-                  <h1 className="font-serif-display text-[clamp(2.4rem,3.8vw,4rem)] leading-[0.95] tracking-tight text-ink font-normal">
+                  <h1 className="font-serif text-[clamp(2.4rem,3.8vw,4rem)] leading-[0.95] tracking-tight text-ink font-normal">
                     {product.name}
                   </h1>
                 </div>
@@ -123,12 +123,12 @@ export function ProductPageView({
               {(product.isNew || product.isSale) && (
                 <div className="flex gap-2 mt-4">
                   {product.isNew && (
-                    <span className="micro-label bg-peach-light px-2.5 py-1 text-[9px] text-ink border border-peach/50 font-semibold shadow-2xs">
+                    <span className="micro-label bg-peach-light px-2.5 py-1 text-micro text-ink border border-peach/50 font-semibold shadow-2xs">
                       New Drop
                     </span>
                   )}
                   {product.isSale && (
-                    <span className="micro-label bg-brand-cocoa px-2.5 py-1 text-[9px] text-ivory border border-brand-cocoa font-semibold shadow-2xs">
+                    <span className="micro-label bg-brand-cocoa px-2.5 py-1 text-micro text-ivory border border-brand-cocoa font-semibold shadow-2xs">
                       Atelier Special
                     </span>
                   )}
@@ -144,7 +144,7 @@ export function ProductPageView({
               {bestFor.length > 0 && (
                 <div className="mt-5 flex flex-wrap gap-2">
                   {bestFor.slice(0, 3).map((item) => (
-                    <span key={item} className="border border-line/80 bg-surface/60 px-3 py-1.5 micro-label text-[10px] text-muted">
+                    <span key={item} className="border border-line/80 bg-surface/60 px-3 py-1.5 micro-label text-micro text-muted">
                       {item}
                     </span>
                   ))}
@@ -177,10 +177,10 @@ export function ProductPageView({
             {/* Enhanced Atelier Technical Specification Card (Salty Doubt-Eliminator Pattern) */}
             <div className="my-6 p-4 bg-surface/40 border border-line/80 space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-line/50">
-                <span className="text-[10px] uppercase tracking-widest text-brand-cocoa font-semibold">
+                <span className="text-micro uppercase tracking-widest text-brand-cocoa font-semibold">
                   Atelier Technical Specifications
                 </span>
-                <span className="text-[10px] text-muted font-mono">Verified Atelier Spec</span>
+                <span className="text-micro text-muted font-sans">Verified Atelier Spec</span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-1">
@@ -236,7 +236,7 @@ export function ProductPageView({
         <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] gap-10 lg:gap-16 mt-16 md:mt-20">
           <div className="border-t border-line/70 pt-6">
             <p className="micro-label text-brand-cocoa">The Details</p>
-            <p className="mt-3 max-w-xl font-editorial-serif text-2xl md:text-3xl text-ink leading-snug font-normal">
+            <p className="mt-3 max-w-xl font-serif text-2xl md:text-3xl text-ink leading-snug font-normal">
               Chosen for how it moves through a real day, not just how it looks on a shelf.
             </p>
           </div>
@@ -251,7 +251,7 @@ export function ProductPageView({
                 <span className="micro-label text-brand-cocoa">
                   The Atelier Maker
                 </span>
-                <p className="serif-display text-2xl md:text-3xl mt-2 text-ink">{brand.tagline}</p>
+                <p className="font-serif text-2xl md:text-3xl mt-2 text-ink">{brand.tagline}</p>
                 <p className="text-sm text-muted font-light mt-3 max-w-[640px] leading-relaxed">
                   {brand.description}
                 </p>
@@ -295,7 +295,7 @@ export function ProductPageView({
             <Reveal>
               <div className="flex items-center gap-2 mb-6">
                 <span className="text-brand-caramel text-xs">✦</span>
-                <h2 className="serif-display text-2xl sm:text-3xl text-ink font-light tracking-wide">
+                <h2 className="font-serif text-2xl sm:text-3xl text-ink font-light tracking-wide">
                   COMPLEMENTARY OBJECTS
                 </h2>
               </div>

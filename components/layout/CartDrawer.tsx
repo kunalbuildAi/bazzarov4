@@ -124,7 +124,7 @@ export function CartDrawer({
         )}
       >
         <div className="flex items-center justify-between h-16 md:h-20 px-6 border-b border-line shrink-0">
-          <h2 className="font-display text-xl">
+          <h2 className="font-serif text-xl">
             {title}
             {count > 0 && <span className="ml-2 text-ink/60">({count})</span>}
           </h2>
@@ -192,7 +192,7 @@ export function CartDrawer({
                             className="object-cover"
                           />
                         ) : (
-                          <div className="absolute inset-0 flex items-center justify-center text-[10px] uppercase tracking-widest text-ink/50 text-center px-1">
+                          <div className="absolute inset-0 flex items-center justify-center text-micro uppercase tracking-widest text-ink/50 text-center px-1">
                             {(item.name || item.productSlug || "Item").split(" ").slice(0, 2).join(" ")}
                           </div>
                         )}
@@ -300,7 +300,7 @@ export function CartDrawer({
               <span className="text-[11px] uppercase tracking-widest text-ink/60">
                 Subtotal
               </span>
-              <span className="font-display text-lg">
+              <span className="font-serif text-lg">
                 {formatPrice(subtotal)}
               </span>
             </div>

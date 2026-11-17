@@ -11,10 +11,10 @@ export function TermsPageView() {
           <span className="micro-label text-caramel tracking-widest-plus">
             ATELIER AGREEMENT · CONDITIONAL STANDARDS
           </span>
-          <h1 className="serif-display text-3xl sm:text-5xl text-espresso mt-2">
+          <h1 className="font-serif text-3xl sm:text-5xl text-espresso mt-2">
             Terms of Service
           </h1>
-          <p className="text-xs font-mono text-muted mt-3">
+          <p className="text-xs font-sans tabular-nums text-muted mt-3">
             Published: 2026 Edition · Governed by Laws of India
           </p>
         </header>

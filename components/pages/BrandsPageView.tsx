@@ -25,10 +25,10 @@ export function BrandsPageView({ brands }: { brands: Brand[] }) {
               <Sparkles size={11} className="text-caramel" />
               <span>Atelier Divisions</span>
             </div>
-            <h1 className="serif-display text-4xl sm:text-6xl mt-4 leading-tight">
+            <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               Maisons &amp; Lines
             </h1>
-            <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
+            <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
               Distinct design charters united by molten anti-tarnish stainless steel metallurgy, sculptural forms, and archival canvas.
             </p>
           </div>
@@ -54,14 +54,14 @@ export function BrandsPageView({ brands }: { brands: Brand[] }) {
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                    <span className="absolute bottom-4 left-4 text-ivory micro-label tracking-widest text-[10px]">
+                    <span className="absolute bottom-4 left-4 text-ivory micro-label tracking-widest text-micro">
                       ATELIER ARCHIVE
                     </span>
                   </div>
 
                   <div className="p-7">
                     <span className="micro-label text-caramel">{brand.tagline}</span>
-                    <h2 className="serif-display text-2xl text-ink mt-2 group-hover:text-cocoa transition-colors flex items-center justify-between">
+                    <h2 className="font-serif text-2xl text-ink mt-2 group-hover:text-cocoa transition-colors flex items-center justify-between">
                       <span>{brand.name}</span>
                       <ArrowUpRight size={18} className="text-cocoa/50 group-hover:text-cocoa transition-colors" />
                     </h2>

@@ -24,7 +24,7 @@ export async function CategoryTiles() {
           className="md:!aspect-[21/9] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
         <div className="mt-3 flex items-center justify-between">
-          <span className="font-display text-2xl md:text-3xl">{featured.name}</span>
+          <span className="font-serif text-2xl md:text-3xl">{featured.name}</span>
           <span className="text-[11px] uppercase tracking-widest-plus text-ink/60 group-hover:text-red transition-colors">
             Shop
           </span>
@@ -46,7 +46,7 @@ export async function CategoryTiles() {
               className="transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div className="mt-3 flex items-center justify-between">
-              <span className="font-display text-base md:text-lg">{category.name}</span>
+              <span className="font-serif text-lg md:text-xl">{category.name}</span>
               <span className="text-[11px] uppercase tracking-widest-plus text-ink/60 group-hover:text-red transition-colors">
                 Shop
               </span>

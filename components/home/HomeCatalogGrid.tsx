@@ -147,7 +147,7 @@ export function HomeCatalogGrid({ products }: HomeCatalogGridProps) {
               className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-[#2B211B] bg-transparent hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FFF9EF] text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 shadow-xs cursor-pointer active:scale-98"
             >
               <span>Load More Creations</span>
-              <span className="text-[10px] opacity-70">
+              <span className="text-micro opacity-70">
                 ({filteredProducts.length - visibleCount} more)
               </span>
             </button>

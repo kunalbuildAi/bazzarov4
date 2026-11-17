@@ -140,7 +140,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
               <span>WATERPROOF JOAILLERIE</span>
               <span className="text-[#DE7C5A] text-xs">✦</span>
               <span className="text-[#2B211B]/60 font-normal">316L Surgical Stainless Steel</span>
-              <span className="inline-flex items-center gap-1 text-[10px] bg-[#8C6D46]/10 text-[#8C6D46] px-2 py-0.5 rounded-full font-medium tracking-normal">
+              <span className="inline-flex items-center gap-1 text-micro bg-[#8C6D46]/10 text-[#8C6D46] px-2 py-0.5 rounded-full font-medium tracking-normal">
                 <Droplets size={11} /> 100% Shower-Safe
               </span>
             </div>
@@ -156,10 +156,10 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
           {/* Navigation Controls & Arrow Buttons */}
           <div className="flex items-center justify-between sm:justify-end gap-5">
             <div className="hidden sm:flex flex-col items-end text-right">
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#5C4A3E] font-medium">
+              <span className="text-micro uppercase tracking-[0.22em] text-[#5C4A3E] font-medium">
                 {filteredProducts.length} Earrings Available
               </span>
-              <span className="text-[10px] text-[#2B211B]/50 font-sans mt-0.5">
+              <span className="text-micro text-[#2B211B]/50 font-sans mt-0.5">
                 Drag or scroll to explore
               </span>
             </div>

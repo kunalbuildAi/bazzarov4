@@ -339,13 +339,13 @@ export function AtelierHero() {
                 </div>
 
                 {cat.tag && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-brand-espresso text-brand-ivory font-mono text-[7.5px] uppercase tracking-wider px-1.5 py-0.2 rounded-full font-semibold shadow-xs whitespace-nowrap">
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-brand-espresso text-brand-ivory font-sans text-micro uppercase tracking-wider px-1.5 py-0.2 rounded-full font-semibold shadow-xs whitespace-nowrap">
                     {cat.tag}
                   </span>
                 )}
               </div>
 
-              <span className="micro-label text-[10px] font-medium tracking-tight text-[#2B211B]/90 group-hover:text-brand-cocoa transition-colors text-center truncate max-w-[68px] mt-0.5">
+              <span className="micro-label text-micro font-medium tracking-tight text-[#2B211B]/90 group-hover:text-brand-cocoa transition-colors text-center truncate max-w-[68px] mt-0.5">
                 {cat.label}
               </span>
             </Link>
@@ -416,7 +416,7 @@ export function AtelierHero() {
 
           {/* Top Info Bar: Location, Counter, and Play/Pause */}
           <div className="absolute inset-x-0 top-0 z-40 flex items-start justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 pointer-events-none">
-            <p className="micro-label text-[10px] sm:text-[11px] text-[#FFF9EF]/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
+            <p className="micro-label text-micro sm:text-[11px] text-[#FFF9EF]/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
               Independent Atelier · India
             </p>
             <div className="flex items-center gap-3 pointer-events-auto">
@@ -475,7 +475,7 @@ export function AtelierHero() {
             <div className="overflow-hidden">
               <span
                 data-meta-line
-                className="block micro-label text-[10px] sm:text-[11px] text-[#C7AA7A]"
+                className="block micro-label text-micro sm:text-[11px] text-[#C7AA7A]"
               >
                 {slide.eyebrow}
               </span>
@@ -545,7 +545,7 @@ export function AtelierHero() {
                     className={`group hero-seg flex-1 min-w-0 max-w-[8rem] text-left pt-3 pb-1 cursor-pointer ${FOCUS_RING}`}
                   >
                     <span
-                      className={`block font-sans text-[9px] tabular-nums tracking-[0.2em] transition-colors duration-300 ${
+                      className={`block font-sans text-micro tabular-nums tracking-[0.2em] transition-colors duration-300 ${
                         isCurrent
                           ? "text-[#C7AA7A] font-semibold"
                           : "text-[#FFF9EF]/55 group-hover:text-[#FFF9EF]/85"
@@ -589,13 +589,13 @@ export function AtelierHero() {
                   <div className="w-5 h-5 rounded-full bg-brand-sand/60 flex items-center justify-center text-brand-cocoa border border-[#DCCDBB]/60">
                     <Icon size={11} strokeWidth={1.5} />
                   </div>
-                  <span className="font-sans text-[10px] font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
+                  <span className="font-sans text-micro font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
                     {perk.title}
                   </span>
-                  <span className="text-[9px] text-[#2B211B]/60 whitespace-nowrap">
+                  <span className="text-micro text-[#2B211B]/60 whitespace-nowrap">
                     · {perk.desc}
                   </span>
-                  <span className="text-brand-caramel text-[9px] ml-4 select-none">✦</span>
+                  <span className="text-brand-caramel text-micro ml-4 select-none">✦</span>
                 </div>
               );
             })}
@@ -608,13 +608,13 @@ export function AtelierHero() {
                   <div className="w-5 h-5 rounded-full bg-brand-sand/60 flex items-center justify-center text-brand-cocoa border border-[#DCCDBB]/60">
                     <Icon size={11} strokeWidth={1.5} />
                   </div>
-                  <span className="font-sans text-[10px] font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
+                  <span className="font-sans text-micro font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
                     {perk.title}
                   </span>
-                  <span className="text-[9px] text-[#2B211B]/60 whitespace-nowrap">
+                  <span className="text-micro text-[#2B211B]/60 whitespace-nowrap">
                     · {perk.desc}
                   </span>
-                  <span className="text-brand-caramel text-[9px] ml-4 select-none">✦</span>
+                  <span className="text-brand-caramel text-micro ml-4 select-none">✦</span>
                 </div>
               );
             })}
@@ -636,7 +636,7 @@ export function AtelierHero() {
                   <h4 className="micro-label text-[11px] font-semibold text-brand-espresso tracking-wider uppercase truncate">
                     {perk.title}
                   </h4>
-                  <p className="text-[10px] text-[#2B211B]/70 tracking-wide mt-0.5 truncate">
+                  <p className="text-micro text-[#2B211B]/70 tracking-wide mt-0.5 truncate">
                     {perk.desc}
                   </p>
                 </div>

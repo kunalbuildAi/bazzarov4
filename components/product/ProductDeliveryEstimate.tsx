@@ -130,7 +130,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
             Small Batch Run: <span className="text-brand-cocoa font-semibold">Only {remainingStock} left in Atelier</span>
           </span>
         </div>
-        <span className="text-[10px] uppercase tracking-widest text-muted font-medium">
+        <span className="text-micro uppercase tracking-widest text-muted font-medium">
           Atelier Fulfillment
         </span>
       </div>
@@ -173,7 +173,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
       <div className="pt-2 border-t border-line/60">
         <form onSubmit={handleCheckPincode} className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
-            <label htmlFor="pincode-input" className="text-[10px] uppercase tracking-widest font-semibold text-muted flex items-center gap-1">
+            <label htmlFor="pincode-input" className="text-micro uppercase tracking-widest font-semibold text-muted flex items-center gap-1">
               <MapPin className="size-3 text-brand-cocoa" /> Check Delivery to Pincode
             </label>
             {checkedPincode && (
@@ -184,7 +184,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
                   setCityResult(null);
                   setPincode("");
                 }}
-                className="text-[10px] text-brand-cocoa hover:underline"
+                className="text-micro text-brand-cocoa hover:underline"
               >
                 Change
               </button>

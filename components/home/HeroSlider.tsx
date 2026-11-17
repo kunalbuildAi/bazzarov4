@@ -157,7 +157,7 @@ export function HeroSlider() {
             <div className="relative overflow-hidden pt-1">
               <h1
                 key={`title-${currentSlide.id}`}
-                className="font-display text-[clamp(2.75rem,5.5vw,5.75rem)] leading-[0.88] tracking-[-0.05em] text-ink transition-all duration-500 animate-fadeIn"
+                className="font-serif text-[clamp(2.75rem,5.5vw,5.75rem)] leading-[0.88] tracking-[-0.05em] text-ink transition-all duration-500 animate-fadeIn"
               >
                 <span>{currentSlide.titleLines[0]}</span>
                 <br />
@@ -199,11 +199,11 @@ export function HeroSlider() {
           {/* Bottom Tabs: Direct jump to collections */}
           <div className="mt-8 border-t border-ink/10 pt-5">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-[10px] uppercase tracking-[0.2em] text-ink/50 font-medium">
+              <span className="text-micro uppercase tracking-[0.2em] text-ink/50 font-medium">
                 Collections
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] tabular-nums font-mono text-ink/70">
+                <span className="text-[11px] font-sans tabular-nums text-ink/70">
                   {currentSlide.number} <span className="text-ink/30">/</span> 0{SLIDES.length}
                 </span>
                 <button
@@ -246,7 +246,7 @@ export function HeroSlider() {
                     )}
                     <span
                       className={cn(
-                        "text-[9px] uppercase tracking-[0.16em]",
+                        "text-micro uppercase tracking-[0.16em]",
                         isActive ? "text-cream/60" : "text-ink/45"
                       )}
                     >
@@ -294,7 +294,7 @@ export function HeroSlider() {
                 <div className="absolute inset-0 bg-gradient-to-r from-ink/30 via-transparent to-transparent pointer-events-none hidden lg:block" />
 
                 {/* Slide contextual details pill */}
-                <div className="absolute top-5 right-5 z-20 hidden sm:inline-flex items-center gap-2 rounded-full bg-cream/90 backdrop-blur-md px-3.5 py-1.5 text-[10px] font-medium tracking-wide text-ink shadow-sm border border-cream">
+                <div className="absolute top-5 right-5 z-20 hidden sm:inline-flex items-center gap-2 rounded-full bg-cream/90 backdrop-blur-md px-3.5 py-1.5 text-micro font-medium tracking-wide text-ink shadow-sm border border-cream">
                   <span className="h-1.5 w-1.5 rounded-full bg-red" />
                   <span>{slide.materialBadge}</span>
                 </div>
@@ -305,7 +305,7 @@ export function HeroSlider() {
           {/* Floating Bottom Card: Editorial note + arrow controls */}
           <div className="absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-end justify-between gap-4 p-5 sm:p-8 text-cream">
             <div className="space-y-1">
-              <span className="inline-block text-[9px] font-mono uppercase tracking-[0.2em] text-cream/60">
+              <span className="inline-block text-micro font-sans tabular-nums uppercase tracking-[0.2em] text-cream/60">
                 Craft Notes · {currentSlide.number}
               </span>
               <p className="max-w-[16rem] text-[12px] sm:text-sm font-medium tracking-wide text-cream/90">

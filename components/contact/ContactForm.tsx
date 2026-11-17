@@ -53,7 +53,7 @@ export function ContactForm() {
           <CheckCircle2 size={24} />
         </div>
         <span className="foil-stamp text-xs">MESSAGE RECEIVED</span>
-        <h2 className="serif-display text-2xl text-ink mt-2">Thank You for Reaching Out</h2>
+        <h2 className="font-serif text-2xl text-ink mt-2">Thank You for Reaching Out</h2>
         <p className="text-sm text-ink/75 mt-3 max-w-md mx-auto leading-relaxed">
           We have received your message. A member of our concierge team will review your inquiry and reply within one business day.
         </p>
@@ -70,7 +70,7 @@ export function ContactForm() {
           <Sparkles size={12} />
           DIRECT INQUIRY
         </span>
-        <h3 className="serif-display text-2xl text-ink mt-2">Send Us a Message</h3>
+        <h3 className="font-serif text-2xl text-ink mt-2">Send Us a Message</h3>
         <p className="text-xs sm:text-sm text-ink/70 mt-1 font-sans">
           Whether inquiring about ring sizing, product care, or custom corporate gifting suites.
         </p>
@@ -79,7 +79,7 @@ export function ContactForm() {
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid sm:grid-cols-2 gap-5">
           <label className="block">
-            <span className="micro-label text-brand-cocoa text-[10px] font-semibold">
+            <span className="micro-label text-brand-cocoa text-micro font-semibold">
               Full Name *
             </span>
             <input
@@ -92,7 +92,7 @@ export function ContactForm() {
             />
           </label>
           <label className="block">
-            <span className="micro-label text-brand-cocoa text-[10px] font-semibold">
+            <span className="micro-label text-brand-cocoa text-micro font-semibold">
               Email Address *
             </span>
             <input
@@ -107,7 +107,7 @@ export function ContactForm() {
         </div>
 
         <label className="block">
-          <span className="micro-label text-brand-cocoa text-[10px] font-semibold">
+          <span className="micro-label text-brand-cocoa text-micro font-semibold">
             Inquiry Subject
           </span>
           <select
@@ -125,7 +125,7 @@ export function ContactForm() {
         </label>
 
         <label className="block">
-          <span className="micro-label text-brand-cocoa text-[10px] font-semibold">
+          <span className="micro-label text-brand-cocoa text-micro font-semibold">
             Message *
           </span>
           <textarea
