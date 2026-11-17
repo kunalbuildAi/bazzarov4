@@ -119,7 +119,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
   return (
     <section
       id="jewellery-collection"
-      className="w-full bg-[#FAF8F5] text-[#2B211B] py-14 md:py-20 border-t border-[#DCCDBB]/60 scroll-mt-20 relative overflow-hidden"
+      className="w-full bg-surface text-ink py-14 md:py-20 border-t border-line/60 scroll-mt-20 relative overflow-hidden"
     >
       {/* Subtle luxury atelier dot-grid background overlay */}
       <div
@@ -134,20 +134,20 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
 
       <div className="relative z-10 w-full max-w-[1720px] mx-auto px-5 sm:px-8 md:px-14 lg:px-20">
         {/* Section Header */}
-        <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#2B211B]/15 mb-8">
+        <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-ink/15 mb-8">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-[12px] uppercase tracking-[0.25em] font-medium text-[#8C6D46] mb-2.5">
+            <div className="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-[12px] uppercase tracking-[0.25em] font-medium text-brand-cocoa mb-2.5">
               <span>WATERPROOF JOAILLERIE</span>
-              <span className="text-[#DE7C5A] text-xs">✦</span>
-              <span className="text-[#2B211B]/60 font-normal">316L Surgical Stainless Steel</span>
-              <span className="inline-flex items-center gap-1 text-micro bg-[#8C6D46]/10 text-[#8C6D46] px-2 py-0.5 rounded-full font-medium tracking-normal">
+              <span className="text-coral-deep text-xs">✦</span>
+              <span className="text-ink/60 font-normal">316L Surgical Stainless Steel</span>
+              <span className="inline-flex items-center gap-1 text-micro bg-brand-cocoa/10 text-brand-cocoa px-2 py-0.5 rounded-full font-medium tracking-normal">
                 <Droplets size={11} /> 100% Shower-Safe
               </span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-[#2B211B] leading-[1.1]">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-[1.1]">
               Sculptural Earring Editions.
             </h2>
-            <p className="font-sans text-xs sm:text-sm text-[#5C4A3E] mt-3 leading-relaxed max-w-xl">
+            <p className="font-sans text-xs sm:text-sm text-ink/75 mt-3 leading-relaxed max-w-xl">
               Engineered with medical-grade 316L surgical stainless steel.
               Featherlight hollow form, 100% waterproof, sweatproof, and guaranteed zero green skin.
             </p>
@@ -156,10 +156,10 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
           {/* Navigation Controls & Arrow Buttons */}
           <div className="flex items-center justify-between sm:justify-end gap-5">
             <div className="hidden sm:flex flex-col items-end text-right">
-              <span className="text-micro uppercase tracking-[0.22em] text-[#5C4A3E] font-medium">
+              <span className="text-micro uppercase tracking-[0.22em] text-ink/75 font-medium">
                 {filteredProducts.length} Earrings Available
               </span>
-              <span className="text-micro text-[#2B211B]/50 font-sans mt-0.5">
+              <span className="text-micro text-ink/50 font-sans mt-0.5">
                 Drag or scroll to explore
               </span>
             </div>
@@ -169,7 +169,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
                 type="button"
                 onClick={() => handleScroll("left")}
                 aria-label="Previous earrings"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#2B211B]/20 bg-white hover:bg-[#FAF2E8] flex items-center justify-center text-[#2B211B] hover:border-[#2B211B] transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all shadow-2xs active:scale-95 cursor-pointer"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -177,7 +177,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
                 type="button"
                 onClick={() => handleScroll("right")}
                 aria-label="Next earrings"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#2B211B]/20 bg-white hover:bg-[#FAF2E8] flex items-center justify-center text-[#2B211B] hover:border-[#2B211B] transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all shadow-2xs active:scale-95 cursor-pointer"
               >
                 <ChevronRight size={18} />
               </button>
@@ -196,8 +196,8 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
                 onClick={() => setActiveFilter(pill.key)}
                 className={`px-4 py-2 rounded-full text-xs font-sans tracking-[0.1em] uppercase whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-[#2B211B] text-[#FFF9EF] font-medium shadow-xs"
-                    : "bg-white/80 text-[#2B211B]/70 border border-[#2B211B]/15 hover:border-[#2B211B]/40 hover:text-[#2B211B]"
+                    ? "bg-ink text-ivory font-medium shadow-xs"
+                    : "bg-white/80 text-ink/70 border border-ink/15 hover:border-ink/40 hover:text-ink"
                 }`}
               >
                 {pill.label}
@@ -206,7 +206,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
           })}
           <Link
             href="/category/jewellery/"
-            className="ml-auto hidden md:inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#8C6D46] hover:text-[#2B211B] font-medium transition-colors"
+            className="ml-auto hidden md:inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-brand-cocoa hover:text-ink font-medium transition-colors"
           >
             <span>View All in Gallery</span>
             <ChevronRight size={13} />
@@ -235,28 +235,28 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
         </div>
 
         {/* Scroll Progress Bar & Footer */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#2B211B]/10">
-          <div className="w-full sm:w-64 h-1 bg-[#2B211B]/10 rounded-full overflow-hidden">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-ink/10">
+          <div className="w-full sm:w-64 h-1 bg-ink/10 rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#8C6D46] transition-all duration-150"
+              className="h-full bg-brand-cocoa transition-all duration-150"
               style={{ width: `${Math.max(12, scrollProgress)}%` }}
             />
           </div>
 
-          <div className="flex items-center gap-6 text-xs text-[#5C4A3E]">
+          <div className="flex items-center gap-6 text-xs text-ink/75">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck size={14} className="text-[#8C6D46]" />
+              <ShieldCheck size={14} className="text-brand-cocoa" />
               Hypoallergenic &amp; Lead-Free
             </span>
             <span className="flex items-center gap-1.5">
-              <Sparkles size={14} className="text-[#DE7C5A]" />
+              <Sparkles size={14} className="text-coral-deep" />
               Complimentary Shipping Above ₹999
             </span>
           </div>
 
           <Link
             href="/category/jewellery/"
-            className="text-xs uppercase tracking-[0.18em] font-medium text-[#2B211B] hover:text-[#8C6D46] underline underline-offset-4 transition-colors"
+            className="text-xs uppercase tracking-[0.18em] font-medium text-ink hover:text-brand-cocoa underline underline-offset-4 transition-colors"
           >
             Explore All 17 Earrings →
           </Link>

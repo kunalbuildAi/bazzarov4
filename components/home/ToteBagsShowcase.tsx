@@ -101,7 +101,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
   return (
     <section
       id="tote-collection"
-      className="w-full bg-[#FAF7F2] text-[#2B211B] py-14 md:py-20 border-t border-[#DCCDBB]/60 scroll-mt-20 relative overflow-hidden"
+      className="w-full bg-surface text-ink py-14 md:py-20 border-t border-line/60 scroll-mt-20 relative overflow-hidden"
     >
       {/* Subtle organic atelier texture */}
       <div
@@ -116,17 +116,17 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
 
       <div className="relative z-10 w-full max-w-[1720px] mx-auto px-5 sm:px-8 md:px-14 lg:px-20">
         {/* Section Header */}
-        <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#2B211B]/15 mb-8">
+        <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-ink/15 mb-8">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-[11px] sm:text-[12px] uppercase tracking-[0.25em] font-medium text-[#58643C] mb-2.5">
+            <div className="flex items-center gap-2 text-[11px] sm:text-[12px] uppercase tracking-[0.25em] font-medium text-olive-deep mb-2.5">
               <span>CANVAS ATELIER</span>
-              <span className="text-[#DE7C5A] text-xs">✦</span>
-              <span className="text-[#2B211B]/60 font-normal">100% Heavyweight Cotton</span>
+              <span className="text-coral-deep text-xs">✦</span>
+              <span className="text-ink/60 font-normal">100% Heavyweight Cotton</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-[#2B211B] leading-[1.1]">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-[1.1]">
               Studio Canvas Art Totes.
             </h2>
-            <p className="font-sans text-xs sm:text-sm text-[#5C4A3E] mt-3 leading-relaxed max-w-xl">
+            <p className="font-sans text-xs sm:text-sm text-ink/75 mt-3 leading-relaxed max-w-xl">
               Screenprinted archival artwork on heavy ecru duck canvas. Reinforced handles, interior slip pocket,
               and ample volume for 16&quot; laptops and daily essentials. Flat ₹600.
             </p>
@@ -135,10 +135,10 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
           {/* Navigation Controls & Arrow Buttons */}
           <div className="flex items-center justify-between sm:justify-end gap-5">
             <div className="hidden sm:flex flex-col items-end text-right">
-              <span className="text-micro uppercase tracking-[0.22em] text-[#5C4A3E] font-medium">
+              <span className="text-micro uppercase tracking-[0.22em] text-ink/75 font-medium">
                 {filteredProducts.length} Objects Available
               </span>
-              <span className="text-micro text-[#2B211B]/50 font-sans mt-0.5">
+              <span className="text-micro text-ink/50 font-sans mt-0.5">
                 Drag or scroll to browse
               </span>
             </div>
@@ -148,7 +148,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
                 type="button"
                 onClick={() => handleScroll("left")}
                 aria-label="Previous tote bags"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#2B211B]/20 bg-white hover:bg-[#FAF2E8] flex items-center justify-center text-[#2B211B] hover:border-[#2B211B] transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all shadow-2xs active:scale-95 cursor-pointer"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -156,7 +156,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
                 type="button"
                 onClick={() => handleScroll("right")}
                 aria-label="Next tote bags"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#2B211B]/20 bg-white hover:bg-[#FAF2E8] flex items-center justify-center text-[#2B211B] hover:border-[#2B211B] transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all shadow-2xs active:scale-95 cursor-pointer"
               >
                 <ChevronRight size={18} />
               </button>
@@ -175,8 +175,8 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
                 onClick={() => setActiveFilter(pill.key)}
                 className={`px-4 py-1.5 rounded-full text-xs font-sans uppercase tracking-[0.16em] whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-[#2B211B] text-[#FFFDF8] font-semibold shadow-xs"
-                    : "bg-white/80 hover:bg-white text-[#5C4A3E] hover:text-[#2B211B] border border-[#2B211B]/15"
+                    ? "bg-ink text-surface font-semibold shadow-xs"
+                    : "bg-white/80 hover:bg-white text-ink/75 hover:text-ink border border-ink/15"
                 }`}
               >
                 {pill.label}
@@ -204,28 +204,28 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
           ))}
 
           {/* Final "View Full Archive" Card */}
-          <div className="w-[60vw] sm:w-[260px] md:w-[290px] flex-shrink-0 bg-white border border-[#2B211B]/15 p-6 sm:p-8 flex flex-col justify-between self-stretch rounded-none">
+          <div className="w-[60vw] sm:w-[260px] md:w-[290px] flex-shrink-0 bg-white border border-ink/15 p-6 sm:p-8 flex flex-col justify-between self-stretch rounded-none">
             <div className="flex items-center justify-between">
-              <span className="w-8 h-8 rounded-full bg-[#FAF2E8] text-[#DE7C5A] flex items-center justify-center text-sm">
+              <span className="w-8 h-8 rounded-full bg-surface text-coral-deep flex items-center justify-center text-sm">
                 ✦
               </span>
-              <span className="text-micro uppercase tracking-[0.2em] font-semibold text-[#58643C]">
+              <span className="text-micro uppercase tracking-[0.2em] font-semibold text-olive-deep">
                 ₹600 FLAT
               </span>
             </div>
 
             <div className="my-auto py-6">
-              <h3 className="font-serif text-2xl text-[#2B211B] leading-tight mb-2">
+              <h3 className="font-serif text-2xl text-ink leading-tight mb-2">
                 All 18 Canvas Art Editions.
               </h3>
-              <p className="font-sans text-xs text-[#5C4A3E] leading-relaxed">
+              <p className="font-sans text-xs text-ink/75 leading-relaxed">
                 Discover botanical florals, anime illustrations, and archival 18oz carry pieces.
               </p>
             </div>
 
             <Link
               href="/category/canvas/"
-              className="inline-flex items-center justify-between w-full py-3 px-4 bg-[#2B211B] hover:bg-[#DE7C5A] text-[#FFFDF8] text-[11px] font-sans uppercase tracking-[0.2em] font-semibold transition-colors duration-300"
+              className="inline-flex items-center justify-between w-full py-3 px-4 bg-ink hover:bg-coral text-surface text-[11px] font-sans uppercase tracking-[0.2em] font-semibold transition-colors duration-300"
             >
               <span>Explore All</span>
               <span>→</span>
@@ -234,15 +234,15 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
         </div>
 
         {/* Scroll Progress Bar & Footer Action */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#2B211B]/10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-ink/10">
           <div className="flex items-center gap-4">
-            <div className="w-32 sm:w-48 h-[2px] bg-[#2B211B]/15 rounded-full overflow-hidden">
+            <div className="w-32 sm:w-48 h-[2px] bg-ink/15 rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#2B211B] transition-all duration-150 ease-out"
+                className="h-full bg-ink transition-all duration-150 ease-out"
                 style={{ width: `${Math.max(20, scrollProgress)}%` }}
               />
             </div>
-            <span className="text-micro uppercase tracking-[0.2em] text-[#5C4A3E]">
+            <span className="text-micro uppercase tracking-[0.2em] text-ink/75">
               Swipe or drag to explore
             </span>
           </div>
@@ -250,7 +250,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
           <div className="flex items-center gap-6">
             <Link
               href="/category/canvas/"
-              className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-[0.22em] font-semibold text-[#2B211B] hover:text-[#DE7C5A] transition-colors pb-1 border-b border-[#2B211B] hover:border-[#DE7C5A]"
+              className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-[0.22em] font-semibold text-ink hover:text-coral-deep transition-colors pb-1 border-b border-ink hover:border-coral"
             >
               <span>View Canvas Collection</span>
               <span>→</span>

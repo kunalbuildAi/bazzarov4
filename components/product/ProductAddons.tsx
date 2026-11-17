@@ -144,7 +144,7 @@ export function ProductAddons({ product }: { product: Product }) {
     <div className="my-6 border-t border-line/60 pt-6 space-y-4">
       {/* Complete the Look Atelier Bundle Box */}
       {bundleCompanion && (
-        <div className="p-3.5 bg-peach-light/30 border border-peach/60 rounded-xs">
+        <div className="p-3.5 bg-sand/30 border border-line rounded-xs">
           <div className="flex items-center justify-between mb-2">
             <span className="inline-flex items-center gap-1.5 text-micro uppercase tracking-widest text-brand-cocoa font-semibold">
               <Sparkles className="size-3 text-brand-caramel" /> Complete The Look · Save 10%

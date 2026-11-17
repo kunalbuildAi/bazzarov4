@@ -104,10 +104,10 @@ export function QuickView({
             aria-label={`Quick view ${product.name}`}
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[820px] max-h-[90vh] bg-[#FAF6F0] border border-[#2B211B]/15 shadow-2xl outline-none grid md:grid-cols-2 overflow-y-auto"
+            className="w-full max-w-[820px] max-h-[90vh] bg-surface border border-ink/15 shadow-2xl outline-none grid md:grid-cols-2 overflow-y-auto"
           >
             {/* Left: Product Image */}
-            <div className="relative aspect-[3/4] md:aspect-auto bg-[#F4EBDD] min-h-[300px]">
+            <div className="relative aspect-[3/4] md:aspect-auto bg-canvas min-h-[300px]">
               {imageSrc ? (
                 <Image
                   src={imageSrc}
@@ -164,7 +164,7 @@ export function QuickView({
                     </span>
                   )}
                   {hasDiscount && (
-                    <span className="text-micro font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 border border-emerald-200">
+                    <span className="text-micro font-medium text-success bg-success/10 px-2 py-0.5 border border-success/30">
                       Save {formatPrice(product.compareAtPrice! - product.price, product.currency)}
                     </span>
                   )}
@@ -198,7 +198,7 @@ export function QuickView({
                           className={cn(
                             "px-3 py-1 text-[11px] border transition-all cursor-pointer font-sans",
                             color === c
-                              ? "border-brand-cocoa bg-brand-cocoa text-[#FAF6F0]"
+                              ? "border-brand-cocoa bg-brand-cocoa text-surface"
                               : "border-line bg-surface text-ink hover:border-brand-cocoa/50"
                           )}
                         >
@@ -227,7 +227,7 @@ export function QuickView({
                           className={cn(
                             "px-3 py-1 text-[11px] border transition-all cursor-pointer font-sans",
                             size === s
-                              ? "border-brand-cocoa bg-brand-cocoa text-[#FAF6F0]"
+                              ? "border-brand-cocoa bg-brand-cocoa text-surface"
                               : "border-line bg-surface text-ink hover:border-brand-cocoa/50"
                           )}
                         >
@@ -245,7 +245,7 @@ export function QuickView({
                   type="button"
                   onClick={handleAdd}
                   disabled={!inStock}
-                  className="w-full bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] text-[11px] uppercase tracking-[0.2em] py-3.5 transition-colors disabled:opacity-30 cursor-pointer font-sans font-medium shadow-xs"
+                  className="w-full bg-ink hover:bg-brand-cocoa text-surface text-[11px] uppercase tracking-[0.2em] py-3.5 transition-colors disabled:opacity-30 cursor-pointer font-sans font-medium shadow-xs"
                 >
                   {inStock ? "Add to Bag" : "Sold Out"}
                 </button>
@@ -253,7 +253,7 @@ export function QuickView({
                 <Link
                   href={`/product/${product.slug}/`}
                   onClick={() => setOpen(false)}
-                  className="w-full text-center border border-[#2B211B]/25 hover:border-[#2B211B] text-ink hover:text-brand-cocoa text-micro uppercase tracking-[0.2em] py-2.5 transition-colors font-sans"
+                  className="w-full text-center border border-ink/25 hover:border-ink text-ink hover:text-brand-cocoa text-micro uppercase tracking-[0.2em] py-2.5 transition-colors font-sans"
                 >
                   View Full Product Details →
                 </Link>

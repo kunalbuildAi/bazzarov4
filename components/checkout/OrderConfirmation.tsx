@@ -90,7 +90,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
 
           <div className="border-t border-line pt-4 space-y-2 text-sm font-sans">
             {order.discount && order.discount > 0 ? (
-              <div className="flex justify-between items-baseline text-emerald-800 font-medium">
+              <div className="flex justify-between items-baseline text-success font-medium">
                 <span className="flex items-center gap-1.5">
                   <Sparkles size={13} />
                   <span>Online Concession (5% Applied)</span>

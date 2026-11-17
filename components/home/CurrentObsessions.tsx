@@ -214,7 +214,7 @@ export function CurrentObsessions() {
                 onClick={() => setActiveFilter("all")}
                 className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
                   activeFilter === "all"
-                    ? "bg-brand-espresso text-[#FFFDF8] font-semibold shadow-xs"
+                    ? "bg-brand-espresso text-surface font-semibold shadow-xs"
                     : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
                 }`}
               >
@@ -225,7 +225,7 @@ export function CurrentObsessions() {
                 onClick={() => setActiveFilter("jewellery")}
                 className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
                   activeFilter === "jewellery"
-                    ? "bg-brand-espresso text-[#FFFDF8] font-semibold shadow-xs"
+                    ? "bg-brand-espresso text-surface font-semibold shadow-xs"
                     : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
                 }`}
               >
@@ -236,7 +236,7 @@ export function CurrentObsessions() {
                 onClick={() => setActiveFilter("totes")}
                 className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
                   activeFilter === "totes"
-                    ? "bg-brand-espresso text-[#FFFDF8] font-semibold shadow-xs"
+                    ? "bg-brand-espresso text-surface font-semibold shadow-xs"
                     : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
                 }`}
               >
@@ -357,7 +357,7 @@ export function CurrentObsessions() {
 
                   {/* Editorial badge note */}
                   {item.tag && (
-                    <span className="absolute bottom-4 left-4 text-micro uppercase tracking-[0.2em] font-sans font-medium text-ink bg-peach-light/95 border border-peach/50 backdrop-blur-sm px-2.5 py-1 z-10 pointer-events-none shadow-2xs">
+                    <span className="absolute bottom-4 left-4 text-micro uppercase tracking-[0.2em] font-sans font-medium text-ink bg-sand/95 border border-line backdrop-blur-sm px-2.5 py-1 z-10 pointer-events-none shadow-2xs">
                       {item.tag}
                     </span>
                   )}

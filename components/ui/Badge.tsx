@@ -19,7 +19,7 @@ function Badge({
     champagne: "bg-champagne/20 text-espresso border border-champagne/40",
     outline: "border border-line bg-surface text-ink/80",
     foil: "foil-stamp border border-caramel/30 bg-surface",
-    success: "bg-emerald-50 text-emerald-800 border border-emerald-200",
+    success: "bg-success/10 text-success border border-success/30",
     muted: "bg-canvas text-ink/60 border border-line/60",
   };
 

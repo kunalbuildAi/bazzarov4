@@ -55,7 +55,7 @@ export function ProductCard({
         className="absolute inset-0 z-10 focus-visible:outline-none"
       />
 
-      <div className="relative overflow-hidden bg-[#F4EBDD] aspect-[4/5]">
+      <div className="relative overflow-hidden bg-canvas aspect-[4/5]">
         <div className="h-full w-full">
           <PlaceholderImage
             label={product.name}
@@ -75,7 +75,7 @@ export function ProductCard({
         {/* Badges: top-left */}
         <div className="absolute left-3.5 top-3.5 flex flex-col items-start gap-1.5 pointer-events-none z-20">
           {product.isNew && (
-            <span className="micro-label bg-peach-light/95 backdrop-blur-sm px-2 py-0.5 text-micro text-ink border border-peach/50 font-semibold shadow-2xs">
+            <span className="micro-label bg-sand/90 backdrop-blur-sm px-2 py-0.5 text-micro text-ink border border-line font-semibold shadow-2xs">
               New
             </span>
           )}
@@ -96,7 +96,7 @@ export function ProductCard({
               <button
                 type="button"
                 onClick={openModal}
-                className="flex-1 h-9 bg-[#FFFDF8]/95 hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FFFDF8] border border-[#2B211B]/15 hover:border-[#2B211B] px-2.5 sm:px-3 flex items-center justify-between shadow-xs transition-colors duration-200 cursor-pointer"
+                className="flex-1 h-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink px-2.5 sm:px-3 flex items-center justify-between shadow-xs transition-colors duration-200 cursor-pointer"
                 aria-label={`View quick details for ${product.name}`}
               >
                 <span className="font-sans text-micro sm:text-[11px] tracking-[0.16em] uppercase font-semibold whitespace-nowrap">
@@ -112,10 +112,10 @@ export function ProductCard({
             type="button"
             onClick={handleQuickAdd}
             aria-label={`Quick add ${product.name} to bag`}
-            className="size-9 bg-[#FFFDF8]/95 hover:bg-[#2B211B] text-[#2B211B] hover:text-[#FFFDF8] border border-[#2B211B]/15 hover:border-[#2B211B] flex items-center justify-center shadow-xs transition-colors duration-200 shrink-0 cursor-pointer"
+            className="size-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink flex items-center justify-center shadow-xs transition-colors duration-200 shrink-0 cursor-pointer"
           >
             {added ? (
-              <Check size={14} className="text-emerald-700" />
+              <Check size={14} className="text-success" />
             ) : (
               <ShoppingBag size={14} strokeWidth={1.4} />
             )}

@@ -106,7 +106,7 @@ export function Header({
     <>
       {/* Slim, Minimalist Announcement Strip */}
       {showAnnouncement && (
-        <div className="w-full bg-[#2B211B] text-[#FFF9EF] py-1.5 px-4 text-center relative text-micro font-sans tracking-[0.2em] uppercase flex items-center justify-center border-b border-[#3D2E24] z-50">
+        <div className="w-full bg-ink text-ivory py-1.5 px-4 text-center relative text-micro font-sans tracking-[0.2em] uppercase flex items-center justify-center border-b border-ink z-50">
           <span>Complimentary Insured Delivery Across India Above ₹999</span>
           <button
             type="button"
@@ -119,7 +119,7 @@ export function Header({
         </div>
       )}
 
-      <header className="w-full transition-all duration-300 z-40 sticky top-0 bg-[#FFFDF8]/95 backdrop-blur-md text-[#2B211B] border-b border-[#DCCDBB]/60 shadow-[0_2px_12px_rgba(43,33,27,0.03)]">
+      <header className="w-full transition-all duration-300 z-40 sticky top-0 bg-surface/95 backdrop-blur-md text-ink border-b border-line/60 shadow-[0_2px_12px_rgba(43,33,27,0.03)]">
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-12 py-3 md:py-3.5 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center relative">
           {/* Mobile Menu Button (Left on mobile) */}
           <div className="md:hidden flex items-center z-10">
@@ -127,7 +127,7 @@ export function Header({
               type="button"
               aria-label="Toggle navigation menu"
               onClick={() => setMenuOpen(true)}
-              className="p-1.5 -ml-1 text-[#2B211B] hover:text-brand-cocoa focus:outline-none transition-colors cursor-pointer"
+              className="p-1.5 -ml-1 text-ink hover:text-brand-cocoa focus:outline-none transition-colors cursor-pointer"
             >
               <svg
                 width="20"
@@ -150,7 +150,7 @@ export function Header({
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-[11px] lg:text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-200 whitespace-nowrap text-[#2B211B]/80 hover:text-[#2B211B]"
+                className="text-[11px] lg:text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-200 whitespace-nowrap text-ink/80 hover:text-ink"
               >
                 {item.label}
               </Link>
@@ -180,7 +180,7 @@ export function Header({
                   type="button"
                   onClick={openSearch}
                   aria-label="Search collection"
-                  className="p-2 text-[#2B211B]/80 hover:text-[#2B211B] transition-colors rounded-full hover:bg-black/5 cursor-pointer"
+                  className="p-2 text-ink/80 hover:text-ink transition-colors rounded-full hover:bg-black/5 cursor-pointer"
                 >
                   <Search size={18} strokeWidth={1.6} />
                 </button>
@@ -191,11 +191,11 @@ export function Header({
             <Link
               href="/account/"
               aria-label={isLoggedIn ? `Account (${user?.fullName || "Member"})` : "Sign In"}
-              className="p-2 text-[#2B211B]/80 hover:text-[#2B211B] transition-colors rounded-full hover:bg-black/5 relative"
+              className="p-2 text-ink/80 hover:text-ink transition-colors rounded-full hover:bg-black/5 relative"
             >
               <User size={18} strokeWidth={1.6} />
               {isLoggedIn && (
-                <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#58643C]" />
+                <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-olive-deep" />
               )}
             </Link>
 
@@ -204,11 +204,11 @@ export function Header({
               type="button"
               onClick={() => openCart("wishlist")}
               aria-label={`Wishlist (${wishlist.length})`}
-              className="p-2 text-[#2B211B]/80 hover:text-[#2B211B] transition-colors rounded-full hover:bg-black/5 relative cursor-pointer"
+              className="p-2 text-ink/80 hover:text-ink transition-colors rounded-full hover:bg-black/5 relative cursor-pointer"
             >
               <Heart size={18} strokeWidth={1.6} />
               {wishlist.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#DE7C5A] text-white text-micro font-sans font-semibold flex items-center justify-center leading-none">
+                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-coral text-white text-micro font-sans font-semibold flex items-center justify-center leading-none">
                   {wishlist.length}
                 </span>
               )}
@@ -219,11 +219,11 @@ export function Header({
               type="button"
               onClick={() => openCart("cart")}
               aria-label={`Shopping Bag (${cartCount})`}
-              className="p-2 text-[#2B211B] hover:text-[#DE7C5A] transition-colors rounded-full hover:bg-black/5 relative cursor-pointer"
+              className="p-2 text-ink hover:text-coral-deep transition-colors rounded-full hover:bg-black/5 relative cursor-pointer"
             >
               <ShoppingBag size={18} strokeWidth={1.6} />
               {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#2B211B] text-[#FFFDF8] text-micro font-sans font-semibold flex items-center justify-center leading-none">
+                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-ink text-surface text-micro font-sans font-semibold flex items-center justify-center leading-none">
                   {cartCount}
                 </span>
               )}
@@ -236,7 +236,7 @@ export function Header({
       <aside
         id="mobile-menu-drawer"
         aria-label="Mobile Navigation"
-        className={`fixed inset-0 z-50 bg-[#2B211B] text-[#FFF9EF] flex flex-col justify-between p-8 transform transition-transform duration-500 ease-in-out md:hidden shadow-2xl ${
+        className={`fixed inset-0 z-50 bg-ink text-ivory flex flex-col justify-between p-8 transform transition-transform duration-500 ease-in-out md:hidden shadow-2xl ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -259,7 +259,7 @@ export function Header({
             type="button"
             aria-label="Close menu"
             onClick={() => setMenuOpen(false)}
-            className="text-xs uppercase tracking-widest text-[#FFF9EF]/70 hover:text-white p-2 focus:outline-none"
+            className="text-xs uppercase tracking-widest text-ivory/70 hover:text-white p-2 focus:outline-none"
           >
             ✕ Close
           </button>
@@ -273,11 +273,11 @@ export function Header({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-[#FFF9EF] hover:text-[#C7AA7A] transition-colors flex items-center justify-between"
+                className="text-ivory hover:text-champagne transition-colors flex items-center justify-between"
               >
                 <span>{item.label}</span>
                 {isAccount && isLoggedIn && (
-                  <span className="text-micro font-sans tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-[#C7AA7A]/20 text-[#C7AA7A] border border-[#C7AA7A]/30 font-normal">
+                  <span className="text-micro font-sans tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-champagne/20 text-champagne border border-champagne/30 font-normal">
                     {user?.fullName?.split(" ")[0] || "Active"}
                   </span>
                 )}
@@ -286,7 +286,7 @@ export function Header({
           })}
         </nav>
 
-        <div className="border-t border-white/10 pt-6 text-micro uppercase tracking-widest text-[#FFF9EF]/60 flex items-center justify-between">
+        <div className="border-t border-white/10 pt-6 text-micro uppercase tracking-widest text-ivory/60 flex items-center justify-between">
           <span>BAZZARO ATELIER</span>
           <span>EST. INDIA</span>
         </div>

@@ -81,7 +81,7 @@ export function ProductPageView({
               <div className="flex items-start justify-between gap-5">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-peach-light/80 border border-peach/80 text-micro uppercase tracking-widest text-brand-cocoa font-semibold rounded-xs">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-sand/60 border border-line text-micro uppercase tracking-widest text-brand-cocoa font-semibold rounded-xs">
                       <span className="size-1.5 rounded-full bg-brand-cocoa animate-pulse" />
                       In Atelier · Ships Tomorrow
                     </span>
@@ -123,7 +123,7 @@ export function ProductPageView({
               {(product.isNew || product.isSale) && (
                 <div className="flex gap-2 mt-4">
                   {product.isNew && (
-                    <span className="micro-label bg-peach-light px-2.5 py-1 text-micro text-ink border border-peach/50 font-semibold shadow-2xs">
+                    <span className="micro-label bg-sand px-2.5 py-1 text-micro text-ink border border-line font-semibold shadow-2xs">
                       New Drop
                     </span>
                   )}

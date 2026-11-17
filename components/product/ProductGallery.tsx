@@ -263,7 +263,7 @@ export function ProductGallery({
           role="dialog"
           aria-modal="true"
           aria-label="High-resolution image viewer"
-          className="fixed inset-0 z-[120] flex flex-col bg-[#0E0D0C]/95 backdrop-blur-2xl text-cream animate-in fade-in duration-200 select-none"
+          className="fixed inset-0 z-[120] flex flex-col bg-ink/95 backdrop-blur-2xl text-cream animate-in fade-in duration-200 select-none"
           onClick={closeLightbox}
         >
           {/* Header Bar */}
@@ -378,7 +378,7 @@ export function ProductGallery({
           </div>
 
           {/* Minimal Bottom Segment Indicator */}
-          <div className="flex justify-center items-center gap-2 py-4 border-t border-cream/10 px-4 bg-[#0E0D0C]/80 shrink-0">
+          <div className="flex justify-center items-center gap-2 py-4 border-t border-cream/10 px-4 bg-ink/80 shrink-0">
             {shots.map((_, i) => (
               <button
                 key={`lb-dot-${i}`}

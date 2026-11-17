@@ -184,41 +184,41 @@ export function CheckoutPageView() {
           <form onSubmit={handleSubmit} className="space-y-10">
             {/* Account Status Indicator */}
             {isLoggedIn ? (
-              <div className="bg-[#FFFDF8] border border-[#DCCDBB] rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs">
+              <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-full bg-[#2B211B] text-[#FFFDF8] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-ink text-surface flex items-center justify-center shrink-0">
                     <UserCheck size={18} />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#2B211B] truncate">
+                    <div className="text-xs font-semibold text-ink truncate">
                       Signed in as {user?.fullName || "Member"}
                     </div>
-                    <div className="text-[11px] text-[#2B211B]/60 truncate font-sans tabular-nums">
+                    <div className="text-[11px] text-ink/60 truncate font-sans tabular-nums">
                       {user?.phone ? `+91 ${user.phone}` : user?.email} · Default dispatch details pre-filled
                     </div>
                   </div>
                 </div>
                 <Link
                   href="/account/"
-                  className="text-micro uppercase font-sans tracking-widest text-[#93592B] hover:text-[#2B211B] font-semibold shrink-0"
+                  className="text-micro uppercase font-sans tracking-widest text-brand-cocoa hover:text-ink font-semibold shrink-0"
                 >
                   Manage
                 </Link>
               </div>
             ) : (
-              <div className="bg-[#FFFDF8] border border-[#DCCDBB]/80 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs">
-                <div className="text-xs text-[#2B211B]/80">
+              <div className="bg-surface border border-line/80 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs">
+                <div className="text-xs text-ink/80">
                   Have an account with saved addresses?{" "}
                   <Link
                     href="/account/"
-                    className="font-semibold text-[#93592B] hover:underline"
+                    className="font-semibold text-brand-cocoa hover:underline"
                   >
                     Sign in with OTP
                   </Link>
                 </div>
                 <Link
                   href="/account/"
-                  className="text-micro uppercase font-sans tracking-widest px-3 py-1.5 rounded-full border border-[#DCCDBB] text-[#2B211B] hover:border-[#2B211B] transition-colors shrink-0"
+                  className="text-micro uppercase font-sans tracking-widest px-3 py-1.5 rounded-full border border-line text-ink hover:border-ink transition-colors shrink-0"
                 >
                   Sign In
                 </Link>
@@ -366,7 +366,7 @@ export function CheckoutPageView() {
                           <CreditCard size={16} className="text-cocoa" />
                           <span>Prepaid Online (UPI / GPay / Cards / Netbanking)</span>
                         </label>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-micro font-bold uppercase tracking-wider text-emerald-800">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-2.5 py-0.5 text-micro font-bold uppercase tracking-wider text-success">
                           ✓ 5% Off Deducted
                         </span>
                       </div>
@@ -411,7 +411,7 @@ export function CheckoutPageView() {
                               />
                             </label>
                           </div>
-                          <div className="flex items-center gap-1.5 text-xs text-emerald-800 pt-1 font-medium">
+                          <div className="flex items-center gap-1.5 text-xs text-success pt-1 font-medium">
                             <ShieldCheck size={14} className="shrink-0" />
                             <span>Extra 5% Online Discount (-{formatPrice(onlineDiscount)}) applied.</span>
                           </div>
@@ -460,7 +460,7 @@ export function CheckoutPageView() {
             </div>
 
             {error && (
-              <p className="text-xs text-red-600 bg-red-50 p-4 rounded-xl border border-red-200" role="alert">
+              <p className="text-xs text-error bg-error/10 p-4 rounded-xl border border-error/20" role="alert">
                 {error}
               </p>
             )}
@@ -534,9 +534,9 @@ export function CheckoutPageView() {
                 </div>
 
                 {isOnline && onlineDiscount > 0 ? (
-                  <div className="flex justify-between text-emerald-800 font-medium">
+                  <div className="flex justify-between text-success font-medium">
                     <dt className="flex items-center gap-1.5">
-                      <Sparkles size={13} className="text-emerald-700" />
+                      <Sparkles size={13} className="text-success" />
                       <span>Online Discount (5% OFF)</span>
                     </dt>
                     <dd className="font-sans tabular-nums">-{formatPrice(onlineDiscount)}</dd>

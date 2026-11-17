@@ -41,10 +41,10 @@ export function CategoriesPageView({
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="editorial-img object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2B211B]/80 via-[#2B211B]/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
                   <div className="absolute top-3 left-3 z-10">
-                    <span className="micro-label text-micro text-ivory bg-[#2B211B]/80 backdrop-blur-sm px-2.5 py-1 border border-white/10">
+                    <span className="micro-label text-micro text-ivory bg-ink/80 backdrop-blur-sm px-2.5 py-1 border border-white/10">
                       Vol. {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>

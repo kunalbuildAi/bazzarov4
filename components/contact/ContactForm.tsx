@@ -88,7 +88,7 @@ export function ContactForm() {
               name="name"
               placeholder="e.g. Eleanor Vance"
               disabled={submitting}
-              className="w-full bg-[#FFFDF8] border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-[#2B211B] placeholder:text-[#2B211B]/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
+              className="w-full bg-surface border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
             />
           </label>
           <label className="block">
@@ -101,7 +101,7 @@ export function ContactForm() {
               name="email"
               placeholder="eleanor@domain.com"
               disabled={submitting}
-              className="w-full bg-[#FFFDF8] border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-[#2B211B] placeholder:text-[#2B211B]/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
+              className="w-full bg-surface border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
             />
           </label>
         </div>
@@ -113,14 +113,14 @@ export function ContactForm() {
           <select
             name="subject"
             disabled={submitting}
-            className="w-full bg-[#FFFDF8] border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-[#2B211B] focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
+            className="w-full bg-surface border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
           >
-            <option className="bg-[#FFFDF8] text-[#2B211B]">Order &amp; Delivery Tracking</option>
-            <option className="bg-[#FFFDF8] text-[#2B211B]">Corporate &amp; Wedding Gifting</option>
-            <option className="bg-[#FFFDF8] text-[#2B211B]">Fine Jewellery Sizing &amp; anti-tarnish stainless steel Care</option>
-            <option className="bg-[#FFFDF8] text-[#2B211B]">Custom Monograms &amp; Tote Bags</option>
-            <option className="bg-[#FFFDF8] text-[#2B211B]">Press &amp; Stockist Inquiries</option>
-            <option className="bg-[#FFFDF8] text-[#2B211B]">General Customer Inquiry</option>
+            <option className="bg-surface text-ink">Order &amp; Delivery Tracking</option>
+            <option className="bg-surface text-ink">Corporate &amp; Wedding Gifting</option>
+            <option className="bg-surface text-ink">Fine Jewellery Sizing &amp; anti-tarnish stainless steel Care</option>
+            <option className="bg-surface text-ink">Custom Monograms &amp; Tote Bags</option>
+            <option className="bg-surface text-ink">Press &amp; Stockist Inquiries</option>
+            <option className="bg-surface text-ink">General Customer Inquiry</option>
           </select>
         </label>
 
@@ -134,12 +134,12 @@ export function ContactForm() {
             rows={5}
             placeholder="Please detail your request, order number, or custom gifting requirements…"
             disabled={submitting}
-            className="w-full bg-[#FFFDF8] border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-[#2B211B] placeholder:text-[#2B211B]/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all resize-none disabled:opacity-50"
+            className="w-full bg-surface border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all resize-none disabled:opacity-50"
           />
         </label>
 
         {status === "error" && error && (
-          <p className="text-xs text-red-600 bg-red-50 p-3 rounded-lg border border-red-200" role="alert">
+          <p className="text-xs text-error bg-error/10 p-3 rounded-lg border border-error/20" role="alert">
             {error}
           </p>
         )}
@@ -147,7 +147,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#2B211B] text-[#FFF9EF] text-xs uppercase tracking-widest-plus rounded-full px-9 py-4 hover:bg-brand-cocoa transition-all duration-300 disabled:opacity-50 cursor-pointer shadow-sm font-semibold"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink text-ivory text-xs uppercase tracking-widest-plus rounded-full px-9 py-4 hover:bg-brand-cocoa transition-all duration-300 disabled:opacity-50 cursor-pointer shadow-sm font-semibold"
         >
           {submitting ? (
             "Sending Message…"

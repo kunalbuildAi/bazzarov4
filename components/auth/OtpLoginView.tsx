@@ -268,8 +268,8 @@ export function OtpLoginView({
 
       {/* Error alert */}
       {error && (
-        <div className="mt-5 p-3 bg-red-50/80 border border-red-200/60 rounded text-center">
-          <p className="text-xs text-red-700 font-sans font-medium">{error}</p>
+        <div className="mt-5 p-3 bg-error/10 border border-error/20 rounded text-center">
+          <p className="text-xs text-error font-sans font-medium">{error}</p>
         </div>
       )}
 
@@ -358,7 +358,7 @@ export function OtpLoginView({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] font-sans text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-ink hover:bg-brand-cocoa text-surface font-sans text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
           >
             {loading ? (
               <span className="inline-flex items-center gap-2">
@@ -420,7 +420,7 @@ export function OtpLoginView({
 
             {/* Helper Banner when in simulation/dev mode */}
             {!firebaseActive && (
-              <div className="mt-3.5 p-2 bg-[#F9D5B9]/20 border border-[#F4B38C]/40 rounded text-center">
+              <div className="mt-3.5 p-2 bg-sand/20 border border-line/40 rounded text-center">
                 <p className="text-[11px] text-brand-cocoa font-sans font-medium">
                   Simulation Mode: <span className="font-sans tabular-nums font-bold tracking-widest text-ink">123456</span>{" "}
                   <span className="text-micro font-normal text-muted">(enter any 6 digits to test)</span>
@@ -446,7 +446,7 @@ export function OtpLoginView({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] font-sans text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-ink hover:bg-brand-cocoa text-surface font-sans text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
           >
             {loading ? (
               <span className="inline-flex items-center gap-2">
@@ -499,7 +499,7 @@ export function OtpLoginView({
 
           <button
             type="submit"
-            className="w-full py-3.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] font-sans text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer shadow-xs flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-ink hover:bg-brand-cocoa text-surface font-sans text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer shadow-xs flex items-center justify-center gap-2"
           >
             <span>Enter Private Client Suite</span>
             <ArrowRight size={14} />

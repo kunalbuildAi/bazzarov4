@@ -121,30 +121,30 @@ export function CorporateGiftingPageView() {
   };
 
   return (
-    <div className="w-full bg-[#FFFDF8] text-brand-espresso">
+    <div className="w-full bg-surface text-brand-espresso">
       {/* 1. HERO SECTION */}
-      <section className="relative bg-[#2B211B] text-[#FFF9EF] py-16 sm:py-24 lg:py-28 px-6 sm:px-10 lg:px-16 overflow-hidden">
+      <section className="relative bg-ink text-ivory py-16 sm:py-24 lg:py-28 px-6 sm:px-10 lg:px-16 overflow-hidden">
         {/* Subtle foil star watermarks */}
-        <div className="absolute top-10 right-10 text-[#C7AA7A]/10 text-9xl font-serif select-none pointer-events-none">
+        <div className="absolute top-10 right-10 text-champagne/10 text-9xl font-serif select-none pointer-events-none">
           ✦
         </div>
-        <div className="absolute -bottom-10 left-10 text-[#C7AA7A]/10 text-8xl font-serif select-none pointer-events-none">
+        <div className="absolute -bottom-10 left-10 text-champagne/10 text-8xl font-serif select-none pointer-events-none">
           ✦
         </div>
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 border border-[#C7AA7A]/40 text-[#C7AA7A] text-micro sm:text-[11px] font-sans uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 border border-champagne/40 text-champagne text-micro sm:text-[11px] font-sans uppercase tracking-widest">
               <span>✦</span>
               <span>B2B Bespoke Suite · Diwali &amp; Annual Milestone</span>
             </div>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight">
               Gifts your team <br />
-              <span className="italic font-light text-[#C7AA7A]">will actually keep.</span>
+              <span className="italic font-light text-champagne">will actually keep.</span>
             </h1>
 
-            <p className="text-[#FFF9EF]/80 text-base sm:text-lg font-light leading-relaxed max-w-xl">
+            <p className="text-ivory/80 text-base sm:text-lg font-light leading-relaxed max-w-xl">
               Move beyond disposable hampers and generic gift cards. Bazzaro curates heirloom 316L
               anti-tarnish stainless steel jewellery and 18oz organic canvas carry designed for lasting daily appreciation.
             </p>
@@ -152,36 +152,36 @@ export function CorporateGiftingPageView() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#quote-builder"
-                className="px-8 py-4 bg-[#806044] hover:bg-[#674c35] text-[#FFF9EF] font-semibold text-xs tracking-widest uppercase transition-all duration-300 shadow-lg shadow-black/40"
+                className="px-8 py-4 bg-brand-cocoa hover:bg-brand-cocoa text-ivory font-semibold text-xs tracking-widest uppercase transition-all duration-300 shadow-lg shadow-black/40"
               >
                 Build Your Gift Quote
               </a>
               <a
                 href="#gift-sets"
-                className="px-7 py-4 border border-[#C7AA7A]/60 hover:bg-white/10 text-[#FFF9EF] font-medium text-xs tracking-widest uppercase transition-all duration-300"
+                className="px-7 py-4 border border-champagne/60 hover:bg-white/10 text-ivory font-medium text-xs tracking-widest uppercase transition-all duration-300"
               >
                 View Curated Sets
               </a>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 text-xs text-[#FFF9EF]/70">
+            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 text-xs text-ivory/70">
               <div>
-                <p className="font-bold text-[#FFF9EF] text-sm">25 Sets</p>
-                <p className="text-[11px] text-[#FFF9EF]/60">Minimum Order</p>
+                <p className="font-bold text-ivory text-sm">25 Sets</p>
+                <p className="text-[11px] text-ivory/60">Minimum Order</p>
               </div>
               <div>
-                <p className="font-bold text-[#FFF9EF] text-sm">GST Invoice</p>
-                <p className="text-[11px] text-[#FFF9EF]/60">Full Tax Credit</p>
+                <p className="font-bold text-ivory text-sm">GST Invoice</p>
+                <p className="text-[11px] text-ivory/60">Full Tax Credit</p>
               </div>
               <div>
-                <p className="font-bold text-[#FFF9EF] text-sm">All-India</p>
-                <p className="text-[11px] text-[#FFF9EF]/60">Doorstep Dispatch</p>
+                <p className="font-bold text-ivory text-sm">All-India</p>
+                <p className="text-[11px] text-ivory/60">Doorstep Dispatch</p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-5 relative">
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#C7AA7A]/40 shadow-2xl">
+            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-champagne/40 shadow-2xl">
               <Image
                 src="/images/gifting_diwali.jpg"
                 alt="Bazzaro Festive Diwali Corporate Gifting Coffret"
@@ -196,7 +196,7 @@ export function CorporateGiftingPageView() {
       </section>
 
       {/* 2. THREE CORE USE CASES */}
-      <section className="py-16 sm:py-20 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto border-b border-[#EADFCF]/70">
+      <section className="py-16 sm:py-20 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto border-b border-line/70">
         <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
           <p className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
             Designed for Meaningful Recognition
@@ -207,8 +207,8 @@ export function CorporateGiftingPageView() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-[#FAF5ED] p-8 rounded-xl border border-[#DCCDBB]/60 space-y-4">
-            <div className="w-10 h-10 rounded-full bg-[#A9855F]/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
+          <div className="bg-surface p-8 rounded-xl border border-line/60 space-y-4">
+            <div className="w-10 h-10 rounded-full bg-brand-caramel/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
               01
             </div>
             <h3 className="font-serif text-xl font-medium text-brand-espresso">
@@ -220,8 +220,8 @@ export function CorporateGiftingPageView() {
             </p>
           </div>
 
-          <div className="bg-[#FAF5ED] p-8 rounded-xl border border-[#DCCDBB]/60 space-y-4">
-            <div className="w-10 h-10 rounded-full bg-[#A9855F]/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
+          <div className="bg-surface p-8 rounded-xl border border-line/60 space-y-4">
+            <div className="w-10 h-10 rounded-full bg-brand-caramel/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
               02
             </div>
             <h3 className="font-serif text-xl font-medium text-brand-espresso">
@@ -233,8 +233,8 @@ export function CorporateGiftingPageView() {
             </p>
           </div>
 
-          <div className="bg-[#FAF5ED] p-8 rounded-xl border border-[#DCCDBB]/60 space-y-4">
-            <div className="w-10 h-10 rounded-full bg-[#A9855F]/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
+          <div className="bg-surface p-8 rounded-xl border border-line/60 space-y-4">
+            <div className="w-10 h-10 rounded-full bg-brand-caramel/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
               03
             </div>
             <h3 className="font-serif text-xl font-medium text-brand-espresso">
@@ -250,7 +250,7 @@ export function CorporateGiftingPageView() {
 
       {/* 3. CURATED GIFT SETS */}
       <section id="gift-sets" className="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-[#EADFCF]/70 pb-6 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-line/70 pb-6 gap-4">
           <div>
             <p className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
               Catalogue Formats
@@ -268,12 +268,12 @@ export function CorporateGiftingPageView() {
           {GIFT_SETS.map((set) => (
             <div
               key={set.id}
-              className="bg-[#FFFDF8] rounded-2xl border border-[#DCCDBB] overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+              className="bg-surface rounded-2xl border border-line overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
             >
               <div>
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-sand">
                   <Image src={set.image} alt={set.title} fill className="object-cover" />
-                  <span className="absolute top-3 left-3 bg-[#2B211B]/85 text-[#FFF9EF] font-sans tabular-nums text-micro uppercase tracking-wider px-2.5 py-1 rounded-full">
+                  <span className="absolute top-3 left-3 bg-ink/85 text-ivory font-sans tabular-nums text-micro uppercase tracking-wider px-2.5 py-1 rounded-full">
                     {set.tier}
                   </span>
                 </div>
@@ -292,7 +292,7 @@ export function CorporateGiftingPageView() {
                     {set.description}
                   </p>
 
-                  <div className="pt-2 border-t border-[#EADFCF] space-y-2">
+                  <div className="pt-2 border-t border-line space-y-2">
                     <p className="text-micro font-sans tabular-nums uppercase tracking-wider text-brand-espresso/50">
                       Inclusions:
                     </p>
@@ -310,7 +310,7 @@ export function CorporateGiftingPageView() {
                 <a
                   href="#quote-builder"
                   onClick={() => setSelectedSet(set.id)}
-                  className="w-full inline-flex items-center justify-center py-3 bg-[#2B211B] text-[#FFF9EF] hover:bg-[#806044] text-xs font-semibold tracking-widest uppercase transition-colors rounded-sm"
+                  className="w-full inline-flex items-center justify-center py-3 bg-ink text-ivory hover:bg-brand-cocoa text-xs font-semibold tracking-widest uppercase transition-colors rounded-sm"
                 >
                   Configure This Set
                 </a>
@@ -323,7 +323,7 @@ export function CorporateGiftingPageView() {
       {/* 4. INTERACTIVE B2B QUOTE BUILDER (Screen 06 of bazzaro_design_v2.md) */}
       <section
         id="quote-builder"
-        className="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-[#F4EBDD] border-t border-b border-[#DCCDBB]"
+        className="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-canvas border-t border-b border-line"
       >
         <div className="max-w-4xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-12 space-y-3">
@@ -340,8 +340,8 @@ export function CorporateGiftingPageView() {
           </div>
 
           {submitted ? (
-            <div className="bg-[#FFFDF8] p-10 rounded-2xl border border-[#48624A] text-center space-y-4 shadow-lg animate-fadeIn">
-              <div className="w-16 h-16 rounded-full bg-[#48624A]/15 text-[#48624A] flex items-center justify-center mx-auto text-3xl">
+            <div className="bg-surface p-10 rounded-2xl border border-success text-center space-y-4 shadow-lg animate-fadeIn">
+              <div className="w-16 h-16 rounded-full bg-success/15 text-success flex items-center justify-center mx-auto text-3xl">
                 ✓
               </div>
               <h3 className="font-serif text-2xl font-medium text-brand-espresso">
@@ -356,7 +356,7 @@ export function CorporateGiftingPageView() {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="mt-4 px-6 py-2.5 bg-[#2B211B] text-[#FFF9EF] text-xs uppercase tracking-widest font-semibold rounded-sm"
+                className="mt-4 px-6 py-2.5 bg-ink text-ivory text-xs uppercase tracking-widest font-semibold rounded-sm"
               >
                 Submit Another Request
               </button>
@@ -364,7 +364,7 @@ export function CorporateGiftingPageView() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="bg-[#FFFDF8] p-6 sm:p-10 rounded-2xl border border-[#DCCDBB] shadow-md space-y-8"
+              className="bg-surface p-6 sm:p-10 rounded-2xl border border-line shadow-md space-y-8"
             >
               {/* STEP 1: SELECT GIFT SET */}
               <div className="space-y-3">
@@ -379,8 +379,8 @@ export function CorporateGiftingPageView() {
                       onClick={() => setSelectedSet(s.id)}
                       className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all ${
                         selectedSet === s.id
-                          ? "border-brand-caramel bg-[#FAF5ED] ring-1 ring-brand-caramel"
-                          : "border-[#DCCDBB] hover:border-brand-cocoa"
+                          ? "border-brand-caramel bg-surface ring-1 ring-brand-caramel"
+                          : "border-line hover:border-brand-cocoa"
                       }`}
                     >
                       <p className="font-semibold text-xs text-brand-espresso">{s.title}</p>
@@ -399,7 +399,7 @@ export function CorporateGiftingPageView() {
                   <select
                     value={quantityBand}
                     onChange={(e) => setQuantityBand(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#FFFDF8] border border-[#DCCDBB] rounded-lg text-sm text-brand-espresso focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-3 bg-surface border border-line rounded-lg text-sm text-brand-espresso focus:outline-none focus:border-brand-caramel"
                   >
                     <option value="25-50">25 to 50 Sets</option>
                     <option value="50-200">50 to 200 Sets (Recommended)</option>
@@ -415,7 +415,7 @@ export function CorporateGiftingPageView() {
                   <select
                     value={budgetBand}
                     onChange={(e) => setBudgetBand(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#FFFDF8] border border-[#DCCDBB] rounded-lg text-sm text-brand-espresso focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-3 bg-surface border border-line rounded-lg text-sm text-brand-espresso focus:outline-none focus:border-brand-caramel"
                   >
                     <option value="1200-2000">₹1,200 – ₹2,000 / set</option>
                     <option value="2000-3500">₹2,000 – ₹3,500 / set</option>
@@ -437,7 +437,7 @@ export function CorporateGiftingPageView() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Aditi Sharma"
-                    className="w-full px-4 py-2.5 bg-[#FFFDF8] border border-[#DCCDBB] rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
 
@@ -451,7 +451,7 @@ export function CorporateGiftingPageView() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="e.g. Razorpay, Zepto, CRED"
-                    className="w-full px-4 py-2.5 bg-[#FFFDF8] border border-[#DCCDBB] rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
 
@@ -465,7 +465,7 @@ export function CorporateGiftingPageView() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="aditi@company.com"
-                    className="w-full px-4 py-2.5 bg-[#FFFDF8] border border-[#DCCDBB] rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
 
@@ -479,7 +479,7 @@ export function CorporateGiftingPageView() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-4 py-2.5 bg-[#FFFDF8] border border-[#DCCDBB] rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
 
@@ -491,7 +491,7 @@ export function CorporateGiftingPageView() {
                     type="date"
                     value={neededDate}
                     onChange={(e) => setNeededDate(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-[#FFFDF8] border border-[#DCCDBB] rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
 
@@ -504,7 +504,7 @@ export function CorporateGiftingPageView() {
                     value={cities}
                     onChange={(e) => setCities(e.target.value)}
                     placeholder="e.g. Mumbai, Bengaluru, Delhi NCR"
-                    className="w-full px-4 py-2.5 bg-[#FFFDF8] border border-[#DCCDBB] rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
               </div>
@@ -519,7 +519,7 @@ export function CorporateGiftingPageView() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Need corporate brass seal with our logo, custom founder letter, and individual doorstep dispatch."
-                  className="w-full px-4 py-2.5 bg-[#FFFDF8] border border-[#DCCDBB] rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                  className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
                 />
               </div>
 
@@ -529,7 +529,7 @@ export function CorporateGiftingPageView() {
                 </p>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-10 py-4 bg-[#2B211B] hover:bg-[#806044] text-[#FFF9EF] font-semibold text-xs tracking-widest uppercase transition-colors shadow-md rounded-sm cursor-pointer"
+                  className="w-full sm:w-auto px-10 py-4 bg-ink hover:bg-brand-cocoa text-ivory font-semibold text-xs tracking-widest uppercase transition-colors shadow-md rounded-sm cursor-pointer"
                 >
                   Submit Quote Request
                 </button>
@@ -558,7 +558,7 @@ export function CorporateGiftingPageView() {
             { step: "04", title: "Batch Assembly", desc: "Quality inspection & hand-assembled presentation packaging" },
             { step: "05", title: "White-Glove Air", desc: "Insured home dispatch across 19,000+ PINs" },
           ].map((item) => (
-            <div key={item.step} className="p-6 bg-[#FAF5ED] rounded-xl border border-[#DCCDBB]/60 space-y-2">
+            <div key={item.step} className="p-6 bg-surface rounded-xl border border-line/60 space-y-2">
               <span className="font-sans tabular-nums text-xl font-bold text-brand-caramel block">{item.step}</span>
               <h4 className="font-sans text-base font-semibold text-brand-espresso">
                 {item.title}
@@ -572,7 +572,7 @@ export function CorporateGiftingPageView() {
       </section>
 
       {/* 6. FAQ ACCORDION */}
-      <section className="py-16 sm:py-20 px-6 sm:px-10 lg:px-16 max-w-4xl mx-auto border-t border-[#EADFCF]/70">
+      <section className="py-16 sm:py-20 px-6 sm:px-10 lg:px-16 max-w-4xl mx-auto border-t border-line/70">
         <h2 className="font-serif text-3xl font-normal text-center text-brand-espresso mb-10">
           Frequently Asked Questions
         </h2>
@@ -583,12 +583,12 @@ export function CorporateGiftingPageView() {
             return (
               <div
                 key={faq.q}
-                className="border border-[#DCCDBB] rounded-xl overflow-hidden bg-[#FFFDF8]"
+                className="border border-line rounded-xl overflow-hidden bg-surface"
               >
                 <button
                   type="button"
                   onClick={() => setExpandedFaq(isOpen ? null : idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-brand-espresso cursor-pointer hover:bg-[#FAF5ED] transition-colors"
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-brand-espresso cursor-pointer hover:bg-surface transition-colors"
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
@@ -599,7 +599,7 @@ export function CorporateGiftingPageView() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="p-5 pt-0 text-sm text-brand-espresso/80 leading-relaxed font-light border-t border-[#EADFCF]/50">
+                  <div className="p-5 pt-0 text-sm text-brand-espresso/80 leading-relaxed font-light border-t border-line/50">
                     {faq.a}
                   </div>
                 )}

@@ -281,7 +281,7 @@ export function AccountAddressesPageView() {
               <div className="flex items-center gap-3 pt-3">
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-5 py-2.5 bg-ink hover:bg-brand-cocoa text-surface text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <Check size={14} />
                   Save Address

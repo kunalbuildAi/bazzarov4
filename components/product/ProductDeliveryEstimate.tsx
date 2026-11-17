@@ -213,11 +213,11 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
           </div>
 
           {pincodeError && (
-            <p className="text-[11px] text-red-600 mt-0.5">{pincodeError}</p>
+            <p className="text-[11px] text-error mt-0.5">{pincodeError}</p>
           )}
 
           {checkedPincode && cityResult && (
-            <div className="mt-1 flex items-center gap-2 p-2 bg-peach-light/40 border border-peach/50 text-[11px] text-ink">
+            <div className="mt-1 flex items-center gap-2 p-2 bg-sand/40 border border-line text-[11px] text-ink">
               <CheckCircle2 className="size-3.5 text-brand-cocoa shrink-0" />
               <span>
                 Delivering to <strong className="font-semibold">{cityResult} ({checkedPincode})</strong> by{" "}

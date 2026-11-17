@@ -49,7 +49,7 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#FFFDF8]/95 backdrop-blur-md border-t border-line px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-[0_-4px_16px_rgba(43,33,27,0.12)]">
+    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-surface/95 backdrop-blur-md border-t border-line px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-[0_-4px_16px_rgba(43,33,27,0.12)]">
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium text-ink truncate">{product.name}</p>
         <div className="flex items-baseline gap-2 mt-0.5">
@@ -76,7 +76,7 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
           onClick={buyNow}
           className="bg-brand-cocoa hover:bg-ink text-ivory text-micro uppercase tracking-wider font-semibold rounded-xs px-3.5 py-2.5 active:scale-95 transition-all flex items-center gap-1 shadow-sm cursor-pointer"
         >
-          <Zap className="size-3 text-peach-light fill-peach-light" />
+          <Zap className="size-3 text-champagne fill-champagne" />
           <span>Buy Now</span>
         </button>
       </div>

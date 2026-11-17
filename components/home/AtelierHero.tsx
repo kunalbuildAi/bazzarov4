@@ -21,7 +21,7 @@ const SLIDE_MS = 5000;
 
 /** Focus ring that stays legible over campaign imagery (WCAG 2.4.7 / 2.4.11). */
 const FOCUS_RING =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF9EF]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory";
 
 // Mobile-only circular category quick-navigation
 interface CategoryCircle {
@@ -313,11 +313,11 @@ export function AtelierHero() {
   const slide = SLIDES[index];
 
   return (
-    <section className="w-full bg-[#FFFDF8] text-brand-espresso">
+    <section className="w-full bg-surface text-brand-espresso">
       {/* =========================================================================
           SECTION 1: MOBILE ONLY (< md) CIRCULAR STORY QUICK-NAV
          ========================================================================= */}
-      <div className="md:hidden w-full border-b border-[#EADFCF]/70 bg-[#FFFDF8] py-2.5 px-3">
+      <div className="md:hidden w-full border-b border-line/70 bg-surface py-2.5 px-3">
         <div className="flex items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth px-1">
           {CATEGORY_CIRCLES.map((cat) => (
             <Link
@@ -326,7 +326,7 @@ export function AtelierHero() {
               className="flex flex-col items-center gap-1 group flex-shrink-0 cursor-pointer w-[68px]"
             >
               <div className="relative">
-                <div className="w-[60px] h-[60px] rounded-full p-[2px] bg-gradient-to-tr from-[#DCCDBB] via-[#F4EBE0] to-brand-caramel/40 group-hover:from-brand-caramel group-hover:to-champagne transition-all duration-300 shadow-sm">
+                <div className="w-[60px] h-[60px] rounded-full p-[2px] bg-gradient-to-tr from-sand via-canvas to-brand-caramel/40 group-hover:from-brand-caramel group-hover:to-champagne transition-all duration-300 shadow-sm">
                   <div className="w-full h-full rounded-full overflow-hidden bg-brand-sand relative">
                     <Image
                       src={cat.imageSrc}
@@ -345,7 +345,7 @@ export function AtelierHero() {
                 )}
               </div>
 
-              <span className="micro-label text-micro font-medium tracking-tight text-[#2B211B]/90 group-hover:text-brand-cocoa transition-colors text-center truncate max-w-[68px] mt-0.5">
+              <span className="micro-label text-micro font-medium tracking-tight text-ink/90 group-hover:text-brand-cocoa transition-colors text-center truncate max-w-[68px] mt-0.5">
                 {cat.label}
               </span>
             </Link>
@@ -416,19 +416,19 @@ export function AtelierHero() {
 
           {/* Top Info Bar: Location, Counter, and Play/Pause */}
           <div className="absolute inset-x-0 top-0 z-40 flex items-start justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 pointer-events-none">
-            <p className="micro-label text-micro sm:text-[11px] text-[#FFF9EF]/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
+            <p className="micro-label text-micro sm:text-[11px] text-ivory/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
               Independent Atelier · India
             </p>
             <div className="flex items-center gap-3 pointer-events-auto">
-              <p className="font-sans text-[11px] tabular-nums tracking-[0.18em] text-[#FFF9EF]/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
+              <p className="font-sans text-[11px] tabular-nums tracking-[0.18em] text-ivory/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
                 {String(index + 1).padStart(2, "0")}
-                <span className="text-[#FFF9EF]/45"> / {String(SLIDES.length).padStart(2, "0")}</span>
+                <span className="text-ivory/45"> / {String(SLIDES.length).padStart(2, "0")}</span>
               </p>
               <button
                 type="button"
                 onClick={() => setPaused((value) => !value)}
                 aria-pressed={paused}
-                className={`hero-round w-9 h-9 sm:w-8.5 sm:h-8.5 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-300 hover:border-[#FFF9EF]/70 active:bg-[#FFF9EF]/20 cursor-pointer ${FOCUS_RING}`}
+                className={`hero-round w-9 h-9 sm:w-8.5 sm:h-8.5 rounded-full border border-ivory/30 text-ivory flex items-center justify-center transition-colors duration-300 hover:border-ivory/70 active:bg-ivory/20 cursor-pointer ${FOCUS_RING}`}
               >
                 {paused ? (
                   <Play size={12} strokeWidth={1.5} aria-hidden="true" />
@@ -445,7 +445,7 @@ export function AtelierHero() {
             ref={introRef}
             className="absolute bottom-0 left-0 z-40 w-full max-w-[min(94vw,46rem)] px-5 pb-[4.75rem] sm:px-8 sm:pb-24 lg:px-14 lg:pb-28 pointer-events-none"
           >
-            <h1 className="font-serif font-medium text-[#FFF9EF] text-[clamp(2.8rem,10vw,8.5rem)] leading-[0.88] tracking-[-0.035em]">
+            <h1 className="font-serif font-medium text-ivory text-[clamp(2.8rem,10vw,8.5rem)] leading-[0.88] tracking-[-0.035em]">
               <span className="block overflow-hidden">
                 <span data-intro-line className="block">
                   Beyond
@@ -460,7 +460,7 @@ export function AtelierHero() {
             <span className="block overflow-hidden mt-4 sm:mt-5">
               <span
                 data-intro-line
-                className="block font-sans font-light text-[13px] sm:text-[15px] leading-[1.55] text-[#FFF9EF]/85 max-w-[38ch]"
+                className="block font-sans font-light text-[13px] sm:text-[15px] leading-[1.55] text-ivory/85 max-w-[38ch]"
               >
                 Waterproof 316L surgical stainless steel earrings &amp; archival organic canvas carry.
               </span>
@@ -475,7 +475,7 @@ export function AtelierHero() {
             <div className="overflow-hidden">
               <span
                 data-meta-line
-                className="block micro-label text-micro sm:text-[11px] text-[#C7AA7A]"
+                className="block micro-label text-micro sm:text-[11px] text-champagne"
               >
                 {slide.eyebrow}
               </span>
@@ -483,7 +483,7 @@ export function AtelierHero() {
             <div className="overflow-hidden mt-2 sm:mt-2.5">
               <h2
                 data-meta-line
-                className="block font-serif font-medium text-[#FFF9EF] text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[0.95] tracking-[-0.02em]"
+                className="block font-serif font-medium text-ivory text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[0.95] tracking-[-0.02em]"
               >
                 {slide.title}
               </h2>
@@ -492,13 +492,13 @@ export function AtelierHero() {
               <Link
                 data-meta-line
                 href={slide.href}
-                className={`hero-cta group pointer-events-auto inline-flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.2em] text-[#FFF9EF] ${FOCUS_RING}`}
+                className={`hero-cta group pointer-events-auto inline-flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.2em] text-ivory ${FOCUS_RING}`}
               >
                 <span className="relative">
                   {slide.cta}
                   <span
                     aria-hidden="true"
-                    className="hero-cta__rule absolute left-0 -bottom-1 h-px w-full bg-[#FFF9EF]"
+                    className="hero-cta__rule absolute left-0 -bottom-1 h-px w-full bg-ivory"
                   />
                 </span>
                 <ArrowRight
@@ -518,7 +518,7 @@ export function AtelierHero() {
                 type="button"
                 onClick={() => goTo(indexRef.current - 1)}
                 aria-label="Previous collection"
-                className={`hero-round w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-200 hover:border-[#FFF9EF]/70 active:bg-[#FFF9EF]/20 cursor-pointer ${FOCUS_RING}`}
+                className={`hero-round w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-ivory/30 text-ivory flex items-center justify-center transition-colors duration-200 hover:border-ivory/70 active:bg-ivory/20 cursor-pointer ${FOCUS_RING}`}
               >
                 <ArrowLeft size={15} strokeWidth={1.5} aria-hidden="true" />
               </button>
@@ -526,7 +526,7 @@ export function AtelierHero() {
                 type="button"
                 onClick={() => goTo(indexRef.current + 1)}
                 aria-label="Next collection"
-                className={`hero-round w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#FFF9EF]/30 text-[#FFF9EF] flex items-center justify-center transition-colors duration-200 hover:border-[#FFF9EF]/70 active:bg-[#FFF9EF]/20 cursor-pointer ${FOCUS_RING}`}
+                className={`hero-round w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-ivory/30 text-ivory flex items-center justify-center transition-colors duration-200 hover:border-ivory/70 active:bg-ivory/20 cursor-pointer ${FOCUS_RING}`}
               >
                 <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
               </button>
@@ -547,15 +547,15 @@ export function AtelierHero() {
                     <span
                       className={`block font-sans text-micro tabular-nums tracking-[0.2em] transition-colors duration-300 ${
                         isCurrent
-                          ? "text-[#C7AA7A] font-semibold"
-                          : "text-[#FFF9EF]/55 group-hover:text-[#FFF9EF]/85"
+                          ? "text-champagne font-semibold"
+                          : "text-ivory/55 group-hover:text-ivory/85"
                       }`}
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span
                       className={`hero-seg__track mt-1.5 block h-px w-full overflow-hidden ${
-                        isCurrent ? "bg-[#FFF9EF]/50" : "bg-[#FFF9EF]/20"
+                        isCurrent ? "bg-ivory/50" : "bg-ivory/20"
                       }`}
                     >
                       <span
@@ -563,7 +563,7 @@ export function AtelierHero() {
                           segFills.current[i] = el;
                         }}
                         aria-hidden="true"
-                        className="block h-px w-full origin-left bg-[#C7AA7A]"
+                        className="block h-px w-full origin-left bg-champagne"
                         style={{ transform: i < index ? "scaleX(1)" : "scaleX(0)" }}
                       />
                     </span>
@@ -579,20 +579,20 @@ export function AtelierHero() {
           SECTION 3: TRUST ASSURANCE STRIP
          ========================================================================= */}
       {/* Mobile Marquee (< md) */}
-      <div className="md:hidden w-full overflow-hidden border-b border-[#EADFCF]/60 bg-[#FFFDF8] py-2.5 select-none">
+      <div className="md:hidden w-full overflow-hidden border-b border-line/60 bg-surface py-2.5 select-none">
         <div className="marquee-track flex items-center">
           <div className="flex items-center shrink-0">
             {TRUST_PERKS.map((perk, idx) => {
               const Icon = perk.icon;
               return (
                 <div key={idx} className="flex items-center gap-2 pr-6 shrink-0">
-                  <div className="w-5 h-5 rounded-full bg-brand-sand/60 flex items-center justify-center text-brand-cocoa border border-[#DCCDBB]/60">
+                  <div className="w-5 h-5 rounded-full bg-brand-sand/60 flex items-center justify-center text-brand-cocoa border border-line/60">
                     <Icon size={11} strokeWidth={1.5} />
                   </div>
                   <span className="font-sans text-micro font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
                     {perk.title}
                   </span>
-                  <span className="text-micro text-[#2B211B]/60 whitespace-nowrap">
+                  <span className="text-micro text-ink/60 whitespace-nowrap">
                     · {perk.desc}
                   </span>
                   <span className="text-brand-caramel text-micro ml-4 select-none">✦</span>
@@ -605,13 +605,13 @@ export function AtelierHero() {
               const Icon = perk.icon;
               return (
                 <div key={`dup-${idx}`} className="flex items-center gap-2 pr-6 shrink-0">
-                  <div className="w-5 h-5 rounded-full bg-brand-sand/60 flex items-center justify-center text-brand-cocoa border border-[#DCCDBB]/60">
+                  <div className="w-5 h-5 rounded-full bg-brand-sand/60 flex items-center justify-center text-brand-cocoa border border-line/60">
                     <Icon size={11} strokeWidth={1.5} />
                   </div>
                   <span className="font-sans text-micro font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
                     {perk.title}
                   </span>
-                  <span className="text-micro text-[#2B211B]/60 whitespace-nowrap">
+                  <span className="text-micro text-ink/60 whitespace-nowrap">
                     · {perk.desc}
                   </span>
                   <span className="text-brand-caramel text-micro ml-4 select-none">✦</span>
@@ -623,20 +623,20 @@ export function AtelierHero() {
       </div>
 
       {/* Desktop 4-Column Grid (>= md) */}
-      <div className="hidden md:block w-full bg-[#FFFDF8] border-b border-[#EADFCF]/70 py-4 px-6 lg:px-14">
-        <div className="max-w-7xl mx-auto grid grid-cols-4 gap-6 divide-x divide-[#EADFCF]/70">
+      <div className="hidden md:block w-full bg-surface border-b border-line/70 py-4 px-6 lg:px-14">
+        <div className="max-w-7xl mx-auto grid grid-cols-4 gap-6 divide-x divide-line/70">
           {TRUST_PERKS.map((perk, idx) => {
             const Icon = perk.icon;
             return (
               <div key={perk.title} className={`flex items-center gap-3 ${idx > 0 ? "pl-6" : ""}`}>
-                <div className="w-8 h-8 rounded-full bg-brand-sand/60 flex items-center justify-center flex-shrink-0 text-brand-cocoa border border-[#DCCDBB]/60">
+                <div className="w-8 h-8 rounded-full bg-brand-sand/60 flex items-center justify-center flex-shrink-0 text-brand-cocoa border border-line/60">
                   <Icon size={15} strokeWidth={1.5} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <h4 className="micro-label text-[11px] font-semibold text-brand-espresso tracking-wider uppercase truncate">
                     {perk.title}
                   </h4>
-                  <p className="text-micro text-[#2B211B]/70 tracking-wide mt-0.5 truncate">
+                  <p className="text-micro text-ink/70 tracking-wide mt-0.5 truncate">
                     {perk.desc}
                   </p>
                 </div>

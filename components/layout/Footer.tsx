@@ -17,8 +17,8 @@ export function Footer() {
 
   return (
     <footer id="finale" className="w-full bg-canvas text-ink antialiased flex flex-col justify-between border-t border-line/50">
-      {/* PART 1: THE EDITORIAL INVITATION (Luminous Parchment #F4EBDD) */}
-      <div className="relative w-full bg-[#F4EBDD] text-ink pt-16 md:pt-24 pb-20 md:pb-24 px-6 md:px-14 lg:px-20 border-b border-line">
+      {/* PART 1: THE EDITORIAL INVITATION (Luminous Parchment Canvas) */}
+      <div className="relative w-full bg-canvas text-ink pt-16 md:pt-24 pb-20 md:pb-24 px-6 md:px-14 lg:px-20 border-b border-line">
         {/* Top Folio / Micro Metadata Header */}
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between pb-10 border-b border-line/60 mb-14">
           <div className="flex items-center space-x-3">
@@ -34,9 +34,9 @@ export function Footer() {
 
         {/* Centerpiece Editorial Invitation */}
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#2B211B] leading-none mb-6">
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-ink leading-none mb-6">
             THE ORDINARY CAN WAIT.{" "}
-            <span className="inline-block text-[#C7AA7A] font-light align-baseline ml-1 transform hover:rotate-45 transition-transform duration-500 cursor-default select-none">
+            <span className="inline-block text-champagne font-light align-baseline ml-1 transform hover:rotate-45 transition-transform duration-500 cursor-default select-none">
               ✦
             </span>
           </h2>
@@ -55,18 +55,18 @@ export function Footer() {
             </div>
           ) : (
             <form className="w-full max-w-xl mx-auto" onSubmit={handleSubmit}>
-              <div className="relative group flex items-end border-b border-[#806044]/40 hover:border-[#2B211B] focus-within:border-[#2B211B] pb-3 transition-colors duration-300">
+              <div className="relative group flex items-end border-b border-brand-cocoa/40 hover:border-ink focus-within:border-ink pb-3 transition-colors duration-300">
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
                   required
-                  className="w-full bg-transparent border-none p-0 text-[#2B211B] placeholder-[#806044]/60 text-sm sm:text-base focus:ring-0 focus:outline-none"
+                  className="w-full bg-transparent border-none p-0 text-ink placeholder-brand-cocoa/60 text-sm sm:text-base focus:ring-0 focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="ml-4 flex-shrink-0 micro-label text-[#2B211B] hover:text-[#A9855F] font-semibold transition-colors duration-200 pb-0.5 flex items-center gap-1.5 group-hover:translate-x-1"
+                  className="ml-4 flex-shrink-0 micro-label text-ink hover:text-[Field] font-semibold transition-colors duration-200 pb-0.5 flex items-center gap-1.5 group-hover:translate-x-1"
                 >
                   <span>JOIN</span>
                   <span className="text-base leading-none">→</span>
@@ -130,25 +130,25 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center border-t border-line/40 text-[#6B6058] micro-label gap-3">
+        <div className="max-w-5xl mx-auto mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center border-t border-line/40 text-ink/75 micro-label gap-3">
           <span>ALL INDIA EXPRESS DELIVERY</span>
           <span>EST. 2024 · BAZZARO LIFESTYLE</span>
         </div>
       </div>
 
-      {/* PART 2: THE BAZZARO BRAND MONUMENT (Signature Caramel Field #A9855F) */}
-      <div className="relative w-full bg-[#A9855F] text-[#FFF9EF] px-6 md:px-14 lg:px-20 pt-20 pb-12 flex flex-col justify-between items-center overflow-hidden">
-        <div className="absolute inset-0 bg-[#A9855F] opacity-95 pointer-events-none"></div>
+      {/* PART 2: THE BAZZARO BRAND MONUMENT (Signature Caramel Field) */}
+      <div className="relative w-full bg-brand-caramel text-ivory px-6 md:px-14 lg:px-20 pt-20 pb-12 flex flex-col justify-between items-center overflow-hidden">
+        <div className="absolute inset-0 bg-brand-caramel opacity-95 pointer-events-none"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/10 pointer-events-none"></div>
 
         <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
-          <div className="flex items-center space-x-6 text-[#FFF9EF]/60 text-xs mb-8">
+          <div className="flex items-center space-x-6 text-ivory/60 text-xs mb-8">
             <span>✦</span>
-            <span className="h-[1px] w-12 bg-[#FFF9EF]/20"></span>
-            <span className="micro-label tracking-widest uppercase text-[#FFF9EF]/80">
+            <span className="h-[1px] w-12 bg-ivory/20"></span>
+            <span className="micro-label tracking-widest uppercase text-ivory/80">
               FINE JEWELLERY &amp; SCULPTURAL ATELIER
             </span>
-            <span className="h-[1px] w-12 bg-[#FFF9EF]/20"></span>
+            <span className="h-[1px] w-12 bg-ivory/20"></span>
             <span>✦</span>
           </div>
 
@@ -165,10 +165,10 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="w-24 h-[1px] bg-[#FFF9EF]/30 my-8"></div>
+          <div className="w-24 h-[1px] bg-ivory/30 my-8"></div>
 
           {/* Directory */}
-          <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 micro-label text-[#FFF9EF]/85 tracking-widest uppercase">
+          <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 micro-label text-ivory/85 tracking-widest uppercase">
             <a
               href="https://instagram.com"
               target="_blank"
@@ -177,7 +177,7 @@ export function Footer() {
             >
               Instagram
             </a>
-            <span className="text-[#FFF9EF]/30 text-xs select-none">·</span>
+            <span className="text-ivory/30 text-xs select-none">·</span>
             <a
               href="https://pinterest.com"
               target="_blank"
@@ -186,14 +186,14 @@ export function Footer() {
             >
               Pinterest
             </a>
-            <span className="text-[#FFF9EF]/30 text-xs select-none">·</span>
+            <span className="text-ivory/30 text-xs select-none">·</span>
             <Link
               href="/contact"
               className="hover:text-white transition-opacity duration-200 opacity-80"
             >
               Contact
             </Link>
-            <span className="text-[#FFF9EF]/30 text-xs select-none">·</span>
+            <span className="text-ivory/30 text-xs select-none">·</span>
             <a
               href="https://wa.me/919999999999"
               target="_blank"
@@ -201,29 +201,29 @@ export function Footer() {
               className="hover:text-white transition-opacity duration-200 opacity-80 flex items-center gap-1"
             >
               <span>Concierge (WhatsApp)</span>
-              <span className="text-micro text-[#FFF9EF]/70">↗</span>
+              <span className="text-micro text-ivory/70">↗</span>
             </a>
           </nav>
         </div>
 
         {/* Bottom Footer Metadata */}
-        <div className="relative z-10 w-full max-w-6xl mx-auto mt-16 pt-8 border-t border-[#FFF9EF]/15">
+        <div className="relative z-10 w-full max-w-6xl mx-auto mt-16 pt-8 border-t border-ivory/15">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
-            <div className="text-xs text-[#FFF9EF]/70 font-light">
+            <div className="text-xs text-ivory/70 font-light">
               © {new Date().getFullYear()} BAZZARO. ALL RIGHTS RESERVED.
             </div>
 
             {/* Payment Emblems */}
-            <div className="flex items-center space-x-3 opacity-70 hover:opacity-90 transition-opacity select-none text-micro tracking-wider text-[#FFF9EF]">
-              <span className="border border-[#FFF9EF]/30 px-2 py-0.5">UPI</span>
-              <span className="border border-[#FFF9EF]/30 px-2 py-0.5">RUPAY</span>
-              <span className="border border-[#FFF9EF]/30 px-2 py-0.5">VISA</span>
-              <span className="border border-[#FFF9EF]/30 px-2 py-0.5">MASTERCARD</span>
-              <span className="border border-[#FFF9EF]/30 px-2 py-0.5">NETBANKING</span>
+            <div className="flex items-center space-x-3 opacity-70 hover:opacity-90 transition-opacity select-none text-micro tracking-wider text-ivory">
+              <span className="border border-ivory/30 px-2 py-0.5">UPI</span>
+              <span className="border border-ivory/30 px-2 py-0.5">RUPAY</span>
+              <span className="border border-ivory/30 px-2 py-0.5">VISA</span>
+              <span className="border border-ivory/30 px-2 py-0.5">MASTERCARD</span>
+              <span className="border border-ivory/30 px-2 py-0.5">NETBANKING</span>
             </div>
 
             {/* Policy Links */}
-            <div className="flex items-center space-x-4 text-xs text-[#FFF9EF]/70 font-light">
+            <div className="flex items-center space-x-4 text-xs text-ivory/70 font-light">
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
               <span>·</span>
               <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>

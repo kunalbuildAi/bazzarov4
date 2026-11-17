@@ -383,7 +383,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
 
                             {activeItem.rating && (
                               <div className="flex items-center gap-1 mt-1 text-[11px] text-ink/60">
-                                <Star size={11} className="fill-amber-500 text-amber-500" />
+                                <Star size={11} className="fill-champagne text-champagne" />
                                 <span>{activeItem.rating}</span>
                                 {activeItem.reviewCount && (
                                   <span className="text-ink/40">
@@ -402,7 +402,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                             className={cn(
                               "flex-1 h-9 px-3 rounded-brand text-xs font-semibold tracking-wide flex items-center justify-center gap-1.5 transition-all",
                               addedSlugs[activeItem.slug]
-                                ? "bg-green-700 text-white"
+                                ? "bg-success text-ivory"
                                 : "bg-ink text-cream hover:bg-ink-soft active:scale-95"
                             )}
                           >
@@ -567,7 +567,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                                 className={cn(
                                   "size-7 rounded-brand flex items-center justify-center transition-all",
                                   isAdded
-                                    ? "bg-green-700 text-white"
+                                    ? "bg-success text-ivory"
                                     : "bg-ink text-cream hover:bg-ink-soft active:scale-95"
                                 )}
                               >
@@ -596,7 +596,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                         className={cn(
                           "px-4 py-2 rounded-brand text-xs font-semibold tracking-wide flex items-center gap-2 transition-all shadow-sm",
                           isLookAdded
-                            ? "bg-green-700 text-white"
+                            ? "bg-success text-ivory"
                             : "bg-red text-cream hover:bg-red/90 active:scale-95"
                         )}
                       >

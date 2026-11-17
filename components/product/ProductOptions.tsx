@@ -111,7 +111,7 @@ export function ProductOptions({
           onClick={handleInstantBuy}
           className="group w-full relative overflow-hidden bg-brand-cocoa hover:bg-ink text-ivory px-6 py-4 text-xs font-semibold uppercase tracking-widest transition-all duration-300 shadow-md rounded-xs flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
         >
-          <Zap className="size-4 text-peach-light fill-peach-light animate-pulse" />
+          <Zap className="size-4 text-champagne fill-champagne animate-pulse" />
           <span>Buy with UPI / Card · Extra 5% Off</span>
           <span className="text-micro bg-white/20 px-2 py-0.5 rounded-full font-sans tabular-nums normal-case tracking-normal">
             ₹{Math.round(product.price * 0.95)}
@@ -143,7 +143,7 @@ export function ProductOptions({
         {added ? `${product.name} added to bag` : ""}
       </p>
       {product.sizes.length > 1 && !size && (
-        <p className="text-[11px] text-red-600 -mt-2 mb-2">
+        <p className="text-[11px] text-error -mt-2 mb-2">
           Please select a size before proceeding.
         </p>
       )}

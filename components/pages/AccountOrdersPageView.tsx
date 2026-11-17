@@ -47,7 +47,7 @@ export function AccountOrdersPageView() {
             </p>
             <Link
               href="/shop/"
-              className="mt-6 inline-block bg-[#2B211B] hover:bg-brand-cocoa text-[#FAF6F0] text-xs uppercase tracking-widest-plus rounded-full px-8 py-3.5 transition-colors font-sans shadow-xs"
+              className="mt-6 inline-block bg-ink hover:bg-brand-cocoa text-surface text-xs uppercase tracking-widest-plus rounded-full px-8 py-3.5 transition-colors font-sans shadow-xs"
             >
               Explore Collection
             </Link>
@@ -66,9 +66,9 @@ export function AccountOrdersPageView() {
                       <span
                         className={cn(
                           "text-micro uppercase font-sans tracking-wider px-2.5 py-0.5 rounded-full border",
-                          order.status === "delivered" && "bg-emerald-50 text-emerald-800 border-emerald-200",
+                          order.status === "delivered" && "bg-success/10 text-success border-success/30",
                           order.status === "shipped" && "bg-caramel/15 text-cocoa border-caramel/30",
-                          order.status === "processing" && "bg-amber-50 text-amber-800 border-amber-200"
+                          order.status === "processing" && "bg-sand/30 text-ink border-line"
                         )}
                       >
                         {order.status}

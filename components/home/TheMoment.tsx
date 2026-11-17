@@ -4,7 +4,7 @@ export function TheMoment() {
   return (
     <section
       id="moment"
-      className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-[#2B211B] text-brand-ivory font-sans antialiased selection:bg-brand-caramel selection:text-white"
+      className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-ink text-brand-ivory font-sans antialiased selection:bg-brand-caramel selection:text-white"
     >
       {/* Full-Bleed Cinematic Background Image */}
       <div className="absolute inset-0 w-full h-full z-0">

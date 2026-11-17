@@ -95,13 +95,13 @@ export function ContactPageView() {
               </div>
 
               {/* High Contrast Dark Salon Card */}
-              <div className="bg-[#2B211B] text-[#FFF9EF] rounded-2xl p-7 border border-[#3D2E24] shadow-card">
+              <div className="bg-ink text-ivory rounded-2xl p-7 border border-ink shadow-card">
                 <span className="micro-label text-brand-caramel flex items-center gap-1.5 font-semibold">
                   <MapPin size={12} />
                   SALON APPOINTMENTS
                 </span>
-                <h4 className="font-serif text-xl text-[#FFF9EF] mt-2">Private Salons by Appointment</h4>
-                <p className="text-xs text-[#FFF9EF]/85 mt-2 font-sans leading-relaxed">
+                <h4 className="font-serif text-xl text-ivory mt-2">Private Salons by Appointment</h4>
+                <p className="text-xs text-ivory/85 mt-2 font-sans leading-relaxed">
                   Private viewings of fine jewellery and bridal suites available at our partner boutique salons in Mumbai and New Delhi.
                 </p>
                 <Link

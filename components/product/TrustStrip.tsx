@@ -37,7 +37,7 @@ export function TrustStrip({ className }: { className?: string }) {
           key={title}
           className="flex items-start gap-2.5 p-2 bg-surface/40 border border-line/60 rounded-xs"
         >
-          <div className="size-6 rounded-full bg-peach-light/50 border border-peach/50 flex items-center justify-center shrink-0 mt-0.5">
+          <div className="size-6 rounded-full bg-sand/50 border border-line flex items-center justify-center shrink-0 mt-0.5">
             <Icon size={12} className="text-brand-cocoa" strokeWidth={1.8} aria-hidden="true" />
           </div>
           <div className="min-w-0">
