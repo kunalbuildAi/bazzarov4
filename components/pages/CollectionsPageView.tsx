@@ -56,7 +56,7 @@ const COLLECTION_VISUALS: Record<
     image: "/images/gifting_diwali.jpg",
     vol: "Vol. 06",
     materials: "Custom Linen Boxes · Wax Seals",
-    tagline: "Bespoke Festive & Corporate Suites",
+    tagline: "Custom Festive & Corporate Suites",
     badge: "Private Gifting",
   },
 };
@@ -114,7 +114,7 @@ export function CollectionsPageView({
               <span className="micro-label text-caramel flex items-center gap-1.5">
                                 FEATURED MONOGRAPH
               </span>
-              <span className="text-line">—</span>
+              <span className="text-line">·</span>
               <span className="text-xs font-sans tabular-nums text-cocoa">CHAPTER 01</span>
             </div>
 
@@ -269,7 +269,7 @@ export function CollectionsPageView({
       <section className="py-16 bg-espresso text-ivory">
         <Container>
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="micro-label text-champagne">BESPOKE CURATION</span>
+            <span className="micro-label text-champagne">CUSTOM CURATION</span>
             <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
               Custom Corporate &amp; Wedding Suites
             </h2>

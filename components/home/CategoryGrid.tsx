@@ -86,7 +86,7 @@ export function CategoryGrid() {
           <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden bg-ink/5">
             <Image
               src={cat.image}
-              alt={`${cat.title} — ${cat.description}`}
+              alt={`${cat.title} : ${cat.description}`}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

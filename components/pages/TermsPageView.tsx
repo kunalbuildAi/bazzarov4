@@ -34,7 +34,7 @@ export function TermsPageView() {
               2. Hallmark &amp; Material Certification
             </h2>
             <p>
-              All BAZZARO anti-tarnish joaillerie is crafted from certified surgical 316L stainless steel — hypoallergenic, waterproof, and finished to a permanent mirror or hammered polish. Every precious edition is inspected, laser-hallmarked, and accompanied by a signed Certificate of Provenance. Canvas editions are engineered with 100% heavyweight 18oz GOTS-certified organic cotton duck.
+              All BAZZARO anti-tarnish joaillerie is crafted from certified surgical 316L stainless steel, hypoallergenic, waterproof, and finished to a permanent mirror or hammered polish. Every precious edition is inspected, laser-hallmarked, and accompanied by a signed Certificate of Provenance. Canvas editions are engineered with 100% heavyweight 18oz GOTS-certified organic cotton duck.
             </p>
           </section>
 
@@ -49,10 +49,10 @@ export function TermsPageView() {
 
           <section>
             <h2 className="font-serif text-2xl text-espresso mb-3 font-normal">
-              4. Bespoke &amp; Custom Orders
+              4. Custom &amp; Made-to-Order Commissions
             </h2>
             <p>
-              Commissions featuring personalized initials, custom metal purity adjustments, or bespoke wedding favors are handcrafted specifically to client specifications and are non-cancellable once casting begins.
+              Commissions featuring personalized initials, custom metal purity adjustments, or custom wedding favors are handcrafted specifically to client specifications and are non-cancellable once casting begins.
             </p>
           </section>
         </div>

@@ -59,7 +59,7 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
               BEYOND THE MONOGRAPH
             </span>
             <h3 className="font-serif text-3xl sm:text-4xl text-ivory font-normal leading-tight">
-              Looking for a specific heirloom or bespoke corporate edition?
+              Looking for a specific heirloom or custom corporate edition?
             </h3>
             <p className="font-serif text-lg text-ivory/75 mt-4 leading-relaxed">
               Explore our permanent jewelry edits, fine anti-tarnish stainless steel talismans, and heavyweight canvas carry with complimentary insured transit.

@@ -8,7 +8,7 @@ import type { Guide } from "@/lib/data/guides";
 const ARTICLE_IMAGES: Record<string, string> = {
   "anti-tarnish stainless steel-care-preservation": "/images/monograph_candid.jpg",
   "lost-wax-casting-atelier": "/images/hero_model_2k.jpg",
-  "bespoke-gifting-etiquette": "/images/gifting_diwali.jpg",
+  "corporate-gifting-etiquette": "/images/gifting_diwali.jpg",
   "how-to-style-a-tote-bag": "/images/tote_hero.jpg",
   "caring-for-canvas-totes": "/images/monograph_tote.jpg",
   "choosing-the-right-tote-size": "/images/moment_poster.jpg",

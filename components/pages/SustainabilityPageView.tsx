@@ -14,10 +14,10 @@ const PILLARS = [
   },
   {
     icon: RefreshCw,
-    title: "Clean Vacuum PVD Process",
+    title: "Clean High-Vacuum Process",
     subtitle: "Zero Toxic Chemical Effluent",
     description:
-      "Unlike wet chemical electroplating that produces hazardous industrial wastewater and flakes in months, vacuum PVD is a dry, high-vacuum physical process with zero chemical runoff. It molecularly fuses durable color finishes that resist chipping and tarnishing.",
+      "Unlike wet chemical electroplating that produces hazardous industrial wastewater and flakes in months, our vacuum finish is a dry, high-vacuum physical process with zero chemical runoff. It molecularly fuses durable color finishes that resist chipping and tarnishing.",
   },
   {
     icon: Leaf,

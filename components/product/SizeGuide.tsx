@@ -70,7 +70,7 @@ export function SizeGuide({
 
         <div className="px-6 py-5">
           <p className="text-[13px] text-ink/70 leading-relaxed">
-            Bazzaro totes come in four sizes. Pick the one that matches how you carry —
+            Bazzaro totes come in four sizes. Pick the one that matches how you carry:
             if you&apos;re between sizes, we recommend sizing up.
           </p>
 

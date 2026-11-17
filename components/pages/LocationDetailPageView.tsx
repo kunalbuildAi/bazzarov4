@@ -26,7 +26,7 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
               {location.city}
             </h1>
             <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Private viewings, bespoke ring sizing, and personal consultations by appointment.
+              Private viewings, custom ring sizing, and personal consultations by appointment.
             </p>
           </div>
         </Container>

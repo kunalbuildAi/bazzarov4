@@ -471,7 +471,7 @@ export function CheckoutPageView() {
             >
               <Lock size={14} className="text-champagne" />
               <span>
-                {submitting ? "Placing Your Order…" : `Place Order — ${formatPrice(total)}`}
+                {submitting ? "Placing Your Order…" : `Place Order : ${formatPrice(total)}`}
               </span>
             </button>
           </form>

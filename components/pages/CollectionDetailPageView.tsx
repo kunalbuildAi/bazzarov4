@@ -26,13 +26,13 @@ const COLLECTION_BANNERS: Record<
     image: "/images/monograph_solis.jpg",
     vol: "VOLUME 02",
     material: "Surgical 316L Stainless Steel",
-    curatorQuote: "“Sculptural silhouettes engineered in surgical 316L stainless steel for effortless everyday wear.”",
+    curatorQuote: "“Sculptural silhouettes engineered in surgical 316L stainless steel for daily wear.”",
   },
   "best-sellers": {
     image: "/images/monograph_candid.jpg",
     vol: "VOLUME 03",
     material: "Waterproof Jewellery & Archival Carry",
-    curatorQuote: "“Our most coveted creations — proven through daily wear, swimming, and celebrations across India.”",
+    curatorQuote: "“Our most coveted creations, proven through daily wear, swimming, and celebrations across India.”",
   },
   "archival-carry": {
     image: "/images/tote_hero.jpg",

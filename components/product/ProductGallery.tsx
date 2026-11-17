@@ -23,13 +23,13 @@ export function ProductGallery({
   const shots = images.length
     ? images.map((src, i) => ({
         src,
-        label: `${product.name} — view ${i + 1}`,
+        label: `${product.name} : view ${i + 1}`,
         indexStr: String(i + 1).padStart(2, "0"),
       }))
     : [
-        { src: null, label: `${product.name} — studio front`, indexStr: "01" },
-        { src: null, label: `${product.name} — detail 2`, indexStr: "02" },
-        { src: null, label: `${product.name} — detail 3`, indexStr: "03" },
+        { src: null, label: `${product.name} : studio front`, indexStr: "01" },
+        { src: null, label: `${product.name} : detail 2`, indexStr: "02" },
+        { src: null, label: `${product.name} : detail 3`, indexStr: "03" },
       ];
 
   const [activeSlide, setActiveSlide] = useState(0);

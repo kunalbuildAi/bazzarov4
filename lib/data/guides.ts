@@ -2,15 +2,15 @@ import { Guide } from "@/lib/types";
 
 export const guides: Guide[] = [
   {
-    slug: "stainless-steel-pvd-care",
-    title: "Stainless Steel & PVD Gold Care: The Anti-Tarnish Manual",
-    excerpt: "Surgical-grade 316L stainless steel bonded with vacuum PVD stainless steel is 100% waterproof and built to endure. Here is how to maintain its radiant finish.",
+    slug: "stainless-steel-care",
+    title: "Stainless Steel Gold-Tone Care: The Anti-Tarnish Manual",
+    excerpt: "Surgical-grade 316L stainless steel bonded with vacuum-bonded stainless steel is 100% waterproof and built to endure. Here is how to maintain its radiant finish.",
     category: "Jewellery Care",
     publishedAt: "2026-06-15",
     readTime: "4 min read",
     content: [
-      "316L surgical-grade stainless steel with vacuum PVD stainless steel plating is virtually indestructible: 100% waterproof, sweatproof, and resistant to environmental oxidation. Unlike cheap brass or fashion alloys, it will never flake, rust, or turn your skin green.",
-      "You can comfortably wear BAZZARO earrings in the shower, during high-intensity gym sessions, and through humid monsoons. PVD (Physical Vapor Deposition) creates an atomic-level bond with the steel, providing extraordinary wear resistance.",
+      "316L surgical-grade stainless steel with vacuum-bonded molecular finish is virtually indestructible: 100% waterproof, sweatproof, and resistant to environmental oxidation. Unlike cheap brass or fashion alloys, it will never flake, rust, or turn your skin green.",
+      "You can comfortably wear BAZZARO earrings in the shower, during high-intensity gym sessions, and through humid monsoons. Our high-vacuum molecular process creates an atomic-level bond with the steel, providing extraordinary wear resistance.",
       "To maintain mirror luster, simply rinse with lukewarm water and mild organic soap if needed, then wipe dry with a soft cloth. Store each pair in its unbleached linen pouch when traveling to prevent scratch friction from keys or other hard items.",
     ],
   },
@@ -24,13 +24,13 @@ export const guides: Guide[] = [
     readTime: "5 min read",
     content: [
       "Every BAZZARO jewellery piece begins with a sculpted physical wax model. We carve organic silhouettes by hand, exploring fluid contours and balanced weight distribution.",
-      "Once perfected, the wax form is encased in a ceramic investment plaster and placed in a high-temperature kiln. The wax melts away entirely — hence 'lost wax' — leaving behind a pristine negative cavity of microscopic precision.",
-      "Certified surgical 316L stainless steel is cast into the vacuum chamber, filling every contour. After cooling, each piece is hand-deburred, ultrasonic cleaned, polished to a mirror sheen, and treated with high-vacuum PVD coating for complete anti-tarnish protection.",
+      "Once perfected, the wax form is encased in a ceramic investment plaster and placed in a high-temperature kiln. The wax melts away entirely, hence 'lost wax', leaving behind a pristine negative cavity of microscopic precision.",
+      "Certified surgical 316L stainless steel is cast into the vacuum chamber, filling every contour. After cooling, each piece is hand-deburred, ultrasonic cleaned, polished to a mirror sheen, and treated with high-vacuum molecular coating for complete anti-tarnish protection.",
     ],
   },
   {
-    slug: "bespoke-gifting-etiquette",
-    title: "The Art of Bespoke Corporate & Wedding Gifting",
+    slug: "corporate-gifting-etiquette",
+    title: "The Art of Corporate & Wedding Gifting",
     excerpt:
       "Why mass-produced corporate swag is obsolete, and how to create lasting memory with personalized wax-sealed luxury suites.",
     category: "Gifting Suites",
@@ -38,8 +38,8 @@ export const guides: Guide[] = [
     readTime: "4 min read",
     content: [
       "In an era overwhelmed by ephemeral plastic novelty items, executive recipients appreciate weight and silence. A thoughtful gift should feel like an heirloom from the very moment the wax seal is broken.",
-      "Our Gifting Directorate works with wedding parties and corporate executives to create custom bespoke suites: waterproof 316L stainless steel talismans, hot-stamped gold foil linen boxes, and custom embroidered 18oz canvas carry.",
-      "Lead time for bespoke monograms is typically 10 to 14 days. Every suite is shipped in insured tamper-evident packaging directly to recipients or presented in collective vanity trunks.",
+      "Our Gifting Directorate works with wedding parties and corporate executives to create custom gifting suites: waterproof 316L stainless steel talismans, hot-stamped metallic foil linen boxes, and custom embroidered 18oz canvas carry.",
+      "Lead time for custom monograms is typically 10 to 14 days. Every suite is shipped in insured tamper-evident packaging directly to recipients or presented in collective vanity trunks.",
     ],
   },
   {
@@ -67,7 +67,7 @@ export const guides: Guide[] = [
     content: [
       "Natural unbleached duck canvas softens gracefully over time. Small smudges can be spot-cleaned with a cool damp cloth and mild organic soap rather than washing the entire tote.",
       "Because our pieces are screenprinted with non-toxic botanical water-based pigments, avoid chlorine bleaches and petroleum solvents.",
-      "Air dry flat or hang away from harsh direct sunlight. Never tumble dry — gentle air drying keeps the canvas weave taut and the solid brass hardware spotless.",
+      "Air dry flat or hang away from harsh direct sunlight. Never tumble dry: gentle air drying keeps the canvas weave taut and the solid brass hardware spotless.",
     ],
   },
   {
@@ -80,8 +80,8 @@ export const guides: Guide[] = [
     readTime: "4 min read",
     content: [
       "An everyday tote should fit a 15 or 16-inch laptop, water flask, leather notebook, and personal essentials with room to spare.",
-      "Our interior pockets feature brass zipper security so passport, keys, and phone stay elevated and accessible rather than sinking to the bottom of the bag.",
-      "Check the handle drop: a 28cm drop provides effortless shoulder clearance even over heavyweight winter coats.",
+      "Our interior pockets feature brass zipper security so passport, keys, and phone stay upright and accessible rather than sinking to the bottom of the bag.",
+      "Check the handle drop: a 28cm drop provides comfortable shoulder clearance even over heavyweight winter coats.",
     ],
   },
 ];

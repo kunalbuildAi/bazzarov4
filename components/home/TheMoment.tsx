@@ -52,7 +52,7 @@ export function TheMoment() {
 
         <div className="mt-6 md:mt-10 max-w-xl">
           <p className="font-serif italic text-2xl sm:text-3xl md:text-4xl text-ivory/95 leading-snug poster-text-shadow">
-            “Waterproof 316L steel — swim, sweat, shower, repeat.”
+            “Waterproof 316L steel: swim, sweat, shower, repeat.”
           </p>
         </div>
       </div>

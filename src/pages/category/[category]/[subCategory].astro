@@ -28,7 +28,7 @@ if (!category || !sub) {
 const productList = await getProductsByCategoryAsync(category.slug, sub.slug);
 
 const collectionSchema = collectionPageJsonLd({
-  name: `${sub.name} — ${category.name}`,
+  name: `${sub.name} : ${category.name}`,
   description: `Discover handcrafted ${sub.name.toLowerCase()} in our ${category.name} atelier. ${sub.description}`,
   url: `/category/${category.slug}/${sub.slug}/`,
   products: productList,
@@ -42,7 +42,7 @@ const breadcrumbs = breadcrumbJsonLd([
 ---
 
 <Layout
-  title={`${sub.name} — ${category.name} | BAZZARO`}
+  title={`${sub.name} : ${category.name} | BAZZARO`}
   description={`Discover handcrafted ${sub.name.toLowerCase()} in our ${category.name} atelier. ${sub.description}`}
   jsonLd={[collectionSchema, breadcrumbs]}
 >

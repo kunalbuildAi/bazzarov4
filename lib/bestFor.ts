@@ -51,7 +51,7 @@ const CATEGORY_HIGHLIGHTS: Record<string, string[]> = {
 /** Per-condition call-outs. */
 const CONDITION_HIGHLIGHTS = {
   new: ["New this season"],
-  sale: ["On sale — limited stock"],
+  sale: ["On sale: limited stock"],
 } as const;
 
 /**

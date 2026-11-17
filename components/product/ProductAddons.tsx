@@ -41,7 +41,7 @@ const JEWELLERY_ADDONS: AddonItem[] = [
     name: "Riviera Ribbed anti-tarnish stainless steel Huggies",
     price: 849,
     compareAtPrice: 1550,
-    description: "Fluted micro-hoops designed to pair seamlessly in multi-pierced ears.",
+    description: "Fluted micro-hoops designed to pair in multi-pierced ears.",
     imageSrc: "/images/products/riviera-ribbed-huggies.jpg",
     productSlug: "riviera-ribbed-huggies",
   },

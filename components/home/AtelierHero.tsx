@@ -79,7 +79,7 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
     sublabel: "Custom Sets",
     href: "/corporate-gifting",
     imageSrc: "/images/gifting_hero.jpg",
-    tag: "Bespoke",
+    tag: "Custom",
   },
   {
     id: "new-in",
@@ -354,7 +354,7 @@ export function AtelierHero() {
       </div>
 
       {/* =========================================================================
-          SECTION 2: THE HERO — Silky Cinematic Crossfade with Subtle Kinetic Zoom
+          SECTION 2: THE HERO : Silky Cinematic Crossfade with Subtle Kinetic Zoom
          ========================================================================= */}
       <div
         ref={stageRef}

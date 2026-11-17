@@ -20,7 +20,7 @@ export const categories: Category[] = [
     slug: "canvas",
     name: "Canvas Totes",
     description:
-      "100% heavyweight cotton canvas art-print totes at ₹600 — durable, spacious, and screen-printed by BAZZARO.",
+      "100% heavyweight cotton canvas art-print totes at ₹600: durable, spacious, and screen-printed by BAZZARO.",
     seoTitle: "Aesthetic Canvas Tote Bags Online India (₹600) | BAZZARO",
     seoDescription: "Shop 100% heavyweight cotton canvas tote bags at BAZZARO for ₹600. Durable aesthetic prints, reinforced stitching, spacious 38x40cm volume, and fast shipping.",
     subCategories: [

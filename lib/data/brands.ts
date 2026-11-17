@@ -7,13 +7,13 @@ export const brands: Brand[] = [
     name: "BAZZARO Maison",
     tagline: "Beyond Ordinary. Wearable sculpture & archival carry.",
     description:
-      "The flagship atelier line — spanning waterproof 316L surgical stainless steel jewellery and heavyweight 18oz organic duck canvas carry.",
+      "The flagship atelier line, spanning waterproof 316L surgical stainless steel jewellery and heavyweight 18oz organic duck canvas carry.",
   },
   {
     slug: "bazzaro-joaillerie",
     name: "BAZZARO Joaillerie",
     tagline: "Surgical 316L stainless steel jewellery.",
-    description: "Crafted for effortless daily wear. Waterproof chunky hoops, tactile sun medallions, and baroque pearl drops designed to outlive trends without tarnishing.",
+    description: "Crafted for daily wear. Waterproof chunky hoops, tactile sun medallions, and baroque pearl drops designed to outlive trends without tarnishing.",
   },
   {
     slug: "bazzaro-archival",

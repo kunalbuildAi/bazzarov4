@@ -24,7 +24,7 @@ export const collections: Collection[] = [
   {
     slug: "solis-joaillerie",
     name: "The Solis Joaillerie Series",
-    description: "Sculpted in surgical 316L stainless steel with vacuum PVD protective finish. Sun talismans, organic contour hoops, and architectural huggies.",
+    description: "Sculpted in surgical 316L stainless steel with vacuum-bonded protective finish. Sun talismans, organic contour hoops, and architectural huggies.",
     seoDescription: "Shop the Solis Joaillerie Series in waterproof Surgical 316L Stainless Steel at BAZZARO. Anti-tarnish chunky hoops, sun medallion drops, and celestial huggies.",
     productSlugs: [
       "croissant-dome-hoops",
@@ -103,9 +103,9 @@ export const collections: Collection[] = [
   },
   {
     slug: "gifting-editions",
-    name: "Bespoke Gifting Suites",
+    name: "Custom Gifting Suites",
     description: "Curated for corporate leaders and festive celebrations. Presented in rigid cocoa boxes with champagne ribbons, custom wax seals, and certificates of hallmark authenticity.",
-    seoDescription: "Discover bespoke corporate, wedding, and festive gifting suites at BAZZARO.",
+    seoDescription: "Discover custom corporate, wedding, and festive gifting suites at BAZZARO.",
     productSlugs: [
       "fleur-baroque-pearl-drops",
       "croissant-dome-hoops",

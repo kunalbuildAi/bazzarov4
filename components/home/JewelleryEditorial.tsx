@@ -190,7 +190,7 @@ export function JewelleryEditorial() {
         <div className="relative z-30 w-full pt-8 md:pt-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-t border-ink/15">
           <div className="max-w-md">
             <p className="text-xs sm:text-sm tracking-[0.04em] font-light leading-relaxed text-ink/75">
-              Modern jewellery designed for effortless everyday wear. Sculpted in waterproof 316L stainless steel —
+              Modern jewellery designed for daily wear. Sculpted in waterproof 316L stainless steel:
               shower-safe, sweat-proof, and hypoallergenic.
             </p>
           </div>

@@ -35,9 +35,9 @@ export const products: Product[] = [
     seoDescription: "Shop our iconic Croissant Dôme chunky hoop earrings in waterproof 316L stainless steel in surgical 316L stainless steel. Anti-tarnish, featherlight hollow construction, and skin-safe.",
     keywords: [
         "croissant hoop earrings",
-        "chunky gold hoops",
+        "chunky gold-tone hoops",
         "anti tarnish earrings",
-        "waterproof gold huggies",
+        "waterproof gold-tone huggies",
         "french dome hoops",
         "hypoallergenic earrings india"
 ]
@@ -51,7 +51,7 @@ export const products: Product[] = [
     categorySlug: "jewellery",
     subCategorySlug: "earrings",
     brandSlug: "bazzaro-joaillerie",
-    description: "Tactile braided maritime cord hoops finished in satin-brushed waterproof 316L stainless steel. A rich nautical rope texture that elevates basic denim and crisp linen tailoring.",
+    description: "Tactile braided maritime cord hoops finished in satin-brushed waterproof 316L stainless steel. A rich nautical rope texture that pairs with basic denim and crisp linen tailoring.",
     details: [
         "Surgical-Grade 316L Stainless Steel (Anti-Tarnish Finish)",
         "Intertwined helical rope cable design",
@@ -73,11 +73,11 @@ export const products: Product[] = [
     seoDescription: "Discover Corda twisted rope hoop earrings crafted in waterproof 316L stainless steel. Waterproof, anti-tarnish texture with secure click-lock closure.",
     keywords: [
         "twisted rope hoop earrings",
-        "braided gold hoops",
+        "braided gold-tone hoops",
         "rope texture earrings",
         "waterproof hoops",
         "anti tarnish jewelry",
-        "daily wear gold earrings"
+        "daily wear gold-tone earrings"
 ]
   },
   {
@@ -93,7 +93,7 @@ export const products: Product[] = [
     details: [
         "Surgical 316L Stainless Steel with Anti-Tarnish Finish",
         "Sculpted hexagonal star contour with softened inner rims",
-        "Seamless click-in post closure",
+        "Hinged click-in post closure",
         "Featherlight 4.2g pair weight for zero ear fatigue",
         "100% Waterproof, rust-proof & anti-tarnish"
 ],
@@ -111,11 +111,11 @@ export const products: Product[] = [
     seoDescription: "Shop Astraea geometric star hoop earrings in radiant waterproof 316L stainless steel. Anti-tarnish, featherlight celestial contour designed for daily comfort.",
     keywords: [
         "star hoop earrings",
-        "celestial gold hoops",
+        "celestial gold-tone hoops",
         "geometric earrings",
         "wavy star huggies",
         "anti tarnish earrings",
-        "minimalist gold jewelry"
+        "minimalist gold-tone jewelry"
 ]
   },
   {
@@ -146,12 +146,12 @@ export const products: Product[] = [
     reviewCount: 29,
     bestFor: ["Ear Stacking","Textured Layering","Daily Comfort"],
     seoTitle: "Caviar Granulated Beaded Hoops in Stainless Steel | BAZZARO",
-    seoDescription: "Elevate your ear stack with Caviar beaded hoop earrings in waterproof 316L stainless steel. Dotted sphere texture, waterproof finish, and hypoallergenic titanium post.",
+    seoDescription: "Expand your ear stack with Caviar beaded hoop earrings in waterproof 316L stainless steel. Dotted sphere texture, waterproof finish, and hypoallergenic titanium post.",
     keywords: [
         "beaded hoop earrings",
-        "caviar gold hoops",
+        "caviar gold-tone hoops",
         "dotted hoop earrings",
-        "granulated gold huggies",
+        "granulated gold-tone huggies",
         "waterproof earrings india",
         "anti tarnish jewelry"
 ]
@@ -188,7 +188,7 @@ export const products: Product[] = [
     keywords: [
         "chunky teardrop earrings",
         "teardrop hoop earrings",
-        "waterdrop gold earrings",
+        "waterdrop gold-tone earrings",
         "bottega style teardrop hoops",
         "anti tarnish statement hoops",
         "anti-tarnish stainless steel earrings"
@@ -203,10 +203,10 @@ export const products: Product[] = [
     categorySlug: "jewellery",
     subCategorySlug: "earrings",
     brandSlug: "bazzaro-joaillerie",
-    description: "The definitive everyday round hoop. Clean 3mm tubular contour finished to a radiant high polish that pairs seamlessly with gold necklaces and wrist cuffs.",
+    description: "The definitive everyday round hoop. Clean 3mm tubular contour finished to a radiant high polish that pairs with gold-tone necklaces and wrist cuffs.",
     details: [
         "Surgical 316L Stainless Steel with Anti-Tarnish Finish",
-        "25mm diameter — perfectly proportioned medium drop",
+        "25mm diameter: perfectly proportioned medium drop",
         "Precision latch-back closure with security click",
         "Balanced hollow core weighing only 3.8g pair",
         "Waterproof & anti-tarnish lifetime lustre"
@@ -222,13 +222,13 @@ export const products: Product[] = [
     reviewCount: 41,
     bestFor: ["Everyday Uniform","Desk to Dinner","Capsule Wardrobe"],
     seoTitle: "Aurelia Classic Polished Tubular Hoops in Stainless Steel | BAZZARO",
-    seoDescription: "Aurelia timeless tubular gold hoop earrings in waterproof 316L stainless steel. 25mm medium diameter, ultra-smooth mirror finish, and hypoallergenic daily comfort.",
+    seoDescription: "Aurelia tubular gold-tone hoop earrings in waterproof 316L stainless steel. 25mm medium diameter, ultra-smooth mirror finish, and hypoallergenic daily comfort.",
     keywords: [
-        "everyday gold hoop earrings",
+        "everyday gold-tone hoop earrings",
         "classic tubular hoops",
-        "medium gold hoops",
+        "medium gold-tone hoops",
         "minimalist hoop earrings",
-        "anti tarnish gold hoops",
+        "anti tarnish gold-tone hoops",
         "hypoallergenic earrings"
 ]
   },
@@ -241,11 +241,11 @@ export const products: Product[] = [
     categorySlug: "jewellery",
     subCategorySlug: "earrings",
     brandSlug: "bazzaro-joaillerie",
-    description: "An airy 32mm architectural wire hoop punctuated by spaced sphere stations. Captures an orbital solar rhythm that turns effortlessly with your gestures.",
+    description: "An airy 32mm architectural wire hoop punctuated by spaced sphere stations. Captures an orbital solar rhythm that turns with your gestures.",
     details: [
         "Surgical 316L Stainless Steel with Anti-Tarnish Finish",
         "Spaced spherical bead stations welded by hand",
-        "Whisper-light wire construction (zero lobe strain)",
+        "Lightweight wire construction (zero lobe strain)",
         "Secure hinge-and-notch closure",
         "Hypoallergenic and sweat resistant"
 ],
@@ -258,16 +258,16 @@ export const products: Product[] = [
     stock: 25,
     rating: 4.9,
     reviewCount: 27,
-    bestFor: ["Architectural Styling","Dinner Dates","Elevated Basics"],
+    bestFor: ["Architectural Styling","Dinner Dates","Everyday Basics"],
     seoTitle: "Solis Orbit Station Bead Hoop Earrings in Stainless Steel | BAZZARO",
     seoDescription: "Shop Solis station bead hoop earrings in waterproof 316L stainless steel. 32mm orbital wire accented with floating sphere beads, anti-tarnish and featherlight.",
     keywords: [
         "station bead hoop earrings",
         "beaded circle earrings",
-        "large gold hoop earrings",
+        "large gold-tone hoop earrings",
         "orbital bead hoops",
         "anti tarnish earrings",
-        "contemporary gold jewelry"
+        "contemporary gold-tone jewelry"
 ]
   },
   {
@@ -283,7 +283,7 @@ export const products: Product[] = [
     details: [
         "Surgical 316L Stainless Steel (100% Anti-Tarnish)",
         "Fine vertical fluted ribbing across the face",
-        "Seamless clicker closure with recessed hinge",
+        "Snug clicker closure with recessed hinge",
         "Curved post engineered for sleeping comfort",
         "Anti-tarnish, water-safe & 100% nickel free"
 ],
@@ -303,7 +303,7 @@ export const products: Product[] = [
         "ribbed huggie earrings",
         "small chunky huggies",
         "second piercing earrings",
-        "textured gold huggie",
+        "textured gold-tone huggie",
         "waterproof huggies",
         "anti tarnish earrings india"
 ]
@@ -339,10 +339,10 @@ export const products: Product[] = [
     seoDescription: "Shop Quadra hand-hammered molten square stud earrings in waterproof 316L stainless steel. Brutalist geometric plate with rich light reflection and hypoallergenic post.",
     keywords: [
         "hammered square earrings",
-        "brutalist gold studs",
+        "brutalist gold-tone studs",
         "molten plate earrings",
         "textured stud earrings",
-        "statement gold studs",
+        "statement gold-tone studs",
         "anti tarnish jewelry"
 ]
   },
@@ -376,7 +376,7 @@ export const products: Product[] = [
     seoTitle: "Solaris Fan Palm Tassel Drop Earrings in Stainless Steel | BAZZARO",
     seoDescription: "Shop Solaris fan palm tassel drop earrings in waterproof 316L stainless steel. Radiant sunburst openwork with cascading liquid chain fringes for festive occasions.",
     keywords: [
-        "gold tassel drop earrings",
+        "gold-tone tassel drop earrings",
         "chain fringe earrings",
         "sunburst drop earrings",
         "art deco palm earrings",
@@ -404,7 +404,7 @@ export const products: Product[] = [
     material: "Surgical 316L Stainless Steel & Natural Freshwater Baroque Pearl",
     dimensions: "52 × 24 mm",
     sizes: ["One Size"],
-    colors: ["Gold & Pearl Ivory"],
+    colors: ["Gold-Tone & Pearl Ivory"],
     imageTone: "cream",
     isNew: true,
     stock: 16,
@@ -418,7 +418,7 @@ export const products: Product[] = [
         "baroque pearl earrings",
         "floral statement earrings",
         "wedding guest earrings",
-        "gold pearl drops",
+        "gold-tone pearl drops",
         "anti tarnish jewelry"
 ]
   },
@@ -442,7 +442,7 @@ export const products: Product[] = [
     material: "Surgical 316L Stainless Steel with Hand-Applied Midnight Enamel",
     dimensions: "62 × 20 mm",
     sizes: ["One Size"],
-    colors: ["Gold & Midnight Onyx"],
+    colors: ["Gold-Tone & Midnight Onyx"],
     imageTone: "cream",
     isNew: true,
     stock: 18,
@@ -454,7 +454,7 @@ export const products: Product[] = [
     keywords: [
         "black onyx flower earrings",
         "floral fringe drop earrings",
-        "gold tassel earrings",
+        "gold-tone tassel earrings",
         "evening drop earrings",
         "statement floral earrings",
         "anti tarnish jewellery"
@@ -492,7 +492,7 @@ export const products: Product[] = [
     keywords: [
         "monstera leaf earrings",
         "tropical leaf earrings",
-        "botanical gold jewellery",
+        "botanical gold-tone jewellery",
         "statement leaf earrings",
         "anti tarnish drops",
         "resort wear earrings"
@@ -507,7 +507,7 @@ export const products: Product[] = [
     categorySlug: "jewellery",
     subCategorySlug: "earrings",
     brandSlug: "bazzaro-joaillerie",
-    description: "Intricate filigree solar rays emanate from an open circular halo, suspended from a sculpted fan stud. An ethereal talisman celebrating the timeless energy of the sun.",
+    description: "Intricate filigree solar rays emanate from an open circular halo, suspended from a sculpted fan stud. An ethereal talisman inspired by the energy of the sun.",
     details: [
         "Surgical 316L Stainless Steel (100% Anti-Tarnish)",
         "Openwork halo letting light radiate through",
@@ -531,7 +531,7 @@ export const products: Product[] = [
         "sunburst drop earrings",
         "celestial chandelier earrings",
         "halo drop earrings",
-        "openwork gold earrings",
+        "openwork gold-tone earrings",
         "festive earrings india",
         "anti tarnish jewelry"
 ]
@@ -567,10 +567,10 @@ export const products: Product[] = [
     seoDescription: "Shop Lunaire double molten disc drop earrings in waterproof 316L stainless steel. Fluid articulated circular discs with organic light reflection and featherlight wear.",
     keywords: [
         "hammered disc drop earrings",
-        "double circle gold earrings",
+        "double circle gold-tone earrings",
         "molten coin drops",
-        "liquid gold earrings",
-        "contemporary gold jewellery",
+        "liquid gold-tone earrings",
+        "contemporary gold-tone jewellery",
         "anti tarnish drops"
 ]
   },
@@ -606,7 +606,7 @@ export const products: Product[] = [
     keywords: [
         "sun and moon drop earrings",
         "celestial medallion earrings",
-        "talisman gold earrings",
+        "talisman gold-tone earrings",
         "engraved coin drops",
         "astrology jewelry",
         "anti tarnish earrings"
@@ -627,7 +627,7 @@ export const products: Product[] = [
         "Elongated oval huggie silhouette (28mm length)",
         "High-shine mirror polish that catches light from all angles",
         "Concealed click-lock hinge mechanism",
-        "Featherlight 5.6g per pair — zero ear pull"
+        "Featherlight 5.6g per pair: zero ear pull"
 ],
     material: "Surgical 316L Stainless Steel",
     dimensions: "28 × 18 mm",
@@ -644,9 +644,9 @@ export const products: Product[] = [
     keywords: [
         "chunky oval hoop earrings",
         "elongated huggie earrings",
-        "doorknocker gold hoops",
+        "doorknocker gold-tone hoops",
         "hollow lightweight hoops",
-        "anti tarnish gold hoops",
+        "anti tarnish gold-tone hoops",
         "waterproof jewelry"
 ]
   },
@@ -689,7 +689,7 @@ export const products: Product[] = [
     categorySlug: "botanical-floral",
     subCategorySlug: "everyday",
     brandSlug: "bazzaro-studio",
-    description: "A soft blush floral print over heavyweight cream cotton canvas — an effortless everyday tote with an editorial art-studio feel.",
+    description: "A soft blush floral print over heavyweight cotton canvas. A structured everyday tote with an editorial art-studio feel.",
     "details": [
       "100% heavyweight cotton canvas",
       "38 × 40 × 14 cm",
@@ -736,7 +736,7 @@ export const products: Product[] = [
     "categorySlug": "botanical-floral",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "Roses in muted vintage tones bloom across this roomy cream canvas tote, crafted for effortless daily carry and romantic charm.",
+    "description": "Roses in muted vintage tones bloom across this roomy cotton canvas tote, crafted for daily carry.",
     "details": [
       "100% heavyweight cotton canvas",
       "38 × 40 × 14 cm",
@@ -783,7 +783,7 @@ export const products: Product[] = [
     "categorySlug": "botanical-floral",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "A heritage rose print on heavyweight canvas gives this tote timeless, gallery-wall elegance with generous depth.",
+    "description": "A heritage rose print on heavyweight canvas gives this tote gallery-wall elegance with generous depth.",
     "details": [
       "100% heavyweight cotton canvas",
       "38 × 40 × 14 cm",
@@ -830,7 +830,7 @@ export const products: Product[] = [
     "categorySlug": "botanical-floral",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "A loose meadow of scattered wildflowers printed across cream canvas — casual, sun-drenched and built for everyday carry.",
+    "description": "A loose meadow of scattered wildflowers printed across cotton canvas: casual, sun-drenched and built for everyday carry.",
     "details": [
       "100% cotton canvas",
       "38 × 40 × 14 cm",
@@ -971,7 +971,7 @@ export const products: Product[] = [
     "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "A structured everyday work tote in unbleached cream cotton canvas — durable architectural volume tailored for daily commutes and studio days.",
+    "description": "A structured everyday work tote in unbleached cotton canvas: durable architectural volume tailored for daily commutes and studio days.",
     "details": [
       "100% heavyweight cotton canvas",
       "38 × 40 × 14 cm",
@@ -1112,7 +1112,7 @@ export const products: Product[] = [
     "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "A gentle hand-lettered \"Be Kind\" sentiment printed across cream canvas — a positive, feel-good companion for everyday errands.",
+    "description": "A gentle hand-lettered \"Be Kind\" sentiment printed across cotton canvas: a positive, feel-good companion for everyday errands.",
     "details": [
       "100% cotton canvas",
       "36 × 38 × 12 cm",
@@ -1141,7 +1141,7 @@ export const products: Product[] = [
       "Thoughtful Gifting"
     ],
     "seoTitle": "Be Kind Canvas Tote Bag (₹600) | Hand Lettered Slogan Tote | BAZZARO",
-    "seoDescription": "Spread positivity with the Be Kind Canvas Tote Bag for only ₹600. Pure natural cotton, sturdy double stitching, and timeless script. Order your positive carry at BAZZARO.",
+    "seoDescription": "Spread positivity with the Be Kind Canvas Tote Bag for only ₹600. Pure natural cotton, sturdy double stitching, and hand-lettered script. Order your positive carry at BAZZARO.",
     "keywords": [
       "be kind tote bag 600",
       "inspirational tote bag",
@@ -1206,7 +1206,7 @@ export const products: Product[] = [
     "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "A compact, structured everyday mini tote in unbleached cream cotton canvas — tailored for coffee runs, quick errands, and daily essentials.",
+    "description": "A compact, structured everyday mini tote in unbleached cotton canvas: tailored for coffee runs, quick errands, and daily essentials.",
     "details": [
       "100% cotton canvas",
       "30 × 32 × 10 cm",
@@ -1253,7 +1253,7 @@ export const products: Product[] = [
     "categorySlug": "botanical-floral",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "A vibrant English cottage garden in full bloom across cream canvas — like carrying a fresh-cut bouquet wherever you wander.",
+    "description": "A vibrant English cottage garden in full bloom across cotton canvas: like carrying a fresh-cut bouquet wherever you wander.",
     "details": [
       "100% cotton canvas",
       "38 × 40 × 14 cm",
@@ -1300,7 +1300,7 @@ export const products: Product[] = [
     "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "A minimalist protective sigil and thoughtful \"Stay Safe\" motif on cream canvas — quiet reassurance for every daily commute.",
+    "description": "A minimalist protective sigil and thoughtful \"Stay Safe\" motif on cotton canvas: quiet reassurance for every daily commute.",
     "details": [
       "100% cotton canvas",
       "36 × 38 × 12 cm",
@@ -1347,7 +1347,7 @@ export const products: Product[] = [
     "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "The definitive studio canvas tote with an artistic print treatment — a clean, dependable daily bag celebrating classic craftsmanship.",
+    "description": "The definitive studio canvas tote with an artistic print treatment: a clean, dependable daily bag celebrating classic craftsmanship.",
     "details": [
       "100% cotton canvas",
       "38 × 40 × 14 cm",
@@ -1376,7 +1376,7 @@ export const products: Product[] = [
       "Everyday Use"
     ],
     "seoTitle": "Classic Canvas Print Tote Bag (₹600) | Studio Edition Everyday Carry | BAZZARO",
-    "seoDescription": "Shop the Classic Canvas Print Tote by BAZZARO for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and effortless style.",
+    "seoDescription": "Shop the Classic Canvas Print Tote by BAZZARO for ₹600. 38x40cm everyday carry silhouette in heavyweight cotton duck canvas. Built for longevity and daily use.",
     "keywords": [
       "classic canvas print tote",
       "everyday canvas tote 600",
@@ -1394,7 +1394,7 @@ export const products: Product[] = [
     "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "An artist's sketchbook aesthetic on cream canvas — gallery-casual painterly marks designed for creative, intentional everyday carry.",
+    "description": "An artist's sketchbook aesthetic on cotton canvas: gallery-casual painterly marks designed for creative, intentional everyday carry.",
     "details": [
       "100% cotton canvas",
       "38 × 40 × 14 cm",
@@ -1441,7 +1441,7 @@ export const products: Product[] = [
     "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "A calligraphic \"We Are All One\" statement over cream canvas — celebrating unity and shared human connection in an effortless silhouette.",
+    "description": "A calligraphic \"We Are All One\" statement over cotton canvas, celebrating unity and shared connection in a clean silhouette.",
     "details": [
       "100% cotton canvas",
       "36 × 38 × 12 cm",

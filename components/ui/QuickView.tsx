@@ -184,7 +184,7 @@ export function QuickView({
                 {product.colors && product.colors.length > 0 && (
                   <div className="mt-5 pt-4 border-t border-line/60">
                     <p className="text-micro uppercase tracking-wider text-muted mb-2 font-medium">
-                      Finish / Color — <span className="text-ink">{color}</span>
+                      Finish / Color: <span className="text-ink">{color}</span>
                     </p>
                     <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
                       {product.colors.map((c) => (
@@ -213,7 +213,7 @@ export function QuickView({
                 {product.sizes && product.sizes.length > 1 && (
                   <div className="mt-4">
                     <p className="text-micro uppercase tracking-wider text-muted mb-2 font-medium">
-                      Size — <span className="text-ink">{size}</span>
+                      Size: <span className="text-ink">{size}</span>
                     </p>
                     <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
                       {product.sizes.map((s) => (

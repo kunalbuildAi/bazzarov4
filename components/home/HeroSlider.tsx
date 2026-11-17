@@ -25,10 +25,10 @@ const SLIDES: HeroSlide[] = [
   {
     id: "essentials",
     number: "01",
-    eyebrow: "BAZZARO — Art You Carry",
+    eyebrow: "BAZZARO : Art You Carry",
     titleLines: ["Handcrafted Canvas.", "Direct at ₹600."],
     description:
-      "100% heavyweight cotton canvas art-print totes. Cut, stitched, and screen-printed in small batches for effortless everyday utility.",
+      "100% heavyweight cotton canvas art-print totes. Cut, stitched, and screen-printed in small batches for daily utility.",
     primaryCta: { label: "Shop all totes (₹600)", href: "/shop/" },
     secondaryCta: { label: "New in", href: "/collection/new-in/" },
     image: "/images/hero/hero-atelier.jpg",
@@ -73,7 +73,7 @@ const SLIDES: HeroSlide[] = [
     eyebrow: "Mindful Statements & Illustrated",
     titleLines: ["Carry kindness.", "Carry joy."],
     description:
-      "From Penguin Parade to Be Kind and We Are All One — uplifting illustrated art on natural ecru canvas.",
+      "From Penguin Parade to Be Kind and We Are All One. Uplifting illustrated art on natural ecru canvas.",
     primaryCta: { label: "Shop graphic prints", href: "/category/graphic-prints/" },
     secondaryCta: { label: "Be Kind tote", href: "/product/be-kind-tote/" },
     image: "/images/hero/hero-street.jpg",

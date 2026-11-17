@@ -31,7 +31,7 @@ const PILLARS: TrustPillar[] = [
     title: "Reinforced Box-X Seams",
     specification: "28 cm Shoulder Drop · 4-Point Stitching",
     description:
-      "Handle stress points are locked down with quadruple-pass box-X cross-stitching. Generous 28 cm drop length slides effortlessly over oversized coats and knitwear.",
+      "Handle stress points are locked down with quadruple-pass box-X cross-stitching. Generous 28 cm drop length fits easily over oversized coats and knitwear.",
   },
   {
     icon: Leaf,

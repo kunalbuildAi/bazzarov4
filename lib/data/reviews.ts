@@ -47,7 +47,7 @@ export const reviews: Review[] = [
     author: "Meera V. (South Delhi)",
     rating: 5,
     title: "The twisted texture catches so much light",
-    body: "Replaced my plain hoops with these. The braided rope detail gives them a much richer, high-jewellery look. Looks like real solid gold.",
+    body: "Replaced my plain hoops with these. The braided rope detail gives them a much richer, high-jewellery look. Looks like fine gold-tone jewellery.",
     date: "2026-10-09",
     verified: true,
     helpful: 14
@@ -135,7 +135,7 @@ export const reviews: Review[] = [
     author: "Rhea S. (Chennai)",
     rating: 5,
     title: "The holy grail everyday hoop",
-    body: "25mm is the exact sweet spot — not too tiny like a huggie, not overwhelming. Pairs with literally everything in my closet.",
+    body: "25mm is the exact sweet spot, not too tiny like a huggie, not overwhelming. Pairs with literally everything in my closet.",
     date: "2026-10-02",
     verified: true,
     helpful: 22
@@ -157,7 +157,7 @@ export const reviews: Review[] = [
     author: "Tara J. (Chandigarh)",
     rating: 5,
     title: "Lightweight and architectural",
-    body: "The floating gold beads along the thin wire frame look so editorial. Very airy on the ear.",
+    body: "The floating gold-tone beads along the thin wire frame look so editorial. Very airy on the ear.",
     date: "2026-10-07",
     verified: true,
     helpful: 12
@@ -167,7 +167,7 @@ export const reviews: Review[] = [
     productSlug: "solis-station-hoops",
     author: "Alia H. (South Delhi)",
     rating: 5,
-    title: "Elevates simple kurtas and western shirts",
+    title: "Pairs with simple kurtas and western shirts",
     body: "Versatile styling piece. The spacing between the beads creates great movement.",
     date: "2026-10-19",
     verified: true,
@@ -200,7 +200,7 @@ export const reviews: Review[] = [
     productSlug: "quadra-hammered-studs",
     author: "Mallika V. (Noida)",
     rating: 5,
-    title: "Brutalist molten gold at its best",
+    title: "Brutalist molten gold-tone at its best",
     body: "The rippled hammered surface looks like molten metal poured onto wax. Flat and comfortable against the earlobe.",
     date: "2026-10-04",
     verified: true,
@@ -245,7 +245,7 @@ export const reviews: Review[] = [
     author: "Simran K. (Amritsar)",
     rating: 5,
     title: "Wore these for my sister's sangeet",
-    body: "The natural baroque pearls have such a gorgeous lustre and the double flower petals look like heirloom gold. Received endless compliments!",
+    body: "The natural baroque pearls have such a gorgeous lustre and the double flower petals look like heirloom gold-tone. Received endless compliments!",
     date: "2026-10-08",
     verified: true,
     helpful: 41
@@ -266,7 +266,7 @@ export const reviews: Review[] = [
     productSlug: "nocturne-onyx-blossom-drops",
     author: "Divya C. (Kochi)",
     rating: 5,
-    title: "The black enamel and gold contrast is striking",
+    title: "The black enamel and gold-tone contrast is striking",
     body: "So elegant for an evening gown or dark silk saree. The liquid fringe reaches right down past the jawline.",
     date: "2026-10-10",
     verified: true,
@@ -332,7 +332,7 @@ export const reviews: Review[] = [
     productSlug: "lunaire-double-disc-drops",
     author: "Sneha P. (Bandra, Mumbai)",
     rating: 5,
-    title: "Brutalist molten gold plates",
+    title: "Brutalist molten gold-tone plates",
     body: "The double discs articulate smoothly and catch the light with every step. Perfect statement for minimal black dresses.",
     date: "2026-10-12",
     verified: true,
@@ -377,7 +377,7 @@ export const reviews: Review[] = [
     author: "Tara S. (Worli, Mumbai)",
     rating: 5,
     title: "Sculptural doorknocker look with zero weight",
-    body: "I love elongated oval hoops because they elongate the neck. These look like chunky 20g gold hoops but feel lighter than a coin.",
+    body: "I love elongated oval hoops because they elongate the neck. These look like chunky 20g gold-tone hoops but feel lighter than a coin.",
     date: "2026-10-15",
     verified: true,
     helpful: 33
@@ -400,7 +400,7 @@ export const reviews: Review[] = [
     rating: 5,
     title: "My everyday bag",
     body:
-      "I've carried this for six months and the shape has held. The handles are the right length for my shoulder — long enough to slip on, short enough not to drag. Worth every dollar.",
+      "I've carried this for six months and the shape has held. The handles are the right length for my shoulder, long enough to slip on, short enough not to drag. Worth every dollar.",
     date: "2026-06-18",
     verified: true,
     helpful: 24,
@@ -412,7 +412,7 @@ export const reviews: Review[] = [
     rating: 4,
     title: "Smaller than I expected",
     body:
-      "Genuinely mini — fits my phone, wallet, keys, and not much else. If you want to carry a book or water bottle, go up to the Classic. Quality is excellent.",
+      "Compact mini: fits my phone, wallet, keys, and not much else. If you want to carry a book or water bottle, go up to the Classic. Quality is excellent.",
     date: "2026-05-02",
     verified: true,
     helpful: 11,
@@ -460,7 +460,7 @@ export const reviews: Review[] = [
     rating: 4,
     title: "Wish the base was stiffer",
     body:
-      "Sags a little when empty. Not a deal-breaker — putting a book in the bottom fixes it.",
+      "Sags a little when empty. Not a deal-breaker: putting a book in the bottom fixes it.",
     date: "2026-04-28",
     verified: true,
     helpful: 14,
@@ -520,7 +520,7 @@ export const reviews: Review[] = [
     rating: 4,
     title: "Summer staple",
     body:
-      "Carries my towel and a water bottle to the park. Not waterproof — learned that the hard way. Otherwise great.",
+      "Carries my towel and a water bottle to the park. Not waterproof: learned that the hard way. Otherwise great.",
     date: "2026-06-25",
     verified: true,
     helpful: 6,
@@ -576,12 +576,12 @@ function generateReviewsForSlug(slug: string): Review[] {
     r1Title = "Patina development is sublime";
     r1Body = "Carried this for over 4 months now. The vegetable-tanned leather is breaking in with rich character, especially around the handles and base. True heirloom grade.";
     r2Title = "Rich leather aroma and supple hand";
-    r2Body = "The calfskin feels substantial yet pliable. The brass hardware has a tasteful antique finish rather than shiny cheap gold. Absolutely stunning in person.";
+    r2Body = "The calfskin feels substantial yet pliable. The brass hardware has a tasteful antique finish rather than shiny flash plating. Absolutely stunning in person.";
     r3Title = "The ultimate investment tote";
     r3Body = "Comfortably holds my 15-inch laptop, leather notebook, and daily kit. The internal slip pocket keeps keys and phone right where I need them.";
   } else if (isNylon) {
     r1Title = "Completely waterproof and featherlight";
-    r1Body = "Got caught in a severe rainstorm during my Tokyo subway commute. Water beaded right off and everything inside remained bone dry. Cleaned off with a damp cloth effortlessly.";
+    r1Body = "Got caught in a severe rainstorm during my Tokyo subway commute. Water beaded right off and everything inside remained bone dry. Cleaned off with a damp cloth easily.";
     r2Title = "The ideal high-mobility commuter bag";
     r2Body = "Rugged ripstop texture with high-density padding. It packs flat in luggage when needed but holds its shape during crowded transit.";
     r3Title = "Technical performance without the outdoor look";
@@ -590,7 +590,7 @@ function generateReviewsForSlug(slug: string): Review[] {
     r1Title = "Stunning raw golden weave";
     r1Body = "The handwoven natural jute has a rich artisanal grain that catches the light beautifully. The cotton lining keeps the interior completely smooth and snag-free.";
     r2Title = "My favorite seasonal companion";
-    r2Body = "Took this on a coastal weekend. Sits upright on any surface, holds a beach read, sun protection, and water tumbler. The leather trim elevates it substantially.";
+    r2Body = "Took this on a coastal weekend. Sits upright on any surface, holds a beach read, sun protection, and water tumbler. The leather trim finishes it cleanly.";
     r3Title = "Eco-conscious and exceptionally durable";
     r3Body = "Zero plastic feel, biodegradable fibers, and the reinforced base corners prevent the fraying typical of cheaper jute bags.";
   } else if (isWork) {
@@ -598,8 +598,8 @@ function generateReviewsForSlug(slug: string): Review[] {
     r1Body = "The padded compartment suspends my laptop off the bottom of the bag, which gives immense peace of mind when setting it down on hard floors. Superb engineering.";
     r2Title = "Clean organization without clutter";
     r2Body = "Compartments are thoughtfully sized for chargers, pens, and passports without creating awkward bulges on the exterior profile.";
-    r3Title = "Elevated office presence";
-    r3Body = "Transitions seamlessly from boardrooms to dinner. Sturdy base means it never falls over during meetings.";
+    r3Title = "Polished office presence";
+    r3Body = "Transitions from boardrooms to dinner. Sturdy base means it never falls over during meetings.";
   } else if (isWeekender) {
     r1Title = "Master of 48-hour getaways";
     r1Body = "Packed two full changes of clothes, dopp kit, extra boots, and laptop with room to spare. Fits overhead cabins without a struggle.";

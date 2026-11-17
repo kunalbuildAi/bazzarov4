@@ -162,7 +162,7 @@ export function Header({
             <Link href="/" className="inline-block group py-0.5" aria-label="bazzaro home">
               <Image
                 src="/images/bazzaro_logo_dark_v2.png"
-                alt="bazzaro — UNIQUELY YOU"
+                alt="bazzaro : UNIQUELY YOU"
                 width={130}
                 height={42}
                 priority
@@ -249,7 +249,7 @@ export function Header({
           >
             <Image
               src="/images/bazzaro_logo_ivory_v2.png"
-              alt="bazzaro — UNIQUELY YOU"
+              alt="bazzaro : UNIQUELY YOU"
               width={130}
               height={46}
               className="h-8 w-auto object-contain"

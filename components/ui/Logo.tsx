@@ -22,7 +22,7 @@ export function Logo({
   return (
     <span
       className={cn("inline-flex items-center select-none", className)}
-      aria-label="bazzaro — UNIQUELY YOU"
+      aria-label="bazzaro : UNIQUELY YOU"
     >
       <Image
         src={logoSrc}

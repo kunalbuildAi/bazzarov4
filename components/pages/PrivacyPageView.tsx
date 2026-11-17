@@ -38,7 +38,7 @@ export function PrivacyPageView() {
                 <strong>Patron Coordinates:</strong> Full name, verified shipping address, contact phone number, and email for dispatch manifests and BlueDart Air tracking.
               </li>
               <li>
-                <strong>Bespoke Inscription Data:</strong> Custom monogram initials, ring circumference specs, or personalized hallmark requests submitted to our concierge.
+                <strong>Custom Inscription Data:</strong> Custom monogram initials, ring circumference specs, or personalized hallmark requests submitted to our concierge.
               </li>
               <li>
                 <strong>Payment Verification:</strong> Transaction reference IDs processed securely via encrypted PCI-DSS Level 1 payment gateways (Razorpay, Stripe, UPI). We never store raw credit card numbers or banking passwords on our servers.

@@ -14,11 +14,11 @@ export const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         q: "What material is BAZZARO jewellery crafted from?",
-        a: "All BAZZARO jewellery is crafted from certified surgical-grade 316L stainless steel bonded with advanced vacuum PVD (Physical Vapor Deposition) coating. It is 100% waterproof, sweatproof, rust-resistant, hypoallergenic, and will never turn your skin green.",
+        a: "All BAZZARO jewellery is crafted from certified surgical-grade 316L stainless steel bonded with an advanced vacuum molecular vapor coating. It is 100% waterproof, sweatproof, rust-resistant, hypoallergenic, and will never turn your skin green.",
       },
       {
-        q: "How does vacuum PVD coating compare to standard fashion plating?",
-        a: "Standard flash plating on cheap brass or alloy chips and wears off in weeks. Vacuum PVD (Physical Vapor Deposition) is a high-vacuum industrial process that molecularly fuses a durable finish to medical-grade 316L surgical stainless steel. The result is a finish up to 10 times more scratch-resistant and completely immune to everyday water and sweat.",
+        q: "How does our vacuum molecular coating compare to standard fashion plating?",
+        a: "Standard flash plating on cheap brass or alloy chips and wears off in weeks. Our vacuum molecular bonding process is a high-vacuum industrial method that fuses a durable finish to medical-grade 316L surgical stainless steel. The result is a finish up to 10 times more scratch-resistant and completely immune to everyday water and sweat.",
       },
       {
         q: "Can I wear BAZZARO earrings in the shower, pool, or gym?",
@@ -30,11 +30,11 @@ export const FAQ_DATA: FAQCategory[] = [
       },
       {
         q: "Are BAZZARO earrings safe for sensitive earlobes?",
-        a: "Yes, absolutely. 316L stainless steel is medical and surgical grade—the exact grade used in surgical tools and piercing studs. It is completely nickel-free, lead-free, and hypoallergenic, making it ideal for easily irritated or sensitive ears.",
+        a: "Yes, absolutely. 316L stainless steel is medical and surgical grade, the exact grade used in surgical tools and piercing studs. It is completely nickel-free, lead-free, and hypoallergenic, making it ideal for easily irritated or sensitive ears.",
       },
       {
         q: "How should I clean and care for my stainless steel jewellery?",
-        a: "Because 316L stainless steel is naturally rust-proof and tough, maintenance is effortless. Simply rinse with warm water and mild soap if needed, then wipe dry with a soft cloth. Store in your complimentary linen pouch when traveling.",
+        a: "Because 316L stainless steel is naturally rust-proof and tough, maintenance is simple. Simply rinse with warm water and mild soap if needed, then wipe dry with a soft cloth. Store in your complimentary linen pouch when traveling.",
       },
     ],
   },
@@ -56,15 +56,15 @@ export const FAQ_DATA: FAQCategory[] = [
     ],
   },
   {
-    category: "Corporate & Bespoke Gifting",
+    category: "Corporate & Custom Gifting",
     items: [
       {
-        q: "Can we order bespoke gifting suites for Diwali, weddings, or corporate milestones?",
+        q: "Can we order custom gifting suites for Diwali, weddings, or corporate milestones?",
         a: "Absolutely. Our Gifting Directorate curates signature suites combining waterproof stainless steel jewellery, personalized wax-sealed greeting scrolls, and custom debossed archival totes. We cater to orders ranging from 25 to 5,000+ units.",
       },
       {
         q: "Are company monograms and custom foils available?",
-        a: "Yes. For corporate commissions, we offer custom hot-stamped gold foil logos on our linen boxes and custom embroidery or screenprinting on tote silhouettes. Contact concierge@bazzaro.in for our editorial lookbook and tiers.",
+        a: "Yes. For corporate commissions, we offer custom hot-stamped metallic foil logos on our linen boxes and custom embroidery or screenprinting on tote silhouettes. Contact concierge@bazzaro.in for our editorial lookbook and tiers.",
       },
     ],
   },

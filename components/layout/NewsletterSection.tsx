@@ -59,7 +59,7 @@ export function NewsletterSection() {
       {status === "success" ? (
         <div className="flex flex-col justify-center" role="status" aria-live="polite">
           <p className="text-sm text-ink">
-            You&apos;re on the list — check your inbox for your 15% off code.
+            You&apos;re on the list. Check your inbox for your 15% off code.
           </p>
         </div>
       ) : (

@@ -11,14 +11,14 @@ const PILLARS = [
     title: "Surgical 316L Stainless Steel",
     subtitle: "100% Waterproof, Anti-Tarnish & Sweatproof",
     description:
-      "Every piece is precision-crafted from medical-grade 316L surgical stainless steel. It will never corrode, rust, tarnish, or turn skin green—engineered for daily showers, workouts, and swimming.",
+      "Every piece is precision-crafted from medical-grade 316L surgical stainless steel. It will never corrode, rust, tarnish, or turn skin green, engineered for daily showers, workouts, and swimming.",
   },
   {
     num: "02",
-    title: "Vacuum PVD Molecular Finish",
+    title: "Vacuum Molecular Finish",
     subtitle: "Durable protective bond engineered for daily life",
     description:
-      "Unlike standard electroplating that fades or peels within months, our vacuum Physical Vapor Deposition (PVD) process molecularly fuses protective gold-tone and metallic finishes to surgical steel for enduring scratch resistance.",
+      "Unlike standard electroplating that fades or peels within months, our vacuum thermal vapor deposition process molecularly fuses protective gold-tone and metallic finishes to surgical steel for enduring scratch resistance.",
   },
   {
     num: "03",
@@ -38,9 +38,9 @@ const PILLARS = [
 
 const MILESTONES = [
   { year: "2023", title: "The Foundation", desc: "Developing durable, hypoallergenic 316L surgical stainless steel everyday earrings that resist water and sweat." },
-  { year: "2024", title: "Atelier Prototyping", desc: "Refining lost-wax casting and high-vacuum PVD finishes for long-lasting anti-tarnish jewelry." },
+  { year: "2024", title: "Atelier Prototyping", desc: "Refining lost-wax casting and high-vacuum bonded finishes for long-lasting anti-tarnish jewelry." },
   { year: "2025", title: "Archival Carry Launch", desc: "Debuting our 18oz architectural canvas series with custom solid brass hardware." },
-  { year: "2026", title: "Beyond Ordinary", desc: "Expanding nationwide delivery across India with bespoke presentation gifting suites." },
+  { year: "2026", title: "Beyond Ordinary", desc: "Expanding nationwide delivery across India with custom presentation gifting suites." },
 ];
 
 export function AboutPageView() {

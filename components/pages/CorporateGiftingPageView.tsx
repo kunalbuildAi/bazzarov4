@@ -91,7 +91,7 @@ const FAQS = [
   },
   {
     q: "What custom branding options are available?",
-    a: "We offer brass wax seals with your company crest, gold/silver foil hot stamping on keepsake gift boxes, debossed leather tags, and bespoke founder note cards printed on archival deckle-edge paper.",
+    a: "We offer brass wax seals with your company crest, metallic gold-tone or silver foil hot stamping on keepsake gift boxes, debossed leather tags, and bespoke founder note cards printed on archival deckle-edge paper.",
   },
   {
     q: "What is the typical production and delivery lead time?",
@@ -536,7 +536,7 @@ export function CorporateGiftingPageView() {
       <section className="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
         <div className="text-center max-w-xl mx-auto mb-14 space-y-3">
           <p className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
-            Seamless Execution
+            Direct Delivery
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink">
             How Corporate Gifting Works

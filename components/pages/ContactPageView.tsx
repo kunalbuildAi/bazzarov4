@@ -20,7 +20,7 @@ export function ContactPageView() {
               Concierge &amp; Contact
             </h1>
             <p className="font-serif text-xl sm:text-2xl text-ink/80 mt-4 leading-relaxed">
-              Have a question about ring sizing, product care, or bespoke gifting? Our team is here to assist you.
+              Have a question about ring sizing, product care, or custom gifting? Our team is here to assist you.
             </p>
           </div>
         </Container>
@@ -87,7 +87,7 @@ export function ContactPageView() {
                     OPERATING HOURS
                   </span>
                   <p className="font-sans text-xs sm:text-sm text-ink font-medium mt-1">
-                    Monday — Saturday · 10:00 — 19:00 IST
+                    Monday to Saturday · 10:00 to 19:00 IST
                   </p>
                   <p className="text-xs text-ink/70 mt-0.5">Orders dispatched daily with insured express delivery.</p>
                 </div>

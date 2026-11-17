@@ -54,7 +54,7 @@ export function ProductOptions({
     <div>
       <div className="flex items-center justify-between py-5 border-b border-line/60">
         <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">
-          Color — <span className="text-ink font-medium">{color}</span>
+          Color: <span className="text-ink font-medium">{color}</span>
         </span>
         <div className="flex gap-2" role="radiogroup" aria-label="Color">
           {product.colors.map((c) => (
@@ -78,7 +78,7 @@ export function ProductOptions({
       {product.sizes.length > 1 && (
         <div className="flex items-center justify-between py-5 border-b border-line/60">
           <span className="text-[11px] uppercase tracking-widest-plus text-ink/60">
-            Size {size ? `— ${size}` : ""}
+            Size {size ? `: ${size}` : ""}
           </span>
           <div className="flex flex-wrap justify-end gap-2" role="radiogroup" aria-label="Size">
             {product.sizes.map((s) => (
