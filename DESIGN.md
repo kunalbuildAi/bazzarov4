@@ -199,3 +199,12 @@ the hero.
 Not verifiable here: the visual judgement the rubric needs (composition, art direction, hover
 feel). This model cannot read images — confirmed by direct test — so the screenshot pass is left
 to a vision-capable model or the owner.
+
+## Desktop hero v2 (lg+)
+
+- **Split Architectural Stage**: On viewports >= 1024px (`lg:`), the hero replaces the dark full-bleed scrim with an asymmetric split stage (`grid-cols-12`). The left side (cols 1–7) rests on the natural `bg-canvas` ground with the "Beyond Ordinary" Cormorant headline, editorial sub-line, primary jewellery button, and an interactive 3-row collection index with animated progress hairlines.
+- **Tall Photo Plate**: The right side (cols 8–12) bleeds seamlessly to the right viewport edge on a `bg-sand` ground with a hairline `border-l border-line`. Images are displayed near their native aspect ratio (4:5) without upscale softening, scrims, or artificial gradients.
+- **The Rise Transition**: On slide changes, incoming imagery rises from the bottom edge upward via a GPU-accelerated `clip-path` inset (`inset(100% 0 0 0)` to `inset(0% 0 0 0)`) over 1.1s `expo.inOut` accompanied by an inner settle scale (1.08 to 1.0) and a riding 2px champagne accent line along the leading reveal edge.
+- **Overlapping Caption Seam**: An editorial caption card sits on `bg-surface` with `border border-line rounded-brand`, overlapping the column junction (`-left-14 bottom-12`) without obscuring key packshot details or subject portraits.
+- **Mobile Separation**: Viewports < 1024px retain the dedicated full-bleed mobile carousel, circle quick-nav story row, and marquee trust rail with zero layout regressions. Raw HTML exposes exactly one `<h1>` document element across all viewports.
+

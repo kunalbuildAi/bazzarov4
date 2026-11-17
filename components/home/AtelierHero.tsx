@@ -19,9 +19,16 @@ import {
 /** How long a collection holds the frame in ms. */
 const SLIDE_MS = 5000;
 
+/** Desktop header height measurement for viewport clamp calculation. */
+const HEADER_HEIGHT_DESKTOP = "58px";
+
 /** Focus ring that stays legible over campaign imagery (WCAG 2.4.7 / 2.4.11). */
 const FOCUS_RING =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory";
+
+/** Focus ring for light parchment/canvas ground. */
+const FOCUS_RING_LIGHT =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cocoa";
 
 // Mobile-only circular category quick-navigation
 interface CategoryCircle {
@@ -135,6 +142,51 @@ const SLIDES: CollectionSlide[] = [
   },
 ];
 
+interface DesktopSlide {
+  id: string;
+  imageSrc: string;
+  imageAlt: string;
+  eyebrow: string;
+  title: string;
+  cta: string;
+  href: string;
+  objectPosition: string;
+}
+
+const DESKTOP_SLIDES: DesktopSlide[] = [
+  {
+    id: "jewellery",
+    imageSrc: "/images/hero_model_desktop.webp",
+    imageAlt:
+      "Close portrait of a woman wearing a gold-tone sculptural earring and a textured ring",
+    eyebrow: "Surgical 316L Stainless Steel",
+    title: "Waterproof Jewellery",
+    cta: "Explore earrings",
+    href: "/category/jewellery/earrings/",
+    objectPosition: "50% 55%",
+  },
+  {
+    id: "totes",
+    imageSrc: "/images/tote_campaign_wide.webp",
+    imageAlt: "BAZZARO archival heavyweight organic cotton canvas carryall",
+    eyebrow: "18oz Organic Cotton Canvas",
+    title: "Archival Carryall",
+    cta: "Explore canvas totes",
+    href: "/category/canvas/",
+    objectPosition: "46% 40%",
+  },
+  {
+    id: "hoops",
+    imageSrc: "/images/joaillerie_campaign_wide.webp",
+    imageAlt: "BAZZARO Waterproof Surgical 316L Stainless Steel Jewellery",
+    eyebrow: "Surgical 316L Stainless Steel",
+    title: "Chunky Hoops",
+    cta: "Explore chunky hoops",
+    href: "/collection/solis-joaillerie/",
+    objectPosition: "52% 35%",
+  },
+];
+
 // Trust perks
 const TRUST_PERKS = [
   {
@@ -164,13 +216,25 @@ export function AtelierHero() {
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
 
+  // Mobile refs
   const stageRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
   const segFills = useRef<Array<HTMLSpanElement | null>>([]);
   const cycle = useRef<gsap.core.Timeline | null>(null);
 
+  // Desktop refs
+  const deskStageRef = useRef<HTMLDivElement>(null);
+  const deskIntroRef = useRef<HTMLDivElement>(null);
+  const deskCaptionRef = useRef<HTMLDivElement>(null);
+  const deskFills = useRef<Array<HTMLSpanElement | null>>([]);
+  const deskSlideRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const deskImgRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const deskLineRef = useRef<HTMLDivElement>(null);
+
   const indexRef = useRef(0);
+  const prevIndexRef = useRef(0);
+  const isFirstRender = useRef(true);
   const touchStartX = useRef<number | null>(null);
 
   const prefersReduced = () =>
@@ -196,7 +260,7 @@ export function AtelierHero() {
   }, []);
 
   // -------------------------------------------------------------------------
-  // Intro typography animation: subtle, luxurious entrance on page load
+  // Mobile Intro typography animation: subtle, luxurious entrance on page load
   // -------------------------------------------------------------------------
   useGSAP(
     () => {
@@ -225,7 +289,7 @@ export function AtelierHero() {
   );
 
   // -------------------------------------------------------------------------
-  // Meta collection text animation: smooth glide in on slide change
+  // Mobile Meta collection text animation: smooth glide in on slide change
   // -------------------------------------------------------------------------
   useGSAP(
     () => {
@@ -253,15 +317,148 @@ export function AtelierHero() {
   );
 
   // -------------------------------------------------------------------------
-  // Autoplay cycle with smooth progress tracking
+  // Desktop Intro typography animation: entrance on page load
+  // -------------------------------------------------------------------------
+  useGSAP(
+    () => {
+      const intro = deskIntroRef.current?.querySelectorAll<HTMLElement>("[data-desk-intro-line]");
+      if (prefersReduced()) {
+        if (intro) gsap.set(intro, { yPercent: 0, autoAlpha: 1 });
+        return;
+      }
+
+      if (intro && intro.length > 0) {
+        gsap.fromTo(
+          intro,
+          { yPercent: 80, autoAlpha: 0 },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: 0.9,
+            stagger: 0.08,
+            ease: "power3.out",
+            delay: 0.1,
+          }
+        );
+      }
+    },
+    { scope: deskStageRef }
+  );
+
+  // -------------------------------------------------------------------------
+  // Desktop Slide Rise Transition & Caption Reveal on Slide Change
+  // -------------------------------------------------------------------------
+  useGSAP(
+    () => {
+      if (isFirstRender.current) {
+        isFirstRender.current = false;
+        prevIndexRef.current = index;
+        return;
+      }
+
+      const prev = prevIndexRef.current;
+      prevIndexRef.current = index;
+
+      if (prev === index) return;
+
+      const incoming = deskSlideRefs.current[index];
+      const outgoing = deskSlideRefs.current[prev];
+      const incomingInner = deskImgRefs.current[index];
+      const line = deskLineRef.current;
+
+      const lines = deskCaptionRef.current?.querySelectorAll<HTMLElement>("[data-desk-meta-line]");
+
+      if (prefersReduced()) {
+        if (incoming) {
+          gsap.set(incoming, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, zIndex: 5 });
+        }
+        if (outgoing) {
+          gsap.set(outgoing, { opacity: 0, zIndex: 0 });
+        }
+        if (lines) {
+          gsap.set(lines, { yPercent: 0, autoAlpha: 1 });
+        }
+        return;
+      }
+
+      // 1. Caption text lift-out and settle-in
+      if (lines && lines.length > 0) {
+        gsap.to(lines, {
+          yPercent: -35,
+          autoAlpha: 0,
+          duration: 0.25,
+          ease: "power2.in",
+          onComplete: () => {
+            gsap.fromTo(
+              lines,
+              { yPercent: 35, autoAlpha: 0 },
+              {
+                yPercent: 0,
+                autoAlpha: 1,
+                duration: 0.6,
+                stagger: 0.07,
+                ease: "expo.out",
+              }
+            );
+          },
+        });
+      }
+
+      // 2. Rise animation: clipPath reveal from bottom + scale settle + champagne leading edge
+      if (incoming && outgoing) {
+        gsap.set(incoming, { zIndex: 10, opacity: 1, clipPath: "inset(100% 0% 0% 0%)" });
+        gsap.set(outgoing, { zIndex: 5 });
+
+        gsap.to(incoming, {
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 1.1,
+          ease: "expo.inOut",
+          onComplete: () => {
+            gsap.set(outgoing, { opacity: 0, zIndex: 0 });
+            gsap.set(incoming, { zIndex: 5 });
+          },
+        });
+
+        if (incomingInner) {
+          gsap.fromTo(
+            incomingInner,
+            { scale: 1.08 },
+            { scale: 1, duration: 1.4, ease: "expo.out" }
+          );
+        }
+
+        if (line) {
+          gsap.fromTo(
+            line,
+            { top: "100%", opacity: 1 },
+            {
+              top: "0%",
+              opacity: 1,
+              duration: 1.1,
+              ease: "expo.inOut",
+              onComplete: () => {
+                gsap.to(line, { opacity: 0, duration: 0.2 });
+              },
+            }
+          );
+        }
+      }
+    },
+    { dependencies: [index], scope: deskStageRef }
+  );
+
+  // -------------------------------------------------------------------------
+  // Autoplay cycle with smooth progress tracking for mobile & desktop
   // -------------------------------------------------------------------------
   useEffect(() => {
     if (reduced) return;
 
-    const fill = segFills.current[index];
     const duration = SLIDE_MS / 1000;
 
     segFills.current.forEach((el, i) => {
+      if (el) gsap.set(el, { scaleX: i < index ? 1 : 0 });
+    });
+    deskFills.current.forEach((el, i) => {
       if (el) gsap.set(el, { scaleX: i < index ? 1 : 0 });
     });
 
@@ -272,8 +469,15 @@ export function AtelierHero() {
       },
     });
 
-    if (fill) {
-      tl.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration, ease: "linear" });
+    const mobileFill = segFills.current[index];
+    const deskFill = deskFills.current[index];
+
+    if (mobileFill && deskFill) {
+      tl.fromTo([mobileFill, deskFill], { scaleX: 0 }, { scaleX: 1, duration, ease: "linear" });
+    } else if (mobileFill) {
+      tl.fromTo(mobileFill, { scaleX: 0 }, { scaleX: 1, duration, ease: "linear" });
+    } else if (deskFill) {
+      tl.fromTo(deskFill, { scaleX: 0 }, { scaleX: 1, duration, ease: "linear" });
     } else {
       tl.to({}, { duration });
     }
@@ -311,6 +515,7 @@ export function AtelierHero() {
   };
 
   const slide = SLIDES[index];
+  const deskSlide = DESKTOP_SLIDES[index];
 
   return (
     <section className="w-full bg-surface text-ink">
@@ -354,14 +559,14 @@ export function AtelierHero() {
       </div>
 
       {/* =========================================================================
-          SECTION 2: THE HERO : Silky Cinematic Crossfade with Subtle Kinetic Zoom
+          SECTION 2A: MOBILE / TABLET HERO (< lg) : Silky Cinematic Carousel
          ========================================================================= */}
       <div
         ref={stageRef}
         role="region"
         aria-roledescription="carousel"
         aria-label="Featured collections"
-        className="relative w-full overflow-hidden bg-ink select-none"
+        className="relative w-full overflow-hidden bg-ink select-none lg:hidden"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         onKeyDown={onKeyDown}
@@ -570,6 +775,265 @@ export function AtelierHero() {
                   </button>
                 );
               })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          SECTION 2B: DESKTOP HERO (>= lg) : Split Architectural Stage
+         ========================================================================= */}
+      <div
+        ref={deskStageRef}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Featured collections"
+        className="hidden lg:grid grid-cols-12 w-full bg-canvas text-ink border-b border-line select-none relative"
+        style={{
+          minHeight: `clamp(620px, calc(100svh - ${HEADER_HEIGHT_DESKTOP}), 860px)`,
+          height: `clamp(620px, calc(100svh - ${HEADER_HEIGHT_DESKTOP}), 860px)`,
+        }}
+        onKeyDown={onKeyDown}
+        tabIndex={0}
+      >
+        {/* Left Column: cols 1 to 7 */}
+        <div className="col-span-7 flex flex-col justify-between py-12 lg:py-14 pl-14 pr-10 xl:pr-14 h-full min-w-0 z-10">
+          {/* Top: Micro Label */}
+          <div>
+            <p className="micro-label text-muted">
+              Independent Atelier · India
+            </p>
+          </div>
+
+          {/* Middle: House Headline & Sub-line */}
+          <div ref={deskIntroRef} className="my-auto py-6">
+            <p
+              role="heading"
+              aria-level={1}
+              className="font-serif font-medium text-ink text-[clamp(4.5rem,7.4vw,8.25rem)] leading-[0.9] tracking-[-0.03em]"
+            >
+              <span className="block overflow-hidden">
+                <span data-desk-intro-line className="block">
+                  Beyond
+                </span>
+              </span>
+              <span className="block overflow-hidden">
+                <span data-desk-intro-line className="block">
+                  Ordinary
+                </span>
+              </span>
+            </p>
+
+            <div className="overflow-hidden mt-4 sm:mt-5">
+              <p
+                data-desk-intro-line
+                className="font-sans font-light text-[17px] leading-[1.55] text-ink/75 max-w-[40ch]"
+              >
+                Waterproof 316L surgical stainless steel earrings &amp; archival organic canvas carry.
+              </p>
+            </div>
+
+            {/* CTA row: primary button + secondary text link */}
+            <div className="flex items-center gap-6 mt-8">
+              <Link
+                href="/category/jewellery/"
+                className={`bg-brand-cocoa text-ivory rounded-brand px-8 py-4 font-sans text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors duration-200 hover:bg-ink min-h-[44px] flex items-center justify-center ${FOCUS_RING_LIGHT}`}
+              >
+                Shop jewellery
+              </Link>
+              <Link
+                href="/category/canvas/"
+                className={`hero-cta group inline-flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.2em] text-ink min-h-[44px] ${FOCUS_RING_LIGHT}`}
+              >
+                <span className="relative">
+                  Shop canvas totes
+                  <span
+                    aria-hidden="true"
+                    className="hero-cta__rule absolute left-0 -bottom-1 h-px w-full bg-ink"
+                  />
+                </span>
+                <ArrowRight
+                  size={15}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className="hero-cta__arrow transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
+          </div>
+
+          {/* Bottom: Collection Index & Slide Control */}
+          <div className="w-full max-w-xl">
+            {/* Header line above index */}
+            <div className="flex items-center justify-between pb-2">
+              <span className="micro-label text-muted">Collections</span>
+              <div className="flex items-center gap-3">
+                <p className="font-sans text-[11px] tabular-nums tracking-[0.18em] text-muted">
+                  {String(index + 1).padStart(2, "0")}
+                  <span className="text-muted/40"> / {String(DESKTOP_SLIDES.length).padStart(2, "0")}</span>
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setPaused((value) => !value)}
+                  aria-pressed={paused}
+                  className={`w-9 h-9 rounded-full border border-line text-ink flex items-center justify-center transition-colors duration-200 hover:bg-ink hover:text-ivory active:bg-ink/90 cursor-pointer ${FOCUS_RING_LIGHT}`}
+                >
+                  {paused ? (
+                    <Play size={12} strokeWidth={1.5} aria-hidden="true" />
+                  ) : (
+                    <Pause size={12} strokeWidth={1.5} aria-hidden="true" />
+                  )}
+                  <span className="sr-only">{paused ? "Play slideshow" : "Pause slideshow"}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Three Collection Rows */}
+            <div className="flex flex-col">
+              {DESKTOP_SLIDES.map((item, i) => {
+                const isCurrent = i === index;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-label={`Show ${item.title}`}
+                    aria-current={isCurrent ? "true" : undefined}
+                    className={`w-full text-left py-3 border-t border-line relative min-h-[44px] flex items-center justify-between group cursor-pointer transition-colors ${FOCUS_RING_LIGHT}`}
+                  >
+                    <div className="flex items-center gap-4 min-w-0">
+                      <span
+                        className={`font-sans tabular-nums text-micro tracking-[0.2em] transition-colors duration-200 ${
+                          isCurrent
+                            ? "text-brand-cocoa font-semibold"
+                            : "text-muted group-hover:text-ink"
+                        }`}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className={`font-serif text-2xl transition-colors duration-200 truncate ${
+                          isCurrent
+                            ? "text-ink font-medium"
+                            : "text-ink/55 group-hover:text-ink"
+                        }`}
+                      >
+                        {item.title}
+                      </span>
+                    </div>
+
+                    {/* Progress Hairline along row's bottom edge */}
+                    <span className="absolute inset-x-0 bottom-0 h-px w-full overflow-hidden bg-line">
+                      <span
+                        ref={(el) => {
+                          deskFills.current[i] = el;
+                        }}
+                        aria-hidden="true"
+                        className="block h-px w-full origin-left bg-brand-cocoa"
+                        style={{ transform: i < index ? "scaleX(1)" : "scaleX(0)" }}
+                      />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: cols 8 to 12 - Tall Photo Plate */}
+        <div className="col-span-5 relative overflow-hidden bg-sand border-l border-line h-full">
+          {/* Stacking Desktop Image Plates */}
+          {DESKTOP_SLIDES.map((item, i) => {
+            const isCurrent = i === index;
+            return (
+              <div
+                key={item.id}
+                ref={(el) => {
+                  deskSlideRefs.current[i] = el;
+                }}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${DESKTOP_SLIDES.length}: ${item.title}`}
+                aria-hidden={!isCurrent}
+                className="absolute inset-0 overflow-hidden"
+                style={{
+                  clipPath: i === 0 ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
+                  opacity: i === 0 ? 1 : 0,
+                  zIndex: i === 0 ? 5 : 0,
+                }}
+              >
+                <div
+                  ref={(el) => {
+                    deskImgRefs.current[i] = el;
+                  }}
+                  className="w-full h-full relative will-change-transform"
+                >
+                  <Image
+                    src={item.imageSrc}
+                    alt={item.imageAlt}
+                    fill
+                    priority={i === 0}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                    sizes="(min-width: 1024px) 42vw"
+                    className="object-cover"
+                    style={{ objectPosition: item.objectPosition }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+
+          {/* Champagne leading edge during rise motion */}
+          <div
+            ref={deskLineRef}
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[2px] bg-champagne z-20 pointer-events-none opacity-0"
+          />
+
+          {/* Caption Card Overlapping the Seam */}
+          <div
+            ref={deskCaptionRef}
+            className="absolute -left-14 bottom-12 bg-surface border border-line rounded-brand p-7 w-[22rem] z-30 pointer-events-auto"
+          >
+            <div className="overflow-hidden">
+              <span
+                data-desk-meta-line
+                className="block micro-label text-brand-cocoa font-semibold"
+              >
+                {deskSlide.eyebrow}
+              </span>
+            </div>
+
+            <div className="overflow-hidden mt-2">
+              <p
+                data-desk-meta-line
+                className="font-serif text-[2rem] leading-[0.98] text-ink font-medium"
+              >
+                {deskSlide.title}
+              </p>
+            </div>
+
+            <div className="overflow-hidden mt-4">
+              <Link
+                data-desk-meta-line
+                href={deskSlide.href}
+                className={`hero-cta group inline-flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.2em] text-ink min-h-[44px] ${FOCUS_RING_LIGHT}`}
+              >
+                <span className="relative">
+                  {deskSlide.cta}
+                  <span
+                    aria-hidden="true"
+                    className="hero-cta__rule absolute left-0 -bottom-1 h-px w-full bg-ink"
+                  />
+                </span>
+                <ArrowRight
+                  size={15}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className="hero-cta__arrow transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </Link>
             </div>
           </div>
         </div>
