@@ -69,14 +69,14 @@ export function ToteBagsEditorial() {
             </div>
 
             {/* Layer 2: Dominant Hero Lifestyle Photo */}
-            <div className="absolute right-0 top-1 w-[64%] sm:w-[58%] aspect-[3/4] z-10 shadow-2xl bg-sand overflow-hidden border border-white/20">
+            <div className="absolute right-0 top-1 w-[64%] sm:w-[58%] aspect-[3/4] z-10 bg-sand overflow-hidden border border-white/20">
               <img
                 src="/images/tote_hero.jpg"
                 alt="Woman carrying the Bazzaro canvas everyday tote"
                 className="w-full h-full object-cover object-center filter contrast-[1.02] brightness-[0.98]"
                 loading="eager"
               />
-              <div className="absolute bottom-0 inset-x-0 bg-ink/85 backdrop-blur-md px-3 py-2 text-micro uppercase tracking-[0.22em] text-ivory font-medium border-t border-white/10">
+              <div className="absolute bottom-0 inset-x-0 bg-ink/85 px-3 py-2 text-micro uppercase tracking-[0.22em] text-ivory font-medium border-t border-white/10">
                 THE ARCHIVAL TOTE
               </div>
             </div>
@@ -85,7 +85,7 @@ export function ToteBagsEditorial() {
           {/* Lower Section: Two Editorial Cards (Packshot & Detail) */}
           <div className="relative z-20 flex items-start justify-between gap-3 pt-6">
             {/* Left Card: Isolated Packshot with White Frame */}
-            <div className="w-[52%] bg-white p-1 border border-line shadow-xl rounded-[2px] transition-transform duration-300">
+            <div className="w-[52%] bg-white p-1 border border-line rounded-[2px] transition-transform duration-300">
               <div className="relative aspect-square overflow-hidden bg-surface/60">
                 <img
                   src="/images/tote_packshot.jpg"
@@ -93,10 +93,7 @@ export function ToteBagsEditorial() {
                   className="w-full h-full object-contain p-2"
                   loading="lazy"
                 />
-                {/* Circular star badge */}
-                <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-coral text-surface flex items-center justify-center text-micro shadow-sm">
-                  ✦
-                </div>
+                
               </div>
               {/* White bottom caption */}
               <div className="bg-white pt-2 pb-1 px-1 flex justify-between items-center text-micro uppercase tracking-[0.16em]">
@@ -113,7 +110,7 @@ export function ToteBagsEditorial() {
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
               />
-              <div className="absolute bottom-2.5 left-2.5 text-micro uppercase tracking-[0.2em] text-ivory font-medium drop-shadow-md">
+              <div className="absolute bottom-2.5 left-2.5 text-micro uppercase tracking-[0.2em] text-ivory font-medium drop-">
                 16&quot; LAPTOP CAPACITY
               </div>
             </div>
@@ -139,7 +136,7 @@ export function ToteBagsEditorial() {
           </div>
 
           {/* LAYER 2: DOMINANT HERO LIFESTYLE PHOTO */}
-          <div className="absolute left-[38%] lg:left-[40%] top-6 lg:top-8 w-[42%] lg:w-[38%] max-w-[520px] z-10 shadow-2xl transition-transform duration-700 ease-out hover:scale-[1.015]">
+          <div className="absolute left-[38%] lg:left-[40%] top-6 lg:top-8 w-[42%] lg:w-[38%] max-w-[520px] z-10 transition-transform duration-700 ease-out hover:scale-[1.015]">
             <div className="relative aspect-[3/4] overflow-hidden bg-sand border border-white/20">
               <img
                 src="/images/tote_hero.jpg"
@@ -148,7 +145,7 @@ export function ToteBagsEditorial() {
                 loading="eager"
               />
               <div className="absolute inset-0 border border-white/20 pointer-events-none"></div>
-              <div className="absolute bottom-4 left-4 bg-ink/85 backdrop-blur-md px-3.5 py-2 text-micro uppercase tracking-[0.25em] text-ivory font-medium border border-white/15">
+              <div className="absolute bottom-4 left-4 bg-ink/85 px-3.5 py-2 text-micro uppercase tracking-[0.25em] text-ivory font-medium border border-white/15">
                 THE ARCHIVAL EVERYDAY TOTE
               </div>
             </div>
@@ -158,7 +155,7 @@ export function ToteBagsEditorial() {
           <div className="absolute left-[3%] bottom-[2%] lg:bottom-[4%] w-[27%] lg:w-[25%] max-w-[330px] z-20 shadow-[0_25px_50px_-12px_rgba(43,33,27,0.30)] transition-transform duration-500 ease-out hover:-translate-y-2">
             <Link
               href="/product/archival-everyday-tote/"
-              className="block bg-white p-1.5 shadow-xl border border-line rounded-[2px] group"
+              className="block bg-white p-1.5 border border-line rounded-[2px] group"
             >
               <div className="relative aspect-square overflow-hidden bg-surface/60">
                 <img
@@ -167,9 +164,7 @@ export function ToteBagsEditorial() {
                   className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                <div className="absolute top-3 right-3 bg-coral text-ivory w-6 h-6 rounded-full flex items-center justify-center text-micro shadow-sm">
-                  ✦
-                </div>
+
               </div>
               <div className="bg-white pt-3 pb-1.5 px-1.5 flex justify-between items-center text-micro tracking-[0.18em] uppercase">
                 <span className="font-semibold text-ink group-hover:text-brand-cocoa transition-colors">
@@ -181,7 +176,7 @@ export function ToteBagsEditorial() {
           </div>
 
           {/* LAYER 4: CAMPAIGN DETAIL PHOTOGRAPH */}
-          <div className="absolute right-[2%] -bottom-8 lg:-bottom-6 w-[23%] lg:w-[21%] max-w-[280px] z-20 shadow-xl transition-transform duration-500 hover:rotate-1">
+          <div className="absolute right-[2%] -bottom-8 lg:-bottom-6 w-[23%] lg:w-[21%] max-w-[280px] z-20 transition-transform duration-500 hover:rotate-1">
             <div className="relative aspect-[3/4] overflow-hidden bg-sand border-2 border-white/80 rounded-[2px]">
               <img
                 src="/images/tote_campaign_wide.jpg"
@@ -189,7 +184,7 @@ export function ToteBagsEditorial() {
                 className="w-full h-full object-cover object-center filter saturate-[1.05]"
                 loading="lazy"
               />
-              <div className="absolute bottom-3 left-3 text-micro uppercase tracking-[0.22em] text-ivory drop-shadow-md font-medium">
+              <div className="absolute bottom-3 left-3 text-micro uppercase tracking-[0.22em] text-ivory drop- font-medium">
                 NATURAL MOVEMENT &amp; DRAPE
               </div>
             </div>

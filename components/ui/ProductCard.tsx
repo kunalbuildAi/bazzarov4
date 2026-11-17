@@ -47,7 +47,7 @@ export function ProductCard({
   }
 
   return (
-    <article className="group relative flex flex-col justify-between border border-line/70 hover:border-brand-cocoa/50 bg-surface overflow-hidden transition-colors duration-300 shadow-none hover:shadow-xs cursor-pointer">
+    <article className="group relative flex flex-col justify-between border border-line/70 hover:border-brand-cocoa/50 bg-surface overflow-hidden transition-colors duration-300 shadow-none hover: cursor-pointer">
       {/* 100% full-card clickable anchor overlay */}
       <Link
         href={`/product/${product.slug}/`}
@@ -69,18 +69,18 @@ export function ProductCard({
         {/* Wishlist Button: top-right */}
         <WishlistButton
           slug={product.slug}
-          className="absolute right-3.5 top-3.5 bg-surface/85 backdrop-blur-sm shadow-none hover:bg-surface hover:text-brand-cocoa transition-all z-20"
+          className="absolute right-3.5 top-3.5 bg-surface/95 shadow-none hover:bg-surface hover:text-brand-cocoa transition-all z-20"
         />
 
         {/* Badges: top-left */}
         <div className="absolute left-3.5 top-3.5 flex flex-col items-start gap-1.5 pointer-events-none z-20">
           {product.isNew && (
-            <span className="micro-label bg-sand/90 backdrop-blur-sm px-2 py-0.5 text-micro text-ink border border-line font-semibold shadow-2xs">
+            <span className="micro-label bg-sand/90 px-2 py-0.5 text-micro text-ink border border-line font-semibold shadow-2xs">
               New
             </span>
           )}
           {(product.isSale || hasDiscount) && (
-            <span className="micro-label bg-brand-cocoa/95 backdrop-blur-sm px-2 py-0.5 text-micro text-ivory border border-brand-cocoa font-semibold shadow-2xs">
+            <span className="micro-label bg-brand-cocoa/95 px-2 py-0.5 text-micro text-ivory border border-brand-cocoa font-semibold shadow-2xs">
               {discountPercent > 0 ? `-${discountPercent}%` : "Sale"}
             </span>
           )}
@@ -96,7 +96,7 @@ export function ProductCard({
               <button
                 type="button"
                 onClick={openModal}
-                className="flex-1 h-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink px-2.5 sm:px-3 flex items-center justify-between shadow-xs transition-colors duration-200 cursor-pointer"
+                className="flex-1 h-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink px-2.5 sm:px-3 flex items-center justify-between transition-colors duration-200 cursor-pointer"
                 aria-label={`View quick details for ${product.name}`}
               >
                 <span className="font-sans text-micro sm:text-[11px] tracking-[0.16em] uppercase font-semibold whitespace-nowrap">
@@ -112,7 +112,7 @@ export function ProductCard({
             type="button"
             onClick={handleQuickAdd}
             aria-label={`Quick add ${product.name} to bag`}
-            className="size-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink flex items-center justify-center shadow-xs transition-colors duration-200 shrink-0 cursor-pointer"
+            className="size-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink flex items-center justify-center transition-colors duration-200 shrink-0 cursor-pointer"
           >
             {added ? (
               <Check size={14} className="text-success" />

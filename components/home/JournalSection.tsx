@@ -18,13 +18,13 @@ export function JournalSection() {
       {latestGuides.map((guide) => (
         <article
           key={guide.slug}
-          className="group flex flex-col justify-between border border-ink/15 bg-cream hover:border-ink rounded-brand overflow-hidden transition-all duration-300 hover:shadow-lg"
+          className="group flex flex-col justify-between border border-ink/15 bg-canvas hover:border-ink rounded-brand overflow-hidden transition-all duration-300 hover:shadow-lg"
         >
           <div>
             {/* Guide image banner */}
             <Link
               href={`/guide/${guide.slug}/`}
-              className="relative aspect-[16/10] w-full block overflow-hidden bg-cream-dark"
+              className="relative aspect-[16/10] w-full block overflow-hidden bg-sand"
               aria-label={`Read story: ${guide.title}`}
             >
               <Image
@@ -34,7 +34,7 @@ export function JournalSection() {
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <span className="absolute top-3 left-3 rounded-full bg-cream/95 backdrop-blur-md px-3 py-1 text-micro font-medium tracking-widest uppercase text-ink shadow-xs">
+              <span className="absolute top-3 left-3 rounded-full bg-canvas/95 px-3 py-1 text-micro font-medium tracking-widest uppercase text-ink">
                 {guide.category}
               </span>
             </Link>

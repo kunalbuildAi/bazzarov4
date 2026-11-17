@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Sparkles, ShieldCheck, Droplets } from "lucide-react";
+import { ChevronLeft, ChevronRight, ShieldCheck, Droplets } from "lucide-react";
 import { Product } from "@/lib/types";
 import { ProductCard } from "@/components/ui/ProductCard";
 
@@ -138,7 +138,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-[12px] uppercase tracking-[0.25em] font-medium text-brand-cocoa mb-2.5">
               <span>WATERPROOF JOAILLERIE</span>
-              <span className="text-coral-deep text-xs">✦</span>
+              <span aria-hidden className="inline-block h-3 w-px bg-champagne align-middle" />
               <span className="text-ink/60 font-normal">316L Surgical Stainless Steel</span>
               <span className="inline-flex items-center gap-1 text-micro bg-brand-cocoa/10 text-brand-cocoa px-2 py-0.5 rounded-full font-medium tracking-normal">
                 <Droplets size={11} /> 100% Shower-Safe
@@ -196,7 +196,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
                 onClick={() => setActiveFilter(pill.key)}
                 className={`px-4 py-2 rounded-full text-xs font-sans tracking-[0.1em] uppercase whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-ink text-ivory font-medium shadow-xs"
+                    ? "bg-ink text-ivory font-medium "
                     : "bg-white/80 text-ink/70 border border-ink/15 hover:border-ink/40 hover:text-ink"
                 }`}
               >
@@ -249,7 +249,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
               Hypoallergenic &amp; Lead-Free
             </span>
             <span className="flex items-center gap-1.5">
-              <Sparkles size={14} className="text-coral-deep" />
+              <ShieldCheck size={14} className="text-coral-deep" />
               Complimentary Shipping Above ₹999
             </span>
           </div>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { Heart, Minus, Plus, X, Sparkles } from "lucide-react";
+import { Heart, Minus, Plus, X, Check } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { formatPrice } from "@/lib/format";
 import { getProduct } from "@/lib/data/products";
@@ -119,7 +119,7 @@ export function CartDrawer({
         aria-label={title}
         tabIndex={-1}
         className={cn(
-          "fixed inset-y-0 right-0 z-[71] w-[90vw] max-w-[420px] bg-cream border-l border-line flex flex-col outline-none transition-transform duration-500 ease-out-expo",
+          "fixed inset-y-0 right-0 z-[71] w-[90vw] max-w-[420px] bg-canvas border-l border-line flex flex-col outline-none transition-transform duration-500 ease-out-expo",
           open ? "translate-x-0" : "translate-x-full"
         )}
       >
@@ -181,7 +181,7 @@ export function CartDrawer({
                 <ul className="space-y-6">
                   {cart.map((item) => (
                     <li key={item.key} className="flex gap-4">
-                      <div className="w-16 h-20 bg-cream-dark rounded-brand shrink-0 relative overflow-hidden">
+                      <div className="w-16 h-20 bg-sand rounded-brand shrink-0 relative overflow-hidden">
                         {item.imageSrc ? (
                           <Image
                             src={item.imageSrc}
@@ -309,8 +309,8 @@ export function CartDrawer({
             </p>
 
             {/* 5% Online Discount Promo Badge */}
-            <div className="flex items-center gap-2 p-2.5 rounded-sm bg-success/10 border border-success/20 mb-3.5 text-success text-xs font-medium">
-              <Sparkles size={14} className="shrink-0 text-success" />
+            <div className="flex items-center gap-2 p-2.5 rounded-brand bg-success/10 border border-success/20 mb-3.5 text-success text-xs font-medium">
+              <Check size={14} className="shrink-0 text-success" />
               <span className="leading-tight">
                 Pay <strong>Online</strong> at checkout &amp; get <strong>flat 5% extra OFF</strong>!
               </span>
@@ -319,7 +319,7 @@ export function CartDrawer({
             <Link
               href="/checkout/"
               onClick={onClose}
-              className="block w-full text-center bg-brand-cocoa text-white text-xs uppercase tracking-widest rounded-sm px-8 py-3.5 hover:bg-brand-espresso active:scale-[0.99] transition-all font-semibold shadow-md cursor-pointer"
+              className="block w-full text-center bg-brand-cocoa text-white text-xs uppercase tracking-widest rounded-brand px-8 py-3.5 hover:bg-brand-espresso active:scale-[0.99] transition-all font-semibold cursor-pointer"
             >
               Proceed to Checkout →
             </Link>
@@ -351,7 +351,7 @@ function EmptyState({
       <Link
         href={action.href}
         onClick={onClose}
-        className="mt-4 border border-ink text-[11px] uppercase tracking-widest-plus px-6 py-3 rounded-brand hover:bg-ink hover:text-cream transition-colors"
+        className="mt-4 border border-ink text-[11px] uppercase tracking-widest-plus px-6 py-3 rounded-brand hover:bg-ink hover:text-ivory transition-colors"
       >
         {action.label}
       </Link>

@@ -42,7 +42,7 @@ export function NotifyMe({ productSlug, productName }: { productSlug: string; pr
   if (status === "success") {
     return (
       <div
-        className="mt-3 p-4 rounded-brand border border-ink/15 bg-cream-dark"
+        className="mt-3 p-4 rounded-brand border border-ink/15 bg-sand"
         role="status"
         aria-live="polite"
       >
@@ -64,13 +64,13 @@ export function NotifyMe({ productSlug, productName }: { productSlug: string; pr
   return (
     <form
       onSubmit={submit}
-      className="mt-3 p-4 rounded-brand border border-ink/15 bg-cream-dark"
+      className="mt-3 p-4 rounded-brand border border-ink/15 bg-sand"
       noValidate
     >
       <p className="text-sm text-ink mb-3">
         Out of stock. Get notified when it&apos;s back.
       </p>
-      <div className="flex border border-ink/25 rounded-brand overflow-hidden bg-cream focus-within:border-ink transition-colors">
+      <div className="flex border border-ink/25 rounded-brand overflow-hidden bg-canvas focus-within:border-ink transition-colors">
         <input
           type="email"
           required
@@ -84,7 +84,7 @@ export function NotifyMe({ productSlug, productName }: { productSlug: string; pr
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="bg-ink text-cream text-[11px] uppercase tracking-widest-plus px-4 py-2 hover:bg-red transition-colors disabled:opacity-50"
+          className="bg-ink text-ivory text-[11px] uppercase tracking-widest-plus px-4 py-2 hover:bg-red transition-colors disabled:opacity-50"
         >
           {status === "submitting" ? "Saving…" : "Notify me"}
         </button>

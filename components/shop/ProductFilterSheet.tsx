@@ -54,7 +54,7 @@ export function ProductFilterSheet({
       <SheetTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-widest-plus border border-line bg-surface text-ink hover:border-cocoa hover:text-cocoa transition-all shadow-xs lg:hidden"
+          className="inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-widest-plus border border-line bg-surface text-ink hover:border-cocoa hover:text-cocoa transition-all lg:hidden"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
           <span>Filters</span>

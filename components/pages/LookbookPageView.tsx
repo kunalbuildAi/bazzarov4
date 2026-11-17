@@ -8,7 +8,7 @@ import {
   LookbookInteractive,
   LookbookScene,
 } from "@/components/lookbook/LookbookInteractive";
-import { Sparkles, ArrowRight, ShoppingBag } from "lucide-react";
+import { ArrowRight, ShoppingBag } from "lucide-react";
 
 export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
   return (
@@ -19,8 +19,7 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
 
           <div className="mt-8 max-w-4xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-4">
-              <Sparkles size={12} className="text-caramel" />
-              <span>Chapter 06 · The Visual Monograph</span>
+                            <span>Chapter 06 · The Visual Monograph</span>
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl text-ink font-normal leading-[1.03]">
@@ -54,7 +53,7 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
       <Container className="py-12 md:py-20">
         <LookbookInteractive scenes={scenes} />
 
-        <section className="mt-24 p-8 sm:p-14 rounded-2xl bg-espresso text-ivory relative overflow-hidden border border-white/10 shadow-card">
+        <section className="mt-24 p-8 sm:p-14 rounded-brand bg-espresso text-ivory relative overflow-hidden border border-white/10 shadow-card">
           <div className="relative z-10 max-w-2xl">
             <span className="micro-label text-champagne block mb-2">
               BEYOND THE MONOGRAPH

@@ -10,7 +10,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       <div className="relative w-full">
         <select
           className={cn(
-            "flex h-12 w-full appearance-none rounded-xl border border-line bg-canvas/40 px-4 py-2 pr-10 text-sm text-ink font-sans focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel disabled:cursor-not-allowed disabled:opacity-50 transition-all cursor-pointer",
+            "flex h-12 w-full appearance-none rounded-brand border border-line bg-canvas/40 px-4 py-2 pr-10 text-sm text-ink font-sans focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel disabled:cursor-not-allowed disabled:opacity-50 transition-all cursor-pointer",
             className
           )}
           ref={ref}

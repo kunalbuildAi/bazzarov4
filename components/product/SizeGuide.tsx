@@ -43,7 +43,7 @@ export function SizeGuide({
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm"
+      className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-ink/85"
       onClick={onClose}
       role="presentation"
     >
@@ -54,7 +54,7 @@ export function SizeGuide({
         aria-label="Size guide"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[520px] bg-cream rounded-brand border border-ink/15 outline-none"
+        className="w-full max-w-[520px] bg-canvas rounded-brand border border-ink/15 outline-none"
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-ink/15">
           <h2 className="font-serif text-xl">Size guide</h2>

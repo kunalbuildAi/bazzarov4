@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Sparkles, Clock, ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Clock, ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Guide } from "@/lib/data/guides";
 
 const ARTICLE_IMAGES: Record<string, string> = {
@@ -31,8 +31,7 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
 
           <div className="mt-8">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-4">
-              <Sparkles size={11} className="text-caramel" />
-              <span>{guide.category}</span>
+                            <span>{guide.category}</span>
             </div>
 
             <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-ink leading-[1.08]">
@@ -62,7 +61,7 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
 
       <Container className="py-12 md:py-16 max-w-4xl">
         {/* Featured Image */}
-        <div className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-line shadow-card mb-12 bg-surface">
+        <div className="relative aspect-[16/9] rounded-brand overflow-hidden border border-line shadow-card mb-12 bg-surface">
           <Image
             src={heroImg}
             alt={guide.title}

@@ -21,11 +21,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants: Record<string, string> = {
       default:
-        "bg-espresso text-ivory hover:bg-cocoa shadow-sm active:scale-[0.99]",
+        "bg-espresso text-ivory hover:bg-cocoa active:scale-[0.99]",
       caramel:
-        "bg-caramel text-ivory hover:bg-cocoa shadow-sm active:scale-[0.99]",
+        "bg-caramel text-ivory hover:bg-cocoa active:scale-[0.99]",
       champagne:
-        "bg-champagne text-espresso hover:bg-champagne-light shadow-sm active:scale-[0.99]",
+        "bg-champagne text-espresso hover:bg-champagne/80 active:scale-[0.99]",
       outline:
         "border border-line bg-surface text-ink hover:border-caramel hover:text-espresso",
       secondary:
@@ -37,10 +37,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const sizes: Record<string, string> = {
-      default: "h-11 px-7 rounded-full",
-      sm: "h-9 px-5 text-[11px] rounded-full",
-      lg: "h-13 px-9 text-sm rounded-full",
-      pill: "h-12 px-8 rounded-full",
+      default: "h-11 px-7 rounded-brand",
+      sm: "h-9 px-5 text-[11px] rounded-brand",
+      lg: "h-13 px-9 text-sm rounded-brand",
+      pill: "h-12 px-8 rounded-brand",
       icon: "h-10 w-10 rounded-full",
     };
 

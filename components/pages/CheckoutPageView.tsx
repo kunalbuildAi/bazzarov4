@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { CreditCard, Banknote, Sparkles, ShieldCheck, CheckCircle2, Lock, ArrowUpRight, UserCheck } from "lucide-react";
+import { CreditCard, Banknote, ShieldCheck, CheckCircle2, Lock, ArrowUpRight, UserCheck } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
 import { formatPrice } from "@/lib/format";
@@ -136,7 +136,7 @@ export function CheckoutPageView() {
   if (cart.length === 0) {
     return (
       <div className="bg-canvas min-h-screen text-ink flex items-center justify-center p-6">
-        <div className="bg-surface rounded-2xl p-10 sm:p-14 border border-line shadow-card text-center max-w-md w-full">
+        <div className="bg-surface rounded-brand p-10 sm:p-14 border border-line shadow-card text-center max-w-md w-full">
           <span className="text-xs uppercase tracking-widest text-brand-cocoa font-medium">Checkout</span>
           <h1 className="font-serif text-3xl mt-2 text-ink">Your Bag is Empty</h1>
           <p className="text-sm text-muted mt-2">
@@ -145,7 +145,7 @@ export function CheckoutPageView() {
           <div className="mt-8">
             <Link
               href="/shop/"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-sm bg-brand-cocoa text-ivory text-xs uppercase tracking-widest-plus hover:bg-brand-espresso transition-all font-semibold"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-brand bg-brand-cocoa text-ivory text-xs uppercase tracking-widest-plus hover:bg-brand-espresso transition-all font-semibold"
             >
               <span>Explore Collection</span>
               <ArrowUpRight size={14} />
@@ -184,7 +184,7 @@ export function CheckoutPageView() {
           <form onSubmit={handleSubmit} className="space-y-10">
             {/* Account Status Indicator */}
             {isLoggedIn ? (
-              <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs">
+              <div className="bg-surface border border-line rounded-brand p-4 sm:p-5 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-full bg-ink text-surface flex items-center justify-center shrink-0">
                     <UserCheck size={18} />
@@ -206,7 +206,7 @@ export function CheckoutPageView() {
                 </Link>
               </div>
             ) : (
-              <div className="bg-surface border border-line/80 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs">
+              <div className="bg-surface border border-line/80 rounded-brand p-4 sm:p-5 flex items-center justify-between gap-4">
                 <div className="text-xs text-ink/80">
                   Have an account with saved addresses?{" "}
                   <Link
@@ -225,7 +225,7 @@ export function CheckoutPageView() {
               </div>
             )}
 
-            <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
+            <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-line/60">
                 <span className="micro-label text-caramel">01 · RECIPIENT INFORMATION</span>
                 <span className="text-xs text-ink/50 font-sans">* Required for Air Waybill</span>
@@ -241,7 +241,7 @@ export function CheckoutPageView() {
                     onChange={(e) => update("email", e.target.value)}
                     placeholder="eleanor@domain.com"
                     disabled={submitting}
-                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                    className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
                   />
                 </label>
                 <label className="block sm:col-span-2">
@@ -253,13 +253,13 @@ export function CheckoutPageView() {
                     onChange={(e) => update("name", e.target.value)}
                     placeholder="Full legal name"
                     disabled={submitting}
-                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                    className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
                   />
                 </label>
               </div>
             </div>
 
-            <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
+            <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-line/60">
                 <span className="micro-label text-caramel">02 · DISPATCH DESTINATION</span>
                 <span className="text-xs text-ink/50 font-sans">Tamper-Proof Delivery</span>
@@ -275,7 +275,7 @@ export function CheckoutPageView() {
                     onChange={(e) => update("address", e.target.value)}
                     placeholder="Flat / Villa / Building, Street"
                     disabled={submitting}
-                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                    className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
                   />
                 </label>
                 <label className="block">
@@ -287,7 +287,7 @@ export function CheckoutPageView() {
                     onChange={(e) => update("city", e.target.value)}
                     placeholder="City / District"
                     disabled={submitting}
-                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                    className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
                   />
                 </label>
                 <label className="block">
@@ -299,7 +299,7 @@ export function CheckoutPageView() {
                     onChange={(e) => update("postcode", e.target.value)}
                     placeholder="Pincode"
                     disabled={submitting}
-                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                    className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
                   />
                 </label>
                 <label className="block sm:col-span-2">
@@ -309,7 +309,7 @@ export function CheckoutPageView() {
                     value={form.country}
                     onChange={(e) => update("country", e.target.value)}
                     disabled={submitting}
-                    className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
+                    className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
                   >
                     <option value="India">India (Insured Air Express)</option>
                     <option value="United States">United States</option>
@@ -322,16 +322,15 @@ export function CheckoutPageView() {
               </div>
             </div>
 
-            <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
+            <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-line/60">
                 <span className="micro-label text-caramel">03 · PAYMENT METHOD</span>
                 <span className="text-xs text-caramel font-sans tabular-nums font-medium">⚡ 5% Instant Savings</span>
               </div>
 
-              <div className="flex items-center justify-between gap-3 p-4 rounded-xl bg-caramel/10 border border-caramel/30 text-cocoa">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-brand bg-caramel/10 border border-caramel/30 text-cocoa">
                 <div className="flex items-center gap-2.5">
-                  <Sparkles size={16} className="text-caramel shrink-0" />
-                  <span className="text-xs font-semibold tracking-wide">
+                                    <span className="text-xs font-semibold tracking-wide">
                     Atelier Privilege: 5% Additional Saving on Prepaid Dispatches
                   </span>
                 </div>
@@ -344,10 +343,10 @@ export function CheckoutPageView() {
                 <div
                   onClick={() => setPaymentMethod("online")}
                   className={cn(
-                    "relative rounded-xl border p-5 transition-all cursor-pointer",
+                    "relative rounded-brand border p-5 transition-all cursor-pointer",
                     isOnline
-                      ? "border-caramel bg-caramel/5 ring-1 ring-caramel shadow-sm"
-                      : "border-line hover:border-line-hover bg-canvas/30"
+                      ? "border-caramel bg-caramel/5 ring-1 ring-caramel "
+                      : "border-line hover:border-brand-caramel bg-canvas/30"
                   )}
                 >
                   <div className="flex items-start gap-4">
@@ -385,7 +384,7 @@ export function CheckoutPageView() {
                                 onChange={(e) => update("cardNumber", e.target.value)}
                                 placeholder="Card Number or yourname@upi"
                                 disabled={submitting}
-                                className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
+                                className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
                               />
                             </label>
                             <label className="block sm:col-span-2">
@@ -396,7 +395,7 @@ export function CheckoutPageView() {
                                 onChange={(e) => update("expiry", e.target.value)}
                                 placeholder="MM / YY"
                                 disabled={submitting}
-                                className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
+                                className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
                               />
                             </label>
                             <label className="block">
@@ -407,7 +406,7 @@ export function CheckoutPageView() {
                                 onChange={(e) => update("cvc", e.target.value)}
                                 placeholder="CVC"
                                 disabled={submitting}
-                                className="w-full bg-canvas/40 border border-line rounded-xl px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
+                                className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
                               />
                             </label>
                           </div>
@@ -424,10 +423,10 @@ export function CheckoutPageView() {
                 <div
                   onClick={() => setPaymentMethod("cod")}
                   className={cn(
-                    "relative rounded-xl border p-5 transition-all cursor-pointer",
+                    "relative rounded-brand border p-5 transition-all cursor-pointer",
                     !isOnline
-                      ? "border-caramel bg-caramel/5 ring-1 ring-caramel shadow-sm"
-                      : "border-line hover:border-line-hover bg-canvas/30"
+                      ? "border-caramel bg-caramel/5 ring-1 ring-caramel "
+                      : "border-line hover:border-brand-caramel bg-canvas/30"
                   )}
                 >
                   <div className="flex items-start gap-4">
@@ -460,7 +459,7 @@ export function CheckoutPageView() {
             </div>
 
             {error && (
-              <p className="text-xs text-error bg-error/10 p-4 rounded-xl border border-error/20" role="alert">
+              <p className="text-xs text-error bg-error/10 p-4 rounded-brand border border-error/20" role="alert">
                 {error}
               </p>
             )}
@@ -468,7 +467,7 @@ export function CheckoutPageView() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-brand-cocoa text-ivory text-xs uppercase tracking-widest rounded-sm px-8 py-4 hover:bg-brand-espresso transition-all duration-300 disabled:opacity-50 font-semibold shadow-md cursor-pointer flex items-center justify-center gap-2"
+              className="w-full bg-brand-cocoa text-ivory text-xs uppercase tracking-widest rounded-brand px-8 py-4 hover:bg-brand-espresso transition-all duration-300 disabled:opacity-50 font-semibold cursor-pointer flex items-center justify-center gap-2"
             >
               <Lock size={14} className="text-champagne" />
               <span>
@@ -478,7 +477,7 @@ export function CheckoutPageView() {
           </form>
 
           <aside className="lg:sticky lg:top-28">
-            <div className="bg-surface rounded-2xl p-7 border border-line shadow-card space-y-6">
+            <div className="bg-surface rounded-brand p-7 border border-line shadow-card space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-line">
                 <div>
                   <span className="text-xs uppercase tracking-widest text-brand-cocoa font-medium">SUMMARY</span>
@@ -492,7 +491,7 @@ export function CheckoutPageView() {
               <ul className="space-y-4 max-h-[380px] overflow-y-auto pr-1">
                 {cart.map((item) => (
                   <li key={item.key} className="flex gap-4 items-center text-sm pb-3 border-b border-line/40">
-                    <div className="relative w-14 h-16 bg-canvas rounded-xl overflow-hidden shrink-0 border border-line/60">
+                    <div className="relative w-14 h-16 bg-canvas rounded-brand overflow-hidden shrink-0 border border-line/60">
                       {item.imageSrc ? (
                         <Image
                           src={item.imageSrc}
@@ -536,7 +535,7 @@ export function CheckoutPageView() {
                 {isOnline && onlineDiscount > 0 ? (
                   <div className="flex justify-between text-success font-medium">
                     <dt className="flex items-center gap-1.5">
-                      <Sparkles size={13} className="text-success" />
+                      <CheckCircle2 size={13} className="text-success" />
                       <span>Online Discount (5% OFF)</span>
                     </dt>
                     <dd className="font-sans tabular-nums">-{formatPrice(onlineDiscount)}</dd>

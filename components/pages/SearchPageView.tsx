@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ProductGrid } from "@/components/ui/ProductGrid";
-import { Search as SearchIcon, Sparkles } from "lucide-react";
+import { Search as SearchIcon } from "lucide-react";
 import type { Product } from "@/lib/types";
 
 const POPULAR_SEARCHES = [
@@ -82,8 +82,7 @@ export function SearchPageView({ initialProducts }: SearchPageViewProps) {
 
           <div className="mt-8 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-              <Sparkles size={11} className="text-caramel" />
-              <span>
+                            <span>
                 {trimmed ? `${results.length} result${results.length === 1 ? "" : "s"} found` : "Catalogue Index"}
               </span>
             </div>
@@ -138,7 +137,7 @@ export function SearchPageView({ initialProducts }: SearchPageViewProps) {
         </div>
 
         {trimmed && results.length === 0 ? (
-          <div className="bg-surface rounded-2xl p-12 text-center border border-line shadow-card max-w-xl mx-auto my-8">
+          <div className="bg-surface rounded-brand p-12 text-center border border-line shadow-card max-w-xl mx-auto my-8">
             <span className="foil-stamp text-xs">NO EXACT MATCH</span>
             <h2 className="font-serif text-2xl text-ink mt-3">No Pieces Found</h2>
             <p className="font-serif text-lg text-ink/75 mt-3 leading-relaxed">

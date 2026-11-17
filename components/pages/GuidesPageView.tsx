@@ -4,7 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
 import { guides } from "@/lib/data/guides";
-import { Sparkles, Clock, ArrowUpRight } from "lucide-react";
+import { Clock, ArrowUpRight } from "lucide-react";
 
 const ARTICLE_IMAGES: Record<string, string> = {
   "anti-tarnish stainless steel-care-preservation": "/images/monograph_candid.jpg",
@@ -24,8 +24,7 @@ export function GuidesPageView() {
 
           <div className="mt-8 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-              <Sparkles size={11} className="text-caramel" />
-              <span>Editorial Journal</span>
+                            <span>Editorial Journal</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               L&apos;Atelier Journal
@@ -45,7 +44,7 @@ export function GuidesPageView() {
               <Reveal key={guide.slug} delay={i * 70}>
                 <Link
                   href={`/guide/${guide.slug}/`}
-                  className="group block bg-surface rounded-2xl overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col h-full"
+                  className="group block bg-surface rounded-brand overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col h-full"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-canvas">
                     <Image
@@ -55,7 +54,7 @@ export function GuidesPageView() {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
                     <span className="absolute bottom-3.5 left-4 text-ivory micro-label text-micro tracking-widest">
                       {guide.category}
                     </span>

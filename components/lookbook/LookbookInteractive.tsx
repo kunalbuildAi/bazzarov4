@@ -9,8 +9,7 @@ import {
   X,
   ShoppingBag,
   ArrowRight,
-  Sparkles,
-  Layers,
+    Layers,
   Compass,
   Star,
   ShieldCheck,
@@ -143,7 +142,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
   return (
     <div className="space-y-16 md:space-y-24">
       {/* Editorial Filter Navigation */}
-      <div className="sticky top-20 z-30 bg-cream/95 backdrop-blur-md py-4 border-y border-ink/10">
+      <div className="sticky top-20 z-30 bg-canvas/95 py-4 border-y border-ink/10">
         <div className="flex items-center justify-between gap-4 overflow-x-auto no-scrollbar scroll-smooth">
           <div className="flex items-center gap-2">
             <span className="text-[11px] uppercase tracking-widest-plus text-ink/40 font-medium hidden sm:inline mr-2">
@@ -158,8 +157,8 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
               className={cn(
                 "px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all whitespace-nowrap",
                 activeFilter === "all"
-                  ? "bg-ink text-cream shadow-sm"
-                  : "bg-cream-dark/50 text-ink/70 hover:bg-cream-dark hover:text-ink"
+                  ? "bg-ink text-ivory "
+                  : "bg-sand/50 text-ink/70 hover:bg-sand hover:text-ink"
               )}
             >
               All Looks ({scenes.length})
@@ -175,8 +174,8 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                 className={cn(
                   "px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all whitespace-nowrap flex items-center gap-1.5",
                   activeFilter === scene.id
-                    ? "bg-ink text-cream shadow-sm"
-                    : "bg-cream-dark/50 text-ink/70 hover:bg-cream-dark hover:text-ink"
+                    ? "bg-ink text-ivory "
+                    : "bg-sand/50 text-ink/70 hover:bg-sand hover:text-ink"
                 )}
               >
                 <span>{scene.label}</span>
@@ -184,7 +183,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                   className={cn(
                     "text-micro px-1.5 py-0.5 rounded-full",
                     activeFilter === scene.id
-                      ? "bg-cream/20 text-cream"
+                      ? "bg-canvas/20 text-ivory"
                       : "bg-ink/10 text-ink/60"
                   )}
                 >
@@ -195,8 +194,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
           </div>
 
           <div className="hidden lg:flex items-center gap-2 text-xs text-ink/50 whitespace-nowrap">
-            <Sparkles size={14} className="text-red" />
-            <span>Tap any marker on the photos to shop directly</span>
+                        <span>Tap any marker on the photos to shop directly</span>
           </div>
         </div>
       </div>
@@ -253,7 +251,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
               >
                 {/* Visual Editorial Frame with Hotspots */}
                 <div className="lg:col-span-7">
-                  <div className="relative rounded-brand overflow-hidden shadow-lg border border-ink/10 bg-cream-dark/40 group aspect-[4/3] md:aspect-[16/11]">
+                  <div className="relative rounded-brand overflow-hidden shadow-lg border border-ink/10 bg-sand/40 group aspect-[4/3] md:aspect-[16/11]">
                     <Image
                       src={scene.image}
                       alt={scene.label}
@@ -263,7 +261,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-black/20 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/20 pointer-events-none" />
 
                     {/* Hotspots Overlay */}
                     {scene.items.map((item) => {
@@ -291,19 +289,11 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                             aria-label={`Shop ${item.name} (${formatPrice(item.price)})`}
                             className={cn(
                               "hotspot-trigger group/btn relative flex items-center justify-center size-9 sm:size-10 rounded-full transition-all duration-300",
-                              "bg-cream/95 text-ink shadow-[0_4px_16px_rgba(20,18,15,0.25)] border border-ink/20",
-                              "hover:scale-110 hover:bg-cream",
-                              isActive && "scale-110 bg-red text-cream border-red shadow-[0_0_20px_rgba(168,25,46,0.6)]"
+                              "bg-canvas/95 text-ink shadow-[0_4px_16px_rgba(20,18,15,0.25)] border border-ink/20",
+                              "hover:scale-110 hover:bg-canvas",
+                              isActive && "scale-110 bg-red text-ivory border-red shadow-[0_0_20px_rgba(168,25,46,0.6)]"
                             )}
                           >
-                            {/* Radar Ping Animation */}
-                            <span
-                              className={cn(
-                                "absolute -inset-1 rounded-full animate-ping opacity-60 pointer-events-none",
-                                isActive ? "bg-red" : "bg-cream"
-                              )}
-                            />
-
                             {isActive ? (
                               <X size={16} strokeWidth={2.5} />
                             ) : (
@@ -324,7 +314,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                         ref={popoverRef}
                         className={cn(
                           "absolute z-30 max-w-[280px] sm:max-w-[320px] w-full p-4 rounded-brand transition-all duration-300",
-                          "bg-cream/95 backdrop-blur-xl border border-ink/15 shadow-[0_12px_36px_rgba(20,18,15,0.28)]",
+                          "bg-canvas/95 border border-ink/15 shadow-[0_12px_36px_rgba(20,18,15,0.28)]",
                           "animate-in fade-in zoom-in-95"
                         )}
                         style={{
@@ -334,7 +324,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                         }}
                       >
                         <div className="flex items-start gap-3">
-                          <div className="relative size-16 sm:size-20 bg-cream-dark rounded-brand overflow-hidden shrink-0 border border-ink/10">
+                          <div className="relative size-16 sm:size-20 bg-sand rounded-brand overflow-hidden shrink-0 border border-ink/10">
                             <Image
                               src={activeItem.imageSrc}
                               alt={activeItem.name}
@@ -403,7 +393,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                               "flex-1 h-9 px-3 rounded-brand text-xs font-semibold tracking-wide flex items-center justify-center gap-1.5 transition-all",
                               addedSlugs[activeItem.slug]
                                 ? "bg-success text-ivory"
-                                : "bg-ink text-cream hover:bg-ink-soft active:scale-95"
+                                : "bg-ink text-ivory hover:bg-muted active:scale-95"
                             )}
                           >
                             {addedSlugs[activeItem.slug] ? (
@@ -421,7 +411,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
 
                           <Link
                             href={`/product/${activeItem.slug}/`}
-                            className="size-9 rounded-brand border border-ink/20 flex items-center justify-center text-ink/70 hover:text-ink hover:border-ink hover:bg-cream-dark/50 transition-colors shrink-0"
+                            className="size-9 rounded-brand border border-ink/20 flex items-center justify-center text-ink/70 hover:text-ink hover:border-ink hover:bg-sand/50 transition-colors shrink-0"
                             title="View Full Product Page"
                           >
                             <ArrowRight size={15} />
@@ -431,11 +421,11 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                     )}
 
                     {/* Bottom Frame Badge */}
-                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-cream/90 pointer-events-none">
-                      <span className="font-sans tabular-nums bg-ink/70 backdrop-blur-md px-2.5 py-1 rounded">
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-ivory/90 pointer-events-none">
+                      <span className="font-sans tabular-nums bg-ink/85 px-2.5 py-1 rounded">
                         {scene.items.length} Shoppable Pieces in this Scene
                       </span>
-                      <span className="hidden sm:inline bg-ink/70 backdrop-blur-md px-2.5 py-1 rounded font-sans tabular-nums">
+                      <span className="hidden sm:inline bg-ink/85 px-2.5 py-1 rounded font-sans tabular-nums">
                         100% 16oz Heavyweight Canvas
                       </span>
                     </div>
@@ -453,9 +443,8 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                     </p>
 
                     {/* Styling Tip Card */}
-                    <div className="mt-5 p-3.5 bg-cream-dark/50 rounded-brand border border-ink/10 flex items-start gap-3">
-                      <Sparkles size={16} className="text-red shrink-0 mt-0.5" />
-                      <div>
+                    <div className="mt-5 p-3.5 bg-sand/50 rounded-brand border border-ink/10 flex items-start gap-3">
+                                            <div>
                         <span className="text-micro uppercase font-bold tracking-widest-plus text-ink/60 block">
                           Styling Direction
                         </span>
@@ -476,7 +465,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                             <span
                               key={p.name}
                               title={`${p.name} (${p.hex})`}
-                              className="size-5 rounded-full border border-ink/20 shadow-xs cursor-help transition-transform hover:scale-110"
+                              className="size-5 rounded-full border border-ink/20 cursor-help transition-transform hover:scale-110"
                               style={{ backgroundColor: p.hex }}
                             />
                           ))}
@@ -519,15 +508,15 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                             className={cn(
                               "flex items-center justify-between gap-3 p-2.5 rounded-brand transition-all border",
                               isHighlighted
-                                ? "bg-cream-dark/90 border-red/40 shadow-xs"
-                                : "bg-cream/60 hover:bg-cream-dark/50 border-ink/10"
+                                ? "bg-sand/90 border-red/40 "
+                                : "bg-canvas/60 hover:bg-sand/50 border-ink/10"
                             )}
                           >
                             <Link
                               href={`/product/${item.slug}/`}
                               className="flex items-center gap-3 min-w-0 flex-1 group"
                             >
-                              <div className="relative size-12 rounded-brand overflow-hidden bg-cream-dark shrink-0 border border-ink/10">
+                              <div className="relative size-12 rounded-brand overflow-hidden bg-sand shrink-0 border border-ink/10">
                                 <Image
                                   src={item.imageSrc}
                                   alt={item.name}
@@ -568,7 +557,7 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                                   "size-7 rounded-brand flex items-center justify-center transition-all",
                                   isAdded
                                     ? "bg-success text-ivory"
-                                    : "bg-ink text-cream hover:bg-ink-soft active:scale-95"
+                                    : "bg-ink text-ivory hover:bg-muted active:scale-95"
                                 )}
                               >
                                 {isAdded ? <Check size={13} /> : <Plus size={14} />}
@@ -594,10 +583,10 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                         type="button"
                         onClick={() => handleAddEntireLook(scene)}
                         className={cn(
-                          "px-4 py-2 rounded-brand text-xs font-semibold tracking-wide flex items-center gap-2 transition-all shadow-sm",
+                          "px-4 py-2 rounded-brand text-xs font-semibold tracking-wide flex items-center gap-2 transition-all ",
                           isLookAdded
                             ? "bg-success text-ivory"
-                            : "bg-red text-cream hover:bg-red/90 active:scale-95"
+                            : "bg-red text-ivory hover:bg-red/90 active:scale-95"
                         )}
                       >
                         {isLookAdded ? (
@@ -624,8 +613,8 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
       {/* Atelier Craftsmanship & Delivery Guarantees */}
       <section className="mt-20 pt-12 border-t border-ink/15">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-brand bg-cream-dark/30 border border-ink/10 space-y-2">
-            <div className="size-9 rounded-full bg-cream flex items-center justify-center text-red border border-ink/10 mb-3">
+          <div className="p-6 rounded-brand bg-sand/30 border border-ink/10 space-y-2">
+            <div className="size-9 rounded-full bg-canvas flex items-center justify-center text-red border border-ink/10 mb-3">
               <ShieldCheck size={18} />
             </div>
             <h4 className="font-serif text-lg text-ink">
@@ -636,8 +625,8 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
             </p>
           </div>
 
-          <div className="p-6 rounded-brand bg-cream-dark/30 border border-ink/10 space-y-2">
-            <div className="size-9 rounded-full bg-cream flex items-center justify-center text-red border border-ink/10 mb-3">
+          <div className="p-6 rounded-brand bg-sand/30 border border-ink/10 space-y-2">
+            <div className="size-9 rounded-full bg-canvas flex items-center justify-center text-red border border-ink/10 mb-3">
               <Truck size={18} />
             </div>
             <h4 className="font-serif text-lg text-ink">
@@ -648,8 +637,8 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
             </p>
           </div>
 
-          <div className="p-6 rounded-brand bg-cream-dark/30 border border-ink/10 space-y-2">
-            <div className="size-9 rounded-full bg-cream flex items-center justify-center text-red border border-ink/10 mb-3">
+          <div className="p-6 rounded-brand bg-sand/30 border border-ink/10 space-y-2">
+            <div className="size-9 rounded-full bg-canvas flex items-center justify-center text-red border border-ink/10 mb-3">
               <RotateCcw size={18} />
             </div>
             <h4 className="font-serif text-lg text-ink">

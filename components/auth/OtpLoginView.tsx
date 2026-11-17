@@ -358,7 +358,7 @@ export function OtpLoginView({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-ink hover:bg-brand-cocoa text-surface font-sans text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-ink hover:bg-brand-cocoa text-surface font-sans text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
           >
             {loading ? (
               <span className="inline-flex items-center gap-2">
@@ -446,7 +446,7 @@ export function OtpLoginView({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-ink hover:bg-brand-cocoa text-surface font-sans text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer shadow-xs flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-ink hover:bg-brand-cocoa text-surface font-sans text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
           >
             {loading ? (
               <span className="inline-flex items-center gap-2">
@@ -499,7 +499,7 @@ export function OtpLoginView({
 
           <button
             type="submit"
-            className="w-full py-3.5 bg-ink hover:bg-brand-cocoa text-surface font-sans text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer shadow-xs flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-ink hover:bg-brand-cocoa text-surface font-sans text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer flex items-center justify-center gap-2"
           >
             <span>Enter Private Client Suite</span>
             <ArrowRight size={14} />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Send, Sparkles } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -45,7 +45,7 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div
-        className="bg-surface border border-brand-cocoa/30 rounded-2xl p-8 sm:p-10 shadow-card text-center"
+        className="bg-surface border border-brand-cocoa/30 rounded-brand p-8 sm:p-10 shadow-card text-center"
         role="status"
         aria-live="polite"
       >
@@ -64,11 +64,10 @@ export function ContactForm() {
   const submitting = status === "submitting";
 
   return (
-    <div className="bg-surface rounded-2xl p-7 sm:p-10 border border-line shadow-card">
+    <div className="bg-surface rounded-brand p-7 sm:p-10 border border-line shadow-card">
       <div className="mb-8">
         <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
-          <Sparkles size={12} />
-          DIRECT INQUIRY
+                    DIRECT INQUIRY
         </span>
         <h3 className="font-serif text-2xl text-ink mt-2">Send Us a Message</h3>
         <p className="text-xs sm:text-sm text-ink/70 mt-1 font-sans">
@@ -88,7 +87,7 @@ export function ContactForm() {
               name="name"
               placeholder="e.g. Eleanor Vance"
               disabled={submitting}
-              className="w-full bg-surface border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
+              className="w-full bg-surface border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
             />
           </label>
           <label className="block">
@@ -101,7 +100,7 @@ export function ContactForm() {
               name="email"
               placeholder="eleanor@domain.com"
               disabled={submitting}
-              className="w-full bg-surface border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
+              className="w-full bg-surface border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
             />
           </label>
         </div>
@@ -113,7 +112,7 @@ export function ContactForm() {
           <select
             name="subject"
             disabled={submitting}
-            className="w-full bg-surface border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
+            className="w-full bg-surface border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all disabled:opacity-50"
           >
             <option className="bg-surface text-ink">Order &amp; Delivery Tracking</option>
             <option className="bg-surface text-ink">Corporate &amp; Wedding Gifting</option>
@@ -134,12 +133,12 @@ export function ContactForm() {
             rows={5}
             placeholder="Please detail your request, order number, or custom gifting requirements…"
             disabled={submitting}
-            className="w-full bg-surface border border-line rounded-xl px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all resize-none disabled:opacity-50"
+            className="w-full bg-surface border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-brand-cocoa focus:ring-1 focus:ring-brand-cocoa transition-all resize-none disabled:opacity-50"
           />
         </label>
 
         {status === "error" && error && (
-          <p className="text-xs text-error bg-error/10 p-3 rounded-lg border border-error/20" role="alert">
+          <p className="text-xs text-error bg-error/10 p-3 rounded-brand border border-error/20" role="alert">
             {error}
           </p>
         )}
@@ -147,7 +146,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink text-ivory text-xs uppercase tracking-widest-plus rounded-full px-9 py-4 hover:bg-brand-cocoa transition-all duration-300 disabled:opacity-50 cursor-pointer shadow-sm font-semibold"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink text-ivory text-xs uppercase tracking-widest-plus rounded-full px-9 py-4 hover:bg-brand-cocoa transition-all duration-300 disabled:opacity-50 cursor-pointer font-semibold"
         >
           {submitting ? (
             "Sending Message…"

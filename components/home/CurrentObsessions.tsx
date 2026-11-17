@@ -200,7 +200,7 @@ export function CurrentObsessions() {
           <div>
             <div className="flex items-center gap-2.5 text-[11px] md:text-[12px] uppercase tracking-[0.28em] font-medium text-brand-cocoa mb-3">
               <span>Popular Picks</span>
-              <span className="text-brand-caramel text-xs">✦</span>
+              <span aria-hidden className="inline-block h-3 w-px bg-champagne align-middle" />
               <span className="text-ink/70 font-normal">Best Sellers</span>
             </div>
             <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-normal tracking-tight text-ink leading-[1.08]">
@@ -214,7 +214,7 @@ export function CurrentObsessions() {
                 onClick={() => setActiveFilter("all")}
                 className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
                   activeFilter === "all"
-                    ? "bg-brand-espresso text-surface font-semibold shadow-xs"
+                    ? "bg-brand-espresso text-surface font-semibold "
                     : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
                 }`}
               >
@@ -225,7 +225,7 @@ export function CurrentObsessions() {
                 onClick={() => setActiveFilter("jewellery")}
                 className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
                   activeFilter === "jewellery"
-                    ? "bg-brand-espresso text-surface font-semibold shadow-xs"
+                    ? "bg-brand-espresso text-surface font-semibold "
                     : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
                 }`}
               >
@@ -236,7 +236,7 @@ export function CurrentObsessions() {
                 onClick={() => setActiveFilter("totes")}
                 className={`px-3.5 py-1 rounded-full text-xs font-sans uppercase tracking-[0.16em] transition-all cursor-pointer ${
                   activeFilter === "totes"
-                    ? "bg-brand-espresso text-surface font-semibold shadow-xs"
+                    ? "bg-brand-espresso text-surface font-semibold "
                     : "bg-surface border border-line text-muted hover:text-ink hover:border-brand-cocoa"
                 }`}
               >
@@ -255,7 +255,7 @@ export function CurrentObsessions() {
                 type="button"
                 onClick={() => handleScroll("left")}
                 aria-label="Previous items"
-                className="w-11 h-11 rounded-full border border-line bg-canvas hover:bg-surface flex items-center justify-center text-ink hover:border-brand-cocoa hover:text-brand-cocoa transition-all shadow-xs active:scale-95 cursor-pointer"
+                className="w-11 h-11 rounded-full border border-line bg-canvas hover:bg-surface flex items-center justify-center text-ink hover:border-brand-cocoa hover:text-brand-cocoa transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -263,7 +263,7 @@ export function CurrentObsessions() {
                 type="button"
                 onClick={() => handleScroll("right")}
                 aria-label="Next items"
-                className="w-11 h-11 rounded-full border border-line bg-canvas hover:bg-surface flex items-center justify-center text-ink hover:border-brand-cocoa hover:text-brand-cocoa transition-all shadow-xs active:scale-95 cursor-pointer"
+                className="w-11 h-11 rounded-full border border-line bg-canvas hover:bg-surface flex items-center justify-center text-ink hover:border-brand-cocoa hover:text-brand-cocoa transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronRight size={18} />
               </button>
@@ -340,7 +340,7 @@ export function CurrentObsessions() {
                       toggleWishlist(item.slug);
                     }}
                     aria-label={`Save ${item.name} to wishlist`}
-                    className="wishlist-btn absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory/90 backdrop-blur-sm text-ink flex items-center justify-center hover:bg-ivory hover:scale-105 shadow-sm transition-transform z-20 cursor-pointer"
+                    className="wishlist-btn absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory/90 text-ink flex items-center justify-center hover:bg-ivory hover:scale-105 transition-transform z-20 cursor-pointer"
                   >
                     <svg
                       className={`w-4 h-4 stroke-current transition-colors ${
@@ -357,7 +357,7 @@ export function CurrentObsessions() {
 
                   {/* Editorial badge note */}
                   {item.tag && (
-                    <span className="absolute bottom-4 left-4 text-micro uppercase tracking-[0.2em] font-sans font-medium text-ink bg-sand/95 border border-line backdrop-blur-sm px-2.5 py-1 z-10 pointer-events-none shadow-2xs">
+                    <span className="absolute bottom-4 left-4 text-micro uppercase tracking-[0.2em] font-sans font-medium text-ink bg-sand/95 border border-line px-2.5 py-1 z-10 pointer-events-none shadow-2xs">
                       {item.tag}
                     </span>
                   )}
@@ -381,7 +381,7 @@ export function CurrentObsessions() {
 
           {/* Teaser Editorial Tile at edge of track */}
           <div className="flex-shrink-0 w-[60vw] sm:w-[280px] md:w-[320px] aspect-[4/5] bg-surface/60 border border-line flex flex-col justify-between p-8 md:p-10 self-center">
-            <div className="text-brand-caramel text-2xl">✦</div>
+            <div className="h-4 w-px bg-champagne" />
             <div>
               <p className="font-serif text-2xl text-ink leading-snug">
                 Curated daily in numbered drops.

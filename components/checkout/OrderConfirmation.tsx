@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Package, Truck, RefreshCcw, Mail, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, Package, Truck, RefreshCcw, Mail, ArrowRight, ShieldCheck } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 import { readOrder } from "@/lib/lastOrder";
 import { Order } from "@/lib/data/orders";
@@ -17,7 +17,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
 
   if (!order) {
     return (
-      <div className="bg-surface rounded-2xl p-12 text-center border border-line shadow-card max-w-md mx-auto my-12">
+      <div className="bg-surface rounded-brand p-12 text-center border border-line shadow-card max-w-md mx-auto my-12">
         <span className="foil-stamp text-xs">DISPATCH DIRECTORY</span>
         <h2 className="font-serif text-2xl text-ink mt-3">Commission Found</h2>
         <p className="text-sm text-ink/70 mt-3 font-sans">
@@ -56,7 +56,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
       {/* Order Details & Next Steps Grid */}
       <section className="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-14 items-start">
         {/* Receipt Box */}
-        <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
+        <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card space-y-6">
           <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-line">
             <div>
               <span className="micro-label text-caramel">OFFICIAL DISPATCH REFERENCE</span>
@@ -92,7 +92,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
             {order.discount && order.discount > 0 ? (
               <div className="flex justify-between items-baseline text-success font-medium">
                 <span className="flex items-center gap-1.5">
-                  <Sparkles size={13} />
+                  <Check size={13} />
                   <span>Online Concession (5% Applied)</span>
                 </span>
                 <span className="font-sans tabular-nums">-{formatPrice(order.discount, order.currency)}</span>
@@ -121,7 +121,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
         </div>
 
         {/* What Happens Next Card */}
-        <aside className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card space-y-6">
+        <aside className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card space-y-6">
           <span className="micro-label text-caramel">DISPATCH PROTOCOL</span>
           <h3 className="font-serif text-xl text-ink">What Happens Next</h3>
 
@@ -135,7 +135,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
           <div className="pt-4 border-t border-line">
             <Link
               href="/account/orders/"
-              className="flex items-center justify-center gap-2 w-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-8 py-4 hover:bg-cocoa transition-all duration-300 font-semibold shadow-sm"
+              className="flex items-center justify-center gap-2 w-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-8 py-4 hover:bg-cocoa transition-all duration-300 font-semibold"
             >
               <span>Inspect in Client Suite</span>
               <ArrowRight size={14} />

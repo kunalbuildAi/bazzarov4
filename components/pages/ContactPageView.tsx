@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { MessageSquare, Mail, Clock, MapPin, Sparkles, Gift } from "lucide-react";
+import { MessageSquare, Mail, Clock, MapPin, Gift } from "lucide-react";
 
 export function ContactPageView() {
   return (
@@ -14,8 +14,7 @@ export function ContactPageView() {
 
           <div className="mt-8 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-caramel/15 border border-brand-caramel/30 text-brand-cocoa micro-label font-medium">
-              <Sparkles size={11} className="text-brand-cocoa" />
-              <span>Customer Care Desk</span>
+                            <span>Customer Care Desk</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight text-ink">
               Concierge &amp; Contact
@@ -31,7 +30,7 @@ export function ContactPageView() {
         <Container>
           <div className="grid lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-16 items-start">
             <div className="space-y-6">
-              <div className="bg-surface rounded-2xl p-7 border border-line shadow-card hover:border-brand-cocoa/40 transition-colors">
+              <div className="bg-surface rounded-brand p-7 border border-line shadow-card hover:border-brand-cocoa/40 transition-colors">
                 <div className="flex items-center justify-between">
                   <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
                     <MessageSquare size={13} />
@@ -49,13 +48,13 @@ export function ContactPageView() {
                   href="https://wa.me/919999999999?text=Hello%20BAZZARO%2C%20I%20would%20like%20assistance%20with%20an%20order."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-cocoa text-white text-xs uppercase tracking-widest-plus hover:bg-brand-espresso transition-colors font-medium shadow-xs"
+                  className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-cocoa text-white text-xs uppercase tracking-widest-plus hover:bg-brand-espresso transition-colors font-medium"
                 >
                   Start WhatsApp Chat
                 </a>
               </div>
 
-              <div className="bg-surface rounded-2xl p-7 border border-line shadow-card space-y-6">
+              <div className="bg-surface rounded-brand p-7 border border-line shadow-card space-y-6">
                 <div>
                   <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
                     <Mail size={12} />
@@ -95,7 +94,7 @@ export function ContactPageView() {
               </div>
 
               {/* High Contrast Dark Salon Card */}
-              <div className="bg-ink text-ivory rounded-2xl p-7 border border-ink shadow-card">
+              <div className="bg-ink text-ivory rounded-brand p-7 border border-ink shadow-card">
                 <span className="micro-label text-brand-caramel flex items-center gap-1.5 font-semibold">
                   <MapPin size={12} />
                   SALON APPOINTMENTS

@@ -16,8 +16,8 @@ export function TheMoment() {
           sizes="100vw"
         />
         {/* Subtle Vignettes */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25 pointer-events-none"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-ink/25 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/40 via-transparent to-transparent pointer-events-none"></div>
       </div>
 
       {/* Editorial Header Strip */}

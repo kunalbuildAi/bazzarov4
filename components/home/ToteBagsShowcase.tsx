@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Sparkles, ShoppingBag } from "lucide-react";
+import { ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
 import { Product } from "@/lib/types";
 import { ProductCard } from "@/components/ui/ProductCard";
 
@@ -120,7 +120,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 text-[11px] sm:text-[12px] uppercase tracking-[0.25em] font-medium text-olive-deep mb-2.5">
               <span>CANVAS ATELIER</span>
-              <span className="text-coral-deep text-xs">✦</span>
+              <span aria-hidden className="inline-block h-3 w-px bg-champagne align-middle" />
               <span className="text-ink/60 font-normal">100% Heavyweight Cotton</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-[1.1]">
@@ -175,7 +175,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
                 onClick={() => setActiveFilter(pill.key)}
                 className={`px-4 py-1.5 rounded-full text-xs font-sans uppercase tracking-[0.16em] whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-ink text-surface font-semibold shadow-xs"
+                    ? "bg-ink text-surface font-semibold "
                     : "bg-white/80 hover:bg-white text-ink/75 hover:text-ink border border-ink/15"
                 }`}
               >
@@ -206,9 +206,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
           {/* Final "View Full Archive" Card */}
           <div className="w-[60vw] sm:w-[260px] md:w-[290px] flex-shrink-0 bg-white border border-ink/15 p-6 sm:p-8 flex flex-col justify-between self-stretch rounded-none">
             <div className="flex items-center justify-between">
-              <span className="w-8 h-8 rounded-full bg-surface text-coral-deep flex items-center justify-center text-sm">
-                ✦
-              </span>
+              <span className="w-8 h-8 rounded-full bg-surface text-coral-deep flex items-center justify-center"><ShoppingBag size={16} /></span>
               <span className="text-micro uppercase tracking-[0.2em] font-semibold text-olive-deep">
                 ₹600 FLAT
               </span>

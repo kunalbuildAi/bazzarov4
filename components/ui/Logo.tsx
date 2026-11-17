@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 
-type Tone = "cream" | "ink";
+type Tone = "canvas" | "ivory" | "cream" | "ink";
 
 export function Logo({
   size = "md",
-  tone = "cream",
+  tone = "ivory",
   variant = "wordmark",
   className,
 }: {

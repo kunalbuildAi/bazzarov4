@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const PILLARS = [
   {
@@ -53,8 +53,7 @@ export function AboutPageView() {
           <div className="mt-8 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-end">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-                <Sparkles size={11} className="text-caramel" />
-                <span>Chapter 00 · The Maison Story</span>
+                                <span>Chapter 00 · The Maison Story</span>
               </div>
               <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[1.02] tracking-tight">
                 Beyond Ordinary. <br />
@@ -65,7 +64,7 @@ export function AboutPageView() {
               </p>
             </div>
 
-            <div className="bg-surface rounded-2xl p-7 border border-line shadow-card relative">
+            <div className="bg-surface rounded-brand p-7 border border-line shadow-card relative">
               <span className="foil-stamp text-xs">MAISON DE CRÉATION</span>
               <p className="text-sm font-sans text-ink/70 mt-3 leading-relaxed">
                 “True luxury is not defined by excess, but by the weight of intention. Every piece we make carries the hands of its makers and the silence of enduring design.”
@@ -82,7 +81,7 @@ export function AboutPageView() {
       <section className="py-16 md:py-24 border-b border-line">
         <Container>
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface border border-line shadow-card">
+            <div className="relative aspect-[4/5] rounded-brand overflow-hidden bg-surface border border-line shadow-card">
               <Image
                 src="/images/hero_model_2k.jpg"
                 alt="BAZZARO High Jewellery Atelier Craftsmanship"
@@ -91,7 +90,7 @@ export function AboutPageView() {
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-ivory">
                 <p className="micro-label tracking-widest text-champagne/90">ATELIER ARCHIVES</p>
                 <p className="font-serif text-xl italic mt-1">Surgical 316L stainless steel everyday jewellery</p>
@@ -149,7 +148,7 @@ export function AboutPageView() {
             {PILLARS.map((p) => (
               <div
                 key={p.num}
-                className="bg-surface rounded-2xl p-7 border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col justify-between"
+                className="bg-surface rounded-brand p-7 border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <span className="font-serif text-2xl text-caramel font-light">{p.num}</span>
@@ -187,7 +186,7 @@ export function AboutPageView() {
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-line shadow-card">
+              <div className="relative aspect-[3/4] rounded-brand overflow-hidden border border-line shadow-card">
                 <Image
                   src="/images/monograph_candid.jpg"
                   alt="Sculptural anti-tarnish stainless steel Detail"
@@ -195,7 +194,7 @@ export function AboutPageView() {
                   className="object-cover"
                 />
               </div>
-              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-line shadow-card mt-8">
+              <div className="relative aspect-[3/4] rounded-brand overflow-hidden border border-line shadow-card mt-8">
                 <Image
                   src="/images/tote_hero.jpg"
                   alt="BAZZARO Archival 18oz Tote Bag"

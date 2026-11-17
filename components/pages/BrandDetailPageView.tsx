@@ -5,7 +5,6 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ProductGrid } from "@/components/ui/ProductGrid";
 import { Reveal } from "@/components/motion/Reveal";
 import { Brand, Product } from "@/lib/types";
-import { Sparkles } from "lucide-react";
 
 const BRAND_HERO_IMAGES: Record<string, string> = {
   "bazzaro-studio": "/images/hero_model_2k.jpg",
@@ -31,8 +30,7 @@ export function BrandDetailPageView({
           <div className="mt-8 grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-                <Sparkles size={11} className="text-caramel" />
-                <span>{brand.tagline}</span>
+                                <span>{brand.tagline}</span>
               </div>
               <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
                 {brand.name}
@@ -42,7 +40,7 @@ export function BrandDetailPageView({
               </p>
             </div>
 
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-line shadow-card">
+            <div className="relative aspect-[16/10] rounded-brand overflow-hidden border border-line shadow-card">
               <Image
                 src={heroImg}
                 alt={brand.name}

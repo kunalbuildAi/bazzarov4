@@ -159,7 +159,7 @@ export function ShopPageView({
                     className={cn(
                       "micro-label px-3 py-1.5 transition-all duration-200 border text-[11px] cursor-pointer",
                       activeSort === s.key
-                        ? "border-espresso bg-espresso text-ivory shadow-xs"
+                        ? "border-espresso bg-espresso text-ivory "
                         : "border-line bg-surface text-ink/70 hover:border-cocoa hover:text-ink"
                     )}
                   >
@@ -180,7 +180,7 @@ export function ShopPageView({
             <Reveal>
               {filtered.length === 0 ? (
                 <div className="py-20 text-center border border-line bg-surface p-8" role="status" aria-live="polite">
-                  <span className="text-brand-caramel text-2xl block mb-2">✦</span>
+                  
                   <p className="font-serif text-xl text-ink">No products match these filters.</p>
                   <p className="text-sm text-muted mt-2">Adjust your selections or clear filters to view all products.</p>
                   <a href="/shop/" className="inline-block mt-4 micro-label text-brand-cocoa underline">
@@ -238,7 +238,7 @@ function ProductCardItem({
     : 0;
 
   return (
-    <article className="group relative border border-line/70 hover:border-brand-cocoa/50 bg-surface overflow-hidden transition-colors duration-300 shadow-none hover:shadow-xs cursor-pointer flex flex-col justify-between">
+    <article className="group relative border border-line/70 hover:border-brand-cocoa/50 bg-surface overflow-hidden transition-colors duration-300 shadow-none hover: cursor-pointer flex flex-col justify-between">
       {/* 100% full-card clickable anchor overlay */}
       <a
         href={`/product/${product.slug}/`}
@@ -264,18 +264,18 @@ function ProductCardItem({
         {/* Wishlist Button: top-right */}
         <WishlistButton
           slug={product.slug}
-          className="absolute top-3.5 right-3.5 bg-surface/85 backdrop-blur-sm shadow-none hover:bg-surface hover:text-brand-cocoa transition-all z-20"
+          className="absolute top-3.5 right-3.5 bg-surface/95 shadow-none hover:bg-surface hover:text-brand-cocoa transition-all z-20"
         />
 
         {/* Badges: top-left */}
         <div className="absolute top-3.5 left-3.5 flex flex-col items-start gap-1.5 pointer-events-none z-20">
           {product.isNew && (
-            <span className="micro-label bg-sand/90 backdrop-blur-sm px-2 py-0.5 text-micro text-ink border border-line font-semibold shadow-2xs">
+            <span className="micro-label bg-sand/90 px-2 py-0.5 text-micro text-ink border border-line font-semibold shadow-2xs">
               New
             </span>
           )}
           {(product.isSale || hasDiscount) && (
-            <span className="micro-label bg-brand-cocoa/95 backdrop-blur-sm px-2 py-0.5 text-micro text-ivory border border-brand-cocoa font-semibold shadow-2xs">
+            <span className="micro-label bg-brand-cocoa/95 px-2 py-0.5 text-micro text-ivory border border-brand-cocoa font-semibold shadow-2xs">
               {discountPercent > 0 ? `-${discountPercent}%` : "Sale"}
             </span>
           )}
@@ -291,7 +291,7 @@ function ProductCardItem({
               <button
                 type="button"
                 onClick={openModal}
-                className="flex-1 h-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink px-2.5 sm:px-3 flex items-center justify-between shadow-xs transition-colors duration-200 cursor-pointer"
+                className="flex-1 h-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink px-2.5 sm:px-3 flex items-center justify-between transition-colors duration-200 cursor-pointer"
                 aria-label={`View quick details for ${product.name}`}
               >
                 <span className="font-sans text-micro sm:text-[11px] tracking-[0.16em] uppercase font-semibold whitespace-nowrap">
@@ -307,7 +307,7 @@ function ProductCardItem({
             type="button"
             onClick={handleQuickAdd}
             aria-label={`Quick add ${product.name} to bag`}
-            className="size-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink flex items-center justify-center shadow-xs transition-colors duration-200 shrink-0 cursor-pointer"
+            className="size-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink flex items-center justify-center transition-colors duration-200 shrink-0 cursor-pointer"
           >
             {added ? (
               <Check size={14} className="text-success" />

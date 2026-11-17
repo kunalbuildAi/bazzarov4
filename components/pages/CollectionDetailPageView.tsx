@@ -6,7 +6,6 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ProductGrid } from "@/components/ui/ProductGrid";
 import { Reveal } from "@/components/motion/Reveal";
 import { Collection, Product } from "@/lib/types";
-import { Sparkles } from "lucide-react";
 
 const COLLECTION_BANNERS: Record<
   string,
@@ -85,8 +84,7 @@ export function CollectionDetailPageView({
           <div className="mt-8 grid lg:grid-cols-[1.25fr_0.85fr] gap-12 items-center">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label mb-4">
-                <Sparkles size={11} className="text-caramel" />
-                <span>{banner.vol} · Curated Portfolio</span>
+                                <span>{banner.vol} · Curated Portfolio</span>
               </div>
 
               <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl leading-[1.02] tracking-tight text-ink">
@@ -113,7 +111,7 @@ export function CollectionDetailPageView({
               </div>
             </div>
 
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-line shadow-card bg-canvas">
+            <div className="relative aspect-[4/3] rounded-brand overflow-hidden border border-line shadow-card bg-canvas">
               <Image
                 src={banner.image}
                 alt={collection.name}
@@ -122,7 +120,7 @@ export function CollectionDetailPageView({
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 45vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-ivory">
                 <span className="micro-label text-champagne text-micro tracking-widest block">
                   ATELIER PROVENANCE
@@ -169,7 +167,7 @@ export function CollectionDetailPageView({
               <Link
                 key={col.slug}
                 href={`/collection/${col.slug}/`}
-                className="group bg-surface rounded-2xl p-6 border border-line shadow-card hover:border-caramel/40 transition-colors block"
+                className="group bg-surface rounded-brand p-6 border border-line shadow-card hover:border-caramel/40 transition-colors block"
               >
                 <span className="text-micro font-sans uppercase text-cocoa">Portfolio</span>
                 <h4 className="font-serif text-xl text-ink mt-2 group-hover:text-cocoa transition-colors">

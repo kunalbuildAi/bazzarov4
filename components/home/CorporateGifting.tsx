@@ -106,7 +106,7 @@ export function CorporateGifting() {
 
           {/* Right Column: Clean Photographic Feature */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden bg-ink border border-surface/15 shadow-2xl group">
+            <div className="relative overflow-hidden bg-ink border border-surface/15 group">
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
                   src="/images/gifting_hero.jpg"

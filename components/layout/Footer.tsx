@@ -22,7 +22,7 @@ export function Footer() {
         {/* Top Folio / Micro Metadata Header */}
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between pb-10 border-b border-line/60 mb-14">
           <div className="flex items-center space-x-3">
-            <span className="text-brand-caramel text-xs">✦</span>
+            
             <span className="micro-label text-muted">
               STAY CONNECTED WITH BAZZARO
             </span>
@@ -36,9 +36,7 @@ export function Footer() {
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
           <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-ink leading-none mb-6">
             THE ORDINARY CAN WAIT.{" "}
-            <span className="inline-block text-champagne font-light align-baseline ml-1 transform hover:rotate-45 transition-transform duration-500 cursor-default select-none">
-              ✦
-            </span>
+            
           </h2>
 
           <p className="text-sm sm:text-base md:text-lg text-muted max-w-xl mx-auto mb-12 font-light text-center">
@@ -50,7 +48,7 @@ export function Footer() {
           {status === "success" ? (
             <div className="p-4 bg-brand-ivory text-brand-cocoa border border-brand-caramel/40 text-center max-w-md mx-auto">
               <p className="micro-label font-semibold text-xs text-brand-cocoa">
-                ✦ Welcome to the Bazzaro Atelier dispatches.
+                Welcome to the Bazzaro Atelier dispatches.
               </p>
             </div>
           ) : (
@@ -78,7 +76,7 @@ export function Footer() {
                   No spam, ever. Unsubscribe anytime in one click.
                 </span>
                 <span className="micro-label text-brand-cocoa hidden sm:inline-block">
-                  ✦ BAZZARO COMMUNITY
+                  BAZZARO COMMUNITY
                 </span>
               </div>
             </form>
@@ -139,17 +137,17 @@ export function Footer() {
       {/* PART 2: THE BAZZARO BRAND MONUMENT (Signature Caramel Field) */}
       <div className="relative w-full bg-brand-caramel text-ivory px-6 md:px-14 lg:px-20 pt-20 pb-12 flex flex-col justify-between items-center overflow-hidden">
         <div className="absolute inset-0 bg-brand-caramel opacity-95 pointer-events-none"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/10 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/5 via-transparent to-ink/10 pointer-events-none"></div>
 
         <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
           <div className="flex items-center space-x-6 text-ivory/60 text-xs mb-8">
-            <span>✦</span>
+            
             <span className="h-[1px] w-12 bg-ivory/20"></span>
             <span className="micro-label tracking-widest uppercase text-ivory/80">
               FINE JEWELLERY &amp; SCULPTURAL ATELIER
             </span>
             <span className="h-[1px] w-12 bg-ivory/20"></span>
-            <span>✦</span>
+            
           </div>
 
           {/* BAZZARO LOGO ASSET */}
@@ -157,7 +155,7 @@ export function Footer() {
             <div className="w-64 sm:w-72 md:w-80 h-auto p-4 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
               <Image
                 alt="bazzaro UNIQUELY YOU logo"
-                className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                className="w-full h-auto object-contain select-none pointer-events-none drop-"
                 src="/images/bazzaro_logo_ivory_v2.png"
                 width={320}
                 height={114}

@@ -1,4 +1,4 @@
-import { ShieldCheck, Sparkles, Leaf, Globe, Award, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Leaf, Globe, Award, CheckCircle2 } from "lucide-react";
 
 interface TrustPillar {
   icon: typeof ShieldCheck;
@@ -18,7 +18,7 @@ const PILLARS: TrustPillar[] = [
       "Woven from dense natural cotton fibers that create a structured, tactile carry. Stands upright, resists abrasive friction, and softens with age without losing its silhouette.",
   },
   {
-    icon: Sparkles,
+    icon: Award,
     tag: "Studio Economics",
     title: "₹600 Direct Studio Value",
     specification: "Compare at ₹1,200 Traditional Retail",
@@ -57,14 +57,14 @@ export function WhyBazzaro() {
       {PILLARS.map((item, idx) => (
         <div
           key={item.title}
-          className={`group relative flex flex-col justify-between p-7 lg:p-8 border border-ink/15 bg-cream hover:border-ink rounded-brand transition-all duration-300 hover:shadow-lg ${
+          className={`group relative flex flex-col justify-between p-7 lg:p-8 border border-ink/15 bg-canvas hover:border-ink rounded-brand transition-all duration-300 hover:shadow-lg ${
             idx === 4 ? "md:col-span-2 lg:col-span-1" : ""
           }`}
         >
           {/* Top header row */}
           <div>
             <div className="flex items-center justify-between gap-4 mb-5">
-              <span className="flex size-11 items-center justify-center rounded-full bg-ink text-cream transition-colors duration-300 group-hover:bg-red">
+              <span className="flex size-11 items-center justify-center rounded-full bg-ink text-ivory transition-colors duration-300 group-hover:bg-red">
                 <item.icon size={20} strokeWidth={1.75} />
               </span>
               <span className="text-micro uppercase font-sans tabular-nums tracking-widest text-ink/40 font-medium">
@@ -80,7 +80,7 @@ export function WhyBazzaro() {
               {item.title}
             </h3>
 
-            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-cream-dark/60 border border-ink/10 px-3 py-1 text-micro font-sans text-ink/80 font-medium">
+            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sand/60 border border-ink/10 px-3 py-1 text-micro font-sans text-ink/80 font-medium">
               <CheckCircle2 size={11} className="text-red shrink-0" />
               <span>{item.specification}</span>
             </div>

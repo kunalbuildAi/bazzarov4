@@ -53,7 +53,7 @@ function TabsList({
   return (
     <div
       className={cn(
-        "inline-flex items-center justify-start rounded-full bg-canvas/70 p-1 border border-line text-ink/70",
+        "inline-flex items-center justify-start rounded-brand bg-canvas/90 p-1 border border-line text-ink/70",
         className
       )}
       {...props}
@@ -79,9 +79,9 @@ function TabsTrigger({
       aria-selected={isActive}
       onClick={() => context.onValueChange(value)}
       className={cn(
-        "inline-flex items-center justify-center whitespace-nowrap rounded-full px-5 py-2 micro-label text-[11px] font-medium transition-all duration-200 cursor-pointer",
+        "inline-flex items-center justify-center whitespace-nowrap rounded-brand px-5 py-2 micro-label text-[11px] font-medium transition-all duration-200 cursor-pointer",
         isActive
-          ? "bg-espresso text-ivory shadow-xs"
+          ? "bg-espresso text-ivory"
           : "text-ink/65 hover:text-espresso hover:bg-canvas",
         className
       )}

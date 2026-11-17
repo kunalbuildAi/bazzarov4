@@ -66,7 +66,7 @@ export function ProductOptions({
               aria-label={c}
               onClick={() => setColor(c)}
               className={cn(
-                "size-6 rounded-full ring-1 ring-offset-2 ring-offset-cream transition-all",
+                "size-6 rounded-full ring-1 ring-offset-2 ring-offset-canvas transition-all",
                 color === c ? "ring-brand-cocoa scale-110" : "ring-ink/15 hover:ring-ink/40"
               )}
               style={{ backgroundColor: getSwatch(c) }}
@@ -91,7 +91,7 @@ export function ProductOptions({
                 className={cn(
                   "min-w-[44px] text-xs font-semibold border rounded-brand px-3 py-2 transition-colors",
                   size === s
-                    ? "border-brand-cocoa bg-brand-cocoa text-ivory shadow-xs"
+                    ? "border-brand-cocoa bg-brand-cocoa text-ivory "
                     : "border-line bg-surface text-ink hover:border-brand-cocoa"
                 )}
               >
@@ -109,9 +109,9 @@ export function ProductOptions({
           type="button"
           disabled={(product.sizes.length > 1 && !size) || !inStock}
           onClick={handleInstantBuy}
-          className="group w-full relative overflow-hidden bg-brand-cocoa hover:bg-ink text-ivory px-6 py-4 text-xs font-semibold uppercase tracking-widest transition-all duration-300 shadow-md rounded-xs flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
+          className="group w-full relative overflow-hidden bg-brand-cocoa hover:bg-ink text-ivory px-6 py-4 text-xs font-semibold uppercase tracking-widest transition-all duration-300 rounded-brand flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
         >
-          <Zap className="size-4 text-champagne fill-champagne animate-pulse" />
+          <Zap className="size-4 text-champagne fill-champagne" />
           <span>Buy with UPI / Card · Extra 5% Off</span>
           <span className="text-micro bg-white/20 px-2 py-0.5 rounded-full font-sans tabular-nums normal-case tracking-normal">
             ₹{Math.round(product.price * 0.95)}
@@ -125,7 +125,7 @@ export function ProductOptions({
             disabled={(product.sizes.length > 1 && !size) || !inStock}
             aria-disabled={(product.sizes.length > 1 && !size) || !inStock}
             onClick={handleAdd}
-            className="w-full border border-line bg-surface hover:bg-surface/80 hover:border-brand-cocoa px-8 py-3.5 text-xs font-semibold uppercase tracking-widest text-ink transition-colors shadow-2xs rounded-xs flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full border border-line bg-surface hover:bg-surface/80 hover:border-brand-cocoa px-8 py-3.5 text-xs font-semibold uppercase tracking-widest text-ink transition-colors shadow-2xs rounded-brand flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
             <ShoppingBag className="size-3.5 text-muted" />
             <span>{inStock ? (added ? "Added to Bag" : "Add to Bag") : "Sold Out"}</span>

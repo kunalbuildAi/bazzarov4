@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 export function NotFoundPageView() {
   return (
     <div className="bg-canvas min-h-[70vh] flex items-center justify-center py-20 px-4 text-ink">
-      <div className="bg-surface rounded-2xl p-10 sm:p-14 border border-line shadow-card text-center max-w-lg mx-auto">
+      <div className="bg-surface rounded-brand p-10 sm:p-14 border border-line shadow-card text-center max-w-lg mx-auto">
         <span className="foil-stamp text-xs">ARCHIVE EXCEPTION</span>
         <h1 className="font-serif text-4xl sm:text-5xl mt-3 text-ink">
           The Piece is Unfound

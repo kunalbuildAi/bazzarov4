@@ -74,7 +74,7 @@ export function ShopTheEdit() {
                       sizes="(max-width: 640px) 100vw, 30vw"
                     />
                     <div className="absolute top-4 left-4 pointer-events-none z-10">
-                      <span className="text-micro font-sans tracking-[0.25em] text-ink/70 uppercase bg-canvas/40 px-2 py-0.5 backdrop-blur-[2px]">
+                      <span className="text-micro font-sans tracking-[0.25em] text-ink/70 uppercase bg-canvas/85 px-2 py-0.5-[2px]">
                         Macro
                       </span>
                     </div>
@@ -150,7 +150,7 @@ export function ShopTheEdit() {
                       sizes="(max-width: 1024px) 100vw, 40vw"
                     />
                     <div className="absolute bottom-5 left-5 pointer-events-none z-10">
-                      <span className="text-micro font-sans tracking-[0.25em] text-ivory/90 uppercase bg-ink/40 px-2.5 py-1 backdrop-blur-sm">
+                      <span className="text-micro font-sans tracking-[0.25em] text-ivory/90 uppercase bg-ink/80 px-2.5 py-1">
                         Carried &amp; Lived
                       </span>
                     </div>

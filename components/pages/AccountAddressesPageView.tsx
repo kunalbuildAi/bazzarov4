@@ -72,7 +72,7 @@ export function AccountAddressesPageView() {
           {addresses.map((addr) => (
             <div
               key={addr.id}
-              className={`bg-surface rounded-2xl p-6 border shadow-card relative flex flex-col justify-between ${
+              className={`bg-surface rounded-brand p-6 border shadow-card relative flex flex-col justify-between ${
                 addr.isDefault ? "border-2 border-caramel/60" : "border-line"
               }`}
             >
@@ -139,7 +139,7 @@ export function AccountAddressesPageView() {
                 setPhone(user?.phone || "");
                 setShowAddForm(true);
               }}
-              className="bg-surface/50 rounded-2xl p-6 border border-dashed border-caramel/50 hover:border-caramel hover:bg-surface text-center flex flex-col items-center justify-center gap-3 transition-all min-h-[220px] cursor-pointer group"
+              className="bg-surface/50 rounded-brand p-6 border border-dashed border-caramel/50 hover:border-caramel hover:bg-surface text-center flex flex-col items-center justify-center gap-3 transition-all min-h-[220px] cursor-pointer group"
             >
               <div className="w-10 h-10 rounded-full bg-caramel/15 border border-caramel/25 flex items-center justify-center text-cocoa group-hover:scale-110 transition-transform">
                 <Plus size={18} />
@@ -154,7 +154,7 @@ export function AccountAddressesPageView() {
 
         {/* Add Address Form Modal / Inline */}
         {showAddForm && (
-          <div className="bg-surface rounded-2xl p-6 sm:p-7 border border-line shadow-card mt-6">
+          <div className="bg-surface rounded-brand p-6 sm:p-7 border border-line shadow-card mt-6">
             <div className="flex items-center justify-between pb-4 border-b border-line mb-5">
               <h3 className="font-serif text-lg text-ink">New Delivery Address</h3>
               <button
@@ -281,7 +281,7 @@ export function AccountAddressesPageView() {
               <div className="flex items-center gap-3 pt-3">
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-ink hover:bg-brand-cocoa text-surface text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-5 py-2.5 bg-ink hover:bg-brand-cocoa text-surface text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer"
                 >
                   <Check size={14} />
                   Save Address

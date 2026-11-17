@@ -5,7 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
 import { Collection } from "@/lib/types";
-import { Sparkles, ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 
 const COLLECTION_VISUALS: Record<
   string,
@@ -78,8 +78,7 @@ export function CollectionsPageView({
           <div className="mt-8 grid lg:grid-cols-[1.3fr_0.9fr] gap-10 items-end">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-                <Sparkles size={11} className="text-caramel" />
-                <span>Featured Collections</span>
+                                <span>Featured Collections</span>
               </div>
               <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[0.98] tracking-tight">
                 Curated <br />
@@ -90,14 +89,14 @@ export function CollectionsPageView({
               </p>
             </div>
 
-            <div className="bg-surface rounded-2xl p-6 border border-line shadow-card space-y-3">
+            <div className="bg-surface rounded-brand p-6 border border-line shadow-card space-y-3">
               <span className="foil-stamp text-xs">PORTFOLIO INDEX</span>
               <div className="flex flex-wrap gap-2 pt-2">
                 {collections.map((col) => (
                   <Link
                     key={col.slug}
                     href={`/collection/${col.slug}/`}
-                    className="text-xs px-3 py-1.5 rounded-full bg-canvas/60 border border-line hover:border-caramel hover:text-espresso transition-colors font-sans"
+                    className="text-xs px-3 py-1.5 rounded-brand bg-canvas/90 border border-line hover:border-caramel hover:text-espresso transition-colors font-sans"
                   >
                     {col.name}
                   </Link>
@@ -113,14 +112,13 @@ export function CollectionsPageView({
           <Container>
             <div className="flex items-center gap-3 mb-6">
               <span className="micro-label text-caramel flex items-center gap-1.5">
-                <Sparkles size={12} />
-                FEATURED MONOGRAPH
+                                FEATURED MONOGRAPH
               </span>
               <span className="text-line">—</span>
               <span className="text-xs font-sans tabular-nums text-cocoa">CHAPTER 01</span>
             </div>
 
-            <div className="bg-surface rounded-3xl overflow-hidden border border-line shadow-card grid lg:grid-cols-[1.1fr_0.9fr] items-center">
+            <div className="bg-surface rounded-brand overflow-hidden border border-line shadow-card grid lg:grid-cols-[1.1fr_0.9fr] items-center">
               <div className="relative aspect-[4/3] lg:aspect-auto lg:h-[540px] overflow-hidden bg-canvas">
                 <Image
                   src={COLLECTION_VISUALS[featured.slug]?.image || "/images/hero_model_2k.jpg"}
@@ -130,7 +128,7 @@ export function CollectionsPageView({
                   className="object-cover transition-transform duration-700 hover:scale-105"
                   sizes="(max-width: 1024px) 100vw, 55vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-ivory">
                   <span className="micro-label text-champagne text-micro tracking-widest">
                     {COLLECTION_VISUALS[featured.slug]?.vol || "VOL. 01"} · NUMBERED DROP
@@ -163,7 +161,7 @@ export function CollectionsPageView({
                 <div>
                   <Link
                     href={`/collection/${featured.slug}/`}
-                    className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all duration-300 font-medium shadow-sm group"
+                    className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-espresso text-ivory text-xs uppercase tracking-widest-plus hover:bg-cocoa transition-all duration-300 font-medium group"
                   >
                     <span>Explore This Chapter</span>
                     <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -201,7 +199,7 @@ export function CollectionsPageView({
                 <Reveal key={col.slug} delay={idx * 80}>
                   <Link
                     href={`/collection/${col.slug}/`}
-                    className="group block bg-surface rounded-3xl overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col h-full"
+                    className="group block bg-surface rounded-brand overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col h-full"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-canvas">
                       <Image
@@ -211,13 +209,13 @@ export function CollectionsPageView({
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         sizes="(max-width: 768px) 100vw, 33vw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
                       
                       <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                        <span className="micro-label text-micro tracking-widest px-2.5 py-1 rounded-full bg-surface/90 text-ink backdrop-blur-sm border border-line">
+                        <span className="micro-label text-micro tracking-widest px-2.5 py-1 rounded-full bg-surface/90 text-ink border border-line">
                           {meta.vol}
                         </span>
-                        <span className="micro-label text-micro tracking-widest px-2.5 py-1 rounded-full bg-espresso/80 text-ivory backdrop-blur-sm">
+                        <span className="micro-label text-micro tracking-widest px-2.5 py-1 rounded-full bg-espresso/80 text-ivory">
                           {col.productSlugs.length} Objects
                         </span>
                       </div>
@@ -238,7 +236,7 @@ export function CollectionsPageView({
                           <span className="text-micro font-sans uppercase tracking-wider text-cocoa">
                             {meta.badge}
                           </span>
-                          <span className="text-caramel text-xs">✦</span>
+                          
                         </div>
 
                         <h3 className="font-serif text-2xl text-ink mt-2 group-hover:text-cocoa transition-colors leading-snug">

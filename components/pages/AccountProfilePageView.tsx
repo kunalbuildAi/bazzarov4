@@ -45,7 +45,7 @@ export function AccountProfilePageView() {
     <AccountLayoutView currentPath="/account/">
       <div className="space-y-8 max-w-2xl">
         {/* Membership Header Card */}
-        <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card">
+        <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card">
           <div className="flex items-center justify-between pb-6 border-b border-line">
             <div>
               <span className="foil-stamp text-xs uppercase tracking-widest">{user?.tier || "TIER I CLIENT"}</span>
@@ -98,7 +98,7 @@ export function AccountProfilePageView() {
               <div className="flex items-center gap-3 pt-2">
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-brand-espresso text-ivory text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-4 py-2 bg-brand-espresso text-ivory text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer"
                 >
                   <Check size={14} />
                   Save Changes
@@ -176,7 +176,7 @@ export function AccountProfilePageView() {
         </div>
 
         {/* Financial & Benefits Grid */}
-        <div className="bg-surface rounded-2xl p-7 sm:p-9 border border-line shadow-card grid sm:grid-cols-2 gap-6">
+        <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card grid sm:grid-cols-2 gap-6">
           <div>
             <span className="micro-label text-cocoa">TOTAL COMMISSIONS</span>
             <p className="font-serif text-3xl sm:text-4xl text-ink mt-2">
@@ -190,9 +190,9 @@ export function AccountProfilePageView() {
           <div className="sm:border-l sm:border-line sm:pl-6">
             <span className="micro-label text-cocoa">SALON PRIVILEGES</span>
             <ul className="mt-2 space-y-1.5 text-xs text-ink/75 font-sans">
-              <li>✦ Priority access to seasonal atelier drops</li>
-              <li>✦ Complimentary lifetime anti-tarnish stainless steel cleaning &amp; care</li>
-              <li>✦ Signature keepsake packaging on all dispatches</li>
+              <li>· Priority access to seasonal atelier drops</li>
+              <li>· Complimentary lifetime anti-tarnish stainless steel cleaning &amp; care</li>
+              <li>· Signature keepsake packaging on all dispatches</li>
             </ul>
           </div>
         </div>

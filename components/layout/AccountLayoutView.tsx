@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Sparkles, User, Package, Heart, MapPin, ShieldCheck, LogOut } from "lucide-react";
+import { User, Package, Heart, MapPin, ShieldCheck, LogOut } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 
 const NAV = [
@@ -31,8 +31,7 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
 
           <div className="mt-8 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-              <Sparkles size={11} className="text-caramel" />
-              <span>{isLoggedIn && firstName ? `Private Client · ${firstName}` : "Private Client Salon"}</span>
+                            <span>{isLoggedIn && firstName ? `Private Client · ${firstName}` : "Private Client Salon"}</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               {isLoggedIn && firstName ? `Welcome, ${firstName}` : "Client Suite"}
@@ -49,7 +48,7 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
       <Container className="py-12 md:py-16">
         <div className="grid lg:grid-cols-[240px_1fr] gap-10 lg:gap-14 items-start">
           <nav aria-label="Account Suite Navigation" className="lg:sticky lg:top-28">
-            <div className="bg-surface rounded-2xl p-5 border border-line shadow-card space-y-1">
+            <div className="bg-surface rounded-brand p-5 border border-line shadow-card space-y-1">
               <span className="micro-label text-cocoa/70 px-3 py-2 block text-micro">
                 CLIENT SERVICES
               </span>
@@ -60,7 +59,7 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-3 px-3 py-3 rounded-xl text-xs uppercase tracking-widest-plus transition-colors ${
+                    className={`flex items-center gap-3 px-3 py-3 rounded-brand text-xs uppercase tracking-widest-plus transition-colors ${
                       isActive
                         ? "bg-caramel/15 text-espresso font-semibold"
                         : "text-ink/75 hover:text-espresso hover:bg-canvas/60"
@@ -76,7 +75,7 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
                 <button
                   type="button"
                   onClick={logout}
-                  className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-xs uppercase tracking-widest-plus text-red/80 hover:text-red hover:bg-red/5 transition-colors cursor-pointer mt-2 pt-2 border-t border-line/60"
+                  className="w-full flex items-center gap-3 px-3 py-3 rounded-brand text-xs uppercase tracking-widest-plus text-red/80 hover:text-red hover:bg-red/5 transition-colors cursor-pointer mt-2 pt-2 border-t border-line/60"
                 >
                   <LogOut size={14} />
                   <span>Sign Out</span>
@@ -84,7 +83,7 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
               )}
             </div>
 
-            <div className="mt-6 p-5 rounded-2xl bg-espresso text-ivory border border-white/10 text-xs">
+            <div className="mt-6 p-5 rounded-brand bg-espresso text-ivory border border-white/10 text-xs">
               <span className="micro-label text-champagne">VIP LIAISON</span>
               <p className="font-sans text-sm mt-1 text-ivory/80">
                 Need priority sizing or custom gifting engraving?

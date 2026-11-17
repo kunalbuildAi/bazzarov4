@@ -109,7 +109,7 @@ export function DialogContent({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 animate-in fade-in duration-200">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-espresso/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-espresso/75 transition-opacity"
         onClick={() => setOpen(false)}
         aria-hidden="true"
       />
@@ -119,7 +119,7 @@ export function DialogContent({
         role="dialog"
         aria-modal="true"
         className={cn(
-          "relative z-50 w-full max-w-lg rounded-3xl border border-line bg-surface p-7 sm:p-9 text-ink shadow-2xl duration-200 animate-in zoom-in-95 max-h-[90vh] overflow-y-auto",
+          "relative z-50 w-full max-w-lg rounded-brand border border-line bg-surface p-7 sm:p-9 text-ink shadow-lg duration-200 animate-in zoom-in-95 max-h-[90vh] overflow-y-auto",
           className
         )}
         {...props}

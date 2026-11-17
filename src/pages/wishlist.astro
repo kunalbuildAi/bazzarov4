@@ -4,7 +4,6 @@ import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { WishlistGrid } from "@/components/wishlist/WishlistGrid";
 import { getProductsAsync } from "@/lib/data/products";
-import { Sparkles } from "lucide-react";
 
 const products = await getProductsAsync();
 ---
@@ -20,8 +19,7 @@ const products = await getProductsAsync();
 
         <div class="mt-8 max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-            <Sparkles size={11} className="text-caramel" />
-            <span>Personal Selection</span>
+                        <span>Personal Selection</span>
           </div>
           <h1 class="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
             The Private Vault

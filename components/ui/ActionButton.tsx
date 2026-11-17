@@ -17,10 +17,10 @@ const sizeClass: Record<Size, string> = {
 const variantClass: Record<Variant, string> = {
   // Solid dark fill — current primary CTA pattern
   solid:
-    "bg-ink text-cream hover:bg-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red",
+    "bg-ink text-ivory hover:bg-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red",
   // Ghost outlined — 1px border, transparent fill, inverts on hover (SSENSE signature)
   ghost:
-    "border border-ink text-ink bg-transparent hover:bg-ink hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red",
+    "border border-ink text-ink bg-transparent hover:bg-ink hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red",
   // Bare — no border, no fill (used inside product cards for tonal link)
   bare:
     "text-ink hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red",

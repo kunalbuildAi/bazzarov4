@@ -108,7 +108,7 @@ export function SearchOverlay({
 
       {open && (
         <div
-          className="fixed inset-0 z-[80] flex flex-col bg-cream/95 backdrop-blur-md"
+          className="fixed inset-0 z-[80] flex flex-col bg-canvas/95 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label="Search"
@@ -152,9 +152,9 @@ export function SearchOverlay({
             <div className="mx-auto max-w-[920px] px-4 md:px-8 py-6">
               {!q.trim() && (
                 <p className="text-sm text-ink/60">
-                  Try <kbd className="font-sans text-[11px] bg-cream-dark px-1.5 py-0.5 rounded-brand">botanical</kbd>{" "}
+                  Try <kbd className="font-sans text-[11px] bg-sand px-1.5 py-0.5 rounded-brand">botanical</kbd>{" "}
                   or{" "}
-                  <kbd className="font-sans text-[11px] bg-cream-dark px-1.5 py-0.5 rounded-brand">anime</kbd>
+                  <kbd className="font-sans text-[11px] bg-sand px-1.5 py-0.5 rounded-brand">anime</kbd>
                 </p>
               )}
 
@@ -184,9 +184,9 @@ export function SearchOverlay({
                           <Link
                             href={`/product/${item.slug}/`}
                             onClick={close}
-                            className="flex items-center gap-4 p-3 rounded-brand hover:bg-cream-dark transition-colors"
+                            className="flex items-center gap-4 p-3 rounded-brand hover:bg-sand transition-colors"
                           >
-                            <div className="relative w-14 h-16 bg-cream-dark rounded-brand overflow-hidden shrink-0">
+                            <div className="relative w-14 h-16 bg-sand rounded-brand overflow-hidden shrink-0">
                               {img ? (
                                 <Image
                                   src={img}

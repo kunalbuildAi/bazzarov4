@@ -13,8 +13,7 @@ import {
   ChevronRight,
   ArrowUpRight,
   ShoppingBag,
-  Sparkles,
-} from "lucide-react";
+  } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 
 
@@ -224,8 +223,7 @@ export function ReelsSection() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
         <div>
           <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest-plus text-red font-medium">
-            <Sparkles size={13} className="text-red" />
-            <span>Watch & Shop</span>
+                        <span>Watch & Shop</span>
           </div>
           <h2
             id="heading-studio-reels"
@@ -243,14 +241,14 @@ export function ReelsSection() {
           <button
             onClick={() => handleScroll("left")}
             aria-label="Scroll reels left"
-            className="w-10 h-10 rounded-full border border-ink/20 flex items-center justify-center text-ink hover:border-ink hover:bg-cream-dark transition-colors"
+            className="w-10 h-10 rounded-full border border-ink/20 flex items-center justify-center text-ink hover:border-ink hover:bg-sand transition-colors"
           >
             <ChevronLeft size={18} />
           </button>
           <button
             onClick={() => handleScroll("right")}
             aria-label="Scroll reels right"
-            className="w-10 h-10 rounded-full border border-ink/20 flex items-center justify-center text-ink hover:border-ink hover:bg-cream-dark transition-colors"
+            className="w-10 h-10 rounded-full border border-ink/20 flex items-center justify-center text-ink hover:border-ink hover:bg-sand transition-colors"
           >
             <ChevronRight size={18} />
           </button>
@@ -268,7 +266,7 @@ export function ReelsSection() {
             key={reel.id}
             className="flex-shrink-0 w-[260px] sm:w-[280px] md:w-[300px] snap-start"
           >
-            <div className="group relative aspect-[9/16] rounded-brand overflow-hidden bg-cream-dark shadow-md transition-all duration-500 hover:shadow-2xl hover:-translate-y-1">
+            <div className="group relative aspect-[9/16] rounded-brand overflow-hidden bg-sand transition-all duration-500 hover: hover:-translate-y-1">
               {/* Background Cover Image */}
               <Image
                 src={reel.coverImage}
@@ -280,14 +278,14 @@ export function ReelsSection() {
               />
 
               {/* Cinematic Vignette Overlays */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/50 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-ink/50 pointer-events-none" />
 
               {/* Top Bar: Badge & Handle */}
               <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
-                <span className="rounded-full bg-cream/90 backdrop-blur-md px-2.5 py-0.5 text-micro font-medium tracking-wider uppercase text-ink">
+                <span className="rounded-full bg-canvas/90 px-2.5 py-0.5 text-micro font-medium tracking-wider uppercase text-ink">
                   {reel.badge}
                 </span>
-                <span className="text-[11px] font-medium text-cream/90 drop-shadow-sm">
+                <span className="text-[11px] font-medium text-ivory/90 drop-">
                   {reel.duration}
                 </span>
               </div>
@@ -299,7 +297,7 @@ export function ReelsSection() {
                   setIsPlaying(true);
                 }}
                 aria-label={`Play reel: ${reel.title}`}
-                className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-cream/30 backdrop-blur-md border border-cream/50 flex items-center justify-center text-cream shadow-lg group-hover:scale-110 group-hover:bg-cream group-hover:text-ink transition-all duration-300 z-10"
+                className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-canvas/80 border border-line/50 flex items-center justify-center text-ivory shadow-lg group-hover:scale-110 group-hover:bg-canvas group-hover:text-ink transition-all duration-300 z-10"
               >
                 <Play size={20} className="translate-x-0.5 fill-current" />
               </button>
@@ -307,13 +305,13 @@ export function ReelsSection() {
               {/* Bottom Content Area */}
               <div className="absolute bottom-3.5 inset-x-3.5 z-10 space-y-2.5">
                 {/* Author & Views */}
-                <div className="flex items-center justify-between text-[11px] text-cream/80 font-medium">
+                <div className="flex items-center justify-between text-[11px] text-ivory/80 font-medium">
                   <span>{reel.author}</span>
-                  <span className="text-cream/60">{reel.views} views</span>
+                  <span className="text-ivory/60">{reel.views} views</span>
                 </div>
 
                 {/* Reel Title */}
-                <p className="text-xs sm:text-sm text-cream font-medium line-clamp-2 leading-snug drop-shadow-sm">
+                <p className="text-xs sm:text-sm text-ivory font-medium line-clamp-2 leading-snug drop-">
                   {reel.title}
                 </p>
 
@@ -321,9 +319,9 @@ export function ReelsSection() {
                 <Link
                   href={`/products/${reel.product.slug}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="flex items-center gap-2.5 p-1.5 pr-3 rounded-full bg-cream/95 backdrop-blur-md text-ink hover:bg-cream transition-colors group/pill shadow-md border border-cream/50"
+                  className="flex items-center gap-2.5 p-1.5 pr-3 rounded-full bg-canvas/95 text-ink hover:bg-canvas transition-colors group/pill border border-line/50"
                 >
-                  <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-cream-dark">
+                  <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-sand">
                     <Image
                       src={reel.product.image}
                       alt={reel.product.name}
@@ -341,7 +339,7 @@ export function ReelsSection() {
                     </p>
 
                   </div>
-                  <div className="w-5 h-5 rounded-full bg-ink/10 flex items-center justify-center group-hover/pill:bg-ink group-hover/pill:text-cream transition-colors flex-shrink-0">
+                  <div className="w-5 h-5 rounded-full bg-ink/10 flex items-center justify-center group-hover/pill:bg-ink group-hover/pill:text-ivory transition-colors flex-shrink-0">
                     <ArrowUpRight size={11} />
                   </div>
                 </Link>
@@ -359,14 +357,14 @@ export function ReelsSection() {
           role="dialog"
           aria-modal="true"
           aria-label={activeReel.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 backdrop-blur-md p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 sm:p-6"
           onClick={closePlayer}
         >
           {/* Close button */}
           <button
             onClick={closePlayer}
             aria-label="Close reel player"
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-cream/10 border border-cream/20 flex items-center justify-center text-cream hover:bg-cream hover:text-ink transition-colors z-50"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-canvas/10 border border-line/20 flex items-center justify-center text-ivory hover:bg-canvas hover:text-ink transition-colors z-50"
           >
             <X size={20} />
           </button>
@@ -378,7 +376,7 @@ export function ReelsSection() {
               prevReel();
             }}
             aria-label="Previous reel"
-            className="hidden md:flex absolute left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-cream/10 border border-cream/20 items-center justify-center text-cream hover:bg-cream hover:text-ink transition-colors z-50"
+            className="hidden md:flex absolute left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-canvas/10 border border-line/20 items-center justify-center text-ivory hover:bg-canvas hover:text-ink transition-colors z-50"
           >
             <ChevronLeft size={22} />
           </button>
@@ -389,7 +387,7 @@ export function ReelsSection() {
               nextReel();
             }}
             aria-label="Next reel"
-            className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-cream/10 border border-cream/20 items-center justify-center text-cream hover:bg-cream hover:text-ink transition-colors z-50"
+            className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-canvas/10 border border-line/20 items-center justify-center text-ivory hover:bg-canvas hover:text-ink transition-colors z-50"
           >
             <ChevronRight size={22} />
           </button>
@@ -400,7 +398,7 @@ export function ReelsSection() {
             className="relative flex flex-col md:flex-row items-center gap-4 sm:gap-6 max-h-[92vh] max-w-[850px] w-full justify-center"
           >
             {/* 9:16 Reel Player Frame */}
-            <div className="relative w-full max-w-[360px] aspect-[9/16] max-h-[82vh] rounded-2xl overflow-hidden bg-black shadow-2xl border border-cream/15 flex-shrink-0">
+            <div className="relative w-full max-w-[360px] aspect-[9/16] max-h-[82vh] rounded-brand overflow-hidden bg-black border border-line/15 flex-shrink-0">
               {/* Media image */}
               <Image
                 src={activeReel.coverImage}
@@ -411,17 +409,17 @@ export function ReelsSection() {
               />
 
               {/* Dark Vignettes */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/60 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-ink/60 pointer-events-none" />
 
               {/* Top Progress bar */}
               <div className="absolute top-2.5 inset-x-3 z-30 flex gap-1">
                 {REELS_DATA.map((_, i) => (
                   <div
                     key={i}
-                    className="h-1 flex-1 bg-cream/30 rounded-full overflow-hidden"
+                    className="h-1 flex-1 bg-canvas/80 rounded-full overflow-hidden"
                   >
                     <div
-                      className={`h-full bg-cream transition-all duration-100 ${
+                      className={`h-full bg-canvas transition-all duration-100 ${
                         i < (activeReelIndex ?? 0)
                           ? "w-full"
                           : i === activeReelIndex
@@ -444,14 +442,14 @@ export function ReelsSection() {
               {/* Top Controls: Author & Audio toggle */}
               <div className="absolute top-6 inset-x-3.5 flex items-center justify-between z-30">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-full bg-red text-cream text-[11px] font-sans flex items-center justify-center font-bold">
+                  <div className="w-7 h-7 rounded-full bg-red text-ivory text-[11px] font-sans flex items-center justify-center font-bold">
                     B
                   </div>
                   <div>
-                    <span className="text-xs font-medium text-cream block leading-tight">
+                    <span className="text-xs font-medium text-ivory block leading-tight">
                       {activeReel.author}
                     </span>
-                    <span className="text-micro text-cream/70 block leading-tight">
+                    <span className="text-micro text-ivory/70 block leading-tight">
                       {activeReel.badge}
                     </span>
                   </div>
@@ -461,14 +459,14 @@ export function ReelsSection() {
                   <button
                     onClick={() => setIsMuted(!isMuted)}
                     aria-label={isMuted ? "Unmute" : "Mute"}
-                    className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md text-cream flex items-center justify-center hover:bg-black/60 transition-colors"
+                    className="w-8 h-8 rounded-full bg-ink/80 text-ivory flex items-center justify-center hover:bg-black/60 transition-colors"
                   >
                     {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
                   </button>
                   <button
                     onClick={() => setIsPlaying(!isPlaying)}
                     aria-label={isPlaying ? "Pause" : "Play"}
-                    className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md text-cream flex items-center justify-center hover:bg-black/60 transition-colors"
+                    className="w-8 h-8 rounded-full bg-ink/80 text-ivory flex items-center justify-center hover:bg-black/60 transition-colors"
                   >
                     {isPlaying ? <Pause size={15} /> : <Play size={15} />}
                   </button>
@@ -477,10 +475,10 @@ export function ReelsSection() {
 
               {/* Bottom Reel Caption */}
               <div className="absolute bottom-4 inset-x-4 z-30 space-y-2">
-                <p className="text-sm font-medium text-cream drop-shadow-md leading-snug">
+                <p className="text-sm font-medium text-ivory drop- leading-snug">
                   {activeReel.title}
                 </p>
-                <div className="flex items-center gap-3 text-xs text-cream/70">
+                <div className="flex items-center gap-3 text-xs text-ivory/70">
                   <span>{activeReel.views} views</span>
                   <span>•</span>
                   <span>Audio: Studio Ambience</span>
@@ -489,7 +487,7 @@ export function ReelsSection() {
             </div>
 
             {/* Attached "Shop This Product" Drawer Card */}
-            <div className="w-full max-w-[360px] md:max-w-[300px] bg-cream rounded-xl p-5 shadow-2xl border border-cream-dark flex flex-col justify-between">
+            <div className="w-full max-w-[360px] md:max-w-[300px] bg-canvas rounded-brand p-5 border border-sand flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between pb-3 border-b border-ink/10 mb-4">
                   <span className="text-[11px] uppercase tracking-widest-plus text-red font-medium flex items-center gap-1.5">
@@ -501,7 +499,7 @@ export function ReelsSection() {
                   </span>
                 </div>
 
-                <div className="relative aspect-square w-full rounded-brand overflow-hidden bg-cream-dark mb-4 border border-ink/10">
+                <div className="relative aspect-square w-full rounded-brand overflow-hidden bg-sand mb-4 border border-ink/10">
                   <Image
                     src={activeReel.product.image}
                     alt={activeReel.product.name}
@@ -527,7 +525,7 @@ export function ReelsSection() {
                 <Link
                   href={`/products/${activeReel.product.slug}`}
                   onClick={closePlayer}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-brand bg-ink text-cream text-xs uppercase font-medium tracking-widest hover:bg-ink/90 transition-colors shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-brand bg-ink text-ivory text-xs uppercase font-medium tracking-widest hover:bg-ink/90 transition-colors"
                 >
                   <span>View Product</span>
                   <ArrowUpRight size={14} />

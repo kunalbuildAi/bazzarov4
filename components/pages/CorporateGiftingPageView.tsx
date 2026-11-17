@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Sparkles,
   ShieldCheck,
   Truck,
   Package,
@@ -124,18 +123,12 @@ export function CorporateGiftingPageView() {
     <div className="w-full bg-surface text-brand-espresso">
       {/* 1. HERO SECTION */}
       <section className="relative bg-ink text-ivory py-16 sm:py-24 lg:py-28 px-6 sm:px-10 lg:px-16 overflow-hidden">
-        {/* Subtle foil star watermarks */}
-        <div className="absolute top-10 right-10 text-champagne/10 text-9xl font-serif select-none pointer-events-none">
-          ✦
-        </div>
-        <div className="absolute -bottom-10 left-10 text-champagne/10 text-8xl font-serif select-none pointer-events-none">
-          ✦
-        </div>
+        
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 border border-champagne/40 text-champagne text-micro sm:text-[11px] font-sans uppercase tracking-widest">
-              <span>✦</span>
+              
               <span>B2B Bespoke Suite · Diwali &amp; Annual Milestone</span>
             </div>
 
@@ -181,7 +174,7 @@ export function CorporateGiftingPageView() {
           </div>
 
           <div className="lg:col-span-5 relative">
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-champagne/40 shadow-2xl">
+            <div className="relative aspect-[4/5] rounded-brand overflow-hidden border border-champagne/40">
               <Image
                 src="/images/gifting_diwali.jpg"
                 alt="Bazzaro Festive Diwali Corporate Gifting Coffret"
@@ -207,7 +200,7 @@ export function CorporateGiftingPageView() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-surface p-8 rounded-xl border border-line/60 space-y-4">
+          <div className="bg-surface p-8 rounded-brand border border-line/60 space-y-4">
             <div className="w-10 h-10 rounded-full bg-brand-caramel/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
               01
             </div>
@@ -220,7 +213,7 @@ export function CorporateGiftingPageView() {
             </p>
           </div>
 
-          <div className="bg-surface p-8 rounded-xl border border-line/60 space-y-4">
+          <div className="bg-surface p-8 rounded-brand border border-line/60 space-y-4">
             <div className="w-10 h-10 rounded-full bg-brand-caramel/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
               02
             </div>
@@ -233,7 +226,7 @@ export function CorporateGiftingPageView() {
             </p>
           </div>
 
-          <div className="bg-surface p-8 rounded-xl border border-line/60 space-y-4">
+          <div className="bg-surface p-8 rounded-brand border border-line/60 space-y-4">
             <div className="w-10 h-10 rounded-full bg-brand-caramel/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
               03
             </div>
@@ -268,10 +261,10 @@ export function CorporateGiftingPageView() {
           {GIFT_SETS.map((set) => (
             <div
               key={set.id}
-              className="bg-surface rounded-2xl border border-line overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+              className="bg-surface rounded-brand border border-line overflow-hidden flex flex-col justify-between hover: transition-shadow"
             >
               <div>
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-sand">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand">
                   <Image src={set.image} alt={set.title} fill className="object-cover" />
                   <span className="absolute top-3 left-3 bg-ink/85 text-ivory font-sans tabular-nums text-micro uppercase tracking-wider px-2.5 py-1 rounded-full">
                     {set.tier}
@@ -298,7 +291,7 @@ export function CorporateGiftingPageView() {
                     </p>
                     {set.inclusions.map((inc) => (
                       <div key={inc} className="flex items-start gap-2 text-xs text-brand-espresso/80">
-                        <span className="text-brand-caramel text-xs mt-0.5">✦</span>
+                        <span className="text-brand-caramel text-xs mt-0.5">·</span>
                         <span>{inc}</span>
                       </div>
                     ))}
@@ -310,7 +303,7 @@ export function CorporateGiftingPageView() {
                 <a
                   href="#quote-builder"
                   onClick={() => setSelectedSet(set.id)}
-                  className="w-full inline-flex items-center justify-center py-3 bg-ink text-ivory hover:bg-brand-cocoa text-xs font-semibold tracking-widest uppercase transition-colors rounded-sm"
+                  className="w-full inline-flex items-center justify-center py-3 bg-ink text-ivory hover:bg-brand-cocoa text-xs font-semibold tracking-widest uppercase transition-colors rounded-brand"
                 >
                   Configure This Set
                 </a>
@@ -340,7 +333,7 @@ export function CorporateGiftingPageView() {
           </div>
 
           {submitted ? (
-            <div className="bg-surface p-10 rounded-2xl border border-success text-center space-y-4 shadow-lg animate-fadeIn">
+            <div className="bg-surface p-10 rounded-brand border border-success text-center space-y-4 shadow-lg animate-fadeIn">
               <div className="w-16 h-16 rounded-full bg-success/15 text-success flex items-center justify-center mx-auto text-3xl">
                 ✓
               </div>
@@ -356,7 +349,7 @@ export function CorporateGiftingPageView() {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="mt-4 px-6 py-2.5 bg-ink text-ivory text-xs uppercase tracking-widest font-semibold rounded-sm"
+                className="mt-4 px-6 py-2.5 bg-ink text-ivory text-xs uppercase tracking-widest font-semibold rounded-brand"
               >
                 Submit Another Request
               </button>
@@ -364,7 +357,7 @@ export function CorporateGiftingPageView() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="bg-surface p-6 sm:p-10 rounded-2xl border border-line shadow-md space-y-8"
+              className="bg-surface p-6 sm:p-10 rounded-brand border border-line space-y-8"
             >
               {/* STEP 1: SELECT GIFT SET */}
               <div className="space-y-3">
@@ -377,7 +370,7 @@ export function CorporateGiftingPageView() {
                       type="button"
                       key={s.id}
                       onClick={() => setSelectedSet(s.id)}
-                      className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all ${
+                      className={`p-3.5 rounded-brand border text-left cursor-pointer transition-all ${
                         selectedSet === s.id
                           ? "border-brand-caramel bg-surface ring-1 ring-brand-caramel"
                           : "border-line hover:border-brand-cocoa"
@@ -399,7 +392,7 @@ export function CorporateGiftingPageView() {
                   <select
                     value={quantityBand}
                     onChange={(e) => setQuantityBand(e.target.value)}
-                    className="w-full px-4 py-3 bg-surface border border-line rounded-lg text-sm text-brand-espresso focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-3 bg-surface border border-line rounded-brand text-sm text-brand-espresso focus:outline-none focus:border-brand-caramel"
                   >
                     <option value="25-50">25 to 50 Sets</option>
                     <option value="50-200">50 to 200 Sets (Recommended)</option>
@@ -415,7 +408,7 @@ export function CorporateGiftingPageView() {
                   <select
                     value={budgetBand}
                     onChange={(e) => setBudgetBand(e.target.value)}
-                    className="w-full px-4 py-3 bg-surface border border-line rounded-lg text-sm text-brand-espresso focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-3 bg-surface border border-line rounded-brand text-sm text-brand-espresso focus:outline-none focus:border-brand-caramel"
                   >
                     <option value="1200-2000">₹1,200 – ₹2,000 / set</option>
                     <option value="2000-3500">₹2,000 – ₹3,500 / set</option>
@@ -437,7 +430,7 @@ export function CorporateGiftingPageView() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Aditi Sharma"
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
 
@@ -451,7 +444,7 @@ export function CorporateGiftingPageView() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="e.g. Razorpay, Zepto, CRED"
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
 
@@ -465,7 +458,7 @@ export function CorporateGiftingPageView() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="aditi@company.com"
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
 
@@ -479,7 +472,7 @@ export function CorporateGiftingPageView() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
 
@@ -491,7 +484,7 @@ export function CorporateGiftingPageView() {
                     type="date"
                     value={neededDate}
                     onChange={(e) => setNeededDate(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
 
@@ -504,7 +497,7 @@ export function CorporateGiftingPageView() {
                     value={cities}
                     onChange={(e) => setCities(e.target.value)}
                     placeholder="e.g. Mumbai, Bengaluru, Delhi NCR"
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
                   />
                 </div>
               </div>
@@ -519,7 +512,7 @@ export function CorporateGiftingPageView() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Need corporate brass seal with our logo, custom founder letter, and individual doorstep dispatch."
-                  className="w-full px-4 py-2.5 bg-surface border border-line rounded-lg text-sm focus:outline-none focus:border-brand-caramel"
+                  className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
                 />
               </div>
 
@@ -529,7 +522,7 @@ export function CorporateGiftingPageView() {
                 </p>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-10 py-4 bg-ink hover:bg-brand-cocoa text-ivory font-semibold text-xs tracking-widest uppercase transition-colors shadow-md rounded-sm cursor-pointer"
+                  className="w-full sm:w-auto px-10 py-4 bg-ink hover:bg-brand-cocoa text-ivory font-semibold text-xs tracking-widest uppercase transition-colors rounded-brand cursor-pointer"
                 >
                   Submit Quote Request
                 </button>
@@ -558,7 +551,7 @@ export function CorporateGiftingPageView() {
             { step: "04", title: "Batch Assembly", desc: "Quality inspection & hand-assembled presentation packaging" },
             { step: "05", title: "White-Glove Air", desc: "Insured home dispatch across 19,000+ PINs" },
           ].map((item) => (
-            <div key={item.step} className="p-6 bg-surface rounded-xl border border-line/60 space-y-2">
+            <div key={item.step} className="p-6 bg-surface rounded-brand border border-line/60 space-y-2">
               <span className="font-sans tabular-nums text-xl font-bold text-brand-caramel block">{item.step}</span>
               <h4 className="font-sans text-base font-semibold text-brand-espresso">
                 {item.title}
@@ -583,7 +576,7 @@ export function CorporateGiftingPageView() {
             return (
               <div
                 key={faq.q}
-                className="border border-line rounded-xl overflow-hidden bg-surface"
+                className="border border-line rounded-brand overflow-hidden bg-surface"
               >
                 <button
                   type="button"

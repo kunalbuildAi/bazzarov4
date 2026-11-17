@@ -137,7 +137,7 @@ export function HeroSlider() {
       tabIndex={0}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative border-b border-ink/15 bg-cream focus:outline-none"
+      className="relative border-b border-ink/15 bg-canvas focus:outline-none"
     >
       <div className="grid min-h-[580px] lg:h-[clamp(580px,calc(100svh-110px),760px)] lg:grid-cols-[1fr_1.1fr]">
         {/* Left Column: Editorial Copy & Direct CTAs */}
@@ -145,7 +145,7 @@ export function HeroSlider() {
           {/* Eyebrow & Headline group */}
           <div className="space-y-4 sm:space-y-6">
             <div className="flex items-center gap-3">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-red animate-pulse" />
+              <span className="inline-block size-1.5 rounded-full bg-coral" />
               <p
                 key={`eyebrow-${currentSlide.id}`}
                 className="text-[11px] font-medium uppercase tracking-[0.24em] text-ink/60 transition-opacity duration-300"
@@ -178,7 +178,7 @@ export function HeroSlider() {
             <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href={currentSlide.primaryCta.href}
-                className="group inline-flex items-center gap-2.5 bg-ink px-6 py-3.5 text-[11px] font-medium uppercase tracking-widest-plus text-cream shadow-sm transition-all duration-300 hover:bg-red hover:shadow-md"
+                className="group inline-flex items-center gap-2.5 bg-ink px-6 py-3.5 text-[11px] font-medium uppercase tracking-widest-plus text-ivory transition-all duration-300 hover:bg-red hover:"
               >
                 <span>{currentSlide.primaryCta.label}</span>
                 <ArrowUpRight
@@ -228,10 +228,10 @@ export function HeroSlider() {
                     aria-selected={isActive}
                     aria-label={`Go to slide ${idx + 1}: ${slide.tabLabel}`}
                     className={cn(
-                      "group relative flex flex-col items-start p-2.5 text-left border transition-all duration-300 rounded-sm",
+                      "group relative flex flex-col items-start p-2.5 text-left border transition-all duration-300 rounded-brand",
                       isActive
-                        ? "border-ink bg-ink text-cream"
-                        : "border-ink/15 bg-cream hover:border-ink/40 text-ink/75"
+                        ? "border-ink bg-ink text-ivory"
+                        : "border-ink/15 bg-canvas hover:border-ink/40 text-ink/75"
                     )}
                   >
                     {/* Active progress indicator line */}
@@ -247,7 +247,7 @@ export function HeroSlider() {
                     <span
                       className={cn(
                         "text-micro uppercase tracking-[0.16em]",
-                        isActive ? "text-cream/60" : "text-ink/45"
+                        isActive ? "text-ivory/60" : "text-ink/45"
                       )}
                     >
                       {slide.number}
@@ -294,7 +294,7 @@ export function HeroSlider() {
                 <div className="absolute inset-0 bg-gradient-to-r from-ink/30 via-transparent to-transparent pointer-events-none hidden lg:block" />
 
                 {/* Slide contextual details pill */}
-                <div className="absolute top-5 right-5 z-20 hidden sm:inline-flex items-center gap-2 rounded-full bg-cream/90 backdrop-blur-md px-3.5 py-1.5 text-micro font-medium tracking-wide text-ink shadow-sm border border-cream">
+                <div className="absolute top-5 right-5 z-20 hidden sm:inline-flex items-center gap-2 rounded-full bg-canvas/90 px-3.5 py-1.5 text-micro font-medium tracking-wide text-ink border border-line">
                   <span className="h-1.5 w-1.5 rounded-full bg-red" />
                   <span>{slide.materialBadge}</span>
                 </div>
@@ -303,12 +303,12 @@ export function HeroSlider() {
           })}
 
           {/* Floating Bottom Card: Editorial note + arrow controls */}
-          <div className="absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-end justify-between gap-4 p-5 sm:p-8 text-cream">
+          <div className="absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-end justify-between gap-4 p-5 sm:p-8 text-ivory">
             <div className="space-y-1">
-              <span className="inline-block text-micro font-sans tabular-nums uppercase tracking-[0.2em] text-cream/60">
+              <span className="inline-block text-micro font-sans tabular-nums uppercase tracking-[0.2em] text-ivory/60">
                 Craft Notes · {currentSlide.number}
               </span>
-              <p className="max-w-[16rem] text-[12px] sm:text-sm font-medium tracking-wide text-cream/90">
+              <p className="max-w-[16rem] text-[12px] sm:text-sm font-medium tracking-wide text-ivory/90">
                 {currentSlide.editorialNote}
               </p>
             </div>
@@ -319,7 +319,7 @@ export function HeroSlider() {
                 type="button"
                 onClick={goToPrev}
                 aria-label="Previous slide"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/30 bg-ink/40 backdrop-blur-md text-cream transition-all duration-200 hover:border-cream hover:bg-cream hover:text-ink active:scale-95"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-line/30 bg-ink/80 text-ivory transition-all duration-200 hover:border-line hover:bg-canvas hover:text-ink active:scale-95"
               >
                 <ChevronLeft size={18} strokeWidth={2} />
               </button>
@@ -327,7 +327,7 @@ export function HeroSlider() {
                 type="button"
                 onClick={goToNext}
                 aria-label="Next slide"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/30 bg-ink/40 backdrop-blur-md text-cream transition-all duration-200 hover:border-cream hover:bg-cream hover:text-ink active:scale-95"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-line/30 bg-ink/80 text-ivory transition-all duration-200 hover:border-line hover:bg-canvas hover:text-ink active:scale-95"
               >
                 <ChevronRight size={18} strokeWidth={2} />
               </button>
@@ -337,7 +337,7 @@ export function HeroSlider() {
       </div>
 
       {/* Trust & Guarantee Banner — Signature BAZZARO Pillars */}
-      <div className="grid border-t border-ink/15 text-[11px] font-medium uppercase tracking-[0.18em] text-ink/75 sm:grid-cols-3 bg-cream/70 divide-y sm:divide-y-0 sm:divide-x divide-ink/15">
+      <div className="grid border-t border-ink/15 text-[11px] font-medium uppercase tracking-[0.18em] text-ink/75 sm:grid-cols-3 bg-canvas/70 divide-y sm:divide-y-0 sm:divide-x divide-ink/15">
         <div className="flex items-center gap-3 px-6 py-4 sm:px-10">
           <span className="h-1.5 w-1.5 rounded-full bg-red" />
           <span>100% Heavyweight Cotton Canvas</span>

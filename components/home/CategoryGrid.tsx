@@ -68,7 +68,7 @@ const CATEGORIES: CategoryCard[] = [
     description: "The most celebrated designs carried by our community across art galleries, farmers markets, and studios.",
     image: "/images/products/rustic-bloom-tote.jpg",
     itemCount: "Top Rated",
-    badge: "Verified 4.9★",
+    badge: "Curated Edition",
   },
 ];
 
@@ -79,7 +79,7 @@ export function CategoryGrid() {
         <Link
           key={cat.title}
           href={cat.href}
-          className="group relative flex flex-col justify-between overflow-hidden border border-ink/15 bg-cream hover:border-ink rounded-brand transition-all duration-500 hover:shadow-xl"
+          className="group relative flex flex-col justify-between overflow-hidden border border-ink/15 bg-canvas hover:border-ink rounded-brand transition-all duration-500 hover:"
           aria-label={`Shop ${cat.title} category`}
         >
           {/* Image Showcase */}
@@ -95,22 +95,22 @@ export function CategoryGrid() {
 
             {/* Top Badges */}
             <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
-              <span className="inline-flex items-center gap-1 rounded-full bg-cream/95 backdrop-blur-md px-3 py-1 text-micro font-medium tracking-wide text-ink border border-cream shadow-xs">
+              <span className="inline-flex items-center gap-1 rounded-full bg-canvas/95 px-3 py-1 text-micro font-medium tracking-wide text-ink border border-line">
                 {cat.badge}
               </span>
-              <span className="rounded-full bg-ink/75 backdrop-blur-md px-2.5 py-1 text-micro font-sans tabular-nums font-medium tracking-wide text-cream border border-cream/20 shadow-xs">
+              <span className="rounded-full bg-ink/85 px-2.5 py-1 text-micro font-sans tabular-nums font-medium tracking-wide text-ivory border border-line/20">
                 ₹600
               </span>
             </div>
 
             {/* Bottom floating edition pill */}
-            <div className="absolute bottom-3 left-4 text-cream/90 text-micro font-sans tabular-nums tracking-widest uppercase">
+            <div className="absolute bottom-3 left-4 text-ivory/90 text-micro font-sans tabular-nums tracking-widest uppercase">
               {cat.itemCount}
             </div>
           </div>
 
           {/* Editorial Content Card */}
-          <div className="flex flex-col justify-between flex-1 p-5 sm:p-6 bg-cream border-t border-ink/10">
+          <div className="flex flex-col justify-between flex-1 p-5 sm:p-6 bg-canvas border-t border-ink/10">
             <div>
               <span className="text-micro uppercase tracking-[0.2em] font-medium text-red block">
                 {cat.subtitle}
@@ -119,7 +119,7 @@ export function CategoryGrid() {
                 <h3 className="font-serif text-2xl text-ink tracking-tight group-hover:text-red transition-colors">
                   {cat.title}
                 </h3>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition-all duration-300 group-hover:bg-red group-hover:text-cream group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition-all duration-300 group-hover:bg-red group-hover:text-ivory group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight size={15} strokeWidth={2} />
                 </span>
               </div>

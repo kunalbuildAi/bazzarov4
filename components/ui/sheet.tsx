@@ -157,7 +157,7 @@ export const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
       <div className="fixed inset-0 z-50 flex justify-end">
         {/* Backdrop */}
         <div
-          className="fixed inset-0 bg-espresso/60 backdrop-blur-xs transition-opacity duration-300"
+          className="fixed inset-0 bg-espresso/75 transition-opacity duration-300"
           onClick={() => setOpen(false)}
           aria-hidden="true"
         />
@@ -168,7 +168,7 @@ export const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
           role="dialog"
           aria-modal="true"
           className={cn(
-            "relative z-50 flex flex-col bg-surface text-ink shadow-2xl overflow-y-auto",
+            "relative z-50 flex flex-col bg-surface text-ink shadow-lg overflow-y-auto",
             sideClasses[side],
             className
           )}
@@ -204,7 +204,7 @@ export function SheetHeader({ className, ...props }: React.HTMLAttributes<HTMLDi
 export function SheetFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("mt-auto flex flex-col sm:flex-row gap-2.5 p-6 border-t border-line/60 bg-canvas/40", className)}
+      className={cn("mt-auto flex flex-col sm:flex-row gap-2.5 p-6 border-t border-line/60 bg-canvas/85", className)}
       {...props}
     />
   );

@@ -2,13 +2,13 @@ import React from "react";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Sparkles, ArrowUpRight, ShieldCheck, Gem, Package, RotateCcw } from "lucide-react";
+import { Gift, ArrowUpRight, ShieldCheck, Gem, Package, RotateCcw } from "lucide-react";
 import { FAQ_DATA } from "@/lib/data/faq";
 
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   "Fine Jewellery & waterproof 316L stainless steel": Gem,
   "Archival 18oz Canvas Carry": Package,
-  "Corporate & Bespoke Gifting": Sparkles,
+  "Corporate & Bespoke Gifting": Gift,
   "Insured Transit & Deliveries": ShieldCheck,
   "Returns & Exchanges": RotateCcw,
 };
@@ -22,8 +22,7 @@ export function FAQPageView() {
 
           <div className="mt-8 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-              <Sparkles size={11} className="text-caramel" />
-              <span>Questions &amp; Specifications</span>
+                            <span>Questions &amp; Specifications</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               The Compendium
@@ -39,7 +38,7 @@ export function FAQPageView() {
         <Container>
           <div className="space-y-16">
             {FAQ_DATA.map((sec) => {
-              const Icon = CATEGORY_ICONS[sec.category] || Sparkles;
+              const Icon = CATEGORY_ICONS[sec.category] || ShieldCheck;
               return (
                 <div key={sec.category} className="space-y-6">
                   <div className="flex items-center gap-3 border-b border-line pb-4">
@@ -55,7 +54,7 @@ export function FAQPageView() {
                     {sec.items.map((item) => (
                       <div
                         key={item.q}
-                        className="bg-surface rounded-xl p-6 border border-line shadow-card hover:border-caramel/40 transition-colors"
+                        className="bg-surface rounded-brand p-6 border border-line shadow-card hover:border-caramel/40 transition-colors"
                       >
                         <p className="font-sans font-medium text-base text-ink leading-snug">
                           {item.q}
@@ -72,7 +71,7 @@ export function FAQPageView() {
           </div>
 
           {/* Need help footer card */}
-          <div className="mt-20 border border-line bg-surface rounded-2xl p-8 md:p-12 text-center max-w-2xl mx-auto shadow-card">
+          <div className="mt-20 border border-line bg-surface rounded-brand p-8 md:p-12 text-center max-w-2xl mx-auto shadow-card">
             <span className="micro-label text-cocoa">ATELIER CONCIERGE</span>
             <h3 className="font-serif text-2xl md:text-3xl mt-2 text-ink">
               Have a Specific Inquiry?

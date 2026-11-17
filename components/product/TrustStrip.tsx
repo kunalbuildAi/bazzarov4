@@ -1,4 +1,4 @@
-import { ShieldCheck, Droplets, RotateCcw, Truck, Sparkles } from "lucide-react";
+import { ShieldCheck, Droplets, RotateCcw, Truck } from "lucide-react";
 
 interface TrustItem {
   icon: typeof ShieldCheck;
@@ -35,7 +35,7 @@ export function TrustStrip({ className }: { className?: string }) {
       {ITEMS.map(({ icon: Icon, title, subtitle }) => (
         <div
           key={title}
-          className="flex items-start gap-2.5 p-2 bg-surface/40 border border-line/60 rounded-xs"
+          className="flex items-start gap-2.5 p-2 bg-surface/40 border border-line/60 rounded-brand"
         >
           <div className="size-6 rounded-full bg-sand/50 border border-line flex items-center justify-center shrink-0 mt-0.5">
             <Icon size={12} className="text-brand-cocoa" strokeWidth={1.8} aria-hidden="true" />

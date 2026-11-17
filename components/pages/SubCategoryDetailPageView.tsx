@@ -4,7 +4,6 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ProductGrid } from "@/components/ui/ProductGrid";
 import { Reveal } from "@/components/motion/Reveal";
 import { Category, SubCategory, Product } from "@/lib/types";
-import { Sparkles } from "lucide-react";
 
 export function SubCategoryDetailPageView({
   category,
@@ -29,8 +28,7 @@ export function SubCategoryDetailPageView({
 
           <div className="mt-8 max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-              <Sparkles size={11} className="text-caramel" />
-              <span>{category.name} · Curated Edit</span>
+                            <span>{category.name} · Curated Edit</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               {sub.name}

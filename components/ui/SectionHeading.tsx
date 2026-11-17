@@ -27,8 +27,7 @@ export function SectionHeading({
     >
       {eyebrow && (
         <div className="flex items-center gap-2">
-          <span className="text-brand-caramel text-xs">✦</span>
-          <span className="micro-label text-brand-cocoa font-medium tracking-[0.25em]">
+                    <span className="micro-label text-brand-cocoa font-medium tracking-[0.25em]">
             {eyebrow}
           </span>
         </div>

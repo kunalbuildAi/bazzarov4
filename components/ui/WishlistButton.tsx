@@ -26,7 +26,7 @@ export function WishlistButton({
         toggleWishlist(slug);
       }}
       className={cn(
-        "flex items-center justify-center rounded-full bg-cream/90 backdrop-blur-sm size-8 hover:bg-cream transition-colors",
+        "flex items-center justify-center rounded-full bg-canvas/90 size-8 hover:bg-canvas transition-colors",
         className
       )}
     >

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Clock, Truck, ShieldCheck, Sparkles, MapPin, CheckCircle2 } from "lucide-react";
+import { Clock, Truck, ShieldCheck, MapPin, CheckCircle2 } from "lucide-react";
 import { Product } from "@/lib/types";
 
 interface DeliveryEstimateProps {
@@ -123,7 +123,6 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
       <div className="flex items-center justify-between pb-3 border-b border-line/60">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-cocoa opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-cocoa" />
           </span>
           <span className="font-medium text-ink tracking-wide">
@@ -231,10 +230,10 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
       {/* Trust & Presentation perks */}
       <div className="pt-2 border-t border-line/60 flex flex-wrap items-center justify-between gap-y-1.5 text-[11px] text-ink/75">
         <span className="inline-flex items-center gap-1.5 text-brand-cocoa font-medium">
-          <Sparkles className="size-3 text-brand-cocoa" /> 5% Instant Discount on UPI
+          <CheckCircle2 className="size-3 text-brand-cocoa" /> 5% Instant Discount on UPI
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Sparkles className="size-3 text-muted" /> Unbleached linen dust pouch
+          <ShieldCheck className="size-3 text-muted" /> Unbleached linen dust pouch
         </span>
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="size-3 text-muted" /> 7-Day Doorstep Replacement

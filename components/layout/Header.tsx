@@ -236,7 +236,7 @@ export function Header({
       <aside
         id="mobile-menu-drawer"
         aria-label="Mobile Navigation"
-        className={`fixed inset-0 z-50 bg-ink text-ivory flex flex-col justify-between p-8 transform transition-transform duration-500 ease-in-out md:hidden shadow-2xl ${
+        className={`fixed inset-0 z-50 bg-ink text-ivory flex flex-col justify-between p-8 transform transition-transform duration-500 ease-in-out md:hidden  ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >

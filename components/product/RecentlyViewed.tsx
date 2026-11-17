@@ -34,8 +34,7 @@ export function RecentlyViewed({
   return (
     <div className="mt-16 md:mt-20">
       <div className="flex items-center gap-2 mb-6">
-        <span className="text-caramel text-xs">✦</span>
-        <h2 className="font-serif text-2xl sm:text-3xl text-ink font-light tracking-wide">
+                <h2 className="font-serif text-2xl sm:text-3xl text-ink font-light tracking-wide">
           RECENTLY EXAMINED
         </h2>
       </div>

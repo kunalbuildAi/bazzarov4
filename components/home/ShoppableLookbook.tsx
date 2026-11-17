@@ -71,9 +71,9 @@ export function ShoppableLookbook({
             aria-label={`Add ${h.label ?? h.slug} to bag`}
             className={cn(
               "absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center",
-              "size-9 rounded-full bg-cream/95 text-ink hover:bg-cream transition-colors",
-              "border border-ink/15 shadow-sm",
-              isPulsing && "ring-2 ring-red ring-offset-2 ring-offset-cream"
+              "size-9 rounded-full bg-canvas/95 text-ink hover:bg-canvas transition-colors",
+              "border border-ink/15 ",
+              isPulsing && "ring-2 ring-red ring-offset-2 ring-offset-canvas"
             )}
             style={{ left: `${h.x}%`, top: `${h.y}%` }}
           >

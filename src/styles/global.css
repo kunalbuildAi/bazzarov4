@@ -20,25 +20,14 @@
   --champagne: #C7AA7A;     /* Champagne jewellery highlights */
   --line: #DCCDBB;          /* Border and divider lines */
 
-  /* B. New Peach & Coral Family (Warm Lifestyle & Gifting) */
-  --peach-light: #F9D5B9;
-  --peach: #F4B38C;
-  --peach-deep: #E9946C;
+  /* Coral Family (The Single Accent: Sale & Urgent) */
   --coral: #D97D55;
   --coral-deep: #B95F40;
 
-  /* C. New Botanical Sage & Olive Family (Totes & Nature Storytelling) */
-  --sage-light: #E6E9CF;
-  --sage: #CBD5A7;
-  --sage-deep: #A8B77C;
-  --olive: #7F8950;
+  /* Botanical Sustainability Token */
   --olive-deep: #58643C;
 
-  /* D. Restrained Citrus Accent (Micro highlights & seasonal touches) */
-  --citrus: #D7C85D;
-  --citrus-light: #EEE6A7;
-
-  /* E. Semantic States */
+  /* Semantic States */
   --success: #48624A;
   --error: #9C3F36;
 
@@ -51,25 +40,9 @@
   --color-text: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--line);
-  --color-accent-peach: var(--peach);
-  --color-accent-coral: var(--coral);
-  --color-accent-sage: var(--sage);
-  --color-accent-olive: var(--olive);
-  --color-accent-citrus: var(--citrus);
 
   /* Backward Compatibility Aliases */
-  --brand-espresso: var(--ink);
-  --brand-canvas: var(--canvas);
-  --brand-ivory: var(--ivory);
-  --brand-champagne: var(--champagne);
-  --champagne-light: var(--champagne);
-  --ivory-soft: var(--ivory);
-  --color-cream: var(--canvas);
-  --color-cream-dark: var(--sand);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--muted);
   --color-red: var(--error);
-  --color-line: var(--line);
   --radius-brand: 2px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,40 +56,20 @@
   --color-surface: var(--surface);
   --color-brand-caramel: var(--brand-caramel);
   --color-brand-cocoa: var(--brand-cocoa);
-  --color-brand-espresso: var(--ink);
-  --color-brand-canvas: var(--canvas);
-  --color-brand-ivory: var(--ivory);
-  --color-brand-champagne: var(--champagne);
-  --color-espresso: var(--ink);
-  --color-cocoa: var(--brand-cocoa);
   --color-caramel: var(--brand-caramel);
+  --color-cocoa: var(--brand-cocoa);
+  --color-espresso: var(--ink);
   --color-ink: var(--ink);
+  --color-ivory: var(--ivory);
   --color-muted: var(--muted);
   --color-sand: var(--sand);
   --color-line: var(--line);
   --color-success: var(--success);
   --color-error: var(--error);
   --color-champagne: var(--champagne);
-  --color-ivory: var(--ivory);
-  --color-ivory-soft: var(--ivory-soft);
-
-  /* Peach & Coral Palette Tokens */
-  --color-peach-light: var(--peach-light);
-  --color-peach: var(--peach);
-  --color-peach-deep: var(--peach-deep);
   --color-coral: var(--coral);
   --color-coral-deep: var(--coral-deep);
-
-  /* Botanical Sage & Olive Palette Tokens */
-  --color-sage-light: var(--sage-light);
-  --color-sage: var(--sage);
-  --color-sage-deep: var(--sage-deep);
-  --color-olive: var(--olive);
   --color-olive-deep: var(--olive-deep);
-
-  /* Citrus Highlight Tokens */
-  --color-citrus: var(--citrus);
-  --color-citrus-light: var(--citrus-light);
 
   /* Typography Theme Tokens */
   --font-serif: var(--font-cormorant);

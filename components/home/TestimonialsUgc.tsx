@@ -67,7 +67,7 @@ export function TestimonialsUgc() {
         {TESTIMONIALS.map((t) => (
           <div
             key={t.author}
-            className="flex flex-col justify-between p-6 sm:p-8 border border-ink/15 bg-cream-dark/25 rounded-sm relative"
+            className="flex flex-col justify-between p-6 sm:p-8 border border-ink/15 bg-sand/25 rounded-brand relative"
           >
             <div>
               {/* Star Rating */}
@@ -90,14 +90,14 @@ export function TestimonialsUgc() {
                   <span className="font-sans text-base text-ink font-semibold">
                     {t.author}
                   </span>
-                  <CheckCircle size={13} className="text-red fill-cream" />
+                  <CheckCircle size={13} className="text-red fill-canvas" />
                 </div>
                 <p className="text-[11px] text-ink/50 uppercase tracking-widest mt-0.5">
                   {t.location}
                 </p>
               </div>
 
-              <span className="text-micro font-medium tracking-wide text-ink/60 bg-cream px-2.5 py-1 border border-ink/10 rounded-full">
+              <span className="text-micro font-medium tracking-wide text-ink/60 bg-canvas px-2.5 py-1 border border-ink/10 rounded-brand">
                 {t.product}
               </span>
             </div>
@@ -123,7 +123,7 @@ export function TestimonialsUgc() {
           {UGC_PHOTOS.map((ugc, i) => (
             <div
               key={i}
-              className="group relative aspect-square overflow-hidden rounded-sm bg-cream-dark border border-ink/15"
+              className="group relative aspect-square overflow-hidden rounded-brand bg-sand border border-ink/15"
             >
               <Image
                 src={ugc.image}
@@ -133,9 +133,9 @@ export function TestimonialsUgc() {
                 sizes="(max-width: 640px) 50vw, 25vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-cream">
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-ivory">
                 <span className="text-xs font-medium tracking-tight">{ugc.handle}</span>
-                <span className="text-micro text-cream/70 uppercase tracking-wider">{ugc.bag}</span>
+                <span className="text-micro text-ivory/70 uppercase tracking-wider">{ugc.bag}</span>
               </div>
             </div>
           ))}

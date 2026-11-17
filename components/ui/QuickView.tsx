@@ -83,7 +83,7 @@ export function QuickView({
           onClick={handleOpen}
           aria-label={`Quick view ${product.name}`}
           className={cn(
-            "flex items-center justify-center size-8 rounded-full bg-surface/90 backdrop-blur-sm hover:bg-surface text-ink hover:text-brand-cocoa transition-colors shadow-xs cursor-pointer",
+            "flex items-center justify-center size-8 rounded-full bg-surface/90 hover:bg-surface text-ink hover:text-brand-cocoa transition-colors  cursor-pointer",
             className
           )}
         >
@@ -93,7 +93,7 @@ export function QuickView({
 
       {open && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/60 backdrop-blur-xs transition-opacity duration-200"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/60 transition-opacity duration-200"
           onClick={() => setOpen(false)}
           role="presentation"
         >
@@ -104,7 +104,7 @@ export function QuickView({
             aria-label={`Quick view ${product.name}`}
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[820px] max-h-[90vh] bg-surface border border-ink/15 shadow-2xl outline-none grid md:grid-cols-2 overflow-y-auto"
+            className="w-full max-w-[820px] max-h-[90vh] bg-surface border border-ink/15 shadow-lg outline-none grid md:grid-cols-2 overflow-y-auto"
           >
             {/* Left: Product Image */}
             <div className="relative aspect-[3/4] md:aspect-auto bg-canvas min-h-[300px]">
@@ -123,7 +123,7 @@ export function QuickView({
                 </div>
               )}
               {hasDiscount && (
-                <span className="absolute top-3 left-3 bg-brand-caramel text-white text-micro uppercase tracking-wider font-medium px-2 py-0.5 shadow-xs">
+                <span className="absolute top-3 left-3 bg-brand-caramel text-white text-micro uppercase tracking-wider font-medium px-2 py-0.5">
                   -{discountPercent}%
                 </span>
               )}
@@ -245,7 +245,7 @@ export function QuickView({
                   type="button"
                   onClick={handleAdd}
                   disabled={!inStock}
-                  className="w-full bg-ink hover:bg-brand-cocoa text-surface text-[11px] uppercase tracking-[0.2em] py-3.5 transition-colors disabled:opacity-30 cursor-pointer font-sans font-medium shadow-xs"
+                  className="w-full bg-ink hover:bg-brand-cocoa text-surface text-[11px] uppercase tracking-[0.2em] py-3.5 transition-colors disabled:opacity-30 cursor-pointer font-sans font-medium"
                 >
                   {inStock ? "Add to Bag" : "Sold Out"}
                 </button>

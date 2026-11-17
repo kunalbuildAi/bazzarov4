@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { ArrowUpRight, Leaf, RefreshCw, Gem, Sparkles } from "lucide-react";
+import { ArrowUpRight, Leaf, RefreshCw, Gem } from "lucide-react";
 
 const PILLARS = [
   {
@@ -13,7 +13,7 @@ const PILLARS = [
       "All BAZZARO jewellery is crafted from certified medical-grade 316L stainless steel. Highly recyclable and biologically inert, eliminating the heavy toxic runoff and cyanide leaching associated with traditional jewelry mining.",
   },
   {
-    icon: Sparkles,
+    icon: RefreshCw,
     title: "Clean Vacuum PVD Process",
     subtitle: "Zero Toxic Chemical Effluent",
     description:
@@ -45,8 +45,7 @@ export function SustainabilityPageView() {
           <div className="mt-8 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-end">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-                <Sparkles size={11} className="text-caramel" />
-                <span>Environmental &amp; Artisan Ethics</span>
+                                <span>Environmental &amp; Artisan Ethics</span>
               </div>
               <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[1.02] tracking-tight">
                 Sustainable by Weight, <br />
@@ -57,7 +56,7 @@ export function SustainabilityPageView() {
               </p>
             </div>
 
-            <div className="bg-surface rounded-2xl p-7 border border-line shadow-card relative">
+            <div className="bg-surface rounded-brand p-7 border border-line shadow-card relative">
               <span className="foil-stamp text-xs">CIRCULAR COMMITMENT</span>
               <p className="text-sm font-sans text-ink/70 mt-3 leading-relaxed">
                 “A piece that endures for years has an infinitesimally smaller footprint than disposable fast fashion. True sustainability is building things that people never need to replace.”
@@ -74,7 +73,7 @@ export function SustainabilityPageView() {
       <section className="py-16 md:py-24 border-b border-line">
         <Container>
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface border border-line shadow-card">
+            <div className="relative aspect-[4/5] rounded-brand overflow-hidden bg-surface border border-line shadow-card">
               <Image
                 src="/images/monograph_candid.jpg"
                 alt="BAZZARO Lost-Wax Casting and Metallurgy"
@@ -82,7 +81,7 @@ export function SustainabilityPageView() {
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-ivory">
                 <p className="micro-label tracking-widest text-champagne/90">RESPONSIBLE JEWELLERY COUNCIL</p>
                 <p className="font-serif text-xl italic mt-1">Certified 316L surgical stainless steel metallurgy</p>
@@ -126,7 +125,7 @@ export function SustainabilityPageView() {
               return (
                 <div
                   key={p.title}
-                  className="bg-surface rounded-2xl p-7 border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col justify-between"
+                  className="bg-surface rounded-brand p-7 border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-10 h-10 rounded-full bg-caramel/15 border border-caramel/25 flex items-center justify-center text-cocoa mb-4">
@@ -160,14 +159,14 @@ export function SustainabilityPageView() {
                 Every BAZZARO delivery arrives in 100% plastic-free packaging:
               </p>
               <ul className="space-y-3 font-sans text-sm text-ink/75 border-l-2 border-caramel/40 pl-5">
-                <li>✦ <strong>Rigid Presentation Box:</strong> Made from 100% recycled unbleached fiber board, wrapped in fine linen-embossed paper.</li>
-                <li>✦ <strong>Archival Cotton Pouches:</strong> Reusable natural unbleached cotton pouches for lifetime jewellery travel and scratch prevention.</li>
-                <li>✦ <strong>Water-Activated Kraft Tape:</strong> Recyclable natural paper tape reinforced with biodegradable plant fiber strands.</li>
-                <li>✦ <strong>Wax-Sealed Certificates:</strong> Beeswax-blend seals and recycled cotton-rag stationery.</li>
+                <li><strong>Rigid Presentation Box:</strong> Made from 100% recycled unbleached fiber board, wrapped in fine linen-embossed paper.</li>
+                <li><strong>Archival Cotton Pouches:</strong> Reusable natural unbleached cotton pouches for lifetime jewellery travel and scratch prevention.</li>
+                <li><strong>Water-Activated Kraft Tape:</strong> Recyclable natural paper tape reinforced with biodegradable plant fiber strands.</li>
+                <li><strong>Wax-Sealed Certificates:</strong> Beeswax-blend seals and recycled cotton-rag stationery.</li>
               </ul>
             </div>
 
-            <div className="relative aspect-square rounded-2xl overflow-hidden border border-line shadow-card">
+            <div className="relative aspect-square rounded-brand overflow-hidden border border-line shadow-card">
               <Image
                 src="/images/gifting_diwali.jpg"
                 alt="BAZZARO Zero-Plastic Keepsake Packaging"

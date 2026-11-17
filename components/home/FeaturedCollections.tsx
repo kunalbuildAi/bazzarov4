@@ -53,7 +53,7 @@ export function FeaturedCollections() {
         <Link
           key={col.title}
           href={col.href}
-          className="group relative flex flex-col overflow-hidden border border-ink/15 bg-cream hover:border-ink rounded-brand transition-all duration-500 hover:shadow-xl"
+          className="group relative flex flex-col overflow-hidden border border-ink/15 bg-canvas hover:border-ink rounded-brand transition-all duration-500 hover:"
         >
           <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-ink">
             <Image
@@ -65,12 +65,12 @@ export function FeaturedCollections() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent pointer-events-none" />
 
-            <span className="absolute top-4 left-4 rounded-full bg-cream/90 backdrop-blur-md px-3.5 py-1 text-micro font-medium tracking-wide text-ink border border-cream shadow-sm">
+            <span className="absolute top-4 left-4 rounded-full bg-canvas/90 px-3.5 py-1 text-micro font-medium tracking-wide text-ink border border-line">
               {col.badge}
             </span>
           </div>
 
-          <div className="flex flex-col justify-between flex-1 p-6 sm:p-8 bg-cream border-t border-ink/10">
+          <div className="flex flex-col justify-between flex-1 p-6 sm:p-8 bg-canvas border-t border-ink/10">
             <div>
               <span className="text-micro uppercase tracking-[0.2em] font-medium text-red">
                 {col.subtitle}
@@ -87,7 +87,7 @@ export function FeaturedCollections() {
               <span className="link-underline text-[11px] font-medium uppercase tracking-widest-plus text-ink group-hover:text-red transition-colors">
                 Explore collection
               </span>
-              <span className="flex size-8 items-center justify-center rounded-full bg-ink text-cream transition-transform duration-300 group-hover:bg-red group-hover:translate-x-1">
+              <span className="flex size-8 items-center justify-center rounded-full bg-ink text-ivory transition-transform duration-300 group-hover:bg-red group-hover:translate-x-1">
                 <ArrowUpRight size={15} strokeWidth={2} />
               </span>
             </div>

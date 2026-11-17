@@ -81,8 +81,8 @@ export function ProductPageView({
               <div className="flex items-start justify-between gap-5">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-sand/60 border border-line text-micro uppercase tracking-widest text-brand-cocoa font-semibold rounded-xs">
-                      <span className="size-1.5 rounded-full bg-brand-cocoa animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-sand/60 border border-line text-micro uppercase tracking-widest text-brand-cocoa font-semibold rounded-brand">
+                      <span className="size-1.5 rounded-full bg-brand-cocoa" />
                       In Atelier · Ships Tomorrow
                     </span>
                     <p className="micro-label text-brand-cocoa/80 font-medium tracking-[0.22em]">
@@ -108,7 +108,7 @@ export function ProductPageView({
                     <span className="font-sans text-base text-muted/60 line-through font-medium">
                       {formatPrice(product.compareAtPrice, product.currency)}
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 bg-brand-cocoa text-ivory rounded-xs">
+                    <span className="text-xs font-semibold px-2 py-0.5 bg-brand-cocoa text-ivory rounded-brand">
                       Save {Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)}%
                     </span>
                   </>
@@ -247,7 +247,7 @@ export function ProductPageView({
         {brand && (
           <div className="mt-16 md:mt-20">
             <Reveal>
-              <div className="border border-line bg-surface p-6 md:p-10 shadow-xs">
+              <div className="border border-line bg-surface p-6 md:p-10">
                 <span className="micro-label text-brand-cocoa">
                   The Atelier Maker
                 </span>
@@ -294,7 +294,7 @@ export function ProductPageView({
           <div className="mt-16 md:mt-24">
             <Reveal>
               <div className="flex items-center gap-2 mb-6">
-                <span className="text-brand-caramel text-xs">✦</span>
+                
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink font-light tracking-wide">
                   COMPLEMENTARY OBJECTS
                 </h2>

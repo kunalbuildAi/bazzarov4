@@ -5,7 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
 import { Brand } from "@/lib/types";
-import { Sparkles, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const BRAND_IMAGES: Record<string, string> = {
   "bazzaro-studio": "/images/hero_model_2k.jpg",
@@ -22,8 +22,7 @@ export function BrandsPageView({ brands }: { brands: Brand[] }) {
 
           <div className="mt-8 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-              <Sparkles size={11} className="text-caramel" />
-              <span>Atelier Divisions</span>
+                            <span>Atelier Divisions</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               Maisons &amp; Lines
@@ -43,7 +42,7 @@ export function BrandsPageView({ brands }: { brands: Brand[] }) {
               <Reveal key={brand.slug} delay={i * 90}>
                 <Link
                   href={`/brand/${brand.slug}/`}
-                  className="group block bg-surface rounded-2xl overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300"
+                  className="group block bg-surface rounded-brand overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-canvas">
                     <Image
@@ -53,7 +52,7 @@ export function BrandsPageView({ brands }: { brands: Brand[] }) {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 text-ivory micro-label tracking-widest text-micro">
                       ATELIER ARCHIVE
                     </span>

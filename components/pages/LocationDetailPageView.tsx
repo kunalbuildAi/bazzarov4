@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Sparkles, MapPin, Clock, Mail, ArrowUpRight } from "lucide-react";
+import { MapPin, Clock, Mail, ArrowUpRight } from "lucide-react";
 import type { StoreLocation } from "@/lib/types";
 
 interface LocationDetailPageViewProps {
@@ -20,8 +20,7 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
 
           <div className="mt-8 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-              <Sparkles size={11} className="text-caramel" />
-              <span>{location.country} · Atelier Salon</span>
+                            <span>{location.country} · Atelier Salon</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
               {location.city}
@@ -35,7 +34,7 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
 
       <Container className="py-14 md:py-20">
         <div className="grid md:grid-cols-[1fr_1fr] gap-12 items-start">
-          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-line shadow-card bg-surface">
+          <div className="relative aspect-[4/3] rounded-brand overflow-hidden border border-line shadow-card bg-surface">
             <Image
               src="/images/hero_model_2k.jpg"
               alt={`BAZZARO ${location.city}`}
@@ -44,14 +43,14 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
             <div className="absolute bottom-5 left-5 text-ivory">
               <span className="micro-label text-champagne text-micro">PRIVATE SALON APPOINTMENT</span>
               <p className="font-serif text-lg mt-0.5">By Invitation &amp; Reservation</p>
             </div>
           </div>
 
-          <div className="bg-surface rounded-2xl p-8 border border-line shadow-card space-y-7">
+          <div className="bg-surface rounded-brand p-8 border border-line shadow-card space-y-7">
             <span className="foil-stamp text-xs">SALON DOSSIER</span>
 
             <div className="space-y-6 text-sm font-sans">

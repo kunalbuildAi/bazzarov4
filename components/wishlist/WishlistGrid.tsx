@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Product } from "@/lib/types";
 import { ProductGrid } from "@/components/ui/ProductGrid";
 import { useStore } from "@/lib/store";
-import { Copy, Share2, Check, Sparkles, Heart } from "lucide-react";
+import { Copy, Share2, Check, Heart } from "lucide-react";
 
 export function WishlistGrid({ products }: { products: Product[] }) {
   const { wishlist, toggleWishlist } = useStore();
@@ -14,7 +14,7 @@ export function WishlistGrid({ products }: { products: Product[] }) {
   if (wishlist.length === 0) {
     return (
       <div
-        className="bg-surface rounded-2xl p-12 sm:p-16 border border-line shadow-card text-center max-w-xl mx-auto my-8"
+        className="bg-surface rounded-brand p-12 sm:p-16 border border-line shadow-card text-center max-w-xl mx-auto my-8"
         role="status"
         aria-live="polite"
       >
@@ -29,10 +29,9 @@ export function WishlistGrid({ products }: { products: Product[] }) {
         <div className="mt-8">
           <Link
             href="/shop/"
-            className="inline-flex items-center gap-2 bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-8 py-3.5 hover:bg-cocoa transition-all duration-300 shadow-sm"
+            className="inline-flex items-center gap-2 bg-espresso text-ivory text-xs uppercase tracking-widest-plus rounded-full px-8 py-3.5 hover:bg-cocoa transition-all duration-300"
           >
-            <Sparkles size={13} className="text-champagne" />
-            <span>Explore the Collections</span>
+                        <span>Explore the Collections</span>
           </Link>
         </div>
       </div>

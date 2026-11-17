@@ -9,7 +9,6 @@ import {
   X,
   ZoomIn,
   ZoomOut,
-  Sparkles,
 } from "lucide-react";
 import { Product } from "@/lib/types";
 import { cn } from "@/lib/cn";
@@ -134,12 +133,12 @@ export function ProductGallery({
               {/* Floating Micro Badge / Index */}
               <div className="absolute top-3.5 inset-x-3.5 z-10 flex items-center justify-between pointer-events-none">
                 {i === 0 ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-micro uppercase tracking-[0.18em] text-ink/80 font-medium shadow-xs">
-                    <Sparkles size={10} className="text-red" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-canvas/90 border border-ink/10 text-micro uppercase tracking-[0.18em] text-ink/80 font-medium">
+                    
                     <span>Studio Art</span>
                   </span>
                 ) : (
-                  <span className="text-micro font-sans tabular-nums tracking-widest text-ink/60 bg-cream/80 backdrop-blur-sm px-2 py-0.5 rounded-full border border-ink/10">
+                  <span className="text-micro font-sans tabular-nums tracking-widest text-ink/60 bg-canvas/80 px-2 py-0.5 rounded-full border border-ink/10">
                     {shot.indexStr}
                   </span>
                 )}
@@ -151,7 +150,7 @@ export function ProductGallery({
                     openLightbox(i);
                   }}
                   aria-label={`Expand view ${i + 1}`}
-                  className="size-7 rounded-full bg-cream/90 hover:bg-cream text-ink hover:text-red backdrop-blur-md border border-ink/10 flex items-center justify-center shadow-xs transition-all duration-200 group-hover:scale-110 pointer-events-auto opacity-0 group-hover:opacity-100"
+                  className="size-7 rounded-full bg-canvas/90 hover:bg-canvas text-ink hover:text-red border border-ink/10 flex items-center justify-center transition-all duration-200 group-hover:scale-110 pointer-events-auto opacity-0 group-hover:opacity-100"
                 >
                   <Maximize2 size={11} strokeWidth={1.75} />
                 </button>
@@ -215,7 +214,7 @@ export function ProductGallery({
 
           {/* Top Overlays */}
           <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between pointer-events-none">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cream/90 backdrop-blur-md border border-ink/10 text-micro uppercase tracking-[0.16em] text-ink/80 font-medium">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-canvas/90 border border-ink/10 text-micro uppercase tracking-[0.16em] text-ink/80 font-medium">
               Studio Edition
             </span>
             <button
@@ -225,7 +224,7 @@ export function ProductGallery({
                 openLightbox(activeSlide);
               }}
               aria-label="Expand image"
-              className="size-8 rounded-full bg-cream/90 text-ink backdrop-blur-md border border-ink/10 flex items-center justify-center pointer-events-auto"
+              className="size-8 rounded-full bg-canvas/90 text-ink border border-ink/10 flex items-center justify-center pointer-events-auto"
             >
               <Maximize2 size={12} />
             </button>
@@ -263,33 +262,33 @@ export function ProductGallery({
           role="dialog"
           aria-modal="true"
           aria-label="High-resolution image viewer"
-          className="fixed inset-0 z-[120] flex flex-col bg-ink/95 backdrop-blur-2xl text-cream animate-in fade-in duration-200 select-none"
+          className="fixed inset-0 z-[120] flex flex-col bg-ink/95 text-ivory animate-in fade-in duration-200 select-none"
           onClick={closeLightbox}
         >
           {/* Header Bar */}
           <div
-            className="flex items-center justify-between px-6 py-4 border-b border-cream/10 shrink-0"
+            className="flex items-center justify-between px-6 py-4 border-b border-line/10 shrink-0"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
               <span className="font-serif text-lg tracking-wide">{product.name}</span>
-              <span className="text-[11px] font-sans tabular-nums tracking-widest text-cream/50 uppercase">
+              <span className="text-[11px] font-sans tabular-nums tracking-widest text-ivory/50 uppercase">
                 [{String(lightboxIndex + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}]
               </span>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="flex items-center rounded-full border border-cream/20 bg-cream/5 p-0.5">
+              <div className="flex items-center rounded-full border border-line/20 bg-canvas/5 p-0.5">
                 <button
                   type="button"
                   onClick={() => setLightboxZoom((z) => Math.max(1, z - 0.5))}
                   disabled={lightboxZoom <= 1}
                   aria-label="Zoom out"
-                  className="p-1.5 rounded-full text-cream/70 hover:text-cream disabled:opacity-30 transition-colors"
+                  className="p-1.5 rounded-full text-ivory/70 hover:text-ivory disabled:opacity-30 transition-colors"
                 >
                   <ZoomOut size={15} />
                 </button>
-                <span className="px-2 text-[11px] font-sans tabular-nums text-cream/80">
+                <span className="px-2 text-[11px] font-sans tabular-nums text-ivory/80">
                   {Math.round(lightboxZoom * 100)}%
                 </span>
                 <button
@@ -297,7 +296,7 @@ export function ProductGallery({
                   onClick={() => setLightboxZoom((z) => Math.min(3, z + 0.5))}
                   disabled={lightboxZoom >= 3}
                   aria-label="Zoom in"
-                  className="p-1.5 rounded-full text-cream/70 hover:text-cream disabled:opacity-30 transition-colors"
+                  className="p-1.5 rounded-full text-ivory/70 hover:text-ivory disabled:opacity-30 transition-colors"
                 >
                   <ZoomIn size={15} />
                 </button>
@@ -307,7 +306,7 @@ export function ProductGallery({
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close fullscreen lightbox"
-                className="size-9 rounded-full bg-cream/10 hover:bg-cream/20 flex items-center justify-center text-cream transition-colors"
+                className="size-9 rounded-full bg-canvas/10 hover:bg-canvas/20 flex items-center justify-center text-ivory transition-colors"
               >
                 <X size={18} strokeWidth={1.75} />
               </button>
@@ -355,7 +354,7 @@ export function ProductGallery({
                   setLightboxIndex((i) => Math.max(0, i - 1));
                   setLightboxZoom(1);
                 }}
-                className="absolute left-6 top-1/2 -translate-y-1/2 size-12 rounded-full bg-cream/10 hover:bg-cream/25 flex items-center justify-center text-cream transition-colors backdrop-blur-md border border-cream/10"
+                className="absolute left-6 top-1/2 -translate-y-1/2 size-12 rounded-full bg-canvas/10 hover:bg-canvas/25 flex items-center justify-center text-ivory transition-colors border border-line/10"
               >
                 <ChevronLeft size={22} strokeWidth={1.5} />
               </button>
@@ -370,7 +369,7 @@ export function ProductGallery({
                   setLightboxIndex((i) => Math.min(shots.length - 1, i + 1));
                   setLightboxZoom(1);
                 }}
-                className="absolute right-6 top-1/2 -translate-y-1/2 size-12 rounded-full bg-cream/10 hover:bg-cream/25 flex items-center justify-center text-cream transition-colors backdrop-blur-md border border-cream/10"
+                className="absolute right-6 top-1/2 -translate-y-1/2 size-12 rounded-full bg-canvas/10 hover:bg-canvas/25 flex items-center justify-center text-ivory transition-colors border border-line/10"
               >
                 <ChevronRight size={22} strokeWidth={1.5} />
               </button>
@@ -378,7 +377,7 @@ export function ProductGallery({
           </div>
 
           {/* Minimal Bottom Segment Indicator */}
-          <div className="flex justify-center items-center gap-2 py-4 border-t border-cream/10 px-4 bg-ink/80 shrink-0">
+          <div className="flex justify-center items-center gap-2 py-4 border-t border-line/10 px-4 bg-ink/80 shrink-0">
             {shots.map((_, i) => (
               <button
                 key={`lb-dot-${i}`}
@@ -390,7 +389,7 @@ export function ProductGallery({
                 }}
                 className={cn(
                   "h-1 rounded-full transition-all duration-200",
-                  lightboxIndex === i ? "w-8 bg-cream" : "w-3 bg-cream/25 hover:bg-cream/50"
+                  lightboxIndex === i ? "w-8 bg-canvas" : "w-3 bg-canvas/25 hover:bg-canvas/50"
                 )}
               />
             ))}

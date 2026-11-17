@@ -12,7 +12,7 @@ import {
   Package,
   Pause,
   Play,
-  Sparkles,
+  ShieldCheck,
   Truck,
 } from "lucide-react";
 
@@ -143,7 +143,7 @@ const TRUST_PERKS = [
     desc: "Free on orders over ₹999 across India",
   },
   {
-    icon: Sparkles,
+    icon: ShieldCheck,
     title: "Waterproof 316L Steel",
     desc: "Tarnish-resistant & skin friendly",
   },
@@ -326,8 +326,8 @@ export function AtelierHero() {
               className="flex flex-col items-center gap-1 group flex-shrink-0 cursor-pointer w-[68px]"
             >
               <div className="relative">
-                <div className="w-[60px] h-[60px] rounded-full p-[2px] bg-gradient-to-tr from-sand via-canvas to-brand-caramel/40 group-hover:from-brand-caramel group-hover:to-champagne transition-all duration-300 shadow-sm">
-                  <div className="w-full h-full rounded-full overflow-hidden bg-brand-sand relative">
+                <div className="w-[60px] h-[60px] rounded-full p-[2px] bg-gradient-to-tr from-sand via-canvas to-brand-caramel/40 group-hover:from-brand-caramel group-hover:to-champagne transition-all duration-300">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-sand relative">
                     <Image
                       src={cat.imageSrc}
                       alt={cat.label}
@@ -339,7 +339,7 @@ export function AtelierHero() {
                 </div>
 
                 {cat.tag && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-brand-espresso text-brand-ivory font-sans text-micro uppercase tracking-wider px-1.5 py-0.2 rounded-full font-semibold shadow-xs whitespace-nowrap">
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-brand-espresso text-brand-ivory font-sans text-micro uppercase tracking-wider px-1.5 py-0.2 rounded-full font-semibold whitespace-nowrap">
                     {cat.tag}
                   </span>
                 )}
@@ -586,7 +586,7 @@ export function AtelierHero() {
               const Icon = perk.icon;
               return (
                 <div key={idx} className="flex items-center gap-2 pr-6 shrink-0">
-                  <div className="w-5 h-5 rounded-full bg-brand-sand/60 flex items-center justify-center text-brand-cocoa border border-line/60">
+                  <div className="w-5 h-5 rounded-full bg-sand/60 flex items-center justify-center text-brand-cocoa border border-line/60">
                     <Icon size={11} strokeWidth={1.5} />
                   </div>
                   <span className="font-sans text-micro font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
@@ -595,7 +595,7 @@ export function AtelierHero() {
                   <span className="text-micro text-ink/60 whitespace-nowrap">
                     · {perk.desc}
                   </span>
-                  <span className="text-brand-caramel text-micro ml-4 select-none">✦</span>
+                  <span aria-hidden className="mx-4 inline-block h-3.5 w-px bg-champagne align-middle" />
                 </div>
               );
             })}
@@ -605,7 +605,7 @@ export function AtelierHero() {
               const Icon = perk.icon;
               return (
                 <div key={`dup-${idx}`} className="flex items-center gap-2 pr-6 shrink-0">
-                  <div className="w-5 h-5 rounded-full bg-brand-sand/60 flex items-center justify-center text-brand-cocoa border border-line/60">
+                  <div className="w-5 h-5 rounded-full bg-sand/60 flex items-center justify-center text-brand-cocoa border border-line/60">
                     <Icon size={11} strokeWidth={1.5} />
                   </div>
                   <span className="font-sans text-micro font-semibold text-brand-espresso tracking-wider uppercase whitespace-nowrap">
@@ -614,7 +614,7 @@ export function AtelierHero() {
                   <span className="text-micro text-ink/60 whitespace-nowrap">
                     · {perk.desc}
                   </span>
-                  <span className="text-brand-caramel text-micro ml-4 select-none">✦</span>
+                  <span aria-hidden className="mx-4 inline-block h-3.5 w-px bg-champagne align-middle" />
                 </div>
               );
             })}
@@ -629,7 +629,7 @@ export function AtelierHero() {
             const Icon = perk.icon;
             return (
               <div key={perk.title} className={`flex items-center gap-3 ${idx > 0 ? "pl-6" : ""}`}>
-                <div className="w-8 h-8 rounded-full bg-brand-sand/60 flex items-center justify-center flex-shrink-0 text-brand-cocoa border border-line/60">
+                <div className="w-8 h-8 rounded-full bg-sand/60 flex items-center justify-center flex-shrink-0 text-brand-cocoa border border-line/60">
                   <Icon size={15} strokeWidth={1.5} />
                 </div>
                 <div className="min-w-0 flex-1">

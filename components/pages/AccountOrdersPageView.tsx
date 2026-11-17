@@ -37,7 +37,7 @@ export function AccountOrdersPageView() {
         </div>
 
         {orders.length === 0 ? (
-          <div className="bg-surface rounded-2xl p-12 text-center border border-line shadow-card">
+          <div className="bg-surface rounded-brand p-12 text-center border border-line shadow-card">
             <div className="w-12 h-12 rounded-full bg-caramel/10 border border-caramel/25 flex items-center justify-center text-cocoa mx-auto mb-4">
               <Package size={22} />
             </div>
@@ -47,7 +47,7 @@ export function AccountOrdersPageView() {
             </p>
             <Link
               href="/shop/"
-              className="mt-6 inline-block bg-ink hover:bg-brand-cocoa text-surface text-xs uppercase tracking-widest-plus rounded-full px-8 py-3.5 transition-colors font-sans shadow-xs"
+              className="mt-6 inline-block bg-ink hover:bg-brand-cocoa text-surface text-xs uppercase tracking-widest-plus rounded-full px-8 py-3.5 transition-colors font-sans"
             >
               Explore Collection
             </Link>
@@ -57,7 +57,7 @@ export function AccountOrdersPageView() {
             {orders.map((order) => (
               <div
                 key={order.id}
-                className="bg-surface rounded-2xl p-6 sm:p-7 border border-line shadow-card space-y-5"
+                className="bg-surface rounded-brand p-6 sm:p-7 border border-line shadow-card space-y-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-line/60">
                   <div>

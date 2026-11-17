@@ -79,7 +79,7 @@ export function NewsletterSection() {
             <button
               type="submit"
               disabled={submitting}
-              className="bg-ink text-cream text-[11px] uppercase tracking-widest-plus px-6 py-3 shrink-0 hover:bg-red transition-colors disabled:opacity-50"
+              className="bg-ink text-ivory text-[11px] uppercase tracking-widest-plus px-6 py-3 shrink-0 hover:bg-red transition-colors disabled:opacity-50"
             >
               {submitting ? "Subscribing…" : "Subscribe"}
             </button>

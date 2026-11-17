@@ -19,3 +19,13 @@ Decision: the brand is flat, square-cornered and hairline-ruled (the 2px `rounde
 
 ## Done when
 `off-radius`, `shadow`, `glass`, `pulse-ping`, `ornament` PASS. Build and lint clean. Hero (`AtelierHero.tsx`) layout and GSAP pour untouched apart from the glyph/icon removals.
+
+## Addendum (carried over from Task 02 review)
+These are not machine-checked by `brand-audit.mjs`; verify with grep and list them in your report.
+7. **Dead color classes that never rendered.** These reference colors that do not exist, so they currently produce no CSS. Replace each with the intended token:
+   - `brand-sand` (5 uses, `AtelierHero.tsx:330,589` and others) becomes `sand`.
+   - `border-line-hover` (2 uses, `CheckoutPageView.tsx:350,430`) becomes `border-brand-caramel` for the hover state.
+   - `champagne-light` (`components/ui/button.tsx:28`, plus 1 more) becomes `champagne` (use `/30` or `/20` opacity for the pale wash).
+8. **Finish the token cleanup from Task 02.** In `src/styles/global.css`, delete every token and `@theme` entry for the retired families: `peach*`, `sage*`, `citrus*`, `--color-accent-*`, `--color-red`. Each has zero uses in `components/ src/ lib/` (confirm with grep first).
+9. **Migrate `cream` to `canvas`.** `cream` is used 22 times (`text-cream`, `bg-cream`, `border-cream/20`, `offset-cream`). Replace with `canvas` and delete `--color-cream` and `--color-cream-dark`. If `--color-ink-soft` has one remaining use, change it to `muted` and delete the token. Check `riviera*` (1 reference) and remove it.
+10. After this, the only tokens left in `:root`/`@theme` are those in the table in `.agents/rules/design.md` section 2 plus the structural ones (`--font-*`, `--text-micro`, `--radius-brand`, easing, durations, `--color-primary*`, `--color-background`, `--color-text`, `--color-border`).
