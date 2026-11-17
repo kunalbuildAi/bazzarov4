@@ -131,7 +131,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
           </span>
         </div>
         <span className="text-[10px] uppercase tracking-widest text-muted font-medium">
-          Jaipur Workshop
+          Atelier Fulfillment
         </span>
       </div>
 
@@ -148,7 +148,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
               for dispatch tomorrow
             </p>
             <p className="text-[11px] text-muted mt-0.5">
-              Hand-inspected, ultrasonic polished & packaged in Jaipur.
+              Hand-inspected, polished &amp; packaged in our signature box.
             </p>
           </div>
         </div>

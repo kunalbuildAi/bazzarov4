@@ -16,16 +16,16 @@ export const guides: Guide[] = [
   },
   {
     slug: "lost-wax-casting-atelier",
-    title: "Lost-Wax Casting: From Sculpted Wax to Precision Steel",
+    title: "Precision Metallurgy: From Sculpted Wax to Surgical Steel",
     excerpt:
-      "Inside our Jaipur foundry: how our brutalist signets and molten cuffs are carved and cast by generational master metalsmiths.",
+      "Inside our atelier: how our sculptural earrings and chunky hoops are cast and finished for lifelong waterproof wear.",
     category: "Craftsmanship",
     publishedAt: "2026-06-01",
     readTime: "5 min read",
     content: [
-      "Every BAZZARO jewellery piece begins not on a 3D printer, but in jeweler's carving wax. Our Paris designers sketch organic brutalist curves, which our Jaipur artisans carve by hand using heated steel spatulas and files.",
+      "Every BAZZARO jewellery piece begins with a sculpted physical wax model. We carve organic silhouettes by hand, exploring fluid contours and balanced weight distribution.",
       "Once perfected, the wax form is encased in a ceramic investment plaster and placed in a high-temperature kiln. The wax melts away entirely — hence 'lost wax' — leaving behind a pristine negative cavity of microscopic precision.",
-      "Precision surgical stainless steel heated to over 960°C is poured into the vacuum chamber, filling every curve. After cooling, each piece is hand-chiseled, deburred, quenched, and polished with diamond paste before receiving vacuum PVD stainless steel bonding.",
+      "Certified surgical 316L stainless steel is cast into the vacuum chamber, filling every contour. After cooling, each piece is hand-deburred, ultrasonic cleaned, polished to a mirror sheen, and treated with high-vacuum PVD coating for complete anti-tarnish protection.",
     ],
   },
   {

@@ -2,13 +2,10 @@
 import Layout from "../layouts/Layout.astro";
 import { AtelierHero } from "@/components/home/AtelierHero";
 import { JewelleryShowcase } from "@/components/home/JewelleryShowcase";
+import { ShopTheEdit } from "@/components/home/ShopTheEdit";
 import { ToteBagsShowcase } from "@/components/home/ToteBagsShowcase";
 import { HomeCatalogGrid } from "@/components/home/HomeCatalogGrid";
-import { CurrentObsessions } from "@/components/home/CurrentObsessions";
-import { ShopTheEdit } from "@/components/home/ShopTheEdit";
 import { JewelleryEditorial } from "@/components/home/JewelleryEditorial";
-import { ToteBagsEditorial } from "@/components/home/ToteBagsEditorial";
-import { TheMoment } from "@/components/home/TheMoment";
 import { CorporateGifting } from "@/components/home/CorporateGifting";
 import { getProductsAsync } from "@/lib/data/products";
 import { faqJsonLd } from "@/lib/jsonld";
@@ -25,15 +22,15 @@ const toteProducts = allProducts.filter(
 const homeFaqSchema = faqJsonLd([
   {
     q: "What is BAZZARO jewellery made of?",
-    a: "BAZZARO jewellery is crafted from surgical-grade 316L stainless steel with vacuum PVD stainless steel plating. 100% waterproof, sweatproof, and rust-proof. It is 100% nickel-free, hypoallergenic, and sealed with an anti-tarnish molecular barrier.",
+    a: "BAZZARO jewellery is crafted from certified surgical-grade 316L stainless steel with vacuum PVD molecular coating. 100% waterproof, sweatproof, rust-proof, nickel-free, hypoallergenic, and anti-tarnish.",
   },
   {
     q: "What products does BAZZARO offer?",
-    a: "BAZZARO specializes in waterproof stainless steel earrings (chunky hoops, baroque pearl drops, huggies) and archival 18oz unbleached organic cotton canvas tote bags at a flat rate of ₹600.",
+    a: "BAZZARO specializes in waterproof 316L stainless steel earrings (chunky hoops, baroque pearl drops, huggies) and archival 18oz unbleached organic cotton canvas art tote bags at ₹600.",
   },
   {
     q: "Does BAZZARO ship across India?",
-    a: "Yes. BAZZARO provides insured express air shipping across India via Blue Dart and Delhivery with average delivery in 2–4 business days. Free shipping on orders over ₹999.",
+    a: "Yes. BAZZARO provides insured express air shipping across India via Blue Dart and Delhivery with delivery in 2–4 business days. Free shipping on orders over ₹999.",
   },
 ]);
 ---
@@ -50,8 +47,8 @@ const homeFaqSchema = faqJsonLd([
     {/* Section 1: All 17 Waterproof Earrings with Category Tabs */}
     <JewelleryShowcase client:visible products={jewelleryProducts} />
 
-    {/* Section 2: Hand-curated Trending Obsessions */}
-    <CurrentObsessions client:visible />
+    {/* Section 2: Curated Category Discovery Tiles */}
+    <ShopTheEdit />
 
     {/* Section 3: All 17 Canvas Art Totes with Category Tabs */}
     <ToteBagsShowcase client:visible products={toteProducts} />
@@ -60,10 +57,7 @@ const homeFaqSchema = faqJsonLd([
     <HomeCatalogGrid client:visible products={allProducts} />
 
     {/* Section 5: Editorial Visual Storytelling */}
-    <ShopTheEdit />
     <JewelleryEditorial />
-    <ToteBagsEditorial />
-    <TheMoment />
     <CorporateGifting />
   </div>
 </Layout>

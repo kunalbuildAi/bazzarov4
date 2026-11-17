@@ -1,0 +1,15 @@
+# Task 01: Typography (two families, one scale)
+
+Decision: Cormorant Garamond for display, Manrope for everything else. A third family (`font-mono`) is leaking into 94 places and reads as a different brand.
+
+## Do
+1. **`font-mono` (94 uses).** Remove every `font-mono`. Replace with `font-sans tabular-nums` where the text is a number that must align (prices, order ids, OTP boxes, countdowns, counters like `01/03`). Where it is a label or caption (e.g. `text-[10px] font-mono tracking-widest uppercase`), replace with plain `font-sans` and keep the tracking. Hot spots: `CorporateGiftingPageView` (13), `CheckoutPageView` (11), `ProductGallery` (8), `CollectionsPageView` (5), `AccountAddressesPageView` (5), `SustainabilityTeaser` (5), `OtpLoginView`, `OrderConfirmation`.
+2. **Stale references.** `JewelleryEditorial.tsx:56` and `ToteBagsEditorial.tsx:58` have comments saying "Giant Bodoni Typography". Reword to "Layer 1: giant serif type". Confirm the element beneath uses `font-serif`.
+3. **Collapse the six serif aliases into `font-serif`.** In `components/` and `src/`, replace `font-display`, `font-editorial-serif`, `font-editorial`, `font-serif-display`, `serif-display` with `font-serif`. All resolve to Cormorant today, so this must change nothing visually. If an element carried `serif-display` only for its `font-feature-settings`, move `font-feature-settings: "kern" 1, "liga" 1;` onto `h1, h2, h3, .font-serif` in `src/styles/global.css`. Then remove the alias selectors (`.font-editorial-serif`, `.serif-display`, `.font-serif-display`) and the alias tokens (`--font-display`, `--font-editorial`, `--font-micro`) from both `:root` and `@theme inline` in `global.css`. Keep `--font-serif`, `--font-sans`, `--font-cormorant`, `--font-manrope`.
+4. **Type floor.** Add to `@theme inline` in `global.css`: `--text-micro: 0.6875rem; --text-micro--line-height: 1.3;` (11px, gives the `text-micro` utility). Replace every `text-[7.5px]`, `[8.5px]`, `[9px]`, `[9.5px]`, `[10px]`, `[10.5px]` with `text-micro`. Leave `[11px]` and above alone. Where a replaced element now overflows or wraps badly (badges, rail numbers), loosen padding or shorten tracking, do not shrink the text back down.
+5. **Heading check.** There are 11 `<h1>` to `<h3>` whose className has no serif class (find with: `grep -rnE "<h[1-3][^>]*className" components | grep -v font-serif`). Add `font-serif` to each unless it is deliberately a UI label, in which case change the tag to `<p>`/`<div>` only if no styles depend on the tag.
+6. **Cormorant floor.** Any `font-serif` element that renders below 18px (e.g. `font-serif text-sm`) gets `font-sans` instead, since Cormorant is illegible small.
+7. **Font loading.** `src/layouts/Layout.astro` already loads Cormorant 400 to 700 + italics and Manrope 300 to 800. Leave it. Do not add font links.
+
+## Done when
+`node scripts/brand-audit.mjs` shows PASS on `font-mono`, `stray-font`, `serif-alias`, `tiny-type`, and the `--text-micro` structure check. Build and lint clean.

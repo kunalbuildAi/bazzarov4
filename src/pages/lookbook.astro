@@ -10,14 +10,14 @@ const RAW_SCENES = [
     sceneNumber: "SCENE 01",
     label: "The Molten Solis",
     season: "Permanent Joaillerie",
-    location: "Studio Saint-Germain, Paris",
+    location: "Atelier Studio, Mumbai",
     image: "/images/hero_model_2k.jpg",
     tone: "cream" as const,
     headline: "Waterproof 316L stainless steel talismans, sun-drenched skin, and sculptural forms.",
     description:
-      "Captured in the warm afternoon glow of Saint-Germain. Sculptural form cast in surgical 316L stainless steel with an anti-tarnish mirror finish. Engineered to be 100% waterproof and catch light dynamically as you move.",
+      "Captured in the warm afternoon glow. Sculptural form cast in surgical 316L stainless steel with an anti-tarnish mirror finish. Engineered to be 100% waterproof and catch light dynamically as you move.",
     stylingTip:
-      "Pair our statement chunky hoops against an open collar linen shirt or elevate evening looks with Baroque pearl drops.",
+      "Pair our statement chunky hoops against an open collar linen shirt or style evening looks with Baroque pearl drops.",
     materials: [
       "Surgical-Grade 316L Stainless Steel",
       "Anti-Tarnish Protective Finish",
@@ -41,7 +41,7 @@ const RAW_SCENES = [
     sceneNumber: "SCENE 02",
     label: "Carry Different",
     season: "Archival 18oz Edition",
-    location: "Jaipur Textile & Metallurgy Foundry",
+    location: "Archival Textile Studio",
     image: "/images/tote_hero.jpg",
     tone: "black" as const,
     headline: "Architectural carry objects crafted in 18oz unbleached organic canvas.",
@@ -58,7 +58,7 @@ const RAW_SCENES = [
     palette: [
       { name: "Raw Ecru", hex: "#EAE0CF" },
       { name: "Espresso Ink", hex: "#2B211B" },
-      { name: "Cocoa Leather", hex: "#806044" },
+      { name: "Cocoa Canvas", hex: "#806044" },
       { name: "Solid Brass", hex: "#B89758" },
     ],
     hotspots: [
@@ -71,23 +71,23 @@ const RAW_SCENES = [
     id: "scene-nocturne-moment",
     sceneNumber: "SCENE 03",
     label: "The Cinematic Evening",
-    season: "Nocturne & Grand Soirée",
-    location: "Palais Royal Arcades & Salon",
+    season: "Nocturne & Celebration",
+    location: "Editorial Studio",
     image: "/images/moment_poster.jpg",
     tone: "cream" as const,
     headline: "High drama, brutalist geometry, and captivating evening radiance.",
     description:
-      "When the twilight dims, gold comes alive. Sculptural molten earrings that graze the shoulder and weighty signet rings created to command attention without uttering a word.",
+      "Sculptural drops and chunky earrings in waterproof 316L stainless steel that reflect light with every movement. Designed for effortless transitions from day to evening celebration.",
     stylingTip:
-      "Wear as a singular focal statement with dramatic backless evening wear or sharp structured tuxedos.",
+      "Wear as a singular focal statement with dramatic backless evening wear or sharp structured silhouettes.",
     materials: [
-      "Lost-Wax Hand-carved Moulds",
-      "Bezel-set Natural Gemstones",
-      "Laser-hallmarked 925 Guarantee",
+      "Surgical 316L Stainless Steel",
+      "Anti-Tarnish Molecular Barrier",
+      "Waterproof & Sweatproof Finish",
       "Microfiber Preservation Pouch",
     ],
     palette: [
-      { name: "Champagne Gold", hex: "#D4AF37" },
+      { name: "Gold-Tone Finish", hex: "#D4AF37" },
       { name: "Nocturne Espresso", hex: "#1F1713" },
       { name: "Caramel Patina", hex: "#A9855F" },
       { name: "Oatmeal Linen", hex: "#E8DEC8" },
@@ -180,7 +180,7 @@ const breadcrumbs = breadcrumbJsonLd([
 
 <Layout
   title="Visual Lookbook — Waterproof Stainless Steel & Archival Carry | BAZZARO"
-  description="Explore the BAZZARO Haute Monograph: Sculptural waterproof stainless steel earrings and 18oz unbleached canvas carry captured on location in Paris and Jaipur."
- jsonLd={[breadcrumbs]}>
+  description="Explore the BAZZARO Visual Lookbook: Sculptural waterproof 316L stainless steel earrings and 18oz unbleached organic canvas carry captured in motion."
+  jsonLd={[breadcrumbs]}>
   <LookbookPageView client:load scenes={scenes} />
 </Layout>

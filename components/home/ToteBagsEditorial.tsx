@@ -101,7 +101,7 @@ export function ToteBagsEditorial() {
               {/* White bottom caption */}
               <div className="bg-white pt-2 pb-1 px-1 flex justify-between items-center text-[8.5px] uppercase tracking-[0.16em]">
                 <span className="font-semibold text-[#2B211B]">ORGANIC CANVAS</span>
-                <span className="text-[#BF4E28]">₹3,499</span>
+                <span className="text-[#BF4E28]">₹2,100</span>
               </div>
             </div>
 
@@ -175,7 +175,7 @@ export function ToteBagsEditorial() {
                 <span className="font-semibold text-[#2B211B] group-hover:text-brand-cocoa transition-colors">
                   THE EVERYDAY CARRY
                 </span>
-                <span className="text-[#BF4E28] font-bold">₹3,499</span>
+                <span className="text-[#BF4E28] font-bold">₹2,100</span>
               </div>
             </Link>
           </div>

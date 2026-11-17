@@ -7,31 +7,31 @@ import { ArrowUpRight, Leaf, RefreshCw, Gem, Sparkles } from "lucide-react";
 const PILLARS = [
   {
     icon: Gem,
-    title: "100% Recycled surgical stainless steel Core",
-    subtitle: "RJC-Certified Precious Metallurgy",
+    title: "Surgical 316L Stainless Steel",
+    subtitle: "100% Recyclable Medical-Grade Steel",
     description:
-      "All BAZZARO anti-tarnish stainless steel pieces begin with 100% post-consumer 316L surgical stainless steel, refined in RJC-certified facilities to drastically diminish mined environmental impact.",
+      "All BAZZARO jewellery is crafted from certified medical-grade 316L stainless steel. Highly recyclable and biologically inert, eliminating the heavy toxic runoff and cyanide leaching associated with traditional jewelry mining.",
   },
   {
     icon: Sparkles,
-    title: "Generous 316L stainless steel layer",
-    subtitle: "Enduring Heirloom Standard",
+    title: "Clean Vacuum PVD Process",
+    subtitle: "Zero Toxic Chemical Effluent",
     description:
-      "Unlike high-street flash electroplating that flakes into microplastics within months, our heavy 2.5-micron stainless steel layer is built for decades of resilient, skin-friendly daily adornment.",
+      "Unlike wet chemical electroplating that produces hazardous industrial wastewater and flakes in months, vacuum PVD is a dry, high-vacuum physical process with zero chemical runoff. It molecularly fuses durable color finishes that resist chipping and tarnishing.",
   },
   {
     icon: Leaf,
     title: "18oz GOTS Organic Canvas",
     subtitle: "Unbleached Cotton & Botanical Inks",
     description:
-      "Our carry silhouettes use heavy unbleached cotton duck canvas free from chlorine bleaching, dyed with OEKO-TEX certified non-toxic water-based vegetable and mineral pigments.",
+      "Our carry silhouettes use heavy unbleached cotton duck canvas free from chlorine bleaching, printed with non-toxic water-based pigments.",
   },
   {
     icon: RefreshCw,
-    title: "Lifetime Re-Plating & Repair",
-    subtitle: "Zero Planned Obsolescence",
+    title: "Built for Daily Longevity",
+    subtitle: "Anti-Tarnish & Zero Waste",
     description:
-      "We believe heirloom pieces should never end up in landfills. Our Jaipur atelier offers lifetime replating, stone resetting, and seam reinforcement for every item we have ever crafted.",
+      "We design jewellery and bags to be worn every day without fear of water, sweat, or corrosion. Pieces that endure for years reduce consumption and prevent fast-fashion landfill waste.",
   },
 ];
 
@@ -53,18 +53,18 @@ export function SustainabilityPageView() {
                 <span className="italic font-normal text-cocoa">Not by Trend.</span>
               </h1>
               <p className="font-editorial-serif text-xl sm:text-2xl text-ink/80 mt-6 leading-relaxed max-w-2xl">
-                We design with the quiet patience of antiquity. Every raw metal ingot, gemstone setting, and canvas roll is chosen for circular longevity and ethical stewardship.
+                We design with the quiet patience of true craft. Every piece of surgical steel and organic canvas roll is chosen for circular longevity and ethical stewardship.
               </p>
             </div>
 
             <div className="bg-surface rounded-2xl p-7 border border-line shadow-card relative">
               <span className="foil-stamp text-xs">CIRCULAR COMMITMENT</span>
               <p className="text-sm font-sans text-ink/70 mt-3 leading-relaxed">
-                “A piece that endures for fifty years has an infinitesimally smaller carbon footprint than ten disposable alternatives. True sustainability is building things that people refuse to throw away.”
+                “A piece that endures for years has an infinitesimally smaller footprint than disposable fast fashion. True sustainability is building things that people never need to replace.”
               </p>
               <div className="mt-5 pt-4 border-t border-line/60 flex items-center justify-between text-xs text-cocoa">
                 <span className="font-medium">BAZZARO Metallurgy Charter</span>
-                <span className="micro-label">Paris · Jaipur</span>
+                <span className="micro-label">Atelier · India</span>
               </div>
             </div>
           </div>

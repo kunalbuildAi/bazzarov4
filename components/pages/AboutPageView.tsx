@@ -8,17 +8,17 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 const PILLARS = [
   {
     num: "01",
-    title: "Dual Heritage Metallurgy",
-    subtitle: "Parisian architecture × Jaipur gemstone mastery",
+    title: "Surgical 316L Stainless Steel",
+    subtitle: "100% Waterproof, Anti-Tarnish & Sweatproof",
     description:
-      "Every curve is sketched in our Paris design studio and sculpted with generational master artisans in Jaipur. Hand-carved wax moulds, lost-wax casting, and liquid-thick waterproof 316L stainless steel over 316L surgical stainless steel.",
+      "Every piece is precision-crafted from medical-grade 316L surgical stainless steel. It will never corrode, rust, tarnish, or turn skin green—engineered for daily showers, workouts, and swimming.",
   },
   {
     num: "02",
-    title: "Liquid waterproof 316L stainless steel",
-    subtitle: "316L stainless steel vacuum-bonded over surgical 316L stainless steel",
+    title: "Vacuum PVD Molecular Finish",
+    subtitle: "Durable protective bond engineered for daily life",
     description:
-      "Unlike standard electroplating that fades within seasons, our heavy-weight 2.5-micron waterproof 316L stainless steel layer is engineered for longevity. Hypoallergenic, nickel-free, and water-resilient for lifelong tactile wear.",
+      "Unlike standard electroplating that fades or peels within months, our vacuum Physical Vapor Deposition (PVD) process molecularly fuses protective gold-tone and metallic finishes to surgical steel for enduring scratch resistance.",
   },
   {
     num: "03",
@@ -29,18 +29,18 @@ const PILLARS = [
   },
   {
     num: "04",
-    title: "Conscious Production",
-    subtitle: "Zero seasonal deadstock & ethical sourcing",
+    title: "Direct Atelier Integrity",
+    subtitle: "Honest pricing with zero middleman markup",
     description:
-      "We operate on limited micro-editions. 100% RJC-certified recycled precious metals, conflict-free ethically cut gemstones, and plastic-free linen-embossed keepsake packaging.",
+      "We design and retail directly from our independent atelier. No distributor markups, no synthetic fast-fashion waste, and recyclable plastic-free presentation packaging.",
   },
 ];
 
 const MILESTONES = [
-  { year: "2023", title: "The Foundation", desc: "First sketches of the Croissant Dôme hoops and sculptural anti-tarnish stainless steel talismans in Paris." },
-  { year: "2024", title: "The Jaipur Atelier", desc: "Forging our direct artisan collective in Rajasthan for zero-middleman lost-wax casting." },
-  { year: "2025", title: "Carry Different Launch", desc: "Debuting our 18oz architectural canvas series with custom solid brass hardware." },
-  { year: "2026", title: "Beyond Ordinary", desc: "Launching our global digital maison and bespoke gifting concierge across 40+ countries." },
+  { year: "2023", title: "The Foundation", desc: "Developing durable, hypoallergenic 316L surgical stainless steel everyday earrings that resist water and sweat." },
+  { year: "2024", title: "Atelier Prototyping", desc: "Refining lost-wax casting and high-vacuum PVD finishes for long-lasting anti-tarnish jewelry." },
+  { year: "2025", title: "Archival Carry Launch", desc: "Debuting our 18oz architectural canvas series with custom solid brass hardware." },
+  { year: "2026", title: "Beyond Ordinary", desc: "Expanding nationwide delivery across India with bespoke presentation gifting suites." },
 ];
 
 export function AboutPageView() {
@@ -72,7 +72,7 @@ export function AboutPageView() {
               </p>
               <div className="mt-5 pt-4 border-t border-line/60 flex items-center justify-between text-xs text-cocoa">
                 <span className="font-medium">BAZZARO Creative Directorate</span>
-                <span className="micro-label">Paris · Jaipur</span>
+                <span className="micro-label">Atelier · India</span>
               </div>
             </div>
           </div>
@@ -94,24 +94,24 @@ export function AboutPageView() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-ivory">
                 <p className="micro-label tracking-widest text-champagne/90">ATELIER ARCHIVES</p>
-                <p className="font-editorial-serif text-xl italic mt-1">316L stainless steel cast from hand-carved wax</p>
+                <p className="font-editorial-serif text-xl italic mt-1">Surgical 316L stainless steel everyday jewellery</p>
               </div>
             </div>
 
             <div className="space-y-6 md:pl-6">
               <span className="micro-label text-cocoa">OUR PHILOSOPHY</span>
               <h2 className="serif-display text-3xl sm:text-5xl leading-tight">
-                Where brutalist restraint meets molten warmth.
+                Where sculptured form meets enduring strength.
               </h2>
               <div className="space-y-4 text-sm sm:text-base text-ink/75 font-sans leading-relaxed">
                 <p>
-                  Most modern accessories are hurried into existence by automated assembly lines and synthetic finishes designed to peel in six months. We chose the counter-rhythm.
+                  Most modern accessories are rushed into existence with synthetic coatings and cheap base alloys that oxidize within weeks. We chose the counter-rhythm.
                 </p>
                 <p>
-                  Each BAZZARO piece begins as a sculpted wax model in our studio. Our master metal-smiths cast using the age-old lost wax method, carefully quenching and hand-finishing each piece with diamond paste to achieve our signature buttery satin sheen.
+                  Each BAZZARO piece is sculpted from medical-grade 316L stainless steel. We finish each silhouette to a clean satin or high-mirror sheen, ensuring comfortable, irritation-free wear for even the most sensitive skin.
                 </p>
                 <p>
-                  Whether it is our waterproof 316L stainless steel Solis Ring or an 18oz architectural cotton tote, our works are created for people who notice nuance: the weight in the hand, the satisfying snap of solid hardware, and the quiet beauty of patina over years of wear.
+                  Whether it is our waterproof 316L stainless steel Croissant Dôme hoops or an 18oz architectural cotton tote, our works are created for people who notice nuance: the balanced weight in the ear, the satisfying snap of clasps, and the quiet confidence of objects made to last.
                 </p>
               </div>
 

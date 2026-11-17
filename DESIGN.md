@@ -1,7 +1,13 @@
-# BAZZARO — hero direction
 
-Scope: the homepage hero only (`components/home/AtelierHero.tsx`). The rest of the site keeps
-its existing system (parchment canvas, Cormorant Garamond + Manrope, cocoa/caramel tokens).
+# BAZZARO — Design System & Art Direction
+
+
+## Design Skill
+
+- **Active Skill**: `awwwards` (installed at [`.agents/skills/awwwards/SKILL.md`](file:///c:/Users/ks209/Documents/kawaki%20clients/bazzaro/.agents/skills/awwwards/SKILL.md))
+- **Rationale**: Art direction, bespoke editorial layouts, refined typography, and cinematic motion for a high-end luxury e-commerce maison.
+
+Scope: The full storefront design system (`components/`, `src/pages/`, `src/layouts/`), anchored by the homepage hero (`components/home/AtelierHero.tsx`), catalogue views, and product detail displays.
 
 ## Brief (Phase 0)
 
@@ -47,7 +53,7 @@ Screenshot:  A single full-bleed campaign frame, "Beyond Ordinary" set huge at t
 Palette by role (existing tokens, no new colours):
 
 | Role | Token | Value |
-|---|---|---|
+| --- | --- | --- |
 | ground (over-image scrim) | `--ink` | `#2B211B` |
 | ink on ground | `--ivory` | `#FFF9EF` |
 | muted on ground | ivory at 80% | `#FFF9EF` @ .8 |
@@ -158,7 +164,7 @@ Everything below was flagged in the first pass and then closed.
   7436 → 4524 ms.
 - **The remaining mobile LCP is a harness artifact, not the site.** `serve.mjs` sends no
   `Content-Encoding`. On slow 4G the run transfers **406 KB uncompressed** (230 KB `index.html`
-  + 176 KB `Layout.css`) *serially*, because render-blocking CSS cannot paint until it lands.
+  - 176 KB `Layout.css`) *serially*, because render-blocking CSS cannot paint until it lands.
   Those exact bytes are 30 KB + 28 KB = **58 KB gzipped** — 7× less. Any host that compresses
   (Vercel, Netlify, Cloudflare, nginx `gzip on`) collapses that leg. No further asset work is
   warranted until the site is measured through a compressing origin.

@@ -13,9 +13,9 @@ interface ToteBagsShowcaseProps {
 type ToteFilter = "all" | "botanical-floral" | "anime-manga" | "graphic-prints" | "archival";
 
 const FILTER_PILLS: { key: ToteFilter; label: string }[] = [
-  { key: "all", label: "All Totes" },
+  { key: "all", label: "All Totes (17)" },
   { key: "botanical-floral", label: "Botanical & Floral" },
-  { key: "anime-manga", label: "Anime & Manga" },
+  { key: "anime-manga", label: "Architectural & Studio" },
   { key: "graphic-prints", label: "Graphic & Illustrated" },
   { key: "archival", label: "Archival 18oz" },
 ];

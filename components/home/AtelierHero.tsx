@@ -39,31 +39,31 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
     label: "All Jewellery",
     sublabel: "Waterproof 316L Steel",
     href: "/category/jewellery/",
-    imageSrc: "/images/shop_rings.jpg",
-    tag: "Gold",
+    imageSrc: "/images/shop_earrings.jpg",
+    tag: "316L",
   },
   {
     id: "earrings",
     label: "Earrings",
     sublabel: "Molten Drops",
     href: "/category/jewellery/earrings/",
-    imageSrc: "/images/shop_earrings.jpg",
+    imageSrc: "/images/products/croissant-dome-hoops.jpg",
     tag: "Trending",
   },
   {
-    id: "necklaces",
-    label: "Necklaces",
-    sublabel: "Liquid Pendants",
-    href: "/category/jewellery/necklaces/",
-    imageSrc: "/images/shop_pendants.jpg",
+    id: "solis-joaillerie",
+    label: "Chunky Hoops",
+    sublabel: "Signature Edit",
+    href: "/collection/solis-joaillerie/",
+    imageSrc: "/images/shop_rings.jpg",
   },
   {
-    id: "rings",
-    label: "Rings",
-    sublabel: "Sculpted Bands",
-    href: "/category/jewellery/rings/",
-    imageSrc: "/images/obsessions_orbit_ring_packshot.jpg",
-    tag: "Popular",
+    id: "best-sellers",
+    label: "Best Sellers",
+    sublabel: "Most Loved",
+    href: "/collection/best-sellers/",
+    imageSrc: "/images/products/goccia-teardrop-hoops.jpg",
+    tag: "Loved",
   },
   {
     id: "totes",
@@ -78,8 +78,8 @@ const CATEGORY_CIRCLES: CategoryCircle[] = [
     label: "Corporate Gifting",
     sublabel: "Custom Sets",
     href: "/corporate-gifting",
-    imageSrc: "/images/gifting_diwali.jpg",
-    tag: "Diwali",
+    imageSrc: "/images/gifting_hero.jpg",
+    tag: "Bespoke",
   },
   {
     id: "new-in",
@@ -104,34 +104,34 @@ interface CollectionSlide {
 
 const SLIDES: CollectionSlide[] = [
   {
-    id: "totes",
-    imageSrc: "/images/tote_campaign_wide.webp",
-    imageAlt: "BAZZARO archival heavyweight canvas carryall, SS26 campaign",
-    href: "/collection/archival-carry/",
-    eyebrow: "18oz Heavyweight Canvas",
-    title: "Archival Carry",
-    cta: "Explore collection",
-    objectPosition: "object-[center_30%]",
-  },
-  {
     id: "joaillerie",
     imageSrc: "/images/joaillerie_campaign_wide.webp",
-    imageAlt: "BAZZARO Solis joaillerie in 316L stainless steel",
-    href: "/collection/solis-joaillerie/",
-    eyebrow: "316L stainless steel · Stainless Steel Edit",
-    title: "Solis Joaillerie",
-    cta: "Explore jewellery",
+    imageAlt: "BAZZARO Waterproof Surgical 316L Stainless Steel Jewellery",
+    href: "/category/jewellery/earrings/",
+    eyebrow: "Surgical 316L Stainless Steel",
+    title: "Waterproof Jewellery",
+    cta: "Explore earrings",
     objectPosition: "object-[center_20%]",
   },
   {
-    id: "gifting",
-    imageSrc: "/images/gifting_diwali.webp",
-    imageAlt: "BAZZARO bespoke and corporate gifting suite",
-    href: "/corporate-gifting",
-    eyebrow: "Bespoke & Corporate Suite",
-    title: "Art of Gifting",
-    cta: "Explore suites",
-    objectPosition: "object-center",
+    id: "totes",
+    imageSrc: "/images/tote_campaign_wide.webp",
+    imageAlt: "BAZZARO archival heavyweight organic cotton canvas carryall",
+    href: "/category/canvas/",
+    eyebrow: "18oz Organic Cotton Canvas",
+    title: "Archival Carryall",
+    cta: "Explore canvas totes",
+    objectPosition: "object-[center_30%]",
+  },
+  {
+    id: "best-sellers",
+    imageSrc: "/images/hero_model_2k.jpg",
+    imageAlt: "BAZZARO Most Loved Jewellery and Carry Best Sellers",
+    href: "/collection/best-sellers/",
+    eyebrow: "Daily Luxury · Studio Icons",
+    title: "Most Coveted",
+    cta: "Discover best sellers",
+    objectPosition: "object-[center_25%]",
   },
 ];
 
@@ -417,7 +417,7 @@ export function AtelierHero() {
           {/* Top Info Bar: Location, Counter, and Play/Pause */}
           <div className="absolute inset-x-0 top-0 z-40 flex items-start justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7 lg:px-14 pointer-events-none">
             <p className="micro-label text-[10px] sm:text-[11px] text-[#FFF9EF]/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
-              Mumbai · Paris
+              Independent Atelier · India
             </p>
             <div className="flex items-center gap-3 pointer-events-auto">
               <p className="font-sans text-[11px] tabular-nums tracking-[0.18em] text-[#FFF9EF]/85 [text-shadow:0_1px_12px_rgba(43,33,27,0.5)]">
@@ -462,7 +462,7 @@ export function AtelierHero() {
                 data-intro-line
                 className="block font-sans font-light text-[13px] sm:text-[15px] leading-[1.55] text-[#FFF9EF]/85 max-w-[38ch]"
               >
-                Jewellery &amp; objects for everyday expression, sculpted in waterproof stainless steel.
+                Waterproof 316L surgical stainless steel earrings &amp; archival organic canvas carry.
               </span>
             </span>
           </div>
@@ -595,7 +595,7 @@ export function AtelierHero() {
                   <span className="text-[9px] text-[#2B211B]/60 whitespace-nowrap">
                     · {perk.desc}
                   </span>
-                  <span className="text-citrus-lime text-[9px] ml-4 select-none">✦</span>
+                  <span className="text-brand-caramel text-[9px] ml-4 select-none">✦</span>
                 </div>
               );
             })}
@@ -614,7 +614,7 @@ export function AtelierHero() {
                   <span className="text-[9px] text-[#2B211B]/60 whitespace-nowrap">
                     · {perk.desc}
                   </span>
-                  <span className="text-citrus-lime text-[9px] ml-4 select-none">✦</span>
+                  <span className="text-brand-caramel text-[9px] ml-4 select-none">✦</span>
                 </div>
               );
             })}

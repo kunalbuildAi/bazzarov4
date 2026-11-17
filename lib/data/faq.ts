@@ -10,15 +10,15 @@ export interface FAQCategory {
 
 export const FAQ_DATA: FAQCategory[] = [
   {
-    category: "Stainless Steel & 316L stainless steel Jewellery",
+    category: "Stainless Steel Jewellery",
     items: [
       {
         q: "What material is BAZZARO jewellery crafted from?",
-        a: "All BAZZARO jewellery is crafted from surgical-grade 316L stainless steel bonded with advanced vacuum PVD (Physical Vapor Deposition) stainless steel plating. It is 100% waterproof, sweatproof, rust-resistant, hypoallergenic, and will never turn your skin green.",
+        a: "All BAZZARO jewellery is crafted from certified surgical-grade 316L stainless steel bonded with advanced vacuum PVD (Physical Vapor Deposition) coating. It is 100% waterproof, sweatproof, rust-resistant, hypoallergenic, and will never turn your skin green.",
       },
       {
-        q: "How does surgical 316L stainless steel finish compare to ordinary gold plating?",
-        a: "Standard flash gold plating on cheap brass or alloy wears off in weeks. Vacuum PVD (Physical Vapor Deposition) is an industrial high-vacuum coating process that vaporizes stainless steel and molecularly bonds it to 316L stainless steel. The result is a finish up to 10 times more scratch-resistant and durable than standard electroplating.",
+        q: "How does vacuum PVD coating compare to standard fashion plating?",
+        a: "Standard flash plating on cheap brass or alloy chips and wears off in weeks. Vacuum PVD (Physical Vapor Deposition) is a high-vacuum industrial process that molecularly fuses a durable finish to medical-grade 316L surgical stainless steel. The result is a finish up to 10 times more scratch-resistant and completely immune to everyday water and sweat.",
       },
       {
         q: "Can I wear BAZZARO earrings in the shower, pool, or gym?",

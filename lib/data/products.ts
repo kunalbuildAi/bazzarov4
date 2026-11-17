@@ -964,29 +964,29 @@ export const products: Product[] = [
   },
   {
     "slug": "anime-art-tote",
-    "name": "Anime Art Tote",
+    "name": "Heavyweight Work Canvas Tote",
     "price": 600,
     "compareAtPrice": 1200,
     "currency": "INR",
-    "categorySlug": "anime-manga",
+    "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "A striking illustrated anime scene in sharp monochrome linework across cream canvas — statement art for your daily journey.",
+    "description": "A structured everyday work tote in unbleached cream cotton canvas — durable architectural volume tailored for daily commutes and studio days.",
     "details": [
-      "100% cotton canvas",
-      "36 × 38 × 12 cm",
-      "Bar-tack reinforced stress points",
-      "Interior slip pocket",
-      "High-resolution archival print",
+      "100% heavyweight cotton canvas",
+      "38 × 40 × 14 cm",
+      "Reinforced heavy-duty webbing handles",
+      "Interior slip pocket for notebook & phone",
+      "High-density archival canvas weave",
       "Spot clean only"
     ],
-    "material": "100% cotton canvas",
-    "dimensions": "36 × 38 × 12 cm",
+    "material": "100% heavyweight cotton canvas",
+    "dimensions": "38 × 40 × 14 cm",
     "sizes": [
       "One Size"
     ],
     "colors": [
-      "Ecru / Anime Ink"
+      "Natural Ecru / Saddle"
     ],
     "imageTone": "cream",
     "isNew": true,
@@ -995,45 +995,45 @@ export const products: Product[] = [
     "rating": 5,
     "reviewCount": 54,
     "bestFor": [
-      "Anime Fans",
-      "College Campus",
-      "Creative Studios"
+      "Daily Work Commute",
+      "15\" Laptop Carry",
+      "Studio Essentials"
     ],
-    "seoTitle": "Anime Art Canvas Tote Bag (₹600) | Japanese Illustration Carry | BAZZARO",
-    "seoDescription": "Shop the exclusive Anime Art Canvas Tote by BAZZARO for only ₹600. Striking Japanese anime linework on premium cotton canvas. High durability and room for tech essentials.",
+    "seoTitle": "Heavyweight Work Canvas Tote Bag (₹600) | Studio Edition | BAZZARO",
+    "seoDescription": "Shop the Heavyweight Work Canvas Tote by BAZZARO for ₹600. 100% heavyweight cotton canvas with reinforced webbing straps and spacious interior. Free pan-India delivery.",
     "keywords": [
-      "anime tote bag 600",
-      "manga canvas tote",
-      "japanese anime tote bag",
-      "aesthetic anime merchandise",
-      "bazzaro anime bag"
+      "heavyweight canvas tote 600",
+      "work canvas tote bag",
+      "laptop tote bag canvas",
+      "aesthetic cotton tote",
+      "bazzaro canvas tote"
     ]
   },
   {
     "slug": "manga-scene-tote",
-    "name": "Manga Scene Tote",
+    "name": "Structured Canvas Utility Tote",
     "price": 600,
     "compareAtPrice": 1200,
     "currency": "INR",
-    "categorySlug": "anime-manga",
+    "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "A dynamic manga storyboard panel printed in rich graphic detail across durable cream canvas — carrying visual storytelling everywhere.",
+    "description": "Structured box silhouette crafted in heavy ecru cotton duck, offering generous depth and clean proportions for intentional daily carry.",
     "details": [
-      "100% cotton canvas",
-      "36 × 38 × 12 cm",
-      "Reinforced box handles",
-      "Interior phone & sunglasses pocket",
-      "Deep black pigment printing",
+      "100% heavyweight cotton canvas",
+      "38 × 40 × 14 cm",
+      "Reinforced box handles and flat base",
+      "Interior zip & phone pockets",
+      "Architectural profile with clean seams",
       "Spot clean only"
     ],
-    "material": "100% cotton canvas",
-    "dimensions": "36 × 38 × 12 cm",
+    "material": "100% heavyweight cotton canvas",
+    "dimensions": "38 × 40 × 14 cm",
     "sizes": [
       "One Size"
     ],
     "colors": [
-      "Ecru / Manga Monochrome"
+      "Natural Ecru / Black Trim"
     ],
     "imageTone": "cream",
     "isNew": true,
@@ -1042,45 +1042,45 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviewCount": 38,
     "bestFor": [
-      "Graphic Novel Fans",
-      "Campus Life",
-      "Everyday Carry"
+      "Urban Commute",
+      "Studio Work",
+      "Weekend Utility"
     ],
-    "seoTitle": "Manga Scene Canvas Tote Bag (₹600) | Comic Panel Art Bag | BAZZARO",
-    "seoDescription": "Carry dynamic visual storytelling with the Manga Scene Tote Bag by BAZZARO for ₹600. Heavy-duty cotton canvas featuring graphic manga art. Free delivery throughout India.",
+    "seoTitle": "Structured Canvas Utility Tote Bag (₹600) | Studio Carryall | BAZZARO",
+    "seoDescription": "Carry everyday essentials with the Structured Canvas Utility Tote Bag by BAZZARO for ₹600. Heavy-duty cotton canvas featuring reinforced base and deep volume. Order online.",
     "keywords": [
-      "manga tote bag",
-      "comic book tote bag",
-      "monochrome canvas tote 600",
-      "graphic tote bag",
-      "anime manga accessories"
+      "canvas utility tote",
+      "structured tote bag 600",
+      "heavy cotton canvas bag",
+      "work tote bag",
+      "bazzaro carry"
     ]
   },
   {
     "slug": "hogwarts-white-tote",
-    "name": "White Wizarding Tote",
+    "name": "Padded Laptop Canvas Tote",
     "price": 600,
     "compareAtPrice": 1200,
     "currency": "INR",
-    "categorySlug": "anime-manga",
+    "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "Subtle tone-on-tone magical world iconography across cream canvas — designed for fans who prefer understated elegance.",
+    "description": "Functional everyday tote in heavy unbleached cotton canvas with reinforced laptop padding, secure interior organizer, and generous volume.",
     "details": [
-      "100% cotton canvas",
+      "100% heavyweight cotton canvas",
       "38 × 40 × 14 cm",
-      "Comfortable 26 cm strap drop",
-      "Interior zip pocket",
-      "Subtle monochrome wizarding iconography",
+      "Comfortable 26 cm strap drop with reinforced box stitching",
+      "Interior padded laptop compartment & zip pocket",
+      "Clean minimalist atelier styling",
       "Spot clean only"
     ],
-    "material": "100% cotton canvas",
+    "material": "100% heavyweight cotton canvas",
     "dimensions": "38 × 40 × 14 cm",
     "sizes": [
       "One Size"
     ],
     "colors": [
-      "Ecru / White Magic"
+      "Natural Ecru / Studio Cream"
     ],
     "imageTone": "cream",
     "isNew": true,
@@ -1089,18 +1089,18 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviewCount": 30,
     "bestFor": [
-      "Bookstore Visits",
-      "Library Runs",
-      "Understated Magic"
+      "Work & Commute",
+      "Laptop Protection",
+      "Library & Studio"
     ],
-    "seoTitle": "White Wizarding Tote Bag (₹600) | Subtle Magic Fan Canvas Tote | BAZZARO",
-    "seoDescription": "Understated and magical: The White Wizarding Tote features subtle mystical linework on natural ecru canvas for ₹600. Spacious, durable, and sophisticated. Order online from BAZZARO.",
+    "seoTitle": "Padded Laptop Canvas Tote Bag (₹600) | Studio Edition | BAZZARO",
+    "seoDescription": "The Padded Laptop Canvas Tote features heavy cotton duck canvas with protective laptop sleeve and spacious volume for ₹600. Order online from BAZZARO.",
     "keywords": [
-      "wizarding tote bag 600",
-      "magic fan tote",
-      "minimalist wizard tote",
-      "subtle fandom tote bag",
-      "cream canvas tote"
+      "laptop canvas tote bag 600",
+      "work tote bag canvas",
+      "minimalist tote bag",
+      "cream canvas laptop bag",
+      "bazzaro tote"
     ]
   },
   {
@@ -1152,29 +1152,29 @@ export const products: Product[] = [
   },
   {
     "slug": "hogwarts-blue-tote",
-    "name": "Blue Wizarding Tote",
+    "name": "Canvas Weekender Carryall",
     "price": 600,
     "compareAtPrice": 1200,
     "currency": "INR",
-    "categorySlug": "anime-manga",
+    "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "Rich royal blue wizarding-world iconography and celestial motifs across cream canvas — a collector piece for fantasy enthusiasts.",
+    "description": "Expansive weekender silhouette in natural heavy cotton canvas, built for overnight getaways, gym runs, and versatile daily utility.",
     "details": [
-      "100% cotton canvas",
-      "38 × 40 × 14 cm",
-      "Heavy-duty handles with box stitching",
-      "Interior slip pocket",
-      "Vibrant deep blue all-over print",
+      "100% heavyweight cotton canvas",
+      "42 × 38 × 16 cm",
+      "Heavy-duty reinforced webbing handles with box stitching",
+      "Interior zip compartment & dual drop pockets",
+      "Spacious travel & weekend volume",
       "Spot clean only"
     ],
-    "material": "100% cotton canvas",
-    "dimensions": "38 × 40 × 14 cm",
+    "material": "100% heavyweight cotton canvas",
+    "dimensions": "42 × 38 × 16 cm",
     "sizes": [
       "One Size"
     ],
     "colors": [
-      "Ecru / Royal Blue Magic"
+      "Natural Ecru / Royal Blue"
     ],
     "imageTone": "cream",
     "isNew": true,
@@ -1183,45 +1183,45 @@ export const products: Product[] = [
     "rating": 5,
     "reviewCount": 35,
     "bestFor": [
-      "Fantasy Lovers",
-      "Book Club",
-      "Daily Carry"
+      "Weekend Trips",
+      "Studio Essentials",
+      "Daily Utility"
     ],
-    "seoTitle": "Blue Wizarding Canvas Tote Bag (₹600) | Celestial Magic Tote | BAZZARO",
-    "seoDescription": "The Blue Wizarding Tote by BAZZARO features rich blue celestial and magic crest artwork on natural cotton canvas for ₹600. High capacity, durable, and stylish.",
+    "seoTitle": "Canvas Weekender Carryall Tote (₹600) | Travel Utility Bag | BAZZARO",
+    "seoDescription": "The Canvas Weekender Carryall Tote by BAZZARO features heavy cotton duck canvas with reinforced handles and travel capacity for ₹600. High durability and style.",
     "keywords": [
-      "blue wizarding tote bag 600",
-      "harry potter aesthetic tote",
-      "celestial magic tote",
-      "blue printed canvas bag",
+      "canvas weekender tote 600",
+      "travel canvas tote bag",
+      "heavy cotton carryall",
+      "blue canvas tote",
       "bazzaro"
     ]
   },
   {
     "slug": "chemistry-nerd-tote",
-    "name": "Chemistry Nerd Tote",
+    "name": "Structured Mini Canvas Tote",
     "price": 600,
     "compareAtPrice": 1200,
     "currency": "INR",
     "categorySlug": "graphic-prints",
     "subCategorySlug": "everyday",
     "brandSlug": "bazzaro-studio",
-    "description": "Lab-bench molecular structures and chemistry schematics on cream canvas — witty, smart, and designed for STEM minds.",
+    "description": "A compact, structured everyday mini tote in unbleached cream cotton canvas — tailored for coffee runs, quick errands, and daily essentials.",
     "details": [
       "100% cotton canvas",
-      "36 × 38 × 12 cm",
-      "Reinforced shoulder drop straps",
-      "Internal organizer slot for pens & notebook",
-      "Crisp molecular chemistry graphic print",
+      "30 × 32 × 10 cm",
+      "Reinforced dual carry handles",
+      "Internal organizer slot for cardholder & phone",
+      "Crisp architectural silhouette",
       "Spot clean only"
     ],
     "material": "100% cotton canvas",
-    "dimensions": "36 × 38 × 12 cm",
+    "dimensions": "30 × 32 × 10 cm",
     "sizes": [
       "One Size"
     ],
     "colors": [
-      "Ecru / Molecular Blueprint"
+      "Natural Ecru / Studio Edition"
     ],
     "imageTone": "cream",
     "isNew": true,
@@ -1230,18 +1230,18 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviewCount": 29,
     "bestFor": [
-      "STEM Students",
-      "Science Teachers",
-      "Campus Commute"
+      "Daily Errands",
+      "Cafe Visits",
+      "Compact Carry"
     ],
-    "seoTitle": "Chemistry Nerd Tote Bag (₹600) | Science Molecule Canvas Tote | BAZZARO",
-    "seoDescription": "Celebrate science in style with the Chemistry Nerd Canvas Tote Bag at ₹600. Accurate molecular formulas and scientific diagrams on sturdy cotton canvas. Buy at BAZZARO.",
+    "seoTitle": "Structured Mini Canvas Tote Bag (₹600) | Everyday Mini Bag | BAZZARO",
+    "seoDescription": "Discover the Structured Mini Canvas Tote Bag at ₹600. Compact, durable, and stylish in heavy cotton canvas. Shop online at BAZZARO.",
     "keywords": [
-      "chemistry tote bag 600",
-      "science nerd tote",
-      "molecule canvas tote",
-      "stem gift bag",
-      "bazzaro science tote"
+      "mini canvas tote 600",
+      "compact tote bag",
+      "small cotton canvas tote",
+      "daily errand bag",
+      "bazzaro mini tote"
     ]
   },
   {

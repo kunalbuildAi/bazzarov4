@@ -78,7 +78,7 @@ export function FAQPageView() {
               Have a Specific Inquiry?
             </h3>
             <p className="text-sm text-ink/70 mt-3 font-light leading-relaxed">
-              Our atelier team in Mumbai and Paris is available via WhatsApp or email to assist with sizing, custom corporate gifting, or styling guidance.
+              Our concierge team is available via WhatsApp or email to assist with orders, corporate gifting, or styling guidance.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a

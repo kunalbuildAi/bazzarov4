@@ -29,7 +29,7 @@ export function ShopTheEdit() {
               <div className="editorial-img-container aspect-[3/4] relative w-full">
                 <Image
                   src="/images/shop_earrings.jpg"
-                  alt="Sculptural gold earrings close-up profile"
+                  alt="Sculptural 316L stainless steel earrings close-up profile"
                   className="editorial-img"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
@@ -63,12 +63,12 @@ export function ShopTheEdit() {
                 <Link
                   href="/collection/solis-joaillerie/"
                   className="editorial-tile group"
-                  aria-label="Explore Rings Collection"
+                  aria-label="Explore Chunky Hoops"
                 >
                   <div className="editorial-img-container aspect-square relative w-full">
                     <Image
                       src="/images/shop_rings.jpg"
-                      alt="Macro photograph of fluid hammered gold rings on hand"
+                      alt="Macro photograph of fluid hammered 316L stainless steel hoops on hand"
                       className="editorial-img"
                       fill
                       sizes="(max-width: 640px) 100vw, 30vw"
@@ -83,7 +83,7 @@ export function ShopTheEdit() {
                   <div className="pt-5 pb-2 flex items-center justify-between border-b border-line/60">
                     <div className="flex items-center gap-2.5">
                       <span className="category-title serif-display text-xl lg:text-2xl font-light tracking-wide text-ink">
-                        RINGS
+                        CHUNKY HOOPS
                       </span>
                       <svg className="sparkle-icon w-3 h-3 text-brand-caramel" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
@@ -99,27 +99,27 @@ export function ShopTheEdit() {
               {/* TILE 3: PENDANTS */}
               <div className="col-span-12 sm:col-span-6 flex flex-col sm:pt-10 lg:pt-12">
                 <Link
-                  href="/collection/solis-joaillerie/"
+                  href="/collection/best-sellers/"
                   className="editorial-tile group"
-                  aria-label="Explore Pendants Collection"
+                  aria-label="Explore Best Sellers"
                 >
                   <div className="editorial-img-container aspect-[4/3] relative w-full">
                     <Image
                       src="/images/shop_pendants.jpg"
-                      alt="Minimalist 316L stainless steel pendant on sunlit collarbone"
+                      alt="Minimalist 316L stainless steel joaillerie on sunlit collarbone"
                       className="editorial-img"
                       fill
                       sizes="(max-width: 640px) 100vw, 30vw"
                     />
                     <div className="absolute top-4 left-4 pointer-events-none z-10">
-                      <span className="text-[10px] font-sans tracking-[0.25em] text-ivory/80 uppercase">Form</span>
+                      <span className="text-[10px] font-sans tracking-[0.25em] text-ivory/80 uppercase">Most Loved</span>
                     </div>
                   </div>
 
                   <div className="pt-5 pb-2 flex items-center justify-between border-b border-line/60">
                     <div className="flex items-center gap-2.5">
                       <span className="category-title serif-display text-xl lg:text-2xl font-light tracking-wide text-ink">
-                        PENDANTS
+                        BEST SELLERS
                       </span>
                       <svg className="sparkle-icon w-3 h-3 text-brand-caramel" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
@@ -144,7 +144,7 @@ export function ShopTheEdit() {
                   <div className="editorial-img-container aspect-[3/4] relative w-full">
                     <Image
                       src="/images/shop_totes.jpg"
-                      alt="Lifestyle photograph of model in earthy linen carrying structured canvas and leather tote"
+                      alt="Lifestyle photograph of model in earthy linen carrying structured organic canvas tote"
                       className="editorial-img"
                       fill
                       sizes="(max-width: 1024px) 100vw, 40vw"

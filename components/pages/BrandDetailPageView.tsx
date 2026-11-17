@@ -61,7 +61,7 @@ export function BrandDetailPageView({
           <span className="micro-label text-cocoa">
             {brandProducts.length} Atelier Creation{brandProducts.length === 1 ? "" : "s"}
           </span>
-          <span className="text-xs font-mono text-cocoa/70">Paris · Jaipur Series</span>
+          <span className="text-xs font-mono text-cocoa/70">Signature Atelier Series</span>
         </div>
 
         <Reveal>

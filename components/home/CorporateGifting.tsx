@@ -34,12 +34,10 @@ export function CorporateGifting() {
           <div className="lg:col-span-5 flex flex-col justify-center space-y-8">
             <div className="space-y-4">
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.08] tracking-tight text-[#FFFDF8]">
-                Heirloom gifting for teams &amp; clients.
+                Bespoke gifting for teams &amp; milestones.
               </h2>
               <p className="font-sans text-sm sm:text-base text-[#FFFDF8]/75 font-light leading-relaxed max-w-md">
-                Move past generic hampers and disposable tokens. Bazzaro designs lasting presentation
-                suites pairing our 316L surgical stainless steel jewellery and organic canvas bags, crafted to remain
-                treasured long after the occasion.
+                Thoughtfully crafted presentation suites pairing our waterproof 316L surgical stainless steel jewellery and archival organic canvas carry, packaged in signature keepsake boxes.
               </p>
             </div>
 

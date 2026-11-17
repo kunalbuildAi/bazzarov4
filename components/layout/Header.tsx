@@ -288,7 +288,7 @@ export function Header({
 
         <div className="border-t border-white/10 pt-6 text-[10px] uppercase tracking-widest text-[#FFF9EF]/60 flex items-center justify-between">
           <span>BAZZARO ATELIER</span>
-          <span>MUMBAI &middot; PARIS</span>
+          <span>EST. INDIA</span>
         </div>
       </aside>
 

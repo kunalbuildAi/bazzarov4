@@ -47,6 +47,31 @@ function findFile(slug: string): string | null {
 
 const CUSTOM_IMAGE_MAP: Record<string, string[]> = {
   "archival-everyday-tote": ["/images/tote_hero.jpg", "/images/tote_packshot.jpg", "/images/shop_totes.jpg"],
+  "hogwarts-white-tote": [
+    "/images/products/canvas-laptop-tote.jpg",
+    "/images/products/canvas-laptop-tote-2.jpg",
+    "/images/products/canvas-laptop-tote-3.jpg",
+  ],
+  "hogwarts-blue-tote": [
+    "/images/products/canvas-weekender-tote.jpg",
+    "/images/products/canvas-weekender-tote-2.jpg",
+    "/images/products/canvas-weekender-tote-3.jpg",
+  ],
+  "chemistry-nerd-tote": [
+    "/images/products/canvas-mini-tote.jpg",
+    "/images/products/canvas-mini-tote-2.jpg",
+    "/images/products/canvas-mini-tote-3.jpg",
+  ],
+  "anime-art-tote": [
+    "/images/products/heavyweight-canvas-tote.jpg",
+    "/images/products/heavyweight-canvas-tote-2.jpg",
+    "/images/products/heavyweight-canvas-tote-3.jpg",
+  ],
+  "manga-scene-tote": [
+    "/images/products/structured-canvas-work-tote.jpg",
+    "/images/products/structured-canvas-work-tote-2.jpg",
+    "/images/products/structured-canvas-work-tote-3.jpg",
+  ],
 };
 
 /** Local images for a product: `[<slug>, <slug>-2, <slug>-3, …]`, possibly empty. */

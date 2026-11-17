@@ -28,8 +28,8 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
             </h1>
 
             <p className="font-editorial-serif text-xl sm:text-2xl text-ink/75 mt-5 max-w-2xl leading-relaxed">
-              Vignettes captured on location in Paris, Jaipur, and New Delhi. 
-              Discover how molten anti-tarnish stainless steel and architectural canvas live in motion. 
+              Vignettes from our editorial studio archives. 
+              Discover how waterproof 316L stainless steel and archival organic canvas live in motion. 
               Tap any hotspot on the frames to inspect and shop pieces directly.
             </p>
 
@@ -44,7 +44,7 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
               </div>
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-cocoa/50" />
-                <span>Paris &amp; Jaipur Archives</span>
+                <span>Studio Archives</span>
               </div>
             </div>
           </div>

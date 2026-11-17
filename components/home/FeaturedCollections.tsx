@@ -21,11 +21,11 @@ const FEATURED_COLLECTIONS: CollectionCard[] = [
     badge: "₹600 Flat",
   },
   {
-    title: "Anime & Manga Series",
-    subtitle: "Storyboard & Illustrated Art",
+    title: "Architectural & Studio Series",
+    subtitle: "Clean Geometry & Work Totes",
     href: "/category/anime-manga/",
-    description: "Dynamic manga panels, anime linework, and character sketches built for daily statement carry.",
-    image: "/images/products/anime-art-tote.jpg",
+    description: "Structured cotton duck totes, architectural studies, and everyday laptop carryalls for daily commutes.",
+    image: "/images/products/classic-canvas-mockup-tote.jpg",
     badge: "Studio Edition",
   },
   {

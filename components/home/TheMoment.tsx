@@ -10,7 +10,7 @@ export function TheMoment() {
       <div className="absolute inset-0 w-full h-full z-0">
         <Image
           src="/images/moment_poster.jpg"
-          alt="The Bazzaro Moment - Modern Indian woman in golden hour sunlight wearing sculpted gold earring"
+          alt="The Bazzaro Moment - Modern Indian woman in golden hour sunlight wearing sculpted 316L stainless steel earring"
           className="object-cover object-center scale-[1.01] transition-transform duration-[4000ms] ease-out hover:scale-[1.03]"
           fill
           sizes="100vw"
@@ -41,18 +41,18 @@ export function TheMoment() {
             <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z" />
           </svg>
           <span className="text-xs md:text-sm font-sans uppercase tracking-[0.35em] text-brand-ivory/90 font-medium">
-            The Manifesto
+            The Standard
           </span>
         </div>
 
         <h2 className="font-serif text-[12vw] sm:text-[11vw] md:text-[9.5vw] lg:text-[8.5vw] leading-[0.88] tracking-[-0.03em] text-brand-ivory poster-text-shadow font-normal uppercase max-w-5xl">
-          Beyond<br />
-          <span className="italic font-light tracking-[-0.04em]">Ordinary.</span>
+          Made for<br />
+          <span className="italic font-light tracking-[-0.04em]">Every Day.</span>
         </h2>
 
         <div className="mt-6 md:mt-10 max-w-xl">
           <p className="font-serif italic text-2xl sm:text-3xl md:text-4xl text-brand-ivory/95 leading-snug poster-text-shadow">
-            “Objects become memories.”
+            “Waterproof 316L steel — swim, sweat, shower, repeat.”
           </p>
         </div>
       </div>

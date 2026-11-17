@@ -62,15 +62,15 @@ export function JewelleryEditorial() {
                 </span>
               </h2>
 
-              {/* Accent solid bronze dot below BE N */}
-              <div className="w-2.5 h-2.5 rounded-full bg-[#9E7A53] mt-3.5 ml-2.5" />
+              {/* Accent solid caramel dot below BE N */}
+              <div className="w-2.5 h-2.5 rounded-full bg-brand-caramel mt-3.5 ml-2.5" />
             </div>
 
             {/* Layer 2: Dominant Hero Portrait overlapping right side */}
             <div className="absolute right-0 top-1 w-[64%] sm:w-[58%] aspect-[3/4] z-10 shadow-2xl bg-[#D8C4AA] overflow-hidden border border-white/20">
               <img
                 src="/images/monograph_model.jpg"
-                alt="High-fashion model wearing sculptural gold contour earrings and textured ring"
+                alt="High-fashion model wearing sculptural contour earrings in brushed 316L stainless steel"
                 className="w-full h-full object-cover object-center filter contrast-[1.03] brightness-[0.98]"
                 loading="eager"
               />
@@ -91,15 +91,15 @@ export function JewelleryEditorial() {
                   className="w-full h-full object-cover object-center"
                   loading="lazy"
                 />
-                {/* Circular gold star badge */}
-                <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#9E7A53] text-[#FFFDF8] flex items-center justify-center text-[9px] shadow-sm">
+                {/* Circular star badge */}
+                <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-brand-caramel text-[#FFFDF8] flex items-center justify-center text-[9px] shadow-sm">
                   ✦
                 </div>
               </div>
               {/* White bottom caption */}
               <div className="bg-white pt-2 pb-1 px-1 flex justify-between items-center text-[8.5px] uppercase tracking-[0.16em]">
                 <span className="font-semibold text-[#2B211B]">316L STEEL</span>
-                <span className="text-[#8C6D4F]">HAMMERED GOLD</span>
+                <span className="text-brand-cocoa">HAMMERED FINISH</span>
               </div>
             </div>
 
@@ -107,7 +107,7 @@ export function JewelleryEditorial() {
             <div className="w-[44%] mt-8 aspect-[3/4] relative overflow-hidden bg-[#D8C4AA] border-2 border-white/80 shadow-lg rounded-[2px]">
               <img
                 src="/images/monograph_candid.jpg"
-                alt="Portrait in golden hour sunlight wearing gold earrings"
+                alt="Portrait in golden hour sunlight wearing 316L stainless steel earrings"
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
               />
@@ -128,12 +128,12 @@ export function JewelleryEditorial() {
             <h2 className="font-serif-display text-[12.5vw] lg:text-[142px] leading-[0.82] tracking-[-0.04em] text-[#2B211B] uppercase font-normal">
               <span className="block">MADE TO</span>
               <span className="block tracking-[-0.03em] pl-[5vw] lg:pl-20 text-[#2B211B]">
-                BE NOTICED<span className="text-[#9E7A53] inline-block transform translate-x-3">.</span>
+                BE NOTICED<span className="text-brand-caramel inline-block transform translate-x-3">.</span>
               </span>
             </h2>
 
-            {/* Accent solid bronze dot below BE N */}
-            <div className="w-3.5 h-3.5 rounded-full bg-[#9E7A53] mt-5 ml-[5vw] lg:ml-20" />
+            {/* Accent solid caramel dot below BE N */}
+            <div className="w-3.5 h-3.5 rounded-full bg-brand-caramel mt-5 ml-[5vw] lg:ml-20" />
           </div>
 
           {/* LAYER 2: DOMINANT HERO PORTRAIT */}
@@ -141,7 +141,7 @@ export function JewelleryEditorial() {
             <div className="relative aspect-[3/4] overflow-hidden bg-[#D8C4AA] border border-white/20">
               <img
                 src="/images/monograph_model.jpg"
-                alt="Model wearing sculptural gold contour earrings and textured bark ring"
+                alt="Model wearing sculptural contour earrings in brushed 316L stainless steel"
                 className="w-full h-full object-cover object-center filter contrast-[1.03] brightness-[0.98]"
                 loading="eager"
               />
@@ -158,17 +158,17 @@ export function JewelleryEditorial() {
               <div className="relative aspect-square overflow-hidden bg-[#FFFDF8]">
                 <img
                   src="/images/monograph_macro.jpg"
-                  alt="Organic fluid gold rings on sand linen"
+                  alt="Organic fluid 316L steel hoops on sand linen"
                   className="w-full h-full object-cover object-center transform scale-105 hover:scale-110 transition-transform duration-700"
                   loading="lazy"
                 />
-                <div className="absolute top-3 right-3 bg-[#9E7A53] text-[#FFF9EF] w-6 h-6 rounded-full flex items-center justify-center text-[10px] shadow-sm">
+                <div className="absolute top-3 right-3 bg-brand-caramel text-[#FFF9EF] w-6 h-6 rounded-full flex items-center justify-center text-[10px] shadow-sm">
                   ✦
                 </div>
               </div>
               <div className="bg-white pt-3 pb-1.5 px-1.5 flex justify-between items-center text-[10px] tracking-[0.18em] uppercase">
                 <span className="font-semibold text-[#2B211B]">316L STAINLESS STEEL</span>
-                <span className="text-[#8C6D4F] font-medium">HAMMERED FINISH</span>
+                <span className="text-brand-cocoa font-medium">HAMMERED FINISH</span>
               </div>
             </div>
           </div>
@@ -195,17 +195,17 @@ export function JewelleryEditorial() {
         <div className="relative z-30 w-full pt-8 md:pt-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-t border-[#2B211B]/15">
           <div className="max-w-md">
             <p className="text-xs sm:text-sm tracking-[0.04em] font-light leading-relaxed text-[#5C4A3E]">
-              Modern jewellery designed for effortless everyday wear. Sculpted in waterproof 316L stainless steel to bring
-              quiet luxury and timeless warmth to your style.
+              Modern jewellery designed for effortless everyday wear. Sculpted in waterproof 316L stainless steel —
+              shower-safe, sweat-proof, and hypoallergenic.
             </p>
           </div>
 
           <div className="flex items-center gap-8">
             <Link
               href="/collection/solis-joaillerie/"
-              className="group inline-flex items-center gap-3 text-xs sm:text-sm tracking-[0.25em] uppercase font-semibold text-[#2B211B] hover:text-[#8C6D4F] transition-all"
+              className="group inline-flex items-center gap-3 text-xs sm:text-sm tracking-[0.25em] uppercase font-semibold text-[#2B211B] hover:text-brand-cocoa transition-all"
             >
-              <span className="border-b border-[#2B211B] pb-1 group-hover:border-[#8C6D4F] group-hover:tracking-[0.28em] transition-all duration-300">
+              <span className="border-b border-[#2B211B] pb-1 group-hover:border-brand-cocoa group-hover:tracking-[0.28em] transition-all duration-300">
                 DISCOVER JEWELLERY
               </span>
               <span className="text-base sm:text-lg transform group-hover:translate-x-2 transition-transform duration-300">

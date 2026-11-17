@@ -60,7 +60,7 @@ export function ShippingPageView() {
               1. Domestic Delivery Timelines
             </h2>
             <p>
-              Orders are packaged in our Jaipur metallurgy salon or Mumbai studio within 24 to 48 hours of order confirmation. Pieces undergoing custom laser hallmarking or ring sizing require an additional 48 hours.
+              Orders are packaged in our atelier within 24 to 48 hours of order confirmation. Each order is carefully inspected and packaged in our signature keepsake box.
             </p>
             <ul className="list-disc pl-5 mt-3 space-y-1 text-ink/75">
               <li><strong>Mumbai, Delhi NCR, Bengaluru:</strong> 2 to 3 Business Days</li>

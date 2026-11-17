@@ -555,7 +555,7 @@ export function CorporateGiftingPageView() {
             { step: "01", title: "Share Brief", desc: "Select volume, budget & preferred sets online" },
             { step: "02", title: "Sample Box", desc: "Receive physical sample coffret at your office" },
             { step: "03", title: "Approve Quote", desc: "Lock in custom brass crest & GST invoice" },
-            { step: "04", title: "Batch Crafting", desc: "Jaipur casting & hand-assembled packaging" },
+            { step: "04", title: "Batch Assembly", desc: "Quality inspection & hand-assembled presentation packaging" },
             { step: "05", title: "White-Glove Air", desc: "Insured home dispatch across 19,000+ PINs" },
           ].map((item) => (
             <div key={item.step} className="p-6 bg-[#FAF5ED] rounded-xl border border-[#DCCDBB]/60 space-y-2">

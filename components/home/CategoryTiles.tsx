@@ -5,7 +5,7 @@ import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 const categoryImageMap: Record<string, string> = {
   canvas: "/images/products/vintage-rose-tote.jpg",
   "botanical-floral": "/images/products/botanical-blush-tote.jpg",
-  "anime-manga": "/images/products/anime-art-tote.jpg",
+  "anime-manga": "/images/products/classic-canvas-mockup-tote.jpg",
   "graphic-prints": "/images/products/penguin-parade-tote.jpg",
 };
 

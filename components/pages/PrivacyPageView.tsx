@@ -64,7 +64,7 @@ export function PrivacyPageView() {
             </p>
             <div className="mt-4 p-4 border border-line bg-surface rounded-none font-mono text-xs text-cocoa">
               <p>Email: concierge@bazzaro.in</p>
-              <p className="mt-1">Studio Coordinates: Jaipur Crafts Quarter &amp; Bandra West, Mumbai</p>
+              <p className="mt-1">Studio Coordinates: BAZZARO Atelier, Karnataka, India</p>
             </div>
           </section>
         </div>

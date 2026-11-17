@@ -6,10 +6,11 @@ import { getProductsByCategoryAsync } from "@/lib/data/products";
 import { productImage } from "@/lib/images";
 
 const categoryCampaignImages: Record<string, string> = {
+  jewellery: "/images/shop_earrings.jpg",
   canvas: "/images/shop_totes.jpg",
-  "botanical-floral": "/images/shop_earrings.jpg",
-  "anime-manga": "/images/shop_rings.jpg",
-  "graphic-prints": "/images/shop_pendants.jpg",
+  "botanical-floral": "/images/products/botanical-blush-tote.jpg",
+  "anime-manga": "/images/tote_campaign_wide.webp",
+  "graphic-prints": "/images/products/penguin-parade-tote.jpg",
 };
 
 const categories = await getCategoriesAsync();

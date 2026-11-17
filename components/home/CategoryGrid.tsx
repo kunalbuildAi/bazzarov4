@@ -25,13 +25,13 @@ const CATEGORIES: CategoryCard[] = [
     isFeatured: true,
   },
   {
-    title: "Anime & Manga",
-    subtitle: "Dynamic Storyboard Panels",
+    title: "Architectural & Studio",
+    subtitle: "Heavyweight Utility Carry",
     href: "/category/anime-manga/",
-    description: "Graphic Japanese linework, iconic storyboard sketches, and high-impact manga prints for statement daily carry.",
-    image: "/images/products/anime-art-tote.jpg",
+    description: "Structured cotton duck totes, clean geometric studies, and laptop utility carryalls for studio days and commutes.",
+    image: "/images/products/classic-canvas-mockup-tote.jpg",
     itemCount: "4 Editions",
-    badge: "Studio Collectible",
+    badge: "Studio Edition",
     isFeatured: true,
   },
   {

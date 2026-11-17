@@ -27,13 +27,13 @@ const COLLECTION_BANNERS: Record<
     image: "/images/monograph_solis.jpg",
     vol: "VOLUME 02",
     material: "Surgical 316L Stainless Steel",
-    curatorQuote: "“Molten talismans born from hand-carved jeweler's wax in Paris and Jaipur.”",
+    curatorQuote: "“Sculptural silhouettes engineered in surgical 316L stainless steel for effortless everyday wear.”",
   },
   "best-sellers": {
     image: "/images/monograph_candid.jpg",
     vol: "VOLUME 03",
-    material: "Hallmarked Joaillerie & Architectural Carry",
-    curatorQuote: "“Our most coveted creations — proven through daily wear across forty nations.”",
+    material: "Waterproof Jewellery & Archival Carry",
+    curatorQuote: "“Our most coveted creations — proven through daily wear, swimming, and celebrations across India.”",
   },
   "archival-carry": {
     image: "/images/tote_hero.jpg",
@@ -128,7 +128,7 @@ export function CollectionDetailPageView({
                   ATELIER PROVENANCE
                 </span>
                 <p className="font-editorial-serif text-lg italic truncate">
-                  Paris Architecture × Jaipur Metallurgy
+                  Waterproof Surgical 316L Stainless Steel
                 </p>
               </div>
             </div>

@@ -34,7 +34,7 @@ export function TermsPageView() {
               2. Hallmark &amp; Material Certification
             </h2>
             <p>
-              All BAZZARO anti-tarnish stainless steel joaillerie is cast over certified 316L surgical stainless steel cores with 18-karat PVD titanium-gold vacuum plating. Every precious edition is inspected, laser-hallmarked, and accompanied by a signed Certificate of Provenance. Canvas editions are engineered with 100% heavyweight 18oz GOTS-certified organic cotton duck.
+              All BAZZARO anti-tarnish joaillerie is crafted from certified surgical 316L stainless steel — hypoallergenic, waterproof, and finished to a permanent mirror or hammered polish. Every precious edition is inspected, laser-hallmarked, and accompanied by a signed Certificate of Provenance. Canvas editions are engineered with 100% heavyweight 18oz GOTS-certified organic cotton duck.
             </p>
           </section>
 

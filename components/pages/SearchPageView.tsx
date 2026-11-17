@@ -7,13 +7,13 @@ import { Search as SearchIcon, Sparkles } from "lucide-react";
 import type { Product } from "@/lib/types";
 
 const POPULAR_SEARCHES = [
-  "Solis anti-tarnish stainless steel",
-  "Chunky Cuff",
-  "Signet Ring",
-  "18oz Canvas",
-  "Botanical",
-  "Diwali Gifting",
-  "Parisian Atelier",
+  "Chunky Hoops",
+  "Baroque Pearl Drops",
+  "Waterproof Earrings",
+  "18oz Canvas Tote",
+  "Botanical Floral Tote",
+  "Huggies & Studs",
+  "Corporate Gifting",
 ];
 
 interface SearchPageViewProps {
