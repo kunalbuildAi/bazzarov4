@@ -104,7 +104,7 @@ export function JewelleryEditorial() {
             <div className="w-[44%] mt-8 aspect-[3/4] relative overflow-hidden bg-sand border-2 border-white/80 shadow-lg rounded-[2px]">
               <img
                 src="/images/monograph_candid.jpg"
-                alt="Portrait in golden hour sunlight wearing 316L stainless steel earrings"
+                alt="Portrait in warm evening sunlight wearing 316L stainless steel earrings"
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
               />
@@ -173,7 +173,7 @@ export function JewelleryEditorial() {
             <div className="relative aspect-[3/4] overflow-hidden bg-sand border-2 border-white/80 rounded-[2px]">
               <img
                 src="/images/monograph_candid.jpg"
-                alt="Modern woman wearing earrings in golden hour sunlight"
+                alt="Modern woman wearing earrings in warm evening sunlight"
                 className="w-full h-full object-cover object-center filter saturate-[1.05]"
                 loading="lazy"
               />

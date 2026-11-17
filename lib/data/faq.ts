@@ -14,11 +14,11 @@ export const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         q: "What material is BAZZARO jewellery crafted from?",
-        a: "All BAZZARO jewellery is crafted from certified surgical-grade 316L stainless steel bonded with an advanced vacuum molecular vapor coating. It is 100% waterproof, sweatproof, rust-resistant, hypoallergenic, and will never turn your skin green.",
+        a: "All BAZZARO jewellery is crafted from certified surgical-grade 316L stainless steel with an anti-tarnish gold-tone finish. It is 100% waterproof, sweatproof, rust-resistant, hypoallergenic, and will never turn your skin green.",
       },
       {
-        q: "How does our vacuum molecular coating compare to standard fashion plating?",
-        a: "Standard flash plating on cheap brass or alloy chips and wears off in weeks. Our vacuum molecular bonding process is a high-vacuum industrial method that fuses a durable finish to medical-grade 316L surgical stainless steel. The result is a finish up to 10 times more scratch-resistant and completely immune to everyday water and sweat.",
+        q: "How does your gold-tone finish compare to standard fashion plating?",
+        a: "Standard flash plating on cheap brass or alloy chips and wears off in weeks. BAZZARO jewellery is crafted on solid medical-grade 316L surgical stainless steel with a durable anti-tarnish finish. The result is resilient to everyday water, sweat, and daily wear.",
       },
       {
         q: "Can I wear BAZZARO earrings in the shower, pool, or gym?",

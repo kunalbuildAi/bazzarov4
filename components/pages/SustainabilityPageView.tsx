@@ -14,10 +14,10 @@ const PILLARS = [
   },
   {
     icon: RefreshCw,
-    title: "Clean High-Vacuum Process",
+    title: "Finish Care & Longevity",
     subtitle: "Zero Toxic Chemical Effluent",
     description:
-      "Unlike wet chemical electroplating that produces hazardous industrial wastewater and flakes in months, our vacuum finish is a dry, high-vacuum physical process with zero chemical runoff. It molecularly fuses durable color finishes that resist chipping and tarnishing.",
+      "Engineered for longevity, our gold-tone stainless steel finish is water-resistant and anti-tarnish, avoiding rapid flaking and reducing replacement waste.",
   },
   {
     icon: Leaf,

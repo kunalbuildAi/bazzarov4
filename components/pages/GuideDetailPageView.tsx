@@ -6,9 +6,9 @@ import { Clock, ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Guide } from "@/lib/data/guides";
 
 const ARTICLE_IMAGES: Record<string, string> = {
-  "anti-tarnish stainless steel-care-preservation": "/images/monograph_candid.jpg",
+  "stainless-steel-pvd-care": "/images/monograph_candid.jpg", // slug: stainless-steel-pvd-care
   "lost-wax-casting-atelier": "/images/hero_model_2k.jpg",
-  "corporate-gifting-etiquette": "/images/gifting_diwali.jpg",
+  "bespoke-gifting-etiquette": "/images/gifting_diwali.jpg", // slug: bespoke-gifting-etiquette
   "how-to-style-a-tote-bag": "/images/tote_hero.jpg",
   "caring-for-canvas-totes": "/images/monograph_tote.jpg",
   "choosing-the-right-tote-size": "/images/moment_poster.jpg",

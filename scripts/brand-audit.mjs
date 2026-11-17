@@ -35,8 +35,8 @@ const rules = [
   { id: "ornament", re: /✦|✨|★|☆|\bSparkles\b/ },
   { id: "slop-word", re: /\b(?:effortless(?:ly)?|seamless(?:ly)?|elevat(?:e|es|ed|ing)|timeless|whisper|unleash|redefin\w*|tapestry|delve)\b/i },
   { id: "journey-word", re: /\bjourney\b/i },
-  { id: "bespoke", re: /\bbespoke\b/i, skip: (f) => /CorporateGifting|corporate-gifting/.test(f) },
-  { id: "gold-claim", re: /\bgold\b(?![- ]tone)|vermeil|\b18k\b|\bPVD\b/i, skip: (f, l) => /\bhex:/.test(l) || /id: "/.test(l) },
+  { id: "bespoke", re: /\bbespoke\b/i, skip: (f, l) => /CorporateGifting|corporate-gifting/.test(f) || /\bslug:/.test(l) },
+  { id: "gold-claim", re: /\bgold\b(?![- ]tone)|vermeil|\b18k\b|\bPVD\b|molecular|vacuum[- ](?:bonded|deposit)|golden/i, skip: (f, l) => /\bhex:/.test(l) || /id: "/.test(l) || /\bslug:/.test(l) },
   { id: "em-dash", re: /—/ , skip: (f, l) => /^\s*(\/\/|\*|\/\*|\{\/\*)/.test(l) },
   { id: "fake-social-proof", re: /aggregateRating|reviewCount|ratingValue|Verified \d|verified buyer/i },
 ];

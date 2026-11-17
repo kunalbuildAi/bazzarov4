@@ -2,15 +2,15 @@ import { Guide } from "@/lib/types";
 
 export const guides: Guide[] = [
   {
-    slug: "stainless-steel-care",
+    slug: "stainless-steel-pvd-care",
     title: "Stainless Steel Gold-Tone Care: The Anti-Tarnish Manual",
-    excerpt: "Surgical-grade 316L stainless steel bonded with vacuum-bonded stainless steel is 100% waterproof and built to endure. Here is how to maintain its radiant finish.",
+    excerpt: "Surgical-grade 316L stainless steel with an anti-tarnish gold-tone finish is 100% waterproof and built to endure. Here is how to maintain its radiant finish.",
     category: "Jewellery Care",
     publishedAt: "2026-06-15",
     readTime: "4 min read",
     content: [
-      "316L surgical-grade stainless steel with vacuum-bonded molecular finish is virtually indestructible: 100% waterproof, sweatproof, and resistant to environmental oxidation. Unlike cheap brass or fashion alloys, it will never flake, rust, or turn your skin green.",
-      "You can comfortably wear BAZZARO earrings in the shower, during high-intensity gym sessions, and through humid monsoons. Our high-vacuum molecular process creates an atomic-level bond with the steel, providing extraordinary wear resistance.",
+      "316L surgical-grade stainless steel with an anti-tarnish gold-tone finish is virtually indestructible: 100% waterproof, sweatproof, and resistant to environmental oxidation. Unlike cheap brass or fashion alloys, it will never flake, rust, or turn your skin green.",
+      "You can comfortably wear BAZZARO earrings in the shower, during high-intensity gym sessions, and through humid monsoons. The surgical steel base and durable finish provide high resistance to moisture and daily wear.",
       "To maintain mirror luster, simply rinse with lukewarm water and mild organic soap if needed, then wipe dry with a soft cloth. Store each pair in its unbleached linen pouch when traveling to prevent scratch friction from keys or other hard items.",
     ],
   },
@@ -25,11 +25,11 @@ export const guides: Guide[] = [
     content: [
       "Every BAZZARO jewellery piece begins with a sculpted physical wax model. We carve organic silhouettes by hand, exploring fluid contours and balanced weight distribution.",
       "Once perfected, the wax form is encased in a ceramic investment plaster and placed in a high-temperature kiln. The wax melts away entirely, hence 'lost wax', leaving behind a pristine negative cavity of microscopic precision.",
-      "Certified surgical 316L stainless steel is cast into the vacuum chamber, filling every contour. After cooling, each piece is hand-deburred, ultrasonic cleaned, polished to a mirror sheen, and treated with high-vacuum molecular coating for complete anti-tarnish protection.",
+      "Certified surgical 316L stainless steel is cast into the chamber, filling every contour. After cooling, each piece is hand-deburred, ultrasonic cleaned, polished to a mirror sheen, and given a protective anti-tarnish gold-tone finish.",
     ],
   },
   {
-    slug: "corporate-gifting-etiquette",
+    slug: "bespoke-gifting-etiquette",
     title: "The Art of Corporate & Wedding Gifting",
     excerpt:
       "Why mass-produced corporate swag is obsolete, and how to create lasting memory with personalized wax-sealed luxury suites.",

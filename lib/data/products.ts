@@ -450,7 +450,7 @@ export const products: Product[] = [
     reviewCount: 37,
     bestFor: ["Black Tie","Contemporary Fusion","Evening Glamour"],
     seoTitle: "Nocturne Onyx Blossom Fringe Drop Earrings in Stainless Steel | BAZZARO",
-    seoDescription: "Shop Nocturne black onyx flower fringe drop earrings in waterproof 316L stainless steel. Contrast midnight petals with cascading golden tassels for evening wear.",
+    seoDescription: "Shop Nocturne black onyx flower fringe drop earrings in waterproof 316L stainless steel. Contrast midnight petals with cascading gold-tone tassels for evening wear.",
     keywords: [
         "black onyx flower earrings",
         "floral fringe drop earrings",
@@ -524,7 +524,7 @@ export const products: Product[] = [
     stock: 20,
     rating: 5,
     reviewCount: 43,
-    bestFor: ["Festive Receptions","Statement Styling","Warm Golden Glow"],
+    bestFor: ["Festive Receptions","Statement Styling","Warm Tone Glow"],
     seoTitle: "Helios Sunburst Halo Drop Earrings in Stainless Steel | BAZZARO",
     seoDescription: "Discover Helios sunburst halo drop earrings in waterproof 316L stainless steel. Openwork solar rays and filigree medallion designed for lightweight festive elegance.",
     keywords: [
@@ -583,7 +583,7 @@ export const products: Product[] = [
     categorySlug: "jewellery",
     subCategorySlug: "earrings",
     brandSlug: "bazzaro-joaillerie",
-    description: "An engraved cosmic talisman depicting the sun and crescent moon united inside a sculpted golden medallion ring. A poetic balance of solar warmth and lunar grace.",
+    description: "An engraved cosmic talisman depicting the sun and crescent moon united inside a sculpted gold-tone medallion ring. A poetic balance of solar warmth and lunar grace.",
     details: [
         "Surgical 316L Stainless Steel with Anti-Tarnish Finish",
         "Detailed intaglio relief of celestial sun and crescent moon",

@@ -10,7 +10,7 @@ export function TheMoment() {
       <div className="absolute inset-0 w-full h-full z-0">
         <Image
           src="/images/moment_poster.jpg"
-          alt="The Bazzaro Moment - Modern Indian woman in golden hour sunlight wearing sculpted 316L stainless steel earring"
+          alt="The Bazzaro Moment - Modern Indian woman in warm evening sunlight wearing sculpted 316L stainless steel earring"
           className="object-cover object-center scale-[1.01] transition-transform duration-[4000ms] ease-out hover:scale-[1.03]"
           fill
           sizes="100vw"

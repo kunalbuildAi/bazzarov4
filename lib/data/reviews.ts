@@ -300,7 +300,7 @@ export const reviews: Review[] = [
     author: "Rhea L. (Bengaluru)",
     rating: 5,
     title: "Satin finish is divine",
-    body: "Matte golden lustre that doesn't look cheap or overly reflective. Perfect vacation jewellery.",
+    body: "Matte gold-tone lustre that doesn't look cheap or overly reflective. Perfect vacation jewellery.",
     date: "2026-10-17",
     verified: true,
     helpful: 11
@@ -587,7 +587,7 @@ function generateReviewsForSlug(slug: string): Review[] {
     r3Title = "Technical performance without the outdoor look";
     r3Body = "Minimalist enough for formal office environments while having the durability of mountaineering nylon. YKK zippers run buttery smooth.";
   } else if (isJute) {
-    r1Title = "Stunning raw golden weave";
+    r1Title = "Stunning raw natural weave";
     r1Body = "The handwoven natural jute has a rich artisanal grain that catches the light beautifully. The cotton lining keeps the interior completely smooth and snag-free.";
     r2Title = "My favorite seasonal companion";
     r2Body = "Took this on a coastal weekend. Sits upright on any surface, holds a beach read, sun protection, and water tumbler. The leather trim finishes it cleanly.";

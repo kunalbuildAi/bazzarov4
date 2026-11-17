@@ -24,7 +24,7 @@ export const collections: Collection[] = [
   {
     slug: "solis-joaillerie",
     name: "The Solis Joaillerie Series",
-    description: "Sculpted in surgical 316L stainless steel with vacuum-bonded protective finish. Sun talismans, organic contour hoops, and architectural huggies.",
+    description: "Sculpted in surgical 316L stainless steel with an anti-tarnish gold-tone finish. Sun talismans, organic contour hoops, and architectural huggies.",
     seoDescription: "Shop the Solis Joaillerie Series in waterproof Surgical 316L Stainless Steel at BAZZARO. Anti-tarnish chunky hoops, sun medallion drops, and celestial huggies.",
     productSlugs: [
       "croissant-dome-hoops",
