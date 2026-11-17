@@ -11,7 +11,6 @@ import {
   ArrowRight,
     Layers,
   Compass,
-  Star,
   ShieldCheck,
   Truck,
   RotateCcw,
@@ -29,8 +28,6 @@ export interface LookbookItem {
   imageSrc: string;
   category?: string;
   material?: string;
-  rating?: number;
-  reviewCount?: number;
   stock?: number;
   x: number;
   y: number;
@@ -370,18 +367,6 @@ export function LookbookInteractive({ scenes }: LookbookInteractiveProps) {
                                 50% Off
                               </span>
                             </div>
-
-                            {activeItem.rating && (
-                              <div className="flex items-center gap-1 mt-1 text-[11px] text-ink/60">
-                                <Star size={11} className="fill-champagne text-champagne" />
-                                <span>{activeItem.rating}</span>
-                                {activeItem.reviewCount && (
-                                  <span className="text-ink/40">
-                                    ({activeItem.reviewCount})
-                                  </span>
-                                )}
-                              </div>
-                            )}
                           </div>
                         </div>
 

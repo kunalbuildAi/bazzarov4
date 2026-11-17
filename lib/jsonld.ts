@@ -1,5 +1,4 @@
 import { Product, Guide, Category, SubCategory } from "@/lib/types";
-import { Review } from "@/lib/data/reviews";
 
 export const SITE =
   (typeof process !== "undefined" && process?.env?.PUBLIC_SITE_URL) ||
@@ -9,20 +8,11 @@ export interface ProductJsonLdInput {
   product: Product;
   /** Image URL (absolute or relative) or array of images. */
   image?: string | string[];
-  /** Aggregate rating 1-5. */
-  rating?: number;
-  /** Review count. */
-  reviewCount?: number;
-  /** List of customer reviews */
-  reviews?: Review[];
 }
 
 export function productJsonLd({
   product,
   image,
-  rating = product.rating,
-  reviewCount = product.reviewCount,
-  reviews = [],
 }: ProductJsonLdInput) {
   const images = Array.isArray(image) ? image : image ? [image] : [];
   const absoluteImages = images.map((img) =>
@@ -112,35 +102,6 @@ export function productJsonLd({
       },
     },
   };
-
-  if (rating && rating > 0 && reviewCount && reviewCount > 0) {
-    ld.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: rating.toFixed(1),
-      reviewCount: String(reviewCount),
-      bestRating: "5",
-      worstRating: "1",
-    };
-  }
-
-  if (reviews && reviews.length > 0) {
-    ld.review = reviews.slice(0, 5).map((r) => ({
-      "@type": "Review",
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: r.rating,
-        bestRating: "5",
-        worstRating: "1",
-      },
-      author: {
-        "@type": "Person",
-        name: r.author.split(" (")[0],
-      },
-      headline: r.title,
-      reviewBody: r.body,
-      datePublished: r.date,
-    }));
-  }
 
   return ld;
 }

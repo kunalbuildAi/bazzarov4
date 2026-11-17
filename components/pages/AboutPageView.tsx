@@ -212,7 +212,7 @@ export function AboutPageView() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-y lg:divide-y-0 lg:divide-x divide-white/10">
             <div className="pt-4 lg:pt-0">
               <p className="font-serif text-3xl sm:text-4xl text-champagne">2.5 µm</p>
-              <p className="micro-label text-ivory/60 mt-2">316L 316L stainless steel</p>
+              <p className="micro-label text-ivory/60 mt-2">316L stainless steel</p>
             </div>
             <div className="pt-4 lg:pt-0">
               <p className="font-serif text-3xl sm:text-4xl text-champagne">18 oz</p>

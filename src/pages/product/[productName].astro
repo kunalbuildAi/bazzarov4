@@ -11,7 +11,6 @@ import { getBrand } from "@/lib/data/brands";
 import { collections } from "@/lib/data/collections";
 import { productImages } from "@/lib/images";
 import { deriveBestFor } from "@/lib/bestFor";
-import { reviewsFor, seedRating } from "@/lib/data/reviews";
 import { productJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 
 export async function getStaticPaths() {
@@ -53,11 +52,6 @@ const productCollections = collections.filter((c) =>
 );
 const bestFor =
   product.bestFor?.length ? product.bestFor : deriveBestFor(product);
-const productReviews = reviewsFor(product.slug);
-const seed = seedRating(product.slug);
-const rating = product.rating ?? seed.rating;
-const reviewCount =
-  product.reviewCount ?? (productReviews.length || seed.reviewCount);
 
 const breadcrumbItems = [
   { label: "Categories", href: "/categories/" },
@@ -81,9 +75,6 @@ const isJewellery = product.categorySlug === "jewellery";
 const productLd = productJsonLd({
   product,
   image: galleryImages,
-  rating,
-  reviewCount,
-  reviews: productReviews,
 });
 
 const breadcrumbLd = breadcrumbJsonLd(breadcrumbItems);
@@ -142,9 +133,6 @@ const faqLd = faqJsonLd(productFaqs);
     sizing={sizing}
     productCollections={productCollections}
     bestFor={bestFor}
-    productReviews={productReviews}
-    rating={rating}
-    reviewCount={reviewCount}
     breadcrumbItems={breadcrumbItems}
   />
 </Layout>

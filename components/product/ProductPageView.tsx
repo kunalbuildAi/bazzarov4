@@ -11,18 +11,16 @@ import { ProductOptions } from "@/components/product/ProductOptions";
 import { ProductDeliveryEstimate } from "@/components/product/ProductDeliveryEstimate";
 import { ProductAddons } from "@/components/product/ProductAddons";
 import { PdpSections } from "@/components/product/PdpSections";
-import { RatingRow } from "@/components/product/RatingRow";
 import { TrustStrip } from "@/components/product/TrustStrip";
 import { Reveal } from "@/components/motion/Reveal";
 import { SizeGuideMount } from "@/components/product/SizeGuideMount";
 import { StickyAddBar } from "@/components/product/StickyAddBar";
 import { RecentlyViewed } from "@/components/product/RecentlyViewed";
 import { TrackView } from "@/components/product/TrackView";
-import { ReviewList } from "@/components/product/ReviewList";
 import { NotifyMe } from "@/components/product/NotifyMe";
 import { formatPrice } from "@/lib/format";
 import { isInStock } from "@/lib/inventory";
-import { Product, Category, SubCategory, Brand, Collection, Review } from "@/lib/types";
+import { Product, Category, SubCategory, Brand, Collection } from "@/lib/types";
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
@@ -46,9 +44,6 @@ export function ProductPageView({
   sizing,
   productCollections,
   bestFor = [],
-  productReviews = [],
-  rating,
-  reviewCount,
   breadcrumbItems,
 }: {
   product: Product;
@@ -63,9 +58,6 @@ export function ProductPageView({
   sizing: string;
   productCollections: Collection[];
   bestFor?: string[];
-  productReviews?: Review[];
-  rating: number;
-  reviewCount: number;
   breadcrumbItems: { label: string; href?: string }[];
 }) {
   return (
@@ -113,7 +105,6 @@ export function ProductPageView({
                     </span>
                   </>
                 )}
-                <RatingRow rating={rating} reviewCount={reviewCount} className="ml-auto" />
               </div>
 
               <p className="mt-1.5 text-[11px] text-muted font-normal">
@@ -265,8 +256,6 @@ export function ProductPageView({
             </Reveal>
           </div>
         )}
-
-        <ReviewList reviews={productReviews} />
 
         {/* Explore category / style */}
         {(category || subCategory) && (

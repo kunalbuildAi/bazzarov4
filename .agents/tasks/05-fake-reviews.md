@@ -14,3 +14,6 @@
 
 ## Done when
 `fake-social-proof` and the `reviews.ts` structure check PASS. `npm run build` exits 0 with 88 pages (or fewer only if a page existed solely for reviews; state which). `grep -rn "aggregateRating" dist | head` is empty.
+
+## Addendum: one-line text fix (do after the review removal)
+6. `components/pages/AboutPageView.tsx:215` renders "316L 316L stainless steel" (a doubled word from an earlier bulk replace). Change it to "316L stainless steel". Do not touch the "2.5 µm" figure above it: that stat is an owner decision, report it. Then `grep -rn "316L 316L" components src lib` must return nothing.

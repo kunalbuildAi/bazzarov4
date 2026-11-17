@@ -38,10 +38,6 @@ export interface Product {
   imageTone: "cream" | "black";
   /** Short, declarative highlights shown above Add to Cart (e.g. "Padded 15\" sleeve"). */
   bestFor?: string[];
-  /** Star rating 1–5, decimal allowed. Optional. */
-  rating?: number;
-  /** Review count shown next to rating. Optional. */
-  reviewCount?: number;
   /** Material composition line (e.g. "100% heavyweight cotton canvas"). */
   material?: string;
   /** Product dimensions line (e.g. "38 × 40 × 14 cm"). */
