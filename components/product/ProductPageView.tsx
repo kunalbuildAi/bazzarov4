@@ -171,13 +171,12 @@ export function ProductPageView({
                 <span className="text-micro uppercase tracking-widest text-brand-cocoa font-semibold">
                   Atelier Technical Specifications
                 </span>
-                <span className="text-micro text-muted font-sans">Verified Atelier Spec</span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-1">
                 <Fact
                   label="Core Material"
-                  value={product.material ?? (product.categorySlug === "jewellery" ? "316L Stainless Steel (316L stainless steel)" : "18oz Cotton Canvas")}
+                  value={product.material ?? (product.categorySlug === "jewellery" ? "316L Surgical Stainless Steel" : "18oz Cotton Canvas")}
                 />
                 <Fact
                   label="Weight & Feel"

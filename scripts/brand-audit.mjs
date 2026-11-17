@@ -38,7 +38,7 @@ const rules = [
   { id: "bespoke", re: /\bbespoke\b/i, skip: (f, l) => /CorporateGifting|corporate-gifting/.test(f) || /\bslug:/.test(l) },
   { id: "gold-claim", re: /\bgold\b(?![- ]tone)|vermeil|\b18k\b|\bPVD\b|molecular|vacuum[- ](?:bonded|deposit)|golden/i, skip: (f, l) => /\bhex:/.test(l) || /id: "/.test(l) || /\bslug:/.test(l) },
   { id: "em-dash", re: /—/ , skip: (f, l) => /^\s*(\/\/|\*|\/\*|\{\/\*)/.test(l) },
-  { id: "fake-social-proof", re: /aggregateRating|reviewCount|ratingValue|Verified \d|verified buyer/i },
+  { id: "fake-social-proof", re: /aggregateRating|reviewCount|ratingValue|Verified \d|verified buyer|\.rating\b|top[- ]rated|best[- ]rated|Verified Atelier/i },
 ];
 
 const hits = Object.fromEntries(rules.map((r) => [r.id, []]));

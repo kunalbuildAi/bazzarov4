@@ -67,7 +67,7 @@ const CATEGORIES: CategoryCard[] = [
     href: "/collections/best-sellers/",
     description: "The most celebrated designs carried by our community across art galleries, farmers markets, and studios.",
     image: "/images/products/rustic-bloom-tote.jpg",
-    itemCount: "Top Rated",
+    itemCount: "Cotton Canvas",
     badge: "Curated Edition",
   },
 ];

@@ -1476,7 +1476,7 @@ export async function getProductAsync(slug: string): Promise<Product | undefined
   const list = await getProductsAsync();
   const direct = list.find((p) => p.slug === slug) || products.find((p) => p.slug === slug);
   if (direct) return direct;
-  // Handle common legacy alias from test scripts and seeded reviews
+  // Handle legacy alias from test scripts
   if (slug === "classic-canvas-tote") {
     return list.find((p) => p.slug === "archival-everyday-tote") || products.find((p) => p.slug === "archival-everyday-tote");
   }

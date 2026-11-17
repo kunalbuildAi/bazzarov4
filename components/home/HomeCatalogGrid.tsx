@@ -35,7 +35,6 @@ export function HomeCatalogGrid({ products }: HomeCatalogGridProps) {
       case "bestsellers":
         return products.filter(
           (p) =>
-            p.rating >= 4.9 ||
             p.slug.includes("croissant") ||
             p.slug.includes("goccia") ||
             p.slug.includes("archival") ||
