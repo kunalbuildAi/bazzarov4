@@ -5,20 +5,12 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { getProductsAsync } from "@/lib/data/products";
 import { productImage } from "@/lib/images";
 
-interface PreloadImage {
-  href: string;
-  media?: string;
-  type?: string;
-}
-
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
   /** Above-the-fold image to fetch in the head, before the bundle parses. */
   preloadImage?: string;
-  /** Media-queried above-the-fold images to preload for responsive breakpoints. */
-  preloadImages?: PreloadImage[];
   /** Custom structured data for Google / Perplexity / SearchGPT rich snippets */
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   /** Explicit canonical URL if needed */
@@ -30,7 +22,6 @@ const {
   description = "Modern Indian atelier crafting waterproof 316L stainless steel earrings, chunky hoops, and archival 18oz organic canvas carry. 100% hypoallergenic, sweatproof, and anti-tarnish.",
   ogImage = "/og-image.jpg",
   preloadImage,
-  preloadImages = [],
   jsonLd,
   canonical,
 } = Astro.props;
@@ -99,16 +90,6 @@ const extraSchemas = jsonLd
     {preloadImage && (
       <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
     )}
-    {preloadImages.map((img) => (
-      <link
-        rel="preload"
-        as="image"
-        href={img.href}
-        media={img.media}
-        type={img.type}
-        fetchpriority="high"
-      />
-    ))}
 
     <!-- Google Fonts: Cormorant Garamond (Editorial/Display) & Manrope (Commerce/UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

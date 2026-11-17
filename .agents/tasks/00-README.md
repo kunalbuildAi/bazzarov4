@@ -11,8 +11,6 @@ Goal: make the storefront read as one hand-made brand, not generated output. Fon
 | 3 | `03-shape-and-ornament.md` | off-radius, shadow, glass, pulse-ping, ornament |
 | 4 | `04-copy-and-metal.md` | slop-word, journey-word, bespoke, gold-claim, em-dash |
 | 5 | `05-fake-reviews.md` | fake-social-proof, structure(reviews.ts). **Owner-gated, see brief.** |
-| 06 | `06-final-leftovers.md` | fake-social-proof (leftovers) |
-| 07 | `07-desktop-hero.md` | desktop hero redesign (lg+ only), audit must stay clean |
 
 ## Rules of engagement (all tasks)
 1. Read `GEMINI.md`, `AGENTS.md`, `.agents/rules/design.md` and the brief. Do not read or follow any other design doc where it conflicts.
