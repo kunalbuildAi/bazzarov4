@@ -42,6 +42,11 @@ const canonicalUrl =
   canonical ||
   (Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined);
 
+const siteUrl = Astro.site ? Astro.site.href.replace(/\/$/, "") : "https://bazzaro.in";
+const absoluteOgImage = ogImage.startsWith("http")
+  ? ogImage
+  : `${siteUrl}${ogImage.startsWith("/") ? "" : "/"}${ogImage}`;
+
 const extraSchemas = jsonLd
   ? Array.isArray(jsonLd)
     ? jsonLd
@@ -73,7 +78,7 @@ const extraSchemas = jsonLd
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={absoluteOgImage} />
     <meta property="og:type" content="website" />
 
     <!-- Twitter Card -->
@@ -81,7 +86,7 @@ const extraSchemas = jsonLd
     <meta name="twitter:site" content="@bazzaro_official" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={absoluteOgImage} />
 
     <!-- Icons & Apple Manifest -->
     <link rel="icon" type="image/png" href="/icon.png" />

@@ -29,8 +29,8 @@ export const products: Product[] = [
     isNew: true,
     stock: 28,
     bestFor: ["Everyday Luxury","Office to Evening","Sensitive Lobes"],
-    seoTitle: "Croissant Dôme Chunky Hoops in Stainless Steel | BAZZARO",
-    seoDescription: "Shop our iconic Croissant Dôme chunky hoop earrings in waterproof 316L stainless steel in surgical 316L stainless steel. Anti-tarnish, featherlight hollow construction, and skin-safe.",
+    seoTitle: "Croissant Dôme Chunky Hoops | Waterproof 316L Stainless Steel | BAZZARO",
+    seoDescription: "Shop our iconic Croissant Dôme chunky hoop earrings in waterproof 316L stainless steel. Anti-tarnish, featherlight hollow construction, and skin-safe.",
     keywords: [
         "croissant hoop earrings",
         "chunky gold-tone hoops",
@@ -65,7 +65,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 32,
     bestFor: ["Daily Stacking","Casual Tailoring","Second Piercing"],
-    seoTitle: "Corda Braided Rope Hoop Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Corda Braided Rope Hoop Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Discover Corda twisted rope hoop earrings crafted in waterproof 316L stainless steel. Waterproof, anti-tarnish texture with secure click-lock closure.",
     keywords: [
         "twisted rope hoop earrings",
@@ -101,7 +101,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 24,
     bestFor: ["Celestial Stacks","Weekend Brunches","Conversational Styling"],
-    seoTitle: "Astraea Hexagonal Star Hoop Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Astraea Hexagonal Star Hoop Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Astraea geometric star hoop earrings in radiant waterproof 316L stainless steel. Anti-tarnish, featherlight celestial contour designed for daily comfort.",
     keywords: [
         "star hoop earrings",
@@ -137,7 +137,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 30,
     bestFor: ["Ear Stacking","Textured Layering","Daily Comfort"],
-    seoTitle: "Caviar Granulated Beaded Hoops in Stainless Steel | BAZZARO",
+    seoTitle: "Caviar Granulated Beaded Hoops | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Expand your ear stack with Caviar beaded hoop earrings in waterproof 316L stainless steel. Dotted sphere texture, waterproof finish, and hypoallergenic titanium post.",
     keywords: [
         "beaded hoop earrings",
@@ -173,7 +173,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 22,
     bestFor: ["Statement Minimalist","Modern Evening","High Fashion Silhouette"],
-    seoTitle: "Goccia Chunky Teardrop Hoop Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Goccia Chunky Teardrop Hoop Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Goccia chunky teardrop hoop earrings in waterproof 316L stainless steel. Sculptural molten droplet contour, hollow featherlight build, and anti-tarnish guarantee.",
     keywords: [
         "chunky teardrop earrings",
@@ -209,7 +209,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 36,
     bestFor: ["Everyday Uniform","Desk to Dinner","Capsule Wardrobe"],
-    seoTitle: "Aurelia Classic Polished Tubular Hoops in Stainless Steel | BAZZARO",
+    seoTitle: "Aurelia Classic Polished Tubular Hoops | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Aurelia tubular gold-tone hoop earrings in waterproof 316L stainless steel. 25mm medium diameter, ultra-smooth mirror finish, and hypoallergenic daily comfort.",
     keywords: [
         "everyday gold-tone hoop earrings",
@@ -245,7 +245,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 25,
     bestFor: ["Architectural Styling","Dinner Dates","Everyday Basics"],
-    seoTitle: "Solis Orbit Station Bead Hoop Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Solis Orbit Station Bead Hoop Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Solis station bead hoop earrings in waterproof 316L stainless steel. 32mm orbital wire accented with floating sphere beads, anti-tarnish and featherlight.",
     keywords: [
         "station bead hoop earrings",
@@ -281,7 +281,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 42,
     bestFor: ["Second Piercings","Sleep-in Huggies","Daily Minimalist"],
-    seoTitle: "Riviera Mini Ribbed Huggie Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Riviera Mini Ribbed Huggie Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Riviera mini ribbed huggie earrings in waterproof 316L stainless steel. Petite 14mm textured cuff huggies, anti-tarnish, comfortable enough to sleep in.",
     keywords: [
         "ribbed huggie earrings",
@@ -317,7 +317,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 26,
     bestFor: ["Artisan Statement","Silk Shirts","Contemporary Formal"],
-    seoTitle: "Quadra Hammered Molten Square Studs in Stainless Steel | BAZZARO",
+    seoTitle: "Quadra Hammered Molten Square Studs | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Quadra hand-hammered molten square stud earrings in waterproof 316L stainless steel. Brutalist geometric plate with rich light reflection and hypoallergenic post.",
     keywords: [
         "hammered square earrings",
@@ -353,7 +353,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 19,
     bestFor: ["Cocktail Evenings","Festive Celebrations","Dramatic Movement"],
-    seoTitle: "Solaris Fan Palm Tassel Drop Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Solaris Fan Palm Tassel Drop Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Solaris fan palm tassel drop earrings in waterproof 316L stainless steel. Radiant sunburst openwork with cascading liquid chain fringes for festive occasions.",
     keywords: [
         "gold-tone tassel drop earrings",
@@ -389,7 +389,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 16,
     bestFor: ["Wedding Guest","Festive Silk Sarees","Atelier Gifting"],
-    seoTitle: "Fleur Tiered Petal Baroque Pearl Drop Earrings | BAZZARO",
+    seoTitle: "Fleur Tiered Petal Baroque Pearl Drops | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Fleur tiered floral baroque pearl drop earrings in waterproof 316L stainless steel. Hand-carved organic petals with luminous natural pearls for festive elegance.",
     keywords: [
         "flower pearl drop earrings",
@@ -425,7 +425,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 18,
     bestFor: ["Black Tie","Contemporary Fusion","Evening Glamour"],
-    seoTitle: "Nocturne Onyx Blossom Fringe Drop Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Nocturne Onyx Blossom Fringe Drop Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Nocturne black onyx flower fringe drop earrings in waterproof 316L stainless steel. Contrast midnight petals with cascading gold-tone tassels for evening wear.",
     keywords: [
         "black onyx flower earrings",
@@ -461,7 +461,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 22,
     bestFor: ["Tropical Vacations","Summer Linens","Botanical Lovers"],
-    seoTitle: "Palma Monstera Leaf Drop Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Palma Monstera Leaf Drop Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Palma monstera leaf botanical drop earrings in waterproof 316L stainless steel. Articulated tropical foliage with airy cutouts and hypoallergenic comfort.",
     keywords: [
         "monstera leaf earrings",
@@ -497,7 +497,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 20,
     bestFor: ["Festive Receptions","Statement Styling","Warm Tone Glow"],
-    seoTitle: "Helios Sunburst Halo Drop Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Helios Sunburst Halo Drop Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Discover Helios sunburst halo drop earrings in waterproof 316L stainless steel. Openwork solar rays and filigree medallion designed for lightweight festive elegance.",
     keywords: [
         "sunburst drop earrings",
@@ -533,7 +533,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 25,
     bestFor: ["Art Gallery Brunches","Minimalist Tailoring","Daily Statement"],
-    seoTitle: "Lunaire Double Molten Disc Drop Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Lunaire Double Molten Disc Drop Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Lunaire double molten disc drop earrings in waterproof 316L stainless steel. Fluid articulated circular discs with organic light reflection and featherlight wear.",
     keywords: [
         "hammered disc drop earrings",
@@ -569,9 +569,11 @@ export const products: Product[] = [
     isNew: true,
     stock: 21,
     bestFor: ["Talismanic Meaning","Boho Luxe Styling","Thoughtful Gifting"],
-    seoTitle: "Astral Solar & Moon Medallion Drop Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Astral Solar & Moon Medallion Drop Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Astral celestial sun and moon medallion drop earrings in waterproof 316L stainless steel. Ancient talismanic symbol with modern openwork frame, anti-tarnish.",
     keywords: [
+        "astral jewellery",
+        "astral jewelry",
         "sun and moon drop earrings",
         "celestial medallion earrings",
         "talisman gold-tone earrings",
@@ -605,7 +607,7 @@ export const products: Product[] = [
     isNew: true,
     stock: 34,
     bestFor: ["Model Off-Duty","Structured Blazers","Bold Everyday Wear"],
-    seoTitle: "Bold Sculpted Oval Huggie Earrings in Stainless Steel | BAZZARO",
+    seoTitle: "Bold Sculpted Oval Huggie Earrings | Waterproof 316L Stainless Steel | BAZZARO",
     seoDescription: "Shop Bold Sculpted Oval Huggies in waterproof 316L stainless steel. Chunky elongated oval doorknocker contour with hollow featherlight comfort and secure snap closure.",
     keywords: [
         "chunky oval hoop earrings",
@@ -641,8 +643,16 @@ export const products: Product[] = [
     isNew: true,
     stock: 45,
     bestFor: ["Daily Commutes", "16\" Laptop Carry", "Weekend Studio"],
-    seoTitle: "18oz Archival Carry Tote Bag | BAZZARO Archival",
-    seoDescription: "Shop the 18oz Archival Carry Tote in unbleached organic duck canvas and solid brass at BAZZARO."
+    seoTitle: "Archival Everyday Carry Tote Bag (₹1,850) | BAZZARO Bag : 18oz Canvas",
+    seoDescription: "Shop the authentic 18oz Archival Carry Tote Bag by BAZZARO. Heavy unbleached organic duck canvas and solid brass hardware across India.",
+    keywords: [
+      "bazzaro bag",
+      "bazaaro bag",
+      "bazzaro tote",
+      "18oz canvas tote",
+      "heavy duty tote bag india",
+      "laptop canvas bag"
+    ]
   },
   {
     slug: "botanical-blush-tote",
@@ -682,6 +692,8 @@ export const products: Product[] = [
     "seoTitle": "Botanical Canvas Tote Bag (₹600) | Handprinted Studio Tote | BAZZARO",
     "seoDescription": "Shop the Botanical Canvas Tote Bag by BAZZARO for only ₹600. Made with 100% heavyweight cream cotton canvas with botanical blush artwork. Free shipping in India.",
     "keywords": [
+      "bazzaro bag",
+      "bazaaro bag",
       "botanical canvas tote",
       "floral tote bag",
       "cotton canvas tote bag",
@@ -727,6 +739,8 @@ export const products: Product[] = [
     "seoTitle": "Rosa Floral Canvas Tote Bag (₹600) | Vintage Botanical Tote | BAZZARO",
     "seoDescription": "The Rosa Floral Tote features heritage rose botanical illustration on premium ecru cotton canvas for ₹600. Generous 38x40cm volume. Order online at BAZZARO.",
     "keywords": [
+      "bazzaro bag",
+      "bazaaro bag",
       "rosa floral tote",
       "vintage rose tote bag",
       "botanical tote bag",

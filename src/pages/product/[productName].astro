@@ -110,11 +110,21 @@ const productFaqs = isJewellery
     ];
 
 const faqLd = faqJsonLd(productFaqs);
+
+const defaultTitle = isJewellery
+  ? `${product.name} | Waterproof 316L Stainless Steel | BAZZARO`
+  : `${product.name} (₹${product.price}) | BAZZARO Bag : Heavy Canvas Tote`;
+const pageTitle = product.seoTitle || defaultTitle;
+
+const defaultDescription = isJewellery
+  ? `${product.description} Waterproof, sweatproof, and hypoallergenic 316L surgical stainless steel with free delivery over ₹999.`
+  : `Shop the authentic ${product.name} by BAZZARO for ₹${product.price}. 100% heavyweight organic cotton canvas, reinforced handles, and spacious everyday volume across India.`;
+const pageDescription = product.seoDescription || defaultDescription;
 ---
 
 <Layout
-  title={product.seoTitle || `${product.name} | BAZZARO`}
-  description={product.seoDescription || product.description}
+  title={pageTitle}
+  description={pageDescription}
   ogImage={galleryImages[0]}
   preloadImage={galleryImages[0]}
   jsonLd={[productLd, breadcrumbLd, faqLd]}

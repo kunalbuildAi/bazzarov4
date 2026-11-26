@@ -111,6 +111,17 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": ["Organization", "OnlineStore"],
     name: "BAZZARO",
+    alternateName: [
+      "Bazaaro",
+      "Bazaro",
+      "Bazaaro Bag",
+      "Bazzaro Bag",
+      "Bazarro",
+      "BAZZARO Bags",
+      "Bazaaro Bags",
+      "Bazaaro Purse",
+      "BAZZARO Atelier",
+    ],
     legalName: "BAZZARO Atelier Privé",
     url: SITE,
     logo: `${SITE}/icon.svg`,
@@ -133,7 +144,6 @@ export function organizationJsonLd() {
       postalCode: "400001",
       addressCountry: "IN",
     },
-    telephone: "+91-98200-11223",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -177,6 +187,7 @@ export function websiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "BAZZARO",
+    alternateName: ["Bazaaro", "Bazaro", "Bazaaro Bag", "BAZZARO Bag"],
     url: SITE,
     description:
       "Shop waterproof stainless steel earrings, chunky hoops, baroque pearl drops, and 18oz organic canvas tote bags in India.",
