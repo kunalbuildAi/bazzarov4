@@ -5,4 +5,31 @@ Disallow: /checkout
 Disallow: /account
 Disallow: /wishlist
 
+# Explicit AI Search Engine Crawlers (GEO / Generative Engine Optimization)
+User-agent: GPTBot
+Allow: /
+Disallow: /search
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /wishlist
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://bazzaro.in/sitemap-index.xml
