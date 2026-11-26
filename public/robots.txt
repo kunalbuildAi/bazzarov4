@@ -4,6 +4,7 @@ Disallow: /cart
 Disallow: /checkout
 Disallow: /account
 Disallow: /wishlist
+Disallow: /admin
 
 # Explicit AI Search Engine Crawlers (GEO / Generative Engine Optimization)
 User-agent: GPTBot
@@ -13,6 +14,7 @@ Disallow: /cart
 Disallow: /checkout
 Disallow: /account
 Disallow: /wishlist
+Disallow: /admin
 
 User-agent: ChatGPT-User
 Allow: /

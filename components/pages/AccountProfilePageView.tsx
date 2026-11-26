@@ -1,14 +1,31 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { formatPrice } from "@/lib/format";
-import { ShieldCheck, LogOut, Edit2, Check, X, Phone, Mail, User } from "lucide-react";
+import {
+  ShieldCheck,
+  LogOut,
+  Edit2,
+  Check,
+  X,
+  Phone,
+  Mail,
+  User,
+  Package,
+  Heart,
+  MapPin,
+  ExternalLink,
+  Clock,
+} from "lucide-react";
 import { AccountLayoutView } from "@/components/layout/AccountLayoutView";
 import { OtpLoginView } from "@/components/auth/OtpLoginView";
 import { useAuth } from "@/lib/auth";
+import { useStore } from "@/lib/store";
 
 export function AccountProfilePageView() {
   const { user, isLoggedIn, logout, updateProfile } = useAuth();
+  const { wishlist } = useStore();
   const [editing, setEditing] = useState(false);
   const [editName, setEditName] = useState("");
   const [editEmail, setEditEmail] = useState("");
@@ -25,6 +42,7 @@ export function AccountProfilePageView() {
 
   const orders = user?.orders ?? [];
   const totalSpent = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+  const latestOrder = orders.length > 0 ? orders[0] : null;
 
   function startEdit() {
     setEditName(user?.fullName || "");
@@ -43,22 +61,26 @@ export function AccountProfilePageView() {
 
   return (
     <AccountLayoutView currentPath="/account/">
-      <div className="space-y-8 max-w-2xl">
+      <div className="space-y-8 max-w-3xl">
         {/* Membership Header Card */}
-        <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card">
-          <div className="flex items-center justify-between pb-6 border-b border-line">
+        <div className="bg-surface rounded-brand p-6 sm:p-8 border border-line">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-line">
             <div>
-              <span className="foil-stamp text-xs uppercase tracking-widest">{user?.tier || "TIER I CLIENT"}</span>
-              <h2 className="font-serif text-2xl text-ink mt-1">Atelier Membership</h2>
+              <span className="foil-stamp text-xs uppercase tracking-widest text-brand-cocoa font-semibold">
+                {user?.tier || "PATRON SUITE"}
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-ink mt-1">
+                {user?.fullName || "Private Client"}
+              </h2>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs px-3 py-1 rounded-brand bg-caramel/15 border border-caramel/30 text-cocoa font-sans tabular-nums">
-                Active Session
+            <div className="flex items-center gap-3">
+              <span className="text-micro font-sans px-3 py-1 rounded-brand bg-brand-caramel/15 border border-brand-caramel/30 text-brand-cocoa font-semibold uppercase tracking-wider">
+                Verified Session
               </span>
               <button
                 type="button"
                 onClick={logout}
-                className="p-1.5 text-muted hover:text-red transition-colors cursor-pointer"
+                className="p-1.5 text-muted hover:text-error transition-colors cursor-pointer"
                 title="Sign out of account"
                 aria-label="Sign out"
               >
@@ -67,30 +89,160 @@ export function AccountProfilePageView() {
             </div>
           </div>
 
+          {/* KPI Summary Metrics */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 text-center divide-y sm:divide-y-0 sm:divide-x divide-line/70">
+            <div className="pt-2 sm:pt-0">
+              <span className="text-micro font-sans font-bold uppercase tracking-wider text-muted block">
+                Total Orders
+              </span>
+              <p className="font-serif text-2xl sm:text-3xl text-ink mt-1 font-semibold">
+                {orders.length}
+              </p>
+            </div>
+            <div className="pt-2 sm:pt-0 sm:pl-4">
+              <span className="text-micro font-sans font-bold uppercase tracking-wider text-muted block">
+                Saved in Vault
+              </span>
+              <p className="font-serif text-2xl sm:text-3xl text-ink mt-1 font-semibold">
+                {wishlist.length}
+              </p>
+            </div>
+            <div className="pt-2 sm:pt-0 sm:pl-4">
+              <span className="text-micro font-sans font-bold uppercase tracking-wider text-muted block">
+                Total Spent
+              </span>
+              <p className="font-serif text-2xl sm:text-3xl text-ink mt-1 font-semibold">
+                {totalSpent > 0 ? formatPrice(totalSpent) : "₹0"}
+              </p>
+            </div>
+            <div className="pt-2 sm:pt-0 sm:pl-4">
+              <span className="text-micro font-sans font-bold uppercase tracking-wider text-muted block">
+                Courier Priority
+              </span>
+              <p className="font-sans text-xs text-brand-cocoa font-bold uppercase tracking-wider mt-2.5">
+                Blue Dart Air
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Quick Action Navigation Grid */}
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Link
+            href="/account/orders/"
+            className="group block bg-surface rounded-brand p-6 border border-line hover:border-brand-cocoa transition-colors"
+          >
+            <div className="flex items-center justify-between">
+              <span className="flex size-10 items-center justify-center rounded-brand bg-sand text-brand-cocoa">
+                <Package size={18} />
+              </span>
+              <span className="text-micro font-sans font-bold uppercase tracking-wider text-brand-cocoa group-hover:underline">
+                View All →
+              </span>
+            </div>
+            <h3 className="font-serif text-xl text-ink mt-4">Orders &amp; Tracking</h3>
+            <p className="text-xs text-muted mt-1 font-sans leading-relaxed">
+              {latestOrder
+                ? `Latest: ${latestOrder.id} (${latestOrder.status})`
+                : "Track current air express dispatches and receipts."}
+            </p>
+          </Link>
+
+          <Link
+            href="/account/addresses/"
+            className="group block bg-surface rounded-brand p-6 border border-line hover:border-brand-cocoa transition-colors"
+          >
+            <div className="flex items-center justify-between">
+              <span className="flex size-10 items-center justify-center rounded-brand bg-sand text-brand-cocoa">
+                <MapPin size={18} />
+              </span>
+              <span className="text-micro font-sans font-bold uppercase tracking-wider text-brand-cocoa group-hover:underline">
+                Manage →
+              </span>
+            </div>
+            <h3 className="font-serif text-xl text-ink mt-4">Delivery Addresses</h3>
+            <p className="text-xs text-muted mt-1 font-sans leading-relaxed">
+              Saved addresses for fast, 1-click verified checkout.
+            </p>
+          </Link>
+
+          <Link
+            href="/wishlist/"
+            className="group block bg-surface rounded-brand p-6 border border-line hover:border-brand-cocoa transition-colors"
+          >
+            <div className="flex items-center justify-between">
+              <span className="flex size-10 items-center justify-center rounded-brand bg-sand text-brand-cocoa">
+                <Heart size={18} />
+              </span>
+              <span className="text-micro font-sans font-bold uppercase tracking-wider text-brand-cocoa group-hover:underline">
+                Open Vault →
+              </span>
+            </div>
+            <h3 className="font-serif text-xl text-ink mt-4">Private Vault</h3>
+            <p className="text-xs text-muted mt-1 font-sans leading-relaxed">
+              {wishlist.length} {wishlist.length === 1 ? "piece" : "pieces"} curated in your wishlist.
+            </p>
+          </Link>
+
+          <Link
+            href="/contact/"
+            className="group block bg-surface rounded-brand p-6 border border-line hover:border-brand-cocoa transition-colors"
+          >
+            <div className="flex items-center justify-between">
+              <span className="flex size-10 items-center justify-center rounded-brand bg-sand text-brand-cocoa">
+                <ShieldCheck size={18} />
+              </span>
+              <span className="text-micro font-sans font-bold uppercase tracking-wider text-brand-cocoa group-hover:underline">
+                Concierge →
+              </span>
+            </div>
+            <h3 className="font-serif text-xl text-ink mt-4">Atelier Concierge</h3>
+            <p className="text-xs text-muted mt-1 font-sans leading-relaxed">
+              Direct styling advice, custom gifting and sizing support.
+            </p>
+          </Link>
+        </div>
+
+        {/* Profile Details & Coordinates */}
+        <div className="bg-surface rounded-brand p-6 sm:p-8 border border-line">
+          <div className="flex items-center justify-between pb-4 border-b border-line">
+            <h3 className="font-serif text-xl text-ink">Client Coordinates</h3>
+            {!editing && (
+              <button
+                type="button"
+                onClick={startEdit}
+                className="inline-flex items-center gap-1.5 text-xs text-brand-cocoa font-bold uppercase tracking-wider hover:text-ink cursor-pointer font-sans"
+              >
+                <Edit2 size={13} />
+                <span>Edit Profile</span>
+              </button>
+            )}
+          </div>
+
           {editing ? (
             <form onSubmit={handleSaveEdit} className="mt-6 space-y-4">
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-muted font-medium mb-1">
+                <label className="block text-micro uppercase tracking-wider text-muted font-bold mb-1 font-sans">
                   Full Name
                 </label>
                 <input
                   type="text"
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm text-ink border border-line focus:border-brand-cocoa outline-none bg-white font-sans"
+                  className="w-full px-3.5 py-2.5 text-sm text-ink border border-line focus:border-brand-cocoa outline-none bg-surface font-sans rounded-brand"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-muted font-medium mb-1">
+                <label className="block text-micro uppercase tracking-wider text-muted font-bold mb-1 font-sans">
                   Email Address
                 </label>
                 <input
                   type="email"
                   value={editEmail}
                   onChange={(e) => setEditEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm text-ink border border-line focus:border-brand-cocoa outline-none bg-white font-sans"
+                  className="w-full px-3.5 py-2.5 text-sm text-ink border border-line focus:border-brand-cocoa outline-none bg-surface font-sans rounded-brand"
                   required
                 />
               </div>
@@ -98,7 +250,7 @@ export function AccountProfilePageView() {
               <div className="flex items-center gap-3 pt-2">
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-ink text-ivory text-xs uppercase tracking-wider font-sans flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 bg-ink text-ivory text-xs uppercase tracking-wider font-sans font-bold flex items-center gap-1.5 rounded-brand hover:bg-brand-cocoa transition-colors cursor-pointer"
                 >
                   <Check size={14} />
                   Save Changes
@@ -106,7 +258,7 @@ export function AccountProfilePageView() {
                 <button
                   type="button"
                   onClick={() => setEditing(false)}
-                  className="px-4 py-2 border border-line text-xs uppercase tracking-wider font-sans text-muted hover:text-ink cursor-pointer"
+                  className="px-4 py-2.5 border border-line text-xs uppercase tracking-wider font-sans text-muted hover:text-ink rounded-brand transition-colors cursor-pointer"
                 >
                   <X size={14} />
                   Cancel
@@ -114,87 +266,75 @@ export function AccountProfilePageView() {
               </div>
             </form>
           ) : (
-            <dl className="mt-6 space-y-4 text-sm font-sans">
-              <div className="flex justify-between items-center py-2 border-b border-line/60">
-                <dt className="text-cocoa/80 text-xs uppercase tracking-widest-plus flex items-center gap-1.5">
-                  <User size={13} className="text-caramel" />
-                  Client Name
+            <dl className="mt-4 space-y-4 text-sm font-sans divide-y divide-line/60">
+              <div className="flex justify-between items-center pt-2">
+                <dt className="text-muted text-xs uppercase tracking-wider flex items-center gap-1.5">
+                  <User size={13} className="text-brand-caramel" />
+                  Full Name
                 </dt>
-                <dd className="font-medium text-ink flex items-center gap-2">
-                  <span>{user?.fullName}</span>
-                  <button
-                    type="button"
-                    onClick={startEdit}
-                    className="text-cocoa/60 hover:text-brand-cocoa p-0.5 cursor-pointer"
-                    title="Edit name"
-                  >
-                    <Edit2 size={13} />
-                  </button>
+                <dd className="font-semibold text-ink">{user?.fullName || "Not provided"}</dd>
+              </div>
+
+              <div className="flex justify-between items-center pt-3">
+                <dt className="text-muted text-xs uppercase tracking-wider flex items-center gap-1.5">
+                  <Phone size={13} className="text-brand-caramel" />
+                  Primary Mobile
+                </dt>
+                <dd className="font-sans tabular-nums text-ink font-semibold flex items-center gap-2">
+                  <span>{user?.phone}</span>
+                  <span className="text-micro font-sans px-2 py-0.5 rounded-brand bg-success/10 text-success border border-success/30 font-semibold">
+                    Verified
+                  </span>
                 </dd>
               </div>
 
-              <div className="flex justify-between items-center py-2 border-b border-line/60">
-                <dt className="text-cocoa/80 text-xs uppercase tracking-widest-plus flex items-center gap-1.5">
-                  <Phone size={13} className="text-caramel" />
-                  Primary Mobile (OTP Verified)
-                </dt>
-                <dd className="font-sans tabular-nums text-ink font-medium">{user?.phone}</dd>
-              </div>
-
-              <div className="flex justify-between items-center py-2 border-b border-line/60">
-                <dt className="text-cocoa/80 text-xs uppercase tracking-widest-plus flex items-center gap-1.5">
-                  <Mail size={13} className="text-caramel" />
+              <div className="flex justify-between items-center pt-3">
+                <dt className="text-muted text-xs uppercase tracking-wider flex items-center gap-1.5">
+                  <Mail size={13} className="text-brand-caramel" />
                   Registered Email
                 </dt>
-                <dd className="font-medium text-ink flex items-center gap-2">
-                  <span>{user?.email}</span>
-                  <button
-                    type="button"
-                    onClick={startEdit}
-                    className="text-cocoa/60 hover:text-brand-cocoa p-0.5 cursor-pointer"
-                    title="Edit email"
-                  >
-                    <Edit2 size={13} />
-                  </button>
-                </dd>
+                <dd className="font-semibold text-ink">{user?.email || "Not registered"}</dd>
               </div>
 
-              <div className="flex justify-between items-center py-2 border-b border-line/60">
-                <dt className="text-cocoa/80 text-xs uppercase tracking-widest-plus">Member Since</dt>
-                <dd className="font-medium text-ink">{user?.memberSince || "2026"}</dd>
+              <div className="flex justify-between items-center pt-3">
+                <dt className="text-muted text-xs uppercase tracking-wider flex items-center gap-1.5">
+                  <Clock size={13} className="text-brand-caramel" />
+                  Member Since
+                </dt>
+                <dd className="font-semibold text-ink">{user?.memberSince || "2026"}</dd>
               </div>
 
-              <div className="flex justify-between items-center py-2">
-                <dt className="text-cocoa/80 text-xs uppercase tracking-widest-plus">Complimentary Transit</dt>
-                <dd className="font-medium text-caramel flex items-center gap-1.5">
-                  <ShieldCheck size={14} />
-                  Insured Air Express (Blue Dart)
+              <div className="flex justify-between items-center pt-3">
+                <dt className="text-muted text-xs uppercase tracking-wider flex items-center gap-1.5">
+                  <ShieldCheck size={13} className="text-brand-caramel" />
+                  Shipping Guarantee
+                </dt>
+                <dd className="font-semibold text-brand-cocoa text-right">
+                  Insured Blue Dart Air (Free over ₹999)
                 </dd>
               </div>
             </dl>
           )}
         </div>
 
-        {/* Financial & Benefits Grid */}
-        <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card grid sm:grid-cols-2 gap-6">
-          <div>
-            <span className="micro-label text-cocoa">TOTAL COMMISSIONS</span>
-            <p className="font-serif text-3xl sm:text-4xl text-ink mt-2">
-              {formatPrice(totalSpent > 0 ? totalSpent : 12450)}
-            </p>
-            <p className="text-xs text-ink/60 mt-1 font-sans">
-              {orders.length} Handcrafted Commissions Recorded
-            </p>
-          </div>
-
-          <div className="sm:border-l sm:border-line sm:pl-6">
-            <span className="micro-label text-cocoa">SALON PRIVILEGES</span>
-            <ul className="mt-2 space-y-1.5 text-xs text-ink/75 font-sans">
-              <li>· Priority access to seasonal atelier drops</li>
-              <li>· Complimentary lifetime anti-tarnish stainless steel cleaning &amp; care</li>
-              <li>· Signature keepsake packaging on all dispatches</li>
-            </ul>
-          </div>
+        {/* Atelier Quality Standards & Privileges */}
+        <div className="bg-sand/60 rounded-brand p-6 sm:p-8 border border-line">
+          <span className="micro-label text-brand-cocoa block">ATELIER STANDARDS</span>
+          <h3 className="font-serif text-xl text-ink mt-1">Guaranteed Lifetime Invariants</h3>
+          <ul className="mt-4 space-y-2.5 text-xs text-ink/80 font-sans leading-relaxed">
+            <li className="flex items-start gap-2">
+              <span className="text-brand-caramel font-bold">✓</span>
+              <span><strong>Surgical 316L Stainless Steel:</strong> 100% waterproof, sweatproof, and anti-tarnish. Never turns skin green.</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-brand-caramel font-bold">✓</span>
+              <span><strong>18oz GOTS Organic Canvas:</strong> High structural density duck canvas with reinforced box-cross stitching.</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-brand-caramel font-bold">✓</span>
+              <span><strong>7-Day Hassle-Free Exchange:</strong> Direct courier pickup arranged across India for unblemished pieces.</span>
+            </li>
+          </ul>
         </div>
       </div>
     </AccountLayoutView>
