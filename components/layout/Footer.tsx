@@ -4,6 +4,42 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+const COLUMNS: Array<{ heading: string; links: Array<{ label: string; href: string }> }> = [
+  {
+    heading: "Shop",
+    links: [
+      { label: "All products", href: "/shop/" },
+      { label: "Earrings", href: "/category/jewellery/earrings/" },
+      { label: "Hoops", href: "/search/?q=hoops" },
+      { label: "Drops", href: "/search/?q=drops" },
+      { label: "Canvas totes", href: "/category/canvas/" },
+      { label: "Best sellers", href: "/collection/best-sellers/" },
+      { label: "New in", href: "/collection/new-in/" },
+    ],
+  },
+  {
+    heading: "Help",
+    links: [
+      { label: "Delivery and exchanges", href: "/shipping/" },
+      { label: "FAQs", href: "/faq/" },
+      { label: "Track an order", href: "/account/orders/" },
+      { label: "Contact us", href: "/contact/" },
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      { label: "About BAZZARO", href: "/about/" },
+      { label: "Corporate gifting", href: "/corporate-gifting/" },
+      { label: "Guides", href: "/guides/" },
+      { label: "Privacy policy", href: "/privacy/" },
+      { label: "Terms of service", href: "/terms/" },
+    ],
+  },
+];
+
+const linkClass = "text-sm text-ink/80 hover:text-brand transition-colors";
+
 export function Footer() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "success">("idle");
@@ -16,218 +52,108 @@ export function Footer() {
   };
 
   return (
-    <footer id="finale" className="w-full bg-canvas text-ink antialiased flex flex-col justify-between border-t border-line/50">
-      {/* PART 1: THE EDITORIAL INVITATION (Luminous Parchment Canvas) */}
-      <div className="relative w-full bg-canvas text-ink pt-16 md:pt-24 pb-20 md:pb-24 px-6 md:px-14 lg:px-20 border-b border-line">
-        {/* Top Folio / Micro Metadata Header */}
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between pb-10 border-b border-line/60 mb-14">
-          <div className="flex items-center space-x-3">
-            
-            <span className="micro-label text-muted">
-              STAY CONNECTED WITH BAZZARO
-            </span>
-          </div>
-          <div className="mt-2 md:mt-0 micro-label text-ink/70">
-            NEWSLETTER &amp; EXCLUSIVE RELEASES
-          </div>
-        </div>
+    <footer id="finale" className="w-full bg-sand text-ink">
+      <div className="mx-auto w-full max-w-[1720px] px-4 pb-24 pt-12 sm:px-6 md:pt-16 lg:px-12">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr] lg:gap-16">
+          <div>
+            <Link href="/" aria-label="bazzaro home" className="inline-block">
+              <Image
+                alt="bazzaro"
+                src="/images/bazzaro_logo_dark_v2.png"
+                width={260}
+                height={84}
+                className="h-12 w-auto sm:h-14"
+              />
+            </Link>
 
-        {/* Centerpiece Editorial Invitation */}
-        <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-ink leading-none mb-6">
-            THE ORDINARY CAN WAIT.{" "}
-            
-          </h2>
-
-          <p className="text-sm sm:text-base md:text-lg text-muted max-w-xl mx-auto mb-12 font-light text-center">
-            Private seasonal dispatches, first access to small-batch jewellery releases, and quiet notes from
-            our atelier.
-          </p>
-
-          {/* Underline-Only Subscription Form */}
-          {status === "success" ? (
-            <div className="p-4 bg-ivory text-brand-cocoa border border-brand-caramel/40 text-center max-w-md mx-auto">
-              <p className="micro-label font-semibold text-xs text-brand-cocoa">
-                Welcome to the Bazzaro Atelier dispatches.
+            <h2 className="mt-8 font-sans text-[13px] font-extrabold uppercase tracking-[0.06em]">
+              Sign up and save
+            </h2>
+            <p className="mt-1.5 text-sm text-muted">New drops and offers, first. Unsubscribe any time.</p>
+            {status === "success" ? (
+              <p className="mt-4 text-sm font-semibold text-brand" role="status">
+                Thanks, you&rsquo;re on the list.
               </p>
-            </div>
-          ) : (
-            <form className="w-full max-w-xl mx-auto" onSubmit={handleSubmit}>
-              <div className="relative group flex items-end border-b border-brand-cocoa/40 hover:border-ink focus-within:border-ink pb-3 transition-colors duration-300">
+            ) : (
+              <form onSubmit={handleSubmit} className="mt-4 flex max-w-md gap-2">
+                <label htmlFor="footer-email" className="sr-only">
+                  Email address
+                </label>
                 <input
+                  id="footer-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
+                  placeholder="Enter your email"
+                  autoComplete="email"
                   required
-                  className="w-full bg-transparent border-none p-0 text-ink placeholder-brand-cocoa/60 text-sm sm:text-base focus:ring-0 focus:outline-none"
+                  className="w-full min-w-0 rounded-brand border border-line bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="ml-4 flex-shrink-0 micro-label text-ink hover:text-[Field] font-semibold transition-colors duration-200 pb-0.5 flex items-center gap-1.5 group-hover:translate-x-1"
+                  className="shrink-0 rounded-brand bg-brand px-5 text-xs font-bold uppercase tracking-[0.06em] text-white transition-colors hover:bg-ink cursor-pointer"
                 >
-                  <span>JOIN</span>
-                  <span className="text-base leading-none">→</span>
+                  Subscribe
                 </button>
-              </div>
+              </form>
+            )}
 
-              <div className="mt-4 flex items-center justify-between text-left">
-                <span className="text-[11px] text-muted">
-                  No spam, ever. Unsubscribe anytime in one click.
-                </span>
-                <span className="micro-label text-brand-cocoa hidden sm:inline-block">
-                  BAZZARO COMMUNITY
-                </span>
-              </div>
-            </form>
-          )}
-        </div>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {[
+                { label: "Instagram", href: "https://www.instagram.com/bazzaro_official" },
+                { label: "Pinterest", href: "https://in.pinterest.com/bazzaro_atelier" },
+              ].map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-brand border border-ink/25 px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] transition-colors hover:border-brand hover:bg-brand hover:text-white"
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
 
-        {/* Directory Columns */}
-        <div className="max-w-5xl mx-auto mt-16 pt-12 border-t border-line/60 grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
-          <div>
-            <p className="micro-label text-brand-cocoa mb-4 font-semibold">Shop By Category</p>
-            <ul className="space-y-2.5 text-muted">
-              <li><Link href="/category/jewellery/" className="hover:text-ink transition-colors">All Jewellery</Link></li>
-              <li><Link href="/collection/best-sellers/" className="hover:text-ink transition-colors">Best Sellers</Link></li>
-              <li><Link href="/collection/new-in/" className="hover:text-ink transition-colors">New Arrivals</Link></li>
-              <li><Link href="/category/jewellery/earrings/" className="hover:text-ink transition-colors">Earrings</Link></li>
-              <li><Link href="/category/canvas/" className="hover:text-ink transition-colors">Canvas Tote Bags</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="micro-label text-brand-cocoa mb-4 font-semibold">Company &amp; Gifting</p>
-            <ul className="space-y-2.5 text-muted">
-              <li><Link href="/corporate-gifting" className="hover:text-ink transition-colors">Corporate Gifting</Link></li>
-              <li><Link href="/corporate-gifting" className="hover:text-ink transition-colors">Festive Gift Boxes</Link></li>
-              <li><Link href="/guides/" className="hover:text-ink transition-colors">Blog &amp; Guides</Link></li>
-              <li><Link href="/about" className="hover:text-ink transition-colors">About Us</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="micro-label text-brand-cocoa mb-4 font-semibold">Customer Support</p>
-            <ul className="space-y-2.5 text-muted">
-              <li><Link href="/contact" className="hover:text-ink transition-colors">Contact Us</Link></li>
-              <li><Link href="/shipping" className="hover:text-ink transition-colors">Free Shipping Info</Link></li>
-              <li><Link href="/shipping" className="hover:text-ink transition-colors">Returns &amp; Exchanges</Link></li>
-              <li><Link href="/faq" className="hover:text-ink transition-colors">Frequently Asked Questions</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="micro-label text-brand-cocoa mb-4 font-semibold">Get In Touch</p>
-            <div className="space-y-2 text-muted">
-              <p>Handcrafted premium jewellery and heavy canvas bags.</p>
-              <p>Free delivery on orders above ₹999 across India.</p>
-              <a href="mailto:support@bazzaro.in" className="text-brand-cocoa underline hover:text-ink block pt-2">
-                support@bazzaro.in
+            <div className="mt-8 text-sm">
+              <p className="font-sans text-[13px] font-extrabold uppercase tracking-[0.06em]">Contact us</p>
+              <a
+                href="mailto:concierge@bazzaro.in"
+                className="mt-1.5 inline-block text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-brand"
+              >
+                concierge@bazzaro.in
               </a>
             </div>
           </div>
-        </div>
 
-        <div className="max-w-5xl mx-auto mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center border-t border-line/40 text-ink/75 micro-label gap-3">
-          <span>ALL INDIA EXPRESS DELIVERY</span>
-          <span>EST. 2024 · BAZZARO LIFESTYLE</span>
-        </div>
-      </div>
-
-      {/* PART 2: THE BAZZARO BRAND MONUMENT (Signature Caramel Field) */}
-      <div className="relative w-full bg-brand-caramel text-ivory px-6 md:px-14 lg:px-20 pt-20 pb-12 flex flex-col justify-between items-center overflow-hidden">
-        <div className="absolute inset-0 bg-brand-caramel opacity-95 pointer-events-none"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/5 via-transparent to-ink/10 pointer-events-none"></div>
-
-        <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
-          <div className="flex items-center space-x-6 text-ivory/60 text-xs mb-8">
-            
-            <span className="h-[1px] w-12 bg-ivory/20"></span>
-            <span className="micro-label tracking-widest uppercase text-ivory/80">
-              FINE JEWELLERY &amp; SCULPTURAL ATELIER
-            </span>
-            <span className="h-[1px] w-12 bg-ivory/20"></span>
-            
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+            {COLUMNS.map((col) => (
+              <nav key={col.heading} aria-label={col.heading}>
+                <h2 className="mb-4 font-sans text-[13px] font-extrabold uppercase tracking-[0.06em]">
+                  {col.heading}
+                </h2>
+                <ul className="space-y-2.5">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <Link href={link.href} className={linkClass}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
-
-          {/* BAZZARO LOGO ASSET */}
-          <div className="my-6 flex flex-col items-center group">
-            <div className="w-64 sm:w-72 md:w-80 h-auto p-4 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-              <Image
-                alt="bazzaro UNIQUELY YOU logo"
-                className="w-full h-auto object-contain select-none pointer-events-none drop-"
-                src="/images/bazzaro_logo_ivory_v2.png"
-                width={320}
-                height={114}
-              />
-            </div>
-          </div>
-
-          <div className="w-24 h-[1px] bg-ivory/30 my-8"></div>
-
-          {/* Directory */}
-          <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 micro-label text-ivory/85 tracking-widest uppercase">
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-opacity duration-200 opacity-80"
-            >
-              Instagram
-            </a>
-            <span className="text-ivory/30 text-xs select-none">·</span>
-            <a
-              href="https://pinterest.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-opacity duration-200 opacity-80"
-            >
-              Pinterest
-            </a>
-            <span className="text-ivory/30 text-xs select-none">·</span>
-            <Link
-              href="/contact"
-              className="hover:text-white transition-opacity duration-200 opacity-80"
-            >
-              Contact
-            </Link>
-            <span className="text-ivory/30 text-xs select-none">·</span>
-            <a
-              href="https://wa.me/919999999999"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-opacity duration-200 opacity-80 flex items-center gap-1"
-            >
-              <span>Concierge (WhatsApp)</span>
-              <span className="text-micro text-ivory/70">↗</span>
-            </a>
-          </nav>
         </div>
 
-        {/* Bottom Footer Metadata */}
-        <div className="relative z-10 w-full max-w-6xl mx-auto mt-16 pt-8 border-t border-ivory/15">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
-            <div className="text-xs text-ivory/70 font-light">
-              © {new Date().getFullYear()} BAZZARO. ALL RIGHTS RESERVED.
-            </div>
-
-            {/* Payment Emblems */}
-            <div className="flex items-center space-x-3 opacity-70 hover:opacity-90 transition-opacity select-none text-micro tracking-wider text-ivory">
-              <span className="border border-ivory/30 px-2 py-0.5">UPI</span>
-              <span className="border border-ivory/30 px-2 py-0.5">RUPAY</span>
-              <span className="border border-ivory/30 px-2 py-0.5">VISA</span>
-              <span className="border border-ivory/30 px-2 py-0.5">MASTERCARD</span>
-              <span className="border border-ivory/30 px-2 py-0.5">NETBANKING</span>
-            </div>
-
-            {/* Policy Links */}
-            <div className="flex items-center space-x-4 text-xs text-ivory/70 font-light">
-              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <span>·</span>
-              <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-              <span>·</span>
-              <Link href="/shipping" className="hover:text-white transition-colors">Shipping &amp; Returns</Link>
-            </div>
+        <div className="mt-14 flex flex-col gap-4 border-t border-ink/15 pt-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
+          <span>© {new Date().getFullYear()} BAZZARO. All prices in INR.</span>
+          <div className="flex flex-wrap items-center gap-2">
+            {["UPI", "RuPay", "Visa", "Mastercard", "Netbanking", "COD"].map((m) => (
+              <span key={m} className="rounded border border-ink/15 bg-surface px-2 py-1 font-bold text-ink/70">
+                {m}
+              </span>
+            ))}
           </div>
         </div>
       </div>

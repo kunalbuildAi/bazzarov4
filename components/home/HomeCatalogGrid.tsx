@@ -13,9 +13,9 @@ interface HomeCatalogGridProps {
 type CatalogFilter = "all" | "jewellery" | "totes" | "bestsellers" | "under-1000";
 
 const FILTER_TABS: { key: CatalogFilter; label: string; count?: number }[] = [
-  { key: "all", label: "All Creations" },
-  { key: "jewellery", label: "Waterproof Earrings" },
-  { key: "totes", label: "Canvas Totes" },
+  { key: "all", label: "All Creations (34)" },
+  { key: "jewellery", label: "Waterproof Earrings (17)" },
+  { key: "totes", label: "Canvas Totes (17)" },
   { key: "bestsellers", label: "Best Sellers" },
   { key: "under-1000", label: "Under ₹1,000" },
 ];
@@ -69,19 +69,15 @@ export function HomeCatalogGrid({ products }: HomeCatalogGridProps) {
         {/* Section Header */}
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-ink/15 mb-10">
           <div>
-            <div className="flex items-center gap-2 text-[11px] sm:text-[12px] uppercase tracking-[0.25em] font-medium text-brand-cocoa mb-2.5">
-              <span>EXPLORE THE ATELIER</span>
-              <span aria-hidden className="inline-block h-3 w-px bg-champagne align-middle" />
-              <span className="text-ink/60 font-normal">
-                {products.length} Handcrafted Works
-              </span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-[1.1]">
-              The Complete Store Catalog.
+            <span className="text-micro font-sans uppercase tracking-[0.22em] text-brand-cocoa font-medium">
+              The Complete Collection
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-[1.1] mt-2">
+              All 34 Atelier Creations.
             </h2>
             <p className="font-sans text-xs sm:text-sm text-ink/75 mt-3 leading-relaxed max-w-xl">
-              From mirror-polished 316L stainless steel chunky hoops to heavy 18oz unbleached duck canvas totes.
-              Engineered for longevity and tactile daily wear.
+              Waterproof 316L surgical stainless steel earrings alongside archival 18oz unbleached organic canvas carry.
+              Engineered for material permanence.
             </p>
           </div>
 

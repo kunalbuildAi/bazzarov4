@@ -4,47 +4,9 @@ export function JewelleryEditorial() {
   return (
     <section
       id="jewellery"
-      className="relative w-full antialiased bg-canvas overflow-hidden selection:bg-brand-cocoa selection:text-ivory"
+      className="relative w-full antialiased bg-canvas overflow-hidden border-t border-line/60 selection:bg-brand-cocoa selection:text-ivory"
     >
-      {/* Subtle luxury atelier dot-grid background overlay */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-[0.28] select-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(138, 109, 79, 0.22) 1.2px, transparent 1.2px)",
-          backgroundSize: "22px 22px",
-        }}
-      />
-
-      {/* Abstract organic contour wave shapes in background */}
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full pointer-events-none select-none opacity-50"
-        preserveAspectRatio="none"
-        viewBox="0 0 1440 960"
-      >
-        <path
-          d="M0,450 C320,400 480,620 880,560 C1180,510 1320,620 1440,590 L1440,960 L0,960 Z"
-          fill="var(--sand)"
-          opacity="0.75"
-        />
-        <path
-          d="M0,640 C280,600 580,750 1020,680 C1240,650 1360,710 1440,690 L1440,960 L0,960 Z"
-          fill="var(--sand)"
-          opacity="0.55"
-        />
-        <path
-          d="M-80,240 C340,210 680,430 1080,340 C1280,290 1420,360 1520,330"
-          fill="none"
-          stroke="var(--line)"
-          strokeWidth="1.2"
-          strokeDasharray="4 6"
-          opacity="0.45"
-        />
-      </svg>
-
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-14 pt-6 md:pt-10 pb-14 md:pb-20 flex flex-col justify-between min-h-[85vh]">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-14 pt-8 md:pt-14 pb-14 md:pb-20 flex flex-col justify-between min-h-[85vh]">
 
         {/* =========================================================================
             MOBILE LAYOUT (< md):
@@ -101,14 +63,14 @@ export function JewelleryEditorial() {
             </div>
 
             {/* Right Card: Candid Sunlight Portrait */}
-            <div className="w-[44%] mt-8 aspect-[3/4] relative overflow-hidden bg-sand border-2 border-white/80 shadow-lg rounded-[2px]">
+            <div className="w-[44%] mt-8 aspect-[3/4] relative overflow-hidden bg-sand border-2 border-white/80 rounded-brand">
               <img
                 src="/images/monograph_candid.jpg"
                 alt="Portrait in warm evening sunlight wearing 316L stainless steel earrings"
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
               />
-              <div className="absolute bottom-2.5 left-2.5 text-micro uppercase tracking-[0.2em] text-ivory font-medium drop-">
+              <div className="absolute bottom-2.5 left-2.5 text-micro uppercase tracking-[0.2em] text-ivory font-medium">
                 DESIGNED FOR EVERYDAY
               </div>
             </div>
@@ -128,9 +90,6 @@ export function JewelleryEditorial() {
                 BE NOTICED<span className="text-brand-caramel inline-block transform translate-x-3">.</span>
               </span>
             </h2>
-
-            {/* Accent solid caramel dot below BE N */}
-            <div className="w-3.5 h-3.5 rounded-full bg-brand-caramel mt-5 ml-[5vw] lg:ml-20" />
           </div>
 
           {/* LAYER 2: DOMINANT HERO PORTRAIT */}
@@ -150,8 +109,8 @@ export function JewelleryEditorial() {
           </div>
 
           {/* LAYER 3: EXTREME JEWELLERY MACRO WITH WHITE FRAME */}
-          <div className="absolute left-[3%] bottom-[2%] lg:bottom-[4%] w-[27%] lg:w-[25%] max-w-[330px] z-20 shadow-[0_25px_50px_-12px_rgba(43,33,27,0.30)] transition-transform duration-500 ease-out hover:-translate-y-2">
-            <div className="bg-white p-1.5 border border-line rounded-[2px]">
+          <div className="absolute left-[3%] bottom-[2%] lg:bottom-[4%] w-[27%] lg:w-[25%] max-w-[330px] z-20 transition-transform duration-500 ease-out hover:-translate-y-2">
+            <div className="bg-white p-1.5 border border-line rounded-brand">
               <div className="relative aspect-square overflow-hidden bg-surface">
                 <img
                   src="/images/monograph_macro.jpg"
@@ -170,14 +129,14 @@ export function JewelleryEditorial() {
 
           {/* LAYER 4: CANDID / DETAIL PHOTOGRAPH */}
           <div className="absolute right-[2%] -bottom-8 lg:-bottom-6 w-[23%] lg:w-[21%] max-w-[280px] z-20 transition-transform duration-500 hover:rotate-1">
-            <div className="relative aspect-[3/4] overflow-hidden bg-sand border-2 border-white/80 rounded-[2px]">
+            <div className="relative aspect-[3/4] overflow-hidden bg-sand border-2 border-white/80 rounded-brand">
               <img
                 src="/images/monograph_candid.jpg"
                 alt="Modern woman wearing earrings in warm evening sunlight"
                 className="w-full h-full object-cover object-center filter saturate-[1.05]"
                 loading="lazy"
               />
-              <div className="absolute bottom-3 left-3 text-micro uppercase tracking-[0.22em] text-ivory drop- font-medium">
+              <div className="absolute bottom-3 left-3 text-micro uppercase tracking-[0.22em] text-ivory font-medium">
                 DESIGNED FOR EVERYDAY
               </div>
             </div>

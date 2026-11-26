@@ -72,16 +72,10 @@ export function ProductPageView({
             <div className="border-y border-line/70 py-6">
               <div className="flex items-start justify-between gap-5">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-sand/60 border border-line text-micro uppercase tracking-widest text-brand-cocoa font-semibold rounded-brand">
-                      <span className="size-1.5 rounded-full bg-brand-cocoa" />
-                      In Atelier · Ships Tomorrow
-                    </span>
-                    <p className="micro-label text-brand-cocoa/80 font-medium tracking-[0.22em]">
-                      {brand ? brand.name : category?.name ?? "Bazzaro Atelier"}
-                    </p>
-                  </div>
-                  <h1 className="font-serif text-[clamp(2.4rem,3.8vw,4rem)] leading-[0.95] tracking-tight text-ink font-normal">
+                  <p className="mb-2 text-xs text-muted">
+                    {brand ? brand.name : category?.name ?? "BAZZARO"}
+                  </p>
+                  <h1 className="font-sans text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.1] tracking-tight text-ink font-medium">
                     {product.name}
                   </h1>
                 </div>
@@ -92,39 +86,25 @@ export function ProductPageView({
               </div>
 
               <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                <span className="font-sans text-3xl text-ink font-bold tracking-tight">
+                <span className="font-sans text-[1.75rem] text-ink font-extrabold tracking-tight">
                   {formatPrice(product.price, product.currency)}
                 </span>
-                {product.compareAtPrice && (
+                {product.compareAtPrice && product.compareAtPrice > product.price && (
                   <>
-                    <span className="font-sans text-base text-muted/60 line-through font-medium">
+                    <span className="font-sans text-base text-muted line-through">
+                      <span className="sr-only">MRP </span>
                       {formatPrice(product.compareAtPrice, product.currency)}
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 bg-brand-cocoa text-ivory rounded-brand">
-                      Save {Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)}%
+                    <span className="rounded bg-brand-tint px-2 py-1 font-sans text-xs font-bold leading-none text-brand">
+                      {Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)}% OFF
                     </span>
                   </>
                 )}
               </div>
 
-              <p className="mt-1.5 text-[11px] text-muted font-normal">
-                Inclusive of all taxes · Complimentary express insured transit
+              <p className="mt-1.5 text-xs text-muted">
+                Inclusive of all taxes · Free delivery above ₹999
               </p>
-
-              {(product.isNew || product.isSale) && (
-                <div className="flex gap-2 mt-4">
-                  {product.isNew && (
-                    <span className="micro-label bg-sand px-2.5 py-1 text-micro text-ink border border-line font-semibold shadow-2xs">
-                      New Drop
-                    </span>
-                  )}
-                  {product.isSale && (
-                    <span className="micro-label bg-brand-cocoa px-2.5 py-1 text-micro text-ivory border border-brand-cocoa font-semibold shadow-2xs">
-                      Atelier Special
-                    </span>
-                  )}
-                </div>
-              )}
             </div>
 
             <div className="py-6 md:py-7">

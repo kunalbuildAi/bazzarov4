@@ -1,63 +1,148 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { AtelierHero } from "@/components/home/AtelierHero";
-import { JewelleryShowcase } from "@/components/home/JewelleryShowcase";
-import { ShopTheEdit } from "@/components/home/ShopTheEdit";
-import { ToteBagsShowcase } from "@/components/home/ToteBagsShowcase";
-import { HomeCatalogGrid } from "@/components/home/HomeCatalogGrid";
-import { JewelleryEditorial } from "@/components/home/JewelleryEditorial";
-import { CorporateGifting } from "@/components/home/CorporateGifting";
+import { CampaignHero } from "@/components/home/CampaignHero";
+import { CategoryCircles } from "@/components/home/CategoryCircles";
+import { ProductShelf } from "@/components/home/ProductShelf";
+import { OfferTiles } from "@/components/home/OfferTiles";
+import { CategoryBlock } from "@/components/home/CategoryBlock";
+import { TaglineBand } from "@/components/home/TaglineBand";
+import { GiftingStrip } from "@/components/home/GiftingStrip";
+import { ServiceFacts } from "@/components/home/ServiceFacts";
+import { MaterialFacts } from "@/components/home/MaterialFacts";
+import { HomeFaq, HOME_FAQ } from "@/components/home/HomeFaq";
 import { getProductsAsync } from "@/lib/data/products";
+import { getCollectionAsync } from "@/lib/data/collections";
+import { productImage } from "@/lib/images";
 import { faqJsonLd } from "@/lib/jsonld";
+import type { Product } from "@/lib/types";
 
 const allProducts = await getProductsAsync();
-const jewelleryProducts = allProducts.filter(
-  (p) => p.categorySlug === "jewellery"
-);
-const toteProducts = allProducts.filter(
-  (p) => p.slug.includes("tote") || p.categorySlug !== "jewellery"
-);
+const bySlug = new Map(allProducts.map((p) => [p.slug, p]));
 
-// High-value AEO / GEO Homepage FAQ Schema
-const homeFaqSchema = faqJsonLd([
-  {
-    q: "What is BAZZARO jewellery made of?",
-    a: "BAZZARO jewellery is crafted from certified surgical-grade 316L stainless steel with a durable gold-tone finish. 100% waterproof, sweatproof, rust-proof, nickel-free, hypoallergenic, and anti-tarnish.",
-  },
-  {
-    q: "What products does BAZZARO offer?",
-    a: "BAZZARO specializes in waterproof 316L stainless steel earrings (chunky hoops, baroque pearl drops, huggies) and archival 18oz unbleached organic cotton canvas art tote bags at ₹600.",
-  },
-  {
-    q: "Does BAZZARO ship across India?",
-    a: "Yes. BAZZARO provides insured express air shipping across India via Blue Dart and Delhivery with delivery in 2–4 business days. Free shipping on orders over ₹999.",
-  },
-]);
+const jewellery = allProducts.filter((p) => p.categorySlug === "jewellery");
+const totes = allProducts.filter((p) => p.categorySlug !== "jewellery");
+const botanical = allProducts.filter((p) => p.categorySlug === "botanical-floral");
+
+// Same matching rules as the search page, so "View all N" equals what the shopper lands on.
+function searchMatches(term: string): Product[] {
+  const t = term.toLowerCase();
+  const hits = allProducts.filter((p) =>
+    [p.name, p.description, p.categorySlug, p.subCategorySlug, p.brandSlug, p.material, ...p.colors, ...(p.keywords || [])]
+      .join(" ")
+      .toLowerCase()
+      .includes(t)
+  );
+  const named = (p: Product) => (p.name.toLowerCase().includes(t) ? 0 : 1);
+  return hits.sort((a, b) => named(a) - named(b));
+}
+const hoops = searchMatches("hoops");
+const drops = searchMatches("drops");
+
+const bestSellerCollection = await getCollectionAsync("best-sellers");
+const bestSellers = (bestSellerCollection?.productSlugs ?? [])
+  .map((slug) => bySlug.get(slug))
+  .filter((p): p is Product => Boolean(p));
+
+const fromPrice = Math.min(...jewellery.map((p) => p.price));
+const earringsUnder1000 = jewellery.filter((p) => p.price < 1000).length;
+
+// Resolve each photograph on the server so cards never guess a file name.
+const images: Record<string, string> = {};
+for (const p of [...bestSellers, ...hoops, ...drops, ...totes]) {
+  if (images[p.slug]) continue;
+  const src = productImage(p.slug);
+  if (src) images[p.slug] = src;
+}
+
+// The structured data is generated from the same list the visitor reads.
+const homeFaqSchema = faqJsonLd(HOME_FAQ);
 ---
 
 <Layout
   title="BAZZARO : Beyond Ordinary | Waterproof Stainless Steel Jewellery & 18oz Carry"
   description="Modern Indian atelier crafting waterproof 316L stainless steel earrings, chunky hoops, and archival 18oz organic canvas carry. 100% hypoallergenic, sweatproof, and anti-tarnish."
-  preloadImage="/images/tote_campaign_wide.webp"
+  preloadImage="/images/hero_model_1200.webp"
   jsonLd={[homeFaqSchema]}
 >
   <div class="w-full flex flex-col bg-canvas text-ink overflow-x-hidden">
-    <AtelierHero client:load />
+    {/* Mobile: Restored cinematic visual hero & quick-navigation */}
+    <div class="md:hidden">
+      <AtelierHero client:load />
+    </div>
 
-    {/* Section 1: All 17 Waterproof Earrings with Category Tabs */}
-    <JewelleryShowcase client:visible products={jewelleryProducts} />
+    {/* Desktop: High-converting split stage & category circles */}
+    <div class="hidden md:block">
+      <CampaignHero fromPrice={fromPrice} />
+      <CategoryCircles />
+    </div>
 
-    {/* Section 2: Curated Category Discovery Tiles */}
-    <ShopTheEdit />
+    <ProductShelf
+      client:visible
+      id="best-sellers"
+      title="Best sellers"
+      total={bestSellers.length}
+      href="/collection/best-sellers/"
+      products={bestSellers}
+      images={images}
+    />
 
-    {/* Section 3: All 17 Canvas Art Totes with Category Tabs */}
-    <ToteBagsShowcase client:visible products={toteProducts} />
+    <OfferTiles earringsUnder={earringsUnder1000} />
 
-    {/* Section 4: The Complete 34-Piece Catalog 4-Column Grid with Filters */}
-    <HomeCatalogGrid client:visible products={allProducts} />
+    <CategoryBlock
+      client:visible
+      id="hoops"
+      title="Hoops"
+      subtitle="Chunky, beaded, sculpted. All waterproof."
+      banner="/images/banner_earrings.webp"
+      bannerAlt="Model touching a gold-tone hoop earring in warm sunlight"
+      bannerPosition="50% 35%"
+      href="/search/?q=hoops"
+      products={hoops}
+      images={images}
+    />
 
-    {/* Section 5: Editorial Visual Storytelling */}
-    <JewelleryEditorial />
-    <CorporateGifting />
+    <TaglineBand />
+
+    <ProductShelf
+      client:visible
+      id="drops"
+      title="Statement drops"
+      total={drops.length}
+      href="/search/?q=drops"
+      products={drops}
+      images={images}
+    />
+
+    <CategoryBlock
+      client:visible
+      id="totes"
+      title="Canvas totes"
+      subtitle="Heavy cotton canvas, printed. Printed totes at ₹600."
+      banner="/images/banner_totes.webp"
+      bannerAlt="Two women walking with canvas tote bags"
+      bannerPosition="50% 45%"
+      href="/category/canvas/"
+      products={totes}
+      images={images}
+    />
+
+    <CategoryBlock
+      client:visible
+      id="botanical"
+      title="Botanical"
+      subtitle="Florals and wildflowers on natural canvas."
+      banner="/images/banner_botanical.webp"
+      bannerAlt="A botanical print canvas tote on a stone ledge beside dried flowers"
+      bannerPosition="60% 50%"
+      href="/category/botanical-floral/"
+      products={botanical}
+      images={images}
+    />
+
+    <GiftingStrip />
+    <ServiceFacts />
+    <div class="pt-10 md:pt-16"><MaterialFacts /></div>
+    <div class="pt-10 md:pt-14"><HomeFaq /></div>
   </div>
 </Layout>

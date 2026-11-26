@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Clock, Truck, ShieldCheck, MapPin, CheckCircle2 } from "lucide-react";
+import { Truck, MapPin, CheckCircle2, ShieldCheck } from "lucide-react";
 import { Product } from "@/lib/types";
 
 interface DeliveryEstimateProps {
@@ -42,12 +42,14 @@ function getInitialDeliveryRange(): string {
   return `${getCalculatedDeliveryDate(3)} – ${getCalculatedDeliveryDate(5)}`;
 }
 
-export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
-  const [timeLeft, setTimeLeft] = useState<{ hours: number; minutes: number }>({
-    hours: 4,
-    minutes: 38,
-  });
+/** Only surface stock when the catalogue's own count is genuinely low. */
+const LOW_STOCK_AT = 5;
 
+export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
+  const lowStock =
+    typeof product.stock === "number" && product.stock > 0 && product.stock <= LOW_STOCK_AT
+      ? product.stock
+      : null;
   const [deliveryRange] = useState<string>(getInitialDeliveryRange);
   const [pincode, setPincode] = useState("");
   const [checkedPincode, setCheckedPincode] = useState<string | null>(null);
@@ -68,26 +70,6 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
     } catch {
       // ignore
     }
-
-    const updateCountdown = () => {
-      const current = new Date();
-      const cutoff = new Date();
-      cutoff.setHours(17, 0, 0, 0); // 5 PM cutoff
-
-      let diff = cutoff.getTime() - current.getTime();
-      if (diff <= 0) {
-        cutoff.setDate(cutoff.getDate() + 1);
-        diff = cutoff.getTime() - current.getTime();
-      }
-
-      const hours = Math.floor(diff / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      setTimeLeft({ hours, minutes });
-    };
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 60000);
-    return () => clearInterval(interval);
   }, []);
 
   function handleCheckPincode(e: React.FormEvent) {
@@ -103,7 +85,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
     setPincodeError(null);
     setCheckedPincode(clean);
     const prefix = clean.slice(0, 2);
-    const detectedCity = PINCODE_MAP[prefix] || "India (Express Zone)";
+    const detectedCity = PINCODE_MAP[prefix] || "India";
     setCityResult(detectedCity);
 
     try {
@@ -113,67 +95,34 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
     }
   }
 
-  // Deterministic batch number from product slug for realistic atelier scarcity
-  const stockSeed = (product.slug || "").split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const remainingStock = (stockSeed % 4) + 2; // 2 to 5 units left
-
   return (
-    <div className="my-5 rounded-none border border-line bg-surface/50 p-4 space-y-3.5 text-xs text-ink/80">
-      {/* Scarcity / Small Batch Indicator */}
-      <div className="flex items-center justify-between pb-3 border-b border-line/60">
-        <div className="flex items-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-cocoa" />
-          </span>
-          <span className="font-medium text-ink tracking-wide">
-            Small Batch Run: <span className="text-brand-cocoa font-semibold">Only {remainingStock} left in Atelier</span>
-          </span>
-        </div>
-        <span className="text-micro uppercase tracking-widest text-muted font-medium">
-          Atelier Fulfillment
-        </span>
-      </div>
-
-      {/* Dynamic Dispatch Countdown */}
-      <div className="space-y-2">
-        <div className="flex items-start gap-2.5">
-          <Clock className="size-4 shrink-0 text-brand-cocoa mt-0.5" strokeWidth={1.5} />
-          <div>
-            <p className="font-medium text-ink">
-              Order within{" "}
-              <span className="tabular-nums font-semibold text-brand-cocoa">
-                {timeLeft.hours}h {String(timeLeft.minutes).padStart(2, "0")}m
-              </span>{" "}
-              for dispatch tomorrow
-            </p>
-            <p className="text-[11px] text-muted mt-0.5">
-              Hand-inspected, polished &amp; packaged in our signature box.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-2.5">
-          <Truck className="size-4 shrink-0 text-brand-cocoa mt-0.5" strokeWidth={1.5} />
-          <div>
-            <p className="font-medium text-ink">
-              Estimated Delivery:{" "}
-              <span className="font-semibold text-ink underline decoration-line underline-offset-2">
-                {checkedPincode ? `by ${getCalculatedDeliveryDate(3)}` : deliveryRange}
-              </span>
-            </p>
-            <p className="text-[11px] text-muted mt-0.5">
-              Air express courier with tamper-evident seal & live SMS tracking.
-            </p>
-          </div>
+    <div className="my-5 border border-line p-4 space-y-4 text-xs text-ink/80">
+      {lowStock !== null && (
+        <p className="font-semibold text-ink" role="status">
+          Only {lowStock} left in stock
+        </p>
+      )}
+      <div className="flex items-start gap-2.5">
+        <Truck className="size-4 shrink-0 text-ink mt-0.5" strokeWidth={1.5} />
+        <div>
+          <p className="font-medium text-ink">
+            Estimated delivery:{" "}
+            <span className="font-semibold text-ink">
+              {checkedPincode ? `by ${getCalculatedDeliveryDate(3)}` : deliveryRange}
+            </span>
+          </p>
+          <p className="text-[11px] text-muted mt-0.5">
+            Insured delivery by Blue Dart or Delhivery with live SMS tracking. Free above ₹999.
+          </p>
         </div>
       </div>
 
-      {/* Pincode Estimator (Salty/Indian D2C Pattern) */}
-      <div className="pt-2 border-t border-line/60">
+      {/* Pincode check */}
+      <div className="pt-3 border-t border-line">
         <form onSubmit={handleCheckPincode} className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
-            <label htmlFor="pincode-input" className="text-micro uppercase tracking-widest font-semibold text-muted flex items-center gap-1">
-              <MapPin className="size-3 text-brand-cocoa" /> Check Delivery to Pincode
+            <label htmlFor="pincode-input" className="text-xs font-semibold text-ink flex items-center gap-1.5">
+              <MapPin className="size-3.5" aria-hidden="true" /> Check delivery to your pincode
             </label>
             {checkedPincode && (
               <button
@@ -183,7 +132,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
                   setCityResult(null);
                   setPincode("");
                 }}
-                className="text-micro text-brand-cocoa hover:underline"
+                className="text-xs text-ink underline underline-offset-2 cursor-pointer"
               >
                 Change
               </button>
@@ -194,49 +143,48 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
             <input
               id="pincode-input"
               type="text"
+              inputMode="numeric"
               maxLength={6}
               value={pincode}
               onChange={(e) => {
                 setPincode(e.target.value.replace(/\D/g, ""));
                 setPincodeError(null);
               }}
-              placeholder="Enter 6-digit Pincode (e.g. 400001)"
-              className="flex-1 bg-surface border border-line px-3 py-1.5 text-xs text-ink placeholder:text-muted/60 focus:outline-none focus:border-brand-cocoa transition-colors"
+              placeholder="6-digit pincode"
+              className="flex-1 bg-surface border border-line px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-ink transition-colors"
             />
             <button
               type="submit"
-              className="bg-brand-cocoa hover:bg-ink text-ivory px-4 py-1.5 text-xs font-medium tracking-wide uppercase transition-colors shrink-0 cursor-pointer"
+              className="bg-ink hover:bg-brand-cocoa text-white px-5 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors shrink-0 cursor-pointer"
             >
               Check
             </button>
           </div>
 
           {pincodeError && (
-            <p className="text-[11px] text-error mt-0.5">{pincodeError}</p>
+            <p className="text-xs text-error mt-0.5" role="alert">
+              {pincodeError}
+            </p>
           )}
 
           {checkedPincode && cityResult && (
-            <div className="mt-1 flex items-center gap-2 p-2 bg-sand/40 border border-line text-[11px] text-ink">
-              <CheckCircle2 className="size-3.5 text-brand-cocoa shrink-0" />
+            <div className="mt-1 flex items-center gap-2 p-2.5 bg-sand text-xs text-ink">
+              <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
               <span>
                 Delivering to <strong className="font-semibold">{cityResult} ({checkedPincode})</strong> by{" "}
-                <strong className="text-brand-cocoa font-semibold">{getCalculatedDeliveryDate(3)}</strong> · COD Available
+                <strong className="font-semibold">{getCalculatedDeliveryDate(3)}</strong> · COD available
               </span>
             </div>
           )}
         </form>
       </div>
 
-      {/* Trust & Presentation perks */}
-      <div className="pt-2 border-t border-line/60 flex flex-wrap items-center justify-between gap-y-1.5 text-[11px] text-ink/75">
-        <span className="inline-flex items-center gap-1.5 text-brand-cocoa font-medium">
-          <CheckCircle2 className="size-3 text-brand-cocoa" /> 5% Instant Discount on UPI
+      <div className="pt-3 border-t border-line flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-ink">
+        <span className="inline-flex items-center gap-1.5 font-semibold">
+          <CheckCircle2 className="size-3" aria-hidden="true" /> 5% off on UPI payments
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="size-3 text-muted" /> Unbleached linen dust pouch
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="size-3 text-muted" /> 7-Day Doorstep Replacement
+          <ShieldCheck className="size-3 text-muted" aria-hidden="true" /> Linen dust pouch included
         </span>
       </div>
     </div>

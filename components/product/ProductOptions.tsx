@@ -109,7 +109,7 @@ export function ProductOptions({
           type="button"
           disabled={(product.sizes.length > 1 && !size) || !inStock}
           onClick={handleInstantBuy}
-          className="group w-full relative overflow-hidden bg-brand-cocoa hover:bg-ink text-ivory px-6 py-4 text-xs font-semibold uppercase tracking-widest transition-all duration-300 rounded-brand flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
+          className="group w-full relative overflow-hidden bg-brand hover:bg-ink text-white px-6 py-4 text-[13px] font-bold uppercase tracking-[0.06em] transition-all duration-300 rounded-brand flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
         >
           <Zap className="size-4 text-champagne fill-champagne" />
           <span>Buy with UPI / Card · Extra 5% Off</span>
@@ -125,9 +125,9 @@ export function ProductOptions({
             disabled={(product.sizes.length > 1 && !size) || !inStock}
             aria-disabled={(product.sizes.length > 1 && !size) || !inStock}
             onClick={handleAdd}
-            className="w-full border border-line bg-surface hover:bg-surface/80 hover:border-brand-cocoa px-8 py-3.5 text-xs font-semibold uppercase tracking-widest text-ink transition-colors shadow-2xs rounded-brand flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full border-2 border-ink bg-transparent hover:bg-ink hover:text-white px-8 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-ink transition-colors rounded-brand flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
-            <ShoppingBag className="size-3.5 text-muted" />
+            <ShoppingBag className="size-4" />
             <span>{inStock ? (added ? "Added to Bag" : "Add to Bag") : "Sold Out"}</span>
           </button>
         </MagneticButton>

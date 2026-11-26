@@ -136,19 +136,13 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
         {/* Section Header */}
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-ink/15 mb-8">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-[12px] uppercase tracking-[0.25em] font-medium text-brand-cocoa mb-2.5">
-              <span>WATERPROOF JOAILLERIE</span>
-              <span aria-hidden className="inline-block h-3 w-px bg-champagne align-middle" />
-              <span className="text-ink/60 font-normal">316L Surgical Stainless Steel</span>
-              <span className="inline-flex items-center gap-1 text-micro bg-brand-cocoa/10 text-brand-cocoa px-2 py-0.5 rounded-brand font-medium tracking-normal">
-                <Droplets size={11} /> 100% Shower-Safe
-              </span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-[1.1]">
+            <span className="text-micro font-sans uppercase tracking-[0.22em] text-brand-cocoa font-medium">
+              316L Surgical Stainless Steel
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-[1.1] mt-2">
               Sculptural Earring Editions.
             </h2>
             <p className="font-sans text-xs sm:text-sm text-ink/75 mt-3 leading-relaxed max-w-xl">
-              Engineered with medical-grade 316L surgical stainless steel.
               Featherlight hollow form, 100% waterproof, sweatproof, and guaranteed zero green skin.
             </p>
           </div>
@@ -169,7 +163,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
                 type="button"
                 onClick={() => handleScroll("left")}
                 aria-label="Previous earrings"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -177,7 +171,7 @@ export function JewelleryShowcase({ products }: JewelleryShowcaseProps) {
                 type="button"
                 onClick={() => handleScroll("right")}
                 aria-label="Next earrings"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronRight size={18} />
               </button>

@@ -9,12 +9,17 @@ export function ShopTheEdit() {
         {/* Editorial Section Header */}
         <header className="flex items-center justify-between mb-12 lg:mb-16 border-b border-line pb-6">
           <div className="flex items-center gap-3">
-            <span className="text-xs uppercase tracking-[0.28em] text-muted font-sans font-medium">02</span>
             <span className="w-1.5 h-1.5 rounded-full bg-brand-caramel/60 inline-block"></span>
             <h2 className="font-serif text-2xl lg:text-3xl font-light tracking-wide text-ink">
               SHOP THE EDIT
             </h2>
           </div>
+          <Link
+            href="/category/jewellery/"
+            className="text-xs uppercase tracking-[0.2em] font-medium text-brand-cocoa hover:text-ink transition-colors"
+          >
+            View All Editions →
+          </Link>
         </header>
 
         {/* Asymmetrical Editorial Collage (Four Oversized Photographic Tiles) */}
@@ -35,21 +40,16 @@ export function ShopTheEdit() {
                   sizes="(max-width: 1024px) 100vw, 42vw"
                 />
                 <div className="absolute top-5 left-5 pointer-events-none z-10">
-                  <span className="text-[11px] font-sans tracking-[0.25em] text-ivory/80 uppercase">Vol. I</span>
+                  <span className="text-[11px] font-sans tracking-[0.25em] text-ivory/80 uppercase">316L Surgical Steel</span>
                 </div>
               </div>
 
               <div className="pt-6 pb-2 flex items-center justify-between border-b border-line/60">
-                <div className="flex items-center gap-2.5">
-                  <span className="category-title font-serif text-2xl lg:text-3xl font-light tracking-wide text-ink">
-                    EARRINGS
-                  </span>
-                  <svg className="sparkle-icon w-3.5 h-3.5 text-brand-caramel" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
-                  </svg>
-                </div>
+                <span className="category-title font-serif text-2xl lg:text-3xl font-light tracking-wide text-ink">
+                  EARRINGS
+                </span>
                 <span className="text-xs font-sans tracking-widest text-ink/70 group-hover:text-ink transition-colors duration-300">
-                  01
+                  17 EDITIONS
                 </span>
               </div>
             </Link>
@@ -74,23 +74,18 @@ export function ShopTheEdit() {
                       sizes="(max-width: 640px) 100vw, 30vw"
                     />
                     <div className="absolute top-4 left-4 pointer-events-none z-10">
-                      <span className="text-micro font-sans tracking-[0.25em] text-ink/70 uppercase bg-canvas/85 px-2 py-0.5-[2px]">
-                        Macro
+                      <span className="text-micro font-sans tracking-[0.25em] text-ink/70 uppercase bg-canvas/85 px-2 py-0.5">
+                        Waterproof
                       </span>
                     </div>
                   </div>
 
                   <div className="pt-5 pb-2 flex items-center justify-between border-b border-line/60">
-                    <div className="flex items-center gap-2.5">
-                      <span className="category-title font-serif text-xl lg:text-2xl font-light tracking-wide text-ink">
-                        CHUNKY HOOPS
-                      </span>
-                      <svg className="sparkle-icon w-3 h-3 text-brand-caramel" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
-                      </svg>
-                    </div>
+                    <span className="category-title font-serif text-xl lg:text-2xl font-light tracking-wide text-ink">
+                      CHUNKY HOOPS
+                    </span>
                     <span className="text-xs font-sans tracking-widest text-ink/70 group-hover:text-ink transition-colors duration-300">
-                      02
+                      HOLLOW FORM
                     </span>
                   </div>
                 </Link>
@@ -112,21 +107,16 @@ export function ShopTheEdit() {
                       sizes="(max-width: 640px) 100vw, 30vw"
                     />
                     <div className="absolute top-4 left-4 pointer-events-none z-10">
-                      <span className="text-micro font-sans tracking-[0.25em] text-ivory/80 uppercase">Most Loved</span>
+                      <span className="text-micro font-sans tracking-[0.25em] text-ivory/80 uppercase">Atelier Icons</span>
                     </div>
                   </div>
 
                   <div className="pt-5 pb-2 flex items-center justify-between border-b border-line/60">
-                    <div className="flex items-center gap-2.5">
-                      <span className="category-title font-serif text-xl lg:text-2xl font-light tracking-wide text-ink">
-                        BEST SELLERS
-                      </span>
-                      <svg className="sparkle-icon w-3 h-3 text-brand-caramel" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
-                      </svg>
-                    </div>
+                    <span className="category-title font-serif text-xl lg:text-2xl font-light tracking-wide text-ink">
+                      BEST SELLERS
+                    </span>
                     <span className="text-xs font-sans tracking-widest text-ink/70 group-hover:text-ink transition-colors duration-300">
-                      03
+                      MOST LOVED
                     </span>
                   </div>
                 </Link>
@@ -151,22 +141,17 @@ export function ShopTheEdit() {
                     />
                     <div className="absolute bottom-5 left-5 pointer-events-none z-10">
                       <span className="text-micro font-sans tracking-[0.25em] text-ivory/90 uppercase bg-ink/80 px-2.5 py-1">
-                        Carried &amp; Lived
+                        18oz Organic Cotton
                       </span>
                     </div>
                   </div>
 
                   <div className="pt-5 pb-2 flex items-center justify-between border-b border-line/60">
-                    <div className="flex items-center gap-2.5">
-                      <span className="category-title font-serif text-2xl lg:text-3xl font-light tracking-wide text-ink">
-                        TOTE BAGS
-                      </span>
-                      <svg className="sparkle-icon w-3.5 h-3.5 text-brand-caramel" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
-                      </svg>
-                    </div>
+                    <span className="category-title font-serif text-2xl lg:text-3xl font-light tracking-wide text-ink">
+                      TOTE BAGS
+                    </span>
                     <span className="text-xs font-sans tracking-widest text-ink/70 group-hover:text-ink transition-colors duration-300">
-                      04
+                      ARCHIVAL WEAVE
                     </span>
                   </div>
                 </Link>

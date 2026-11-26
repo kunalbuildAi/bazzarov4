@@ -7,9 +7,14 @@ import { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { WishlistButton } from "@/components/ui/WishlistButton";
-import { QuickView } from "@/components/ui/QuickView";
 import { getClientProductImage } from "@/lib/clientImages";
 import { useStore } from "@/lib/store";
+
+/** The badge each range has earned from its own product data. */
+function badgeFor(product: Product): string | null {
+  if (product.categorySlug === "jewellery") return "Waterproof";
+  return null;
+}
 
 export function ProductCard({
   product,
@@ -21,13 +26,13 @@ export function ProductCard({
 }) {
   const [added, setAdded] = useState(false);
   const { addToCart, openCart } = useStore();
-  const collectionLabel = product.categorySlug.replace(/-/g, " ");
   const resolvedImg = imageSrc ?? getClientProductImage(product.slug);
 
   const hasDiscount = Boolean(product.compareAtPrice && product.compareAtPrice > product.price);
   const discountPercent = hasDiscount
     ? Math.round(((product.compareAtPrice! - product.price) / product.compareAtPrice!) * 100)
     : 0;
+  const badge = badgeFor(product);
 
   function handleQuickAdd(e: React.MouseEvent) {
     e.preventDefault();
@@ -47,106 +52,66 @@ export function ProductCard({
   }
 
   return (
-    <article className="group relative flex flex-col justify-between border border-line/70 hover:border-brand-cocoa/50 bg-surface overflow-hidden transition-colors duration-300 shadow-none hover: cursor-pointer">
-      {/* 100% full-card clickable anchor overlay */}
+    <article className="group relative flex h-full flex-col rounded-brand border border-line/80 bg-surface p-1.5 sm:p-2 transition-colors duration-300 hover:border-brand/40">
+      {/* Whole-card link */}
       <Link
         href={`/product/${product.slug}/`}
         aria-label={`View ${product.name}`}
-        className="absolute inset-0 z-10 focus-visible:outline-none"
+        className="absolute inset-0 z-10 rounded-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       />
 
-      <div className="relative overflow-hidden bg-canvas aspect-[4/5]">
-        <div className="h-full w-full">
-          <PlaceholderImage
-            label={product.name}
-            tone={product.imageTone}
-            material={product.categorySlug}
-            src={resolvedImg}
-            className="rounded-none h-full w-full transition duration-700 ease-out group-hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* Wishlist Button: top-right */}
-        <WishlistButton
-          slug={product.slug}
-          className="absolute right-3.5 top-3.5 bg-surface/95 shadow-none hover:bg-surface hover:text-brand-cocoa transition-all z-20"
+      <div className="relative aspect-[4/5] overflow-hidden rounded-brand bg-sand">
+        <PlaceholderImage
+          label={product.name}
+          tone={product.imageTone}
+          material={product.categorySlug}
+          src={resolvedImg}
+          rounded={false}
+          className="h-full w-full transition duration-700 ease-out group-hover:scale-[1.04]"
         />
 
-        {/* Badges: top-left */}
-        <div className="absolute left-3.5 top-3.5 flex flex-col items-start gap-1.5 pointer-events-none z-20">
-          {product.isNew && (
-            <span className="micro-label bg-sand/90 px-2 py-0.5 text-micro text-ink border border-line font-semibold shadow-2xs">
-              New
-            </span>
-          )}
-          {(product.isSale || hasDiscount) && (
-            <span className="micro-label bg-brand-cocoa/95 px-2 py-0.5 text-micro text-ivory border border-brand-cocoa font-semibold shadow-2xs">
-              {discountPercent > 0 ? `-${discountPercent}%` : "Sale"}
-            </span>
-          )}
-        </div>
+        {badge && (
+          <span className="pointer-events-none absolute left-0 top-2.5 z-20 bg-brand px-2 py-1 text-micro font-bold uppercase leading-none tracking-[0.06em] text-white">
+            {badge}
+          </span>
+        )}
 
-        {/* Floating Minimal Action Controls ("VIEW DETAILS +" & Quick Add Bag) */}
-        <div className="absolute bottom-3 inset-x-2.5 sm:inset-x-3 z-20 flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 opacity-100 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
-          {/* VIEW DETAILS + Button with QuickView Modal */}
-          <QuickView
-            product={product}
-            imageSrc={resolvedImg}
-            trigger={(openModal) => (
-              <button
-                type="button"
-                onClick={openModal}
-                className="flex-1 h-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink px-2.5 sm:px-3 flex items-center justify-between transition-colors duration-200 cursor-pointer"
-                aria-label={`View quick details for ${product.name}`}
-              >
-                <span className="font-sans text-micro sm:text-[11px] tracking-[0.16em] uppercase font-semibold whitespace-nowrap">
-                  VIEW DETAILS
-                </span>
-                <span className="text-xs font-light opacity-75 shrink-0 ml-1">+</span>
-              </button>
-            )}
-          />
+        <WishlistButton
+          slug={product.slug}
+          className="absolute right-2 top-2 z-20 size-8 bg-white/95 text-brand hover:bg-white"
+        />
 
-          {/* Quick Add to Bag Square Button */}
-          <button
-            type="button"
-            onClick={handleQuickAdd}
-            aria-label={`Quick add ${product.name} to bag`}
-            className="size-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink flex items-center justify-center transition-colors duration-200 shrink-0 cursor-pointer"
-          >
-            {added ? (
-              <Check size={14} className="text-success" />
-            ) : (
-              <ShoppingBag size={14} strokeWidth={1.4} />
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={handleQuickAdd}
+          aria-label={`Add ${product.name} to bag`}
+          className="absolute bottom-2 right-2 z-20 flex size-9 sm:size-10 items-center justify-center rounded-full bg-white/95 text-brand transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer"
+        >
+          {added ? (
+            <Check size={16} strokeWidth={2.2} />
+          ) : (
+            <ShoppingBag size={16} strokeWidth={2} />
+          )}
+        </button>
       </div>
 
-      <div className="p-3.5 sm:p-4 bg-surface border-t border-line/40 flex flex-col justify-between flex-1 pointer-events-none">
-        <div>
-          <p className="micro-label text-micro text-muted tracking-[0.2em] uppercase truncate">
-            {collectionLabel}
-          </p>
-          <p className="mt-1 font-sans text-[14px] sm:text-[15px] font-medium leading-snug tracking-normal text-ink group-hover:text-brand-cocoa transition-colors line-clamp-1">
-            {product.name}
-          </p>
-        </div>
-
-        <div className="mt-2.5 flex items-baseline justify-between gap-2">
-          <div className="flex items-baseline gap-2">
-            <span className="font-sans text-sm sm:text-base font-semibold text-ink">
-              {formatPrice(product.price, product.currency)}
+      <div className="pointer-events-none flex flex-1 flex-col px-1 pb-1 pt-2.5 sm:px-1.5">
+        <p className="line-clamp-2 min-h-[2.6em] font-sans text-[13px] leading-snug text-ink sm:text-sm">
+          {product.name}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="font-sans text-sm font-bold text-ink sm:text-[15px]">
+            {formatPrice(product.price, product.currency)}
+          </span>
+          {hasDiscount && (
+            <span className="font-sans text-xs text-muted line-through">
+              <span className="sr-only">MRP </span>
+              {formatPrice(product.compareAtPrice!, product.currency)}
             </span>
-            {product.compareAtPrice && (
-              <span className="font-sans text-xs text-muted/60 line-through">
-                {formatPrice(product.compareAtPrice, product.currency)}
-              </span>
-            )}
-          </div>
-          {product.colors && product.colors.length > 1 && (
-            <span className="text-micro text-muted font-sans font-light">
-              {product.colors.length} shades
+          )}
+          {discountPercent > 0 && (
+            <span className="rounded bg-brand-tint px-1.5 py-0.5 font-sans text-[11px] font-bold leading-none text-brand">
+              {discountPercent}% OFF
             </span>
           )}
         </div>

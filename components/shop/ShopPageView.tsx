@@ -5,18 +5,13 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { MasonryGrid } from "@/components/shop/MasonryGrid";
 import { FilterSidebar } from "@/components/shop/FilterSidebar";
 import { ProductFilterSheet } from "@/components/shop/ProductFilterSheet";
-import { QuickView } from "@/components/ui/QuickView";
-import { WishlistButton } from "@/components/ui/WishlistButton";
 import { Reveal } from "@/components/motion/Reveal";
+import { ProductCard } from "@/components/ui/ProductCard";
 import { cn } from "@/lib/cn";
 import { productImage } from "@/lib/images";
-import { formatPrice } from "@/lib/format";
 import { Product, Category } from "@/lib/types";
-import { ShoppingBag, Check } from "lucide-react";
-import { useStore } from "@/lib/store";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "newest";
 
@@ -107,13 +102,6 @@ export function ShopPageView({
     sort: sortParam,
   };
 
-  const aspects = ["aspect-[3/4]", "aspect-square", "aspect-[4/5]", "aspect-[4/3]"];
-  function pickAspect(slug: string) {
-    let h = 0;
-    for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) | 0;
-    return aspects[Math.abs(h) % aspects.length];
-  }
-
   function handleSortClick(key: Sort) {
     const sp = new URLSearchParams(window.location.search);
     if (key === "featured") {
@@ -188,13 +176,11 @@ export function ShopPageView({
                   </a>
                 </div>
               ) : (
-                <MasonryGrid>
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
                   {filtered.map((p) => (
-                    <div key={p.slug}>
-                      <ProductCardItem product={p} aspectClass={pickAspect(p.slug)} />
-                    </div>
+                    <ProductCardItem key={p.slug} product={p} />
                   ))}
-                </MasonryGrid>
+                </div>
               )}
             </Reveal>
           </div>
@@ -204,145 +190,7 @@ export function ShopPageView({
   );
 }
 
-function ProductCardItem({
-  product,
-  aspectClass,
-}: {
-  product: Product;
-  aspectClass: string;
-}) {
-  const [added, setAdded] = useState(false);
-  const { addToCart, openCart } = useStore();
+function ProductCardItem({ product }: { product: Product }) {
   const src = productImage(product.slug);
-
-  function handleQuickAdd(e: React.MouseEvent) {
-    e.preventDefault();
-    e.stopPropagation();
-    addToCart({
-      productSlug: product.slug,
-      name: product.name,
-      price: product.price,
-      currency: product.currency,
-      imageSrc: src ?? undefined,
-      size: product.sizes?.[0] ?? "One Size",
-      color: product.colors?.[0] ?? "Standard",
-    });
-    setAdded(true);
-    openCart();
-    window.setTimeout(() => setAdded(false), 2000);
-  }
-
-  const hasDiscount = Boolean(product.compareAtPrice && product.compareAtPrice > product.price);
-  const discountPercent = hasDiscount
-    ? Math.round(((product.compareAtPrice! - product.price) / product.compareAtPrice!) * 100)
-    : 0;
-
-  return (
-    <article className="group relative border border-line/70 hover:border-brand-cocoa/50 bg-surface overflow-hidden transition-colors duration-300 shadow-none hover: cursor-pointer flex flex-col justify-between">
-      {/* 100% full-card clickable anchor overlay */}
-      <a
-        href={`/product/${product.slug}/`}
-        aria-label={`View ${product.name}`}
-        className="absolute inset-0 z-10 focus-visible:outline-none"
-      />
-
-      <div className={`relative ${aspectClass} overflow-hidden bg-canvas`}>
-        <div className="block w-full h-full">
-          {src ? (
-            <img
-              src={src}
-              alt={product.name}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            />
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center text-micro uppercase tracking-widest text-ink/50">
-              {product.name}
-            </div>
-          )}
-        </div>
-
-        {/* Wishlist Button: top-right */}
-        <WishlistButton
-          slug={product.slug}
-          className="absolute top-3.5 right-3.5 bg-surface/95 shadow-none hover:bg-surface hover:text-brand-cocoa transition-all z-20"
-        />
-
-        {/* Badges: top-left */}
-        <div className="absolute top-3.5 left-3.5 flex flex-col items-start gap-1.5 pointer-events-none z-20">
-          {product.isNew && (
-            <span className="micro-label bg-sand/90 px-2 py-0.5 text-micro text-ink border border-line font-semibold shadow-2xs">
-              New
-            </span>
-          )}
-          {(product.isSale || hasDiscount) && (
-            <span className="micro-label bg-brand-cocoa/95 px-2 py-0.5 text-micro text-ivory border border-brand-cocoa font-semibold shadow-2xs">
-              {discountPercent > 0 ? `-${discountPercent}%` : "Sale"}
-            </span>
-          )}
-        </div>
-
-        {/* Floating Minimal Action Controls ("VIEW DETAILS +" & Quick Add Bag) */}
-        <div className="absolute bottom-3 inset-x-2.5 sm:inset-x-3 z-20 flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 opacity-100 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
-          {/* VIEW DETAILS + Button with QuickView Modal */}
-          <QuickView
-            product={product}
-            imageSrc={src}
-            trigger={(openModal) => (
-              <button
-                type="button"
-                onClick={openModal}
-                className="flex-1 h-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink px-2.5 sm:px-3 flex items-center justify-between transition-colors duration-200 cursor-pointer"
-                aria-label={`View quick details for ${product.name}`}
-              >
-                <span className="font-sans text-micro sm:text-[11px] tracking-[0.16em] uppercase font-semibold whitespace-nowrap">
-                  VIEW DETAILS
-                </span>
-                <span className="text-xs font-light opacity-75 shrink-0 ml-1">+</span>
-              </button>
-            )}
-          />
-
-          {/* Quick Add to Bag Square Button */}
-          <button
-            type="button"
-            onClick={handleQuickAdd}
-            aria-label={`Quick add ${product.name} to bag`}
-            className="size-9 bg-surface/95 hover:bg-ink text-ink hover:text-surface border border-ink/15 hover:border-ink flex items-center justify-center transition-colors duration-200 shrink-0 cursor-pointer"
-          >
-            {added ? (
-              <Check size={14} className="text-success" />
-            ) : (
-              <ShoppingBag size={14} strokeWidth={1.4} />
-            )}
-          </button>
-        </div>
-      </div>
-
-      <div className="p-3.5 sm:p-4 bg-surface border-t border-line/40 pointer-events-none">
-        <p className="micro-label text-micro text-muted tracking-[0.2em] uppercase truncate">
-          {product.categorySlug.replace(/-/g, " ")}
-        </p>
-        <p className="mt-1 font-sans text-[14px] sm:text-[15px] font-medium leading-snug tracking-normal text-ink group-hover:text-brand-cocoa transition-colors line-clamp-1">
-          {product.name}
-        </p>
-        <div className="mt-2 flex items-baseline justify-between gap-2">
-          <div className="flex items-baseline gap-2">
-            <span className="font-sans text-sm sm:text-base font-semibold text-ink">
-              {formatPrice(product.price, product.currency)}
-            </span>
-            {product.compareAtPrice && (
-              <span className="font-sans text-xs text-muted/60 line-through">
-                {formatPrice(product.compareAtPrice, product.currency)}
-              </span>
-            )}
-          </div>
-          {product.colors && product.colors.length > 1 && (
-            <span className="text-micro text-muted font-sans font-light">
-              {product.colors.length} shades
-            </span>
-          )}
-        </div>
-      </div>
-    </article>
-  );
+  return <ProductCard product={product} imageSrc={src ?? undefined} />;
 }

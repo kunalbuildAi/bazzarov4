@@ -118,12 +118,10 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
         {/* Section Header */}
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-ink/15 mb-8">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-[11px] sm:text-[12px] uppercase tracking-[0.25em] font-medium text-olive-deep mb-2.5">
-              <span>CANVAS ATELIER</span>
-              <span aria-hidden className="inline-block h-3 w-px bg-champagne align-middle" />
-              <span className="text-ink/60 font-normal">100% Heavyweight Cotton</span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-[1.1]">
+            <span className="text-micro font-sans uppercase tracking-[0.22em] text-olive-deep font-medium">
+              18oz Archival Cotton Canvas
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-ink leading-[1.1] mt-2">
               Studio Canvas Art Totes.
             </h2>
             <p className="font-sans text-xs sm:text-sm text-ink/75 mt-3 leading-relaxed max-w-xl">
@@ -148,7 +146,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
                 type="button"
                 onClick={() => handleScroll("left")}
                 aria-label="Previous tote bags"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -156,7 +154,7 @@ export function ToteBagsShowcase({ products }: ToteBagsShowcaseProps) {
                 type="button"
                 onClick={() => handleScroll("right")}
                 aria-label="Next tote bags"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-ink/20 bg-white hover:bg-surface flex items-center justify-center text-ink hover:border-ink transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronRight size={18} />
               </button>

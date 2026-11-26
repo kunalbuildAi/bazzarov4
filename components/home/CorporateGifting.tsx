@@ -44,42 +44,30 @@ export function CorporateGifting() {
             {/* Structured Value Inclusions */}
             <div className="grid grid-cols-2 gap-6 pt-4 border-t border-surface/10">
               <div>
-                <span className="text-micro font-sans uppercase tracking-[0.2em] text-champagne font-medium block mb-1">
-                  01 · Presentation
-                </span>
-                <h4 className="text-sm font-medium text-surface mb-0.5">Custom Rigid Boxes</h4>
-                <p className="text-xs text-surface/50 font-light leading-relaxed">
-                  Solid keepsake boxes lined in tactile suede with custom ribboning.
+                <h4 className="text-sm font-medium text-surface mb-1">Custom Rigid Coffrets</h4>
+                <p className="text-xs text-surface/60 font-light leading-relaxed">
+                  Solid keepsake boxes lined in tactile suede with custom grossgrain ribboning.
                 </p>
               </div>
 
               <div>
-                <span className="text-micro font-sans uppercase tracking-[0.2em] text-champagne font-medium block mb-1">
-                  02 · Identity
-                </span>
-                <h4 className="text-sm font-medium text-surface mb-0.5">Bespoke Branding</h4>
-                <p className="text-xs text-surface/50 font-light leading-relaxed">
-                  Metallic foil monogramming, wax seals, and personalized correspondence.
+                <h4 className="text-sm font-medium text-surface mb-1">Atelier Branding</h4>
+                <p className="text-xs text-surface/60 font-light leading-relaxed">
+                  Metallic foil monogramming, stamped brass wax seals, and personalized stationery.
                 </p>
               </div>
 
               <div>
-                <span className="text-micro font-sans uppercase tracking-[0.2em] text-champagne font-medium block mb-1">
-                  03 · Curation
-                </span>
-                <h4 className="text-sm font-medium text-surface mb-0.5">Dual-Object Pairing</h4>
-                <p className="text-xs text-surface/50 font-light leading-relaxed">
-                  Tailored combinations of fine jewellery pieces and everyday canvas totes.
+                <h4 className="text-sm font-medium text-surface mb-1">Object Pairing</h4>
+                <p className="text-xs text-surface/60 font-light leading-relaxed">
+                  Curated combinations of waterproof 316L jewellery and archival canvas carry.
                 </p>
               </div>
 
               <div>
-                <span className="text-micro font-sans uppercase tracking-[0.2em] text-champagne font-medium block mb-1">
-                  04 · Logistics
-                </span>
-                <h4 className="text-sm font-medium text-surface mb-0.5">Multi-City Delivery</h4>
-                <p className="text-xs text-surface/50 font-light leading-relaxed">
-                  Individual direct-to-home dispatch across India with GST-compliant invoicing.
+                <h4 className="text-sm font-medium text-surface mb-1">Pan-India Dispatch</h4>
+                <p className="text-xs text-surface/60 font-light leading-relaxed">
+                  Direct insured delivery to individual recipients across India with GST invoicing.
                 </p>
               </div>
             </div>

@@ -235,8 +235,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 export function useStore(): StoreValue {
   const ctx = useContext(StoreContext);
 
-  const cart = useSyncExternalStore(cartStore.subscribe, cartStore.getSnapshot, () => []);
-  const wishlist = useSyncExternalStore(wishlistStore.subscribe, wishlistStore.getSnapshot, () => []);
+  const cart = useSyncExternalStore(cartStore.subscribe, cartStore.getSnapshot, () => EMPTY_CART);
+  const wishlist = useSyncExternalStore(wishlistStore.subscribe, wishlistStore.getSnapshot, () => EMPTY_WISHLIST);
   const cartRequest = useSyncExternalStore(
     cartDrawerRequest.subscribe,
     cartDrawerRequest.getSnapshot,

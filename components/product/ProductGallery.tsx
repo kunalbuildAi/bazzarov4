@@ -103,22 +103,6 @@ export function ProductGallery({
           1. DESKTOP VIEW (lg+): Zara Signature Continuous Editorial Stack
           ======================================================== */}
       <div className="hidden lg:flex flex-col gap-5">
-        {/* Zara Editorial Meta */}
-        <div className="flex items-center justify-between pb-1 text-ink/60">
-          <div className="flex items-center gap-2">
-            <span className="text-micro font-sans tracking-widest uppercase text-ink/50">
-              Studio Photography
-            </span>
-            <span className="text-micro font-sans text-ink/30">/</span>
-            <span className="text-micro font-sans tabular-nums tracking-widest uppercase text-ink/70">
-              {shots.length} Views
-            </span>
-          </div>
-          <span className="text-micro font-sans tracking-widest uppercase text-ink/40">
-            Click to inspect high-res
-          </span>
-        </div>
-
         {/* 2-Image Grid (Zara Signature 2-Column Desktop Architecture) */}
         <div className="grid grid-cols-2 gap-3.5 lg:gap-4">
           {shots.map((shot, i) => (

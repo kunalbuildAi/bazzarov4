@@ -18,6 +18,15 @@ const primaryLinks = [
 ];
 
 
+/** Standing offers for the ticker. Only list what checkout honours today. */
+const OFFERS = [
+  "Free delivery on orders above ₹999",
+  "5% off on UPI payments",
+  "Cash on delivery available",
+  "Waterproof 316L stainless steel earrings",
+  "Printed canvas totes at ₹600",
+];
+
 const mobileLinks = [
   { label: "Shop All", href: "/shop/" },
   { label: "New Arrivals", href: "/collection/new-in/" },
@@ -97,30 +106,30 @@ export function Header({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  // Header surface styling:
-  // Always luminous frosted ivory surface with dark brand mark (Salty-style clean modern header).
-  const [showAnnouncement, setShowAnnouncement] = useState(true);
-  const isLightBar = true;
-
   return (
     <>
-      {/* Slim, Minimalist Announcement Strip */}
-      {showAnnouncement && (
-        <div className="w-full bg-ink text-ivory py-1.5 px-4 text-center relative text-micro font-sans tracking-[0.2em] uppercase flex items-center justify-center border-b border-ink z-50">
-          <span>Complimentary Insured Delivery Across India Above ₹999</span>
-          <button
-            type="button"
-            onClick={() => setShowAnnouncement(false)}
-            aria-label="Dismiss announcement"
-            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-white/50 hover:text-white text-sm p-1 leading-none cursor-pointer transition-colors"
-          >
-            ×
-          </button>
+      {/* Offer ticker: true, standing offers only */}
+      <div className="relative z-50 w-full overflow-hidden bg-brand text-white" role="region" aria-label="Offers">
+        <p className="sr-only">{OFFERS.join(". ")}</p>
+        <div className="marquee-track py-2" style={{ animationDuration: "45s" }} aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="flex shrink-0 items-center">
+              {[...OFFERS, ...OFFERS].map((offer, i) => (
+                <li
+                  key={`${copy}-${i}`}
+                  className="flex items-center gap-7 whitespace-nowrap px-7 font-sans text-[11px] font-bold uppercase tracking-[0.08em]"
+                >
+                  <span>{offer}</span>
+                  <span className="size-1 rounded-full bg-current opacity-60" aria-hidden="true" />
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
-      )}
+      </div>
 
-      <header className="w-full transition-all duration-300 z-40 sticky top-0 bg-surface/95 backdrop-blur-md text-ink border-b border-line/60 shadow-[0_2px_12px_rgba(43,33,27,0.03)]">
-        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-12 py-3 md:py-3.5 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center relative">
+      <header className="w-full transition-all duration-300 z-40 sticky top-0 bg-canvas/95 backdrop-blur-md text-ink border-b border-line">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-12 py-2.5 md:py-3 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center relative">
           {/* Mobile Menu Button (Left on mobile) */}
           <div className="md:hidden flex items-center z-10">
             <button
@@ -150,7 +159,7 @@ export function Header({
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-[11px] lg:text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-200 whitespace-nowrap text-ink/80 hover:text-ink"
+                className="text-[13px] uppercase tracking-[0.04em] font-bold transition-colors duration-200 whitespace-nowrap text-ink hover:text-brand"
               >
                 {item.label}
               </Link>
@@ -166,34 +175,20 @@ export function Header({
                 width={130}
                 height={42}
                 priority
-                className="h-5 sm:h-6 md:h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-102"
+                className="h-6 sm:h-7 md:h-9 w-auto object-contain"
               />
             </Link>
           </div>
 
           {/* Navigation Right: Sleek Minimal Utility Icons */}
           <div className="flex items-center justify-end space-x-1 sm:space-x-2 md:space-x-2.5 min-w-0 z-10">
-            {/* Search Trigger */}
-            <SearchOverlay
-              trigger={(openSearch) => (
-                <button
-                  type="button"
-                  onClick={openSearch}
-                  aria-label="Search collection"
-                  className="p-2 text-ink/80 hover:text-ink transition-colors rounded-full hover:bg-black/5 cursor-pointer"
-                >
-                  <Search size={18} strokeWidth={1.6} />
-                </button>
-              )}
-            />
-
             {/* Account / Profile Trigger */}
             <Link
               href="/account/"
               aria-label={isLoggedIn ? `Account (${user?.fullName || "Member"})` : "Sign In"}
-              className="p-2 text-ink/80 hover:text-ink transition-colors rounded-full hover:bg-black/5 relative"
+              className="p-2 text-ink hover:text-brand transition-colors rounded-full relative"
             >
-              <User size={18} strokeWidth={1.6} />
+              <User size={20} strokeWidth={1.8} />
               {isLoggedIn && (
                 <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-olive-deep" />
               )}
@@ -204,11 +199,11 @@ export function Header({
               type="button"
               onClick={() => openCart("wishlist")}
               aria-label={`Wishlist (${wishlist.length})`}
-              className="p-2 text-ink/80 hover:text-ink transition-colors rounded-full hover:bg-black/5 relative cursor-pointer"
+              className="p-2 text-ink hover:text-brand transition-colors rounded-full relative cursor-pointer"
             >
-              <Heart size={18} strokeWidth={1.6} />
+              <Heart size={20} strokeWidth={1.8} />
               {wishlist.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-brand bg-coral text-white text-micro font-sans font-semibold flex items-center justify-center leading-none">
+                <span className="absolute top-0.5 right-0.5 size-4 rounded-full bg-brand text-white text-micro font-sans font-semibold flex items-center justify-center leading-none">
                   {wishlist.length}
                 </span>
               )}
@@ -219,16 +214,31 @@ export function Header({
               type="button"
               onClick={() => openCart("cart")}
               aria-label={`Shopping Bag (${cartCount})`}
-              className="p-2 text-ink hover:text-coral-deep transition-colors rounded-full hover:bg-black/5 relative cursor-pointer"
+              className="p-2 text-ink hover:text-brand transition-colors rounded-full relative cursor-pointer"
             >
-              <ShoppingBag size={18} strokeWidth={1.6} />
+              <ShoppingBag size={20} strokeWidth={1.8} />
               {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-brand bg-ink text-surface text-micro font-sans font-semibold flex items-center justify-center leading-none">
+                <span className="absolute top-0.5 right-0.5 size-4 rounded-full bg-brand text-white text-micro font-sans font-semibold flex items-center justify-center leading-none">
                   {cartCount}
                 </span>
               )}
             </button>
           </div>
+        </div>
+
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-12 pb-2.5 md:pb-3">
+          <SearchOverlay
+            trigger={(openSearch) => (
+              <button
+                type="button"
+                onClick={openSearch}
+                className="flex w-full items-center gap-3 rounded-brand border border-line bg-surface px-4 py-2.5 text-left font-sans text-sm text-muted transition-colors hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer"
+              >
+                <Search size={16} strokeWidth={2} className="shrink-0 text-brand" aria-hidden="true" />
+                <span>Search for hoops, drops, huggies, totes…</span>
+              </button>
+            )}
+          />
         </div>
       </header>
 
@@ -265,7 +275,7 @@ export function Header({
           </button>
         </div>
 
-        <nav className="flex flex-col space-y-6 my-auto text-xl sm:text-2xl font-serif">
+        <nav className="flex flex-col space-y-5 my-auto text-xl sm:text-2xl font-sans font-medium tracking-tight">
           {mobileLinks.map((item) => {
             const isAccount = item.href === "/account/";
             return (
@@ -287,8 +297,8 @@ export function Header({
         </nav>
 
         <div className="border-t border-white/10 pt-6 text-micro uppercase tracking-widest text-ivory/60 flex items-center justify-between">
-          <span>BAZZARO ATELIER</span>
-          <span>EST. INDIA</span>
+          <span>Free delivery above ₹999</span>
+          <span>concierge@bazzaro.in</span>
         </div>
       </aside>
 

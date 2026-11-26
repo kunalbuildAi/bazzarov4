@@ -33,7 +33,7 @@ export function WishlistButton({
       <Heart
         size={15}
         strokeWidth={1.5}
-        className={saved ? "fill-red text-red" : "text-ink"}
+        className={saved ? "fill-red text-red" : ""}
       />
     </button>
   );
