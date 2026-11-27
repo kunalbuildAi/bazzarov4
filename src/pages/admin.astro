@@ -8,6 +8,8 @@ const medusaProductionDomainUrl = "https://api.bazzaro.in/app";
 const medusaLocalUrl = "http://localhost:9000/app";
 const gscUrl = "https://search.google.com/search-console";
 const firebaseConsoleUrl = "https://console.firebase.google.com/";
+const publishableKey = "pk_8fa9558b2c57bf6f45089d28c8a4e5657c39542b13567268a5fb33ccecd2c023";
+const backendApiUrl = "http://137.23.36.156";
 ---
 
 <Layout
@@ -27,13 +29,54 @@ const firebaseConsoleUrl = "https://console.firebase.google.com/";
             BAZZARO Maison Administration
           </h1>
           <p class="font-sans text-sm sm:text-base text-muted mt-3 leading-relaxed">
-            Direct access to your hosted Medusa commerce backend on Oracle Cloud, local dev environment, search console, and operations runbook.
+            Direct access to your hosted Medusa commerce backend on Oracle Cloud, storefront connection bridge, search indexing, and operations runbook.
           </p>
         </div>
       </Container>
     </section>
 
     <Container class="pt-10 md:pt-14">
+      {/* Storefront to Medusa Connection Banner */}
+      <div class="mb-10 bg-surface rounded-brand p-6 sm:p-8 border border-line">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-line">
+          <div>
+            <span class="text-micro font-sans font-bold uppercase tracking-wider text-brand-cocoa block">
+              STOREFRONT TO BACKEND BRIDGE
+            </span>
+            <h2 class="font-serif text-2xl text-ink mt-1">Live Medusa Connection Parameters</h2>
+          </div>
+          <span class="text-micro font-sans font-semibold px-3 py-1 rounded-brand bg-success/10 text-success border border-success/30">
+            Connected (17 Seeded Products)
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 mt-6 text-xs font-sans">
+          <div class="p-4 bg-canvas/70 rounded-brand border border-line/70">
+            <span class="text-micro text-muted font-bold uppercase tracking-wider block">
+              NEXT_PUBLIC_MEDUSA_BACKEND_URL
+            </span>
+            <code class="block font-semibold text-ink mt-1.5 break-all select-all">
+              {backendApiUrl}
+            </code>
+            <span class="text-muted text-micro block mt-1">
+              Alternative domain: https://api.bazzaro.in
+            </span>
+          </div>
+
+          <div class="p-4 bg-canvas/70 rounded-brand border border-line/70">
+            <span class="text-micro text-muted font-bold uppercase tracking-wider block">
+              NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
+            </span>
+            <code class="block font-semibold text-ink mt-1.5 break-all select-all">
+              {publishableKey}
+            </code>
+            <span class="text-muted text-micro block mt-1">
+              Mapped to Default Sales Channel in Medusa DB
+            </span>
+          </div>
+        </div>
+      </div>
+
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Card 1: Remote Hosted Medusa Admin (IP) */}
         <div class="bg-surface rounded-brand p-7 border border-line flex flex-col justify-between">
@@ -48,7 +91,7 @@ const firebaseConsoleUrl = "https://console.firebase.google.com/";
             </div>
             <h2 class="font-serif text-2xl text-ink mt-4">Hosted Medusa Admin Panel</h2>
             <p class="font-sans text-xs sm:text-sm text-muted mt-2 leading-relaxed">
-              Hosted on Oracle Cloud Infrastructure (<code class="text-ink">137.23.36.156</code>). Manage live orders, product inventory, and customer records.
+              Hosted on Oracle Cloud (<code class="text-ink">137.23.36.156</code>). Manage live orders, product inventory, and customer records.
             </p>
             <div class="mt-4 p-3 bg-canvas/60 rounded-brand font-sans text-xs text-ink/80 break-all select-all border border-line/60">
               <code>{medusaRemoteIpUrl}</code>
@@ -59,7 +102,7 @@ const firebaseConsoleUrl = "https://console.firebase.google.com/";
               href={medusaRemoteIpUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-brand bg-brand-cocoa hover:bg-ink text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors"
+              class="inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-brand bg-brand-cocoa hover:bg-ink text-surface font-sans text-xs font-bold uppercase tracking-wider transition-colors"
             >
               Open Hosted Admin →
             </a>
@@ -73,13 +116,13 @@ const firebaseConsoleUrl = "https://console.firebase.google.com/";
               <span class="text-micro font-sans font-bold uppercase tracking-wider text-muted">
                 Custom Domain
               </span>
-              <span class="text-micro font-sans font-semibold px-2 py-0.5 rounded-brand bg-sand text-ink border border-line">
+              <span class="text-micro font-sans font-semibold px-2 py-0.5 rounded-brand bg-sand/40 text-brand-cocoa border border-line">
                 api.bazzaro.in
               </span>
             </div>
             <h2 class="font-serif text-2xl text-ink mt-4">Production Domain Endpoint</h2>
             <p class="font-sans text-xs sm:text-sm text-muted mt-2 leading-relaxed">
-              Domain proxy configured on Nginx. Once DNS A record for <code class="text-ink">api.bazzaro.in</code> points to <code class="text-ink">137.23.36.156</code>, SSL routes automatically.
+              Production domain for the Medusa commerce API and admin suite. Requires pointing DNS to <code class="text-ink">137.23.36.156</code>.
             </p>
             <div class="mt-4 p-3 bg-canvas/60 rounded-brand font-sans text-xs text-ink/80 break-all select-all border border-line/60">
               <code>{medusaProductionDomainUrl}</code>
@@ -90,27 +133,27 @@ const firebaseConsoleUrl = "https://console.firebase.google.com/";
               href={medusaProductionDomainUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-brand border border-line text-ink hover:bg-sand/40 font-sans text-xs font-bold uppercase tracking-wider transition-colors"
+              class="inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-brand border border-line text-ink hover:border-brand-cocoa font-sans text-xs font-bold uppercase tracking-wider transition-colors"
             >
-              Visit Domain Route →
+              Open Domain Route →
             </a>
           </div>
         </div>
 
-        {/* Card 3: Local Dev Medusa Admin */}
+        {/* Card 3: Local Dev Admin */}
         <div class="bg-surface rounded-brand p-7 border border-line flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between pb-3 border-b border-line">
               <span class="text-micro font-sans font-bold uppercase tracking-wider text-muted">
-                Local Environment
+                Workstation Dev
               </span>
-              <span class="text-micro font-sans font-semibold px-2 py-0.5 rounded-brand bg-sand text-ink border border-line">
+              <span class="text-micro font-sans font-semibold px-2 py-0.5 rounded-brand bg-sand/40 text-ink border border-line">
                 Port 9000
               </span>
             </div>
             <h2 class="font-serif text-2xl text-ink mt-4">Local Medusa Admin</h2>
             <p class="font-sans text-xs sm:text-sm text-muted mt-2 leading-relaxed">
-              Local workstation development panel. Used for catalog imports, testing discounts, and local database seeding.
+              Local workstation development dashboard running via <code class="text-ink">backend/apps/backend</code>.
             </p>
             <div class="mt-4 p-3 bg-canvas/60 rounded-brand font-sans text-xs text-ink/80 break-all select-all border border-line/60">
               <code>{medusaLocalUrl}</code>
@@ -121,7 +164,7 @@ const firebaseConsoleUrl = "https://console.firebase.google.com/";
               href={medusaLocalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-brand border border-ink text-ink hover:bg-ink hover:text-white font-sans text-xs font-bold uppercase tracking-wider transition-colors"
+              class="inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-brand border border-line text-ink hover:border-brand-cocoa font-sans text-xs font-bold uppercase tracking-wider transition-colors"
             >
               Open Local Admin →
             </a>
@@ -132,11 +175,11 @@ const firebaseConsoleUrl = "https://console.firebase.google.com/";
         <div class="bg-surface rounded-brand p-7 border border-line flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between pb-3 border-b border-line">
-              <span class="text-micro font-sans font-bold uppercase tracking-wider text-muted">
+              <span class="text-micro font-sans font-bold uppercase tracking-wider text-brand-cocoa">
                 Organic Search
               </span>
-              <span class="text-micro font-sans font-semibold px-2 py-0.5 rounded-brand bg-brand-caramel/15 text-brand-cocoa border border-brand-caramel/30">
-                bazzaro.in
+              <span class="text-micro font-sans font-semibold px-2 py-0.5 rounded-brand bg-sand/40 text-ink border border-line">
+                SEO &amp; GEO
               </span>
             </div>
             <h2 class="font-serif text-2xl text-ink mt-4">Google Search Console</h2>
@@ -163,7 +206,7 @@ const firebaseConsoleUrl = "https://console.firebase.google.com/";
               <span class="text-micro font-sans font-bold uppercase tracking-wider text-muted">
                 Authentication &amp; SMS
               </span>
-              <span class="text-micro font-sans font-semibold px-2 py-0.5 rounded-brand bg-sand text-ink border border-line">
+              <span class="text-micro font-sans font-semibold px-2 py-0.5 rounded-brand bg-sand/40 text-ink border border-line">
                 SMS OTP
               </span>
             </div>
