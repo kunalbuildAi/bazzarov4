@@ -572,8 +572,8 @@ export const products: Product[] = [
     seoTitle: "Astral Solar & Moon Medallion Drop Earrings in Stainless Steel | BAZZARO",
     seoDescription: "Shop Astral celestial sun and moon medallion drop earrings in waterproof 316L stainless steel. Ancient talismanic symbol with modern openwork frame, anti-tarnish.",
     keywords: [
-        "astral jewellery",
-        "astral jewelry",
+      "astral jewellery",
+      "astral jewelry",
       "sun and moon drop earrings",
       "celestial medallion earrings",
       "talisman gold-tone earrings",
