@@ -1,5 +1,7 @@
 import type { Guide, Product } from "@/lib/types";
 
+const DEFAULT_WP_URL = "http://137.23.36.156";
+
 const ENV_WP_URL =
   (typeof import.meta !== "undefined" &&
     (import.meta as unknown as { env?: Record<string, string | undefined> }).env
@@ -8,13 +10,24 @@ const ENV_WP_URL =
     ? process.env.PUBLIC_WORDPRESS_URL || process.env.WORDPRESS_URL
     : undefined);
 
-export const wordpressUrl = ENV_WP_URL ? ENV_WP_URL.replace(/\/+$/, "") : "";
-export const wordpressEnabled = Boolean(wordpressUrl);
+function resolveWordPressBase(): string {
+  const configured = (ENV_WP_URL || DEFAULT_WP_URL).replace(/\/+$/, "");
+  if (typeof window !== "undefined") {
+    // On HTTPS production (bazzaro.in), use same-origin /wp-json/* via Vercel rewrite
+    // to avoid browser Mixed Content blocks against http://137.23.36.156.
+    if (window.location.protocol === "https:" && !configured.startsWith("https://")) {
+      return "";
+    }
+  }
+  return configured;
+}
+
+export const wordpressUrl = ENV_WP_URL ? ENV_WP_URL.replace(/\/+$/, "") : DEFAULT_WP_URL;
+export const wordpressEnabled = true;
 
 async function wpFetch<T>(path: string, init?: RequestInit): Promise<T | null> {
-  if (!wordpressEnabled) return null;
   try {
-    const url = `${wordpressUrl}${path}`;
+    const url = `${resolveWordPressBase()}${path}`;
     const res = await fetch(url, init);
     if (!res.ok) return null;
     const text = (await res.text()).trim().replace(/^\uFEFF/, "");
@@ -90,7 +103,7 @@ export async function fetchWordPressOrders(
   email?: string,
   phone?: string
 ): Promise<WordPressOrderRecord[]> {
-  if (!wordpressEnabled || (!email && !phone)) return [];
+  if (!email && !phone) return [];
   const params = new URLSearchParams();
   if (email) params.set("email", email);
   if (phone) params.set("phone", phone);

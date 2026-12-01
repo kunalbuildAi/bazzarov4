@@ -1,5 +1,11 @@
 {
   "framework": "astro",
   "buildCommand": "astro build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/wp-json/:path*",
+      "destination": "http://137.23.36.156/wp-json/:path*"
+    }
+  ]
 }
