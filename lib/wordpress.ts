@@ -27,7 +27,12 @@ export const wordpressEnabled = true;
 
 async function wpFetch<T>(path: string, init?: RequestInit): Promise<T | null> {
   try {
-    const url = `${resolveWordPressBase()}${path}`;
+    const base = resolveWordPressBase();
+    const resolvedPath =
+      base === "" && path.startsWith("/wp-json/")
+        ? `/api/commerce/${path.slice("/wp-json/".length)}`
+        : path;
+    const url = `${base}${resolvedPath}`;
     const res = await fetch(url, init);
     if (!res.ok) return null;
     const text = (await res.text()).trim().replace(/^\uFEFF/, "");
