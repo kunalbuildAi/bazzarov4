@@ -1,5 +1,6 @@
 import { Product } from "@/lib/types";
 import { medusaEnabled, fetchMedusaProducts } from "@/lib/medusa";
+import { wordpressEnabled, fetchWordPressProducts } from "@/lib/wordpress";
 
 const oneSize = ["One Size"];
 
@@ -1459,12 +1460,14 @@ export function getSaleProducts(): Product[] {
 }
 
 // ---------------------------------------------------------------------------
-// Medusa-backed accessors.
+// WordPress/WooCommerce & Medusa-backed accessors.
 // ---------------------------------------------------------------------------
 export async function getProductsAsync(): Promise<Product[]> {
-  if (!medusaEnabled) return products;
+  if (!wordpressEnabled && !medusaEnabled) return products;
   try {
-    const remote = await fetchMedusaProducts();
+    const remote = wordpressEnabled
+      ? await fetchWordPressProducts()
+      : await fetchMedusaProducts();
     if (!remote.length) return products;
     // Base catalog from products.ts maintains rich editorial details & fine jewellery.
     const localMap = new Map(products.map((p) => [p.slug, p]));

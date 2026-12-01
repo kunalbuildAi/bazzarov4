@@ -1,11 +1,12 @@
 ---
 import Layout from "@/src/layouts/Layout.astro";
-import { guides, getGuide } from "@/lib/data/guides";
+import { getGuidesAsync } from "@/lib/data/guides";
 import { GuideDetailPageView } from "@/components/pages/GuideDetailPageView";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
-export function getStaticPaths() {
-  return guides.map((g) => ({
+export async function getStaticPaths() {
+  const list = await getGuidesAsync();
+  return list.map((g) => ({
     params: { topic: g.slug },
     props: { guide: g },
   }));

@@ -3,7 +3,8 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
-import { guides } from "@/lib/data/guides";
+import { guides as staticGuides } from "@/lib/data/guides";
+import type { Guide } from "@/lib/types";
 import { Clock, ArrowUpRight } from "lucide-react";
 
 const ARTICLE_IMAGES: Record<string, string> = {
@@ -15,7 +16,7 @@ const ARTICLE_IMAGES: Record<string, string> = {
   "choosing-the-right-tote-size": "/images/moment_poster.jpg",
 };
 
-export function GuidesPageView() {
+export function GuidesPageView({ guides = staticGuides }: { guides?: Guide[] }) {
   return (
     <div className="bg-canvas min-h-screen text-ink">
       <section className="relative overflow-hidden border-b border-line bg-surface/40 pt-10 pb-12 md:pt-16 md:pb-16">

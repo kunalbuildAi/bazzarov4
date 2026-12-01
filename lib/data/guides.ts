@@ -1,4 +1,5 @@
 import { Guide } from "@/lib/types";
+import { wordpressEnabled, fetchWordPressGuides } from "@/lib/wordpress";
 
 export const guides: Guide[] = [
   {
@@ -88,4 +89,10 @@ export const guides: Guide[] = [
 
 export function getGuide(slug: string) {
   return guides.find((g) => g.slug === slug);
+}
+
+export async function getGuidesAsync(): Promise<Guide[]> {
+  if (!wordpressEnabled) return guides;
+  const remote = await fetchWordPressGuides();
+  return remote.length ? remote : guides;
 }

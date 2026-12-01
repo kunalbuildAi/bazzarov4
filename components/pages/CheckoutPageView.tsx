@@ -10,6 +10,7 @@ import { saveOrder } from "@/lib/lastOrder";
 import type { Order } from "@/lib/data/orders";
 import { cn } from "@/lib/cn";
 import { createMedusaOrder } from "@/lib/medusa";
+import { wordpressEnabled, createWordPressOrder } from "@/lib/wordpress";
 
 type Status = "form" | "submitting";
 
@@ -71,28 +72,51 @@ export function CheckoutPageView() {
 
     let orderId = `BAZ-2026-${String(Math.floor(Math.random() * 9000) + 1000)}`;
     try {
-      const medusaOrder = await createMedusaOrder({
-        email: form.email,
-        name: form.name,
-        address: form.address,
-        city: form.city,
-        postcode: form.postcode,
-        paymentMethod,
-        items: cart.map((item) => ({
-          productSlug: item.productSlug,
-          qty: item.qty,
-          color: item.color,
-          size: item.size,
-        })),
-      });
+      if (wordpressEnabled) {
+        const wpOrder = await createWordPressOrder({
+          email: form.email,
+          name: form.name,
+          address: form.address,
+          city: form.city,
+          postcode: form.postcode,
+          paymentMethod,
+          items: cart.map((item) => ({
+            productSlug: item.productSlug,
+            qty: item.qty,
+            color: item.color,
+            size: item.size,
+          })),
+        });
 
-      if (medusaOrder) {
-        orderId = medusaOrder.displayId
-          ? `BAZ-#${medusaOrder.displayId}`
-          : medusaOrder.id;
+        if (wpOrder) {
+          orderId = wpOrder.orderNumber
+            ? `BAZ-#${wpOrder.orderNumber}`
+            : wpOrder.id;
+        }
+      } else {
+        const medusaOrder = await createMedusaOrder({
+          email: form.email,
+          name: form.name,
+          address: form.address,
+          city: form.city,
+          postcode: form.postcode,
+          paymentMethod,
+          items: cart.map((item) => ({
+            productSlug: item.productSlug,
+            qty: item.qty,
+            color: item.color,
+            size: item.size,
+          })),
+        });
+
+        if (medusaOrder) {
+          orderId = medusaOrder.displayId
+            ? `BAZ-#${medusaOrder.displayId}`
+            : medusaOrder.id;
+        }
       }
     } catch (err) {
-      console.error("Medusa order placement error:", err);
+      console.error("Order placement error:", err);
     }
     const order: Order = {
       id: orderId,

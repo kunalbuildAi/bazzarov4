@@ -2,6 +2,9 @@
 import Layout from "@/src/layouts/Layout.astro";
 import { GuidesPageView } from "@/components/pages/GuidesPageView";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { getGuidesAsync } from "@/lib/data/guides";
+
+const guides = await getGuidesAsync();
 
 const breadcrumbs = breadcrumbJsonLd([
   { label: "Home", href: "/" },
@@ -14,5 +17,5 @@ const breadcrumbs = breadcrumbJsonLd([
   description="Expert editorial guides on anti-tarnish 316L stainless steel jewellery care, anti-tarnish cleaning, lost-wax casting, and how to style chunky hoops and canvas carry."
   jsonLd={[breadcrumbs]}
 >
-  <GuidesPageView client:load />
+  <GuidesPageView guides={guides} client:load />
 </Layout>
