@@ -39,6 +39,7 @@ export async function fetchWordPressGuides(): Promise<Guide[]> {
 export interface WordPressOrderInput {
   email: string;
   name: string;
+  phone?: string;
   address: string;
   city: string;
   postcode: string;
@@ -85,10 +86,16 @@ export interface WordPressOrderRecord {
   eta: string;
 }
 
-export async function fetchWordPressOrders(email: string): Promise<WordPressOrderRecord[]> {
-  if (!wordpressEnabled || !email) return [];
+export async function fetchWordPressOrders(
+  email?: string,
+  phone?: string
+): Promise<WordPressOrderRecord[]> {
+  if (!wordpressEnabled || (!email && !phone)) return [];
+  const params = new URLSearchParams();
+  if (email) params.set("email", email);
+  if (phone) params.set("phone", phone);
   const data = await wpFetch<{ orders?: WordPressOrderRecord[] }>(
-    `/wp-json/bazzaro/v1/orders?email=${encodeURIComponent(email)}`
+    `/wp-json/bazzaro/v1/orders?${params.toString()}`
   );
   return Array.isArray(data?.orders) ? data.orders : [];
 }

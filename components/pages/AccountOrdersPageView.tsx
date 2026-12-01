@@ -16,17 +16,17 @@ export function AccountOrdersPageView() {
   const [remoteOrders, setRemoteOrders] = useState<Order[]>([]);
 
   useEffect(() => {
-    if (!isLoggedIn || !user?.email || !wordpressEnabled) return;
+    if (!isLoggedIn || (!user?.email && !user?.phone) || !wordpressEnabled) return;
     let active = true;
-    fetchWordPressOrders(user.email).then((list) => {
-      if (active && list.length) {
+    fetchWordPressOrders(user?.email, user?.phone).then((list) => {
+      if (active) {
         setRemoteOrders(list);
       }
     });
     return () => {
       active = false;
     };
-  }, [isLoggedIn, user?.email]);
+  }, [isLoggedIn, user?.email, user?.phone]);
 
   if (!isLoggedIn) {
     return (

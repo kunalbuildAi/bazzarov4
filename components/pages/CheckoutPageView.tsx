@@ -76,6 +76,7 @@ export function CheckoutPageView() {
         const wpOrder = await createWordPressOrder({
           email: form.email,
           name: form.name,
+          phone: user?.phone || "",
           address: form.address,
           city: form.city,
           postcode: form.postcode,

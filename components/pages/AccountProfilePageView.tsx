@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
 import {
@@ -22,6 +22,8 @@ import { AccountLayoutView } from "@/components/layout/AccountLayoutView";
 import { OtpLoginView } from "@/components/auth/OtpLoginView";
 import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/store";
+import { wordpressEnabled, fetchWordPressOrders } from "@/lib/wordpress";
+import type { Order } from "@/lib/data/orders";
 
 export function AccountProfilePageView() {
   const { user, isLoggedIn, logout, updateProfile } = useAuth();
@@ -29,6 +31,18 @@ export function AccountProfilePageView() {
   const [editing, setEditing] = useState(false);
   const [editName, setEditName] = useState("");
   const [editEmail, setEditEmail] = useState("");
+  const [remoteOrders, setRemoteOrders] = useState<Order[]>([]);
+
+  useEffect(() => {
+    if (!isLoggedIn || (!user?.email && !user?.phone) || !wordpressEnabled) return;
+    let active = true;
+    fetchWordPressOrders(user?.email, user?.phone).then((list) => {
+      if (active) setRemoteOrders(list);
+    });
+    return () => {
+      active = false;
+    };
+  }, [isLoggedIn, user?.email, user?.phone]);
 
   if (!isLoggedIn) {
     return (
@@ -40,7 +54,13 @@ export function AccountProfilePageView() {
     );
   }
 
-  const orders = user?.orders ?? [];
+  const localOrders = user?.orders ?? [];
+  const mergedMap = new Map<string, Order>();
+  for (const o of localOrders) mergedMap.set(o.id, o);
+  for (const o of remoteOrders) mergedMap.set(o.id, o);
+  const orders = Array.from(mergedMap.values()).sort(
+    (a, b) => new Date(b.placedAt).getTime() - new Date(a.placedAt).getTime()
+  );
   const totalSpent = orders.reduce((sum, o) => sum + (o.total || 0), 0);
   const latestOrder = orders.length > 0 ? orders[0] : null;
 

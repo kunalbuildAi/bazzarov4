@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { Order, mockOrders } from "@/lib/data/orders";
+import { wordpressEnabled } from "@/lib/wordpress";
 
 export interface UserAddress {
   id: string;
@@ -137,7 +138,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         memberSince: current?.memberSince || "2026",
         tier: current?.tier || "Tier I Client",
         addresses: current?.addresses?.length ? current.addresses : DEFAULT_DEMO_ADDRESSES,
-        orders: current?.orders?.length ? current.orders : mockOrders,
+        orders: current?.orders?.length ? current.orders : (wordpressEnabled ? [] : mockOrders),
       };
       authStore.set(newUser);
     },
@@ -252,7 +253,7 @@ export function useAuth(): AuthContextValue {
         memberSince: current?.memberSince || "2026",
         tier: current?.tier || "Tier I Client",
         addresses: current?.addresses?.length ? current.addresses : DEFAULT_DEMO_ADDRESSES,
-        orders: current?.orders?.length ? current.orders : mockOrders,
+        orders: current?.orders?.length ? current.orders : (wordpressEnabled ? [] : mockOrders),
       };
       authStore.set(newUser);
     },
