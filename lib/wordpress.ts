@@ -67,3 +67,28 @@ export async function createWordPressOrder(
     body: JSON.stringify(params),
   });
 }
+
+export interface WordPressOrderRecord {
+  id: string;
+  placedAt: string;
+  status: "processing" | "shipped" | "delivered";
+  total: number;
+  currency: "INR";
+  paymentMethod?: "online" | "cod";
+  items: Array<{
+    slug: string;
+    name: string;
+    price: number;
+    currency: "INR";
+    qty: number;
+  }>;
+  eta: string;
+}
+
+export async function fetchWordPressOrders(email: string): Promise<WordPressOrderRecord[]> {
+  if (!wordpressEnabled || !email) return [];
+  const data = await wpFetch<{ orders?: WordPressOrderRecord[] }>(
+    `/wp-json/bazzaro/v1/orders?email=${encodeURIComponent(email)}`
+  );
+  return Array.isArray(data?.orders) ? data.orders : [];
+}

@@ -1476,8 +1476,20 @@ export async function getProductsAsync(): Promise<Product[]> {
         const local = localMap.get(r.slug)!;
         localMap.set(r.slug, {
           ...local,
+          name: r.name || local.name,
+          description: r.description || local.description,
           price: r.price || local.price,
           compareAtPrice: r.compareAtPrice ?? local.compareAtPrice,
+          stock: r.stock ?? local.stock,
+          isNew: r.isNew ?? local.isNew,
+          isSale: r.isSale ?? local.isSale,
+          material: r.material || local.material,
+          dimensions: r.dimensions || local.dimensions,
+          details: r.details?.length ? r.details : local.details,
+          bestFor: r.bestFor?.length ? r.bestFor : local.bestFor,
+          seoTitle: r.seoTitle || local.seoTitle,
+          seoDescription: r.seoDescription || local.seoDescription,
+          keywords: r.keywords?.length ? r.keywords : local.keywords,
         });
       } else {
         localMap.set(r.slug, r);

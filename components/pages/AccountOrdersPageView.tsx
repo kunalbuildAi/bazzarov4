@@ -1,15 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { formatPrice } from "@/lib/format";
-import { ShieldCheck, Package, ArrowRight, CheckCircle2, Clock, Truck } from "lucide-react";
+import { ShieldCheck, Package, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { AccountLayoutView } from "@/components/layout/AccountLayoutView";
 import { OtpLoginView } from "@/components/auth/OtpLoginView";
 import { useAuth } from "@/lib/auth";
+import { wordpressEnabled, fetchWordPressOrders } from "@/lib/wordpress";
+import type { Order } from "@/lib/data/orders";
 
 export function AccountOrdersPageView() {
   const { user, isLoggedIn } = useAuth();
+  const [remoteOrders, setRemoteOrders] = useState<Order[]>([]);
+
+  useEffect(() => {
+    if (!isLoggedIn || !user?.email || !wordpressEnabled) return;
+    let active = true;
+    fetchWordPressOrders(user.email).then((list) => {
+      if (active && list.length) {
+        setRemoteOrders(list);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [isLoggedIn, user?.email]);
 
   if (!isLoggedIn) {
     return (
@@ -21,7 +38,13 @@ export function AccountOrdersPageView() {
     );
   }
 
-  const orders = user?.orders ?? [];
+  const localOrders = user?.orders ?? [];
+  const mergedMap = new Map<string, Order>();
+  for (const o of localOrders) mergedMap.set(o.id, o);
+  for (const o of remoteOrders) mergedMap.set(o.id, o);
+  const orders = Array.from(mergedMap.values()).sort(
+    (a, b) => new Date(b.placedAt).getTime() - new Date(a.placedAt).getTime()
+  );
 
   return (
     <AccountLayoutView currentPath="/account/orders/">
