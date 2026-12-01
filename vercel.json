@@ -4,8 +4,8 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/api/commerce/:path*",
-      "destination": "http://137.23.36.156/wp-json/:path*"
+      "source": "/api/commerce/(.*)",
+      "destination": "http://137.23.36.156/wp-json/$1"
     }
   ]
 }
