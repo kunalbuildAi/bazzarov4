@@ -337,15 +337,15 @@ export function AccountProfilePageView() {
         {/* Atelier Quality Standards & Privileges */}
         <div className="bg-sand/60 rounded-brand p-6 sm:p-8 border border-line">
           <span className="micro-label text-brand-cocoa block">ATELIER STANDARDS</span>
-          <h3 className="font-serif text-xl text-ink mt-1">Guaranteed Lifetime Invariants</h3>
+          <h3 className="font-serif text-xl text-ink mt-1">Material & care details</h3>
           <ul className="mt-4 space-y-2.5 text-xs text-ink/80 font-sans leading-relaxed">
             <li className="flex items-start gap-2">
               <span className="text-brand-caramel font-bold">✓</span>
-              <span><strong>Surgical 316L Stainless Steel:</strong> 100% waterproof, sweatproof, and anti-tarnish. Never turns skin green.</span>
+              <span><strong>Surgical 316L Stainless Steel:</strong> Follow the individual product care instructions to preserve the finish.</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-brand-caramel font-bold">✓</span>
-              <span><strong>18oz GOTS Organic Canvas:</strong> High structural density duck canvas with reinforced box-cross stitching.</span>
+              <span><strong>Heavyweight cotton canvas:</strong> High structural density duck canvas with reinforced box-cross stitching.</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-brand-caramel font-bold">✓</span>

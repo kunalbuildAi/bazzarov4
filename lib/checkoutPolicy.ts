@@ -37,7 +37,7 @@ export function reviewCodOrder(result: unknown, expectedTotal: number): OrderRev
   const reference = number ? "BAZ-#" + number : id;
   const total = typeof record.total === "number" || (typeof record.total === "string" && /^\d+(?:\.\d{1,2})?$/.test(record.total))
     ? Number(record.total) : NaN;
-  const validCurrency = record.currency === undefined || record.currency === "INR";
+  const validCurrency = record.currency === "INR";
   const validStatus = ["processing", "on-hold", "completed"].includes(String(record.status).toLowerCase());
   if (!Number.isFinite(total) || total <= 0 || !validCurrency || !validStatus ||
       Math.round(total * 100) !== Math.round(expectedTotal * 100)) {

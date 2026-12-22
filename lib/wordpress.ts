@@ -1,4 +1,6 @@
 import type { Guide, Product } from "@/lib/types";
+import { trustedHttpsOrigin } from "./checkoutGateway";
+import { validatedPublishedGuides } from "./guideSync";
 
 const DEFAULT_WP_URL = "http://137.23.36.156";
 
@@ -50,8 +52,7 @@ export async function fetchWordPressProducts(): Promise<Product[]> {
 
 export async function fetchWordPressGuides(): Promise<Guide[]> {
   const data = await wpFetch<{ guides?: Guide[] }>("/wp-json/bazzaro/v1/guides");
-  if (!data?.guides || !Array.isArray(data.guides)) return [];
-  return data.guides;
+  return validatedPublishedGuides(data?.guides) ?? [];
 }
 
 export interface WordPressOrderInput {
@@ -78,16 +79,23 @@ export interface WordPressOrderResult {
   orderNumber: string;
   status: string;
   total: number;
+  currency: "INR";
 }
 
 export async function createWordPressOrder(
-  params: WordPressOrderInput
+  params: WordPressOrderInput,
+  apiOrigin: string,
 ): Promise<WordPressOrderResult | null> {
-  return wpFetch<WordPressOrderResult>("/wp-json/bazzaro/v1/orders", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(params),
-  });
+  const origin = trustedHttpsOrigin(apiOrigin);
+  if (!origin) return null;
+  try {
+    const res = await fetch(origin + "/wp-json/bazzaro/v2/orders", {
+      method: "POST", redirect: "error", signal: AbortSignal.timeout(15000),
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(params),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch { return null; }
 }
 
 export interface WordPressOrderRecord {

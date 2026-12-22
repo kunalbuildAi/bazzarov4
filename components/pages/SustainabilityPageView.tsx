@@ -2,200 +2,33 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { ArrowUpRight, Leaf, RefreshCw, Gem } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-const PILLARS = [
-  {
-    icon: Gem,
-    title: "Surgical 316L Stainless Steel",
-    subtitle: "100% Recyclable Medical-Grade Steel",
-    description:
-      "All BAZZARO jewellery is crafted from certified medical-grade 316L stainless steel. Highly recyclable and biologically inert, eliminating the heavy toxic runoff and cyanide leaching associated with traditional jewelry mining.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Finish Care & Longevity",
-    subtitle: "Zero Toxic Chemical Effluent",
-    description:
-      "Engineered for longevity, our gold-tone stainless steel finish is water-resistant and anti-tarnish, avoiding rapid flaking and reducing replacement waste.",
-  },
-  {
-    icon: Leaf,
-    title: "18oz GOTS Organic Canvas",
-    subtitle: "Unbleached Cotton & Botanical Inks",
-    description:
-      "Our carry silhouettes use heavy unbleached cotton duck canvas free from chlorine bleaching, printed with non-toxic water-based pigments.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Built for Daily Longevity",
-    subtitle: "Anti-Tarnish & Zero Waste",
-    description:
-      "We design jewellery and bags to be worn every day without fear of water, sweat, or corrosion. Pieces that endure for years reduce consumption and prevent fast-fashion landfill waste.",
-  },
+const care = [
+  { title: "Know your materials", copy: "Check the material, dimensions and finish on each product listing. If you have a known metal sensitivity, ask about the specific piece before buying." },
+  { title: "Care for the finish", copy: "Wipe jewellery with a soft cloth after wear. Avoid abrasive cleaners, pool chemicals and direct contact with perfume; dry thoroughly after moisture exposure." },
+  { title: "Care for canvas", copy: "Spot-clean canvas with a mild soap and a cool damp cloth. Test a hidden area, avoid bleach, and allow the bag to air dry." },
+  { title: "Choose with intention", copy: "Consider the size, shape and purpose of a piece before buying. Looking after your accessories can help keep them in your everyday rotation for longer." },
 ];
 
 export function SustainabilityPageView() {
-  return (
-    <div className="bg-canvas min-h-screen text-ink">
-      <section className="relative overflow-hidden border-b border-line bg-surface/40 pt-10 pb-16 md:pt-16 md:pb-24">
-        <Container>
-          <Breadcrumbs items={[{ label: "Conscious Craft" }]} />
-
-          <div className="mt-8 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-end">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-                                <span>Environmental &amp; Artisan Ethics</span>
-              </div>
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl mt-5 leading-[1.02] tracking-tight">
-                Sustainable by Weight, <br />
-                <span className="italic font-normal text-cocoa">Not by Trend.</span>
-              </h1>
-              <p className="font-serif text-xl sm:text-2xl text-ink/80 mt-6 leading-relaxed max-w-2xl">
-                We design with the quiet patience of true craft. Every piece of surgical steel and organic canvas roll is chosen for circular longevity and ethical stewardship.
-              </p>
-            </div>
-
-            <div className="bg-surface rounded-brand p-7 border border-line shadow-card relative">
-              <span className="foil-stamp text-xs">CIRCULAR COMMITMENT</span>
-              <p className="text-sm font-sans text-ink/70 mt-3 leading-relaxed">
-                “A piece that endures for years has an infinitesimally smaller footprint than disposable fast fashion. True sustainability is building things that people never need to replace.”
-              </p>
-              <div className="mt-5 pt-4 border-t border-line/60 flex items-center justify-between text-xs text-cocoa">
-                <span className="font-medium">BAZZARO Metallurgy Charter</span>
-                <span className="micro-label">Atelier · India</span>
-              </div>
-            </div>
+  return <div className="bg-canvas min-h-screen text-ink">
+    <section className="border-b border-line bg-surface/40 pt-10 pb-16 md:pt-16 md:pb-24">
+      <Container><Breadcrumbs items={[{ label: "Material & Care" }]} />
+        <div className="mt-8 grid md:grid-cols-2 gap-10 items-center">
+          <div><span className="micro-label text-cocoa">MATERIALS &amp; CARE</span>
+            <h1 className="font-serif text-4xl sm:text-6xl mt-5 leading-tight">Made part of your everyday.</h1>
+            <p className="mt-6 text-lg text-ink/75 leading-relaxed">Thoughtful design begins with choosing a piece that fits your life, then caring for it properly. Explore practical material and maintenance guidance for jewellery and canvas carry.</p>
           </div>
-        </Container>
-      </section>
-
-      <section className="py-16 md:py-24 border-b border-line">
-        <Container>
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="relative aspect-[4/5] rounded-brand overflow-hidden bg-surface border border-line shadow-card">
-              <Image
-                src="/images/monograph_candid.jpg"
-                alt="BAZZARO Lost-Wax Casting and Metallurgy"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-ivory">
-                <p className="micro-label tracking-widest text-champagne/90">RESPONSIBLE JEWELLERY COUNCIL</p>
-                <p className="font-serif text-xl italic mt-1">Certified 316L surgical stainless steel metallurgy</p>
-              </div>
-            </div>
-
-            <div className="space-y-6 md:pl-6">
-              <span className="micro-label text-cocoa">ETHICAL PRINCIPLES</span>
-              <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
-                Crafting with radical transparency from mine to atelier.
-              </h2>
-              <div className="space-y-4 text-sm sm:text-base text-ink/75 font-sans leading-relaxed">
-                <p>
-                  The jewellery industry has long been clouded by opaque supply chains, toxic chemical washes, and exploitative practices. BAZZARO was built on the inverse foundation: complete visibility of our sources.
-                </p>
-                <p>
-                  Every gram of silver used in our anti-tarnish stainless steel collections is refined from existing precious metal streams, reducing carbon emissions by over 80% compared to virgin mined silver. Our stainless steel layer is deposited in closed-loop bath systems that filter and recover 99.8% of process waters.
-                </p>
-                <p>
-                  In our textile division, our 18oz cotton is harvested by fair-trade cooperatives in Gujarat and spun without synthetic sizing agents or formaldehyde coatings. When you carry BAZZARO, you carry an uncompromised commitment to our planet.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-20 md:py-28 border-b border-line bg-surface/50">
-        <Container>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="micro-label text-caramel">STANDARDS &amp; INTEGRITY</span>
-            <h2 className="font-serif text-3xl sm:text-5xl mt-3">Four Commitments to the Earth</h2>
-            <p className="font-serif text-lg text-ink/70 mt-3">
-              Built into every design specification and foundry partnership.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PILLARS.map((p) => {
-              const Icon = p.icon;
-              return (
-                <div
-                  key={p.title}
-                  className="bg-surface rounded-brand p-7 border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-10 h-10 rounded-full bg-caramel/15 border border-caramel/25 flex items-center justify-center text-cocoa mb-4">
-                      <Icon size={18} />
-                    </div>
-                    <h3 className="font-serif text-xl text-ink">{p.title}</h3>
-                    <p className="micro-label text-cocoa/80 mt-1">{p.subtitle}</p>
-                    <p className="text-xs sm:text-sm text-ink/70 mt-4 leading-relaxed font-sans">
-                      {p.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-20 md:py-28 border-b border-line">
-        <Container>
-          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
-            <div className="space-y-6">
-              <span className="micro-label text-caramel">ZERO-PLASTIC INITIATIVE</span>
-              <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
-                Presentation boxes you will never want to discard.
-              </h2>
-              <p className="text-sm sm:text-base text-ink/75 font-sans leading-relaxed">
-                Most luxury ecommerce deliveries arrive wrapped in multiple layers of petroleum bubble wrap, poly mailers, and plastic tapes.
-              </p>
-              <p className="text-sm sm:text-base text-ink/75 font-sans leading-relaxed">
-                Every BAZZARO delivery arrives in 100% plastic-free packaging:
-              </p>
-              <ul className="space-y-3 font-sans text-sm text-ink/75 border-l-2 border-caramel/40 pl-5">
-                <li><strong>Rigid Presentation Box:</strong> Made from 100% recycled unbleached fiber board, wrapped in fine linen-embossed paper.</li>
-                <li><strong>Archival Cotton Pouches:</strong> Reusable natural unbleached cotton pouches for lifetime jewellery travel and scratch prevention.</li>
-                <li><strong>Water-Activated Kraft Tape:</strong> Recyclable natural paper tape reinforced with biodegradable plant fiber strands.</li>
-                <li><strong>Wax-Sealed Certificates:</strong> Beeswax-blend seals and recycled cotton-rag stationery.</li>
-              </ul>
-            </div>
-
-            <div className="relative aspect-square rounded-brand overflow-hidden border border-line shadow-card">
-              <Image
-                src="/images/gifting_diwali.jpg"
-                alt="BAZZARO Zero-Plastic Keepsake Packaging"
-                fill
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-16 bg-espresso text-ivory text-center">
-        <Container className="max-w-3xl">
-          <span className="micro-label text-champagne">JOIN THE SLOW REVOLUTION</span>
-          <h3 className="font-serif text-3xl sm:text-4xl mt-3">Invest in Pieces Built to Endure</h3>
-          <p className="font-serif text-lg text-ivory/75 mt-3">
-            Explore our permanent joaillerie editions and archival canvas carry silhouettes.
-          </p>
-          <div className="mt-8 flex justify-center gap-4">
-            <Link
-              href="/shop/"
-              className="px-8 py-3.5 rounded-brand bg-caramel text-ivory text-xs uppercase tracking-widest-plus hover:bg-champagne hover:text-espresso transition-all font-medium inline-flex items-center gap-2"
-            >
-              Shop Conscious Carry
-              <ArrowUpRight size={14} />
-            </Link>
-          </div>
-        </Container>
-      </section>
-    </div>
-  );
+          <div className="relative aspect-[4/5] rounded-brand overflow-hidden bg-surface"><Image src="/images/hero_model_2k.jpg" alt="BAZZARO jewellery styled with everyday clothing" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" /></div>
+        </div>
+      </Container>
+    </section>
+    <section className="py-16 md:py-24"><Container>
+      <h2 className="font-serif text-3xl sm:text-5xl mb-8">Four simple care principles.</h2>
+      <div className="grid sm:grid-cols-2 gap-4">{care.map((item)=><article key={item.title} className="border border-line p-7 bg-surface"><h3 className="font-serif text-2xl">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-ink/75">{item.copy}</p></article>)}</div>
+      <p className="mt-10 max-w-2xl text-sm leading-relaxed text-ink/75">For specific product and packaging information, review the listing or contact us. Please contact us before purchase if you need a particular material specification or certification.</p>
+      <Link href="/guides/" className="mt-6 inline-flex items-center gap-3 bg-espresso px-6 py-3 text-ivory rounded-brand text-sm">Explore care guides <ArrowUpRight size={14}/></Link>
+    </Container></section>
+  </div>;
 }

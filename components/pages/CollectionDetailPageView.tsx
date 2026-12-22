@@ -37,7 +37,7 @@ const COLLECTION_BANNERS: Record<
   "archival-carry": {
     image: "/images/tote_hero.jpg",
     vol: "VOLUME 04",
-    material: "18oz GOTS-Certified Duck Canvas · Antiqued Brass",
+    material: "Heavyweight cotton canvas",
     curatorQuote: "“Carrying objects engineered with architectural volume and zero planned obsolescence.”",
   },
   "everyday-essentials": {

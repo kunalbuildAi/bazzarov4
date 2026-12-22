@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+# Public catalog and editorial pages are available to search crawlers,
+# including OAI-SearchBot and PerplexityBot via this wildcard group.
+# No special AI ranking directives or training-consent changes are made.
 # Transactional pages serve noindex. Allow crawlers to read that directive.
 # Authentication, not robots.txt, protects private information.
 

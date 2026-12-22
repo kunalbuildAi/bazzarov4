@@ -28,32 +28,35 @@ export function validateHostedPayment(
   }
 }
 
-export function configuredCheckoutOrigin(): string | null {
-  const raw = import.meta.env?.PUBLIC_RAZORPAY_CHECKOUT_ORIGIN;
-  if (!raw) return null;
+export function trustedHttpsOrigin(raw: unknown): string | null {
+  if (typeof raw !== "string" || !raw) return null;
   try {
     const url = new URL(raw);
     if (url.protocol !== "https:" || url.username || url.password || url.pathname !== "/" || url.search || url.hash) return null;
     return url.origin;
-  } catch {
-    return null;
-  }
-}
-
-export async function checkHostedCheckout(): Promise<string | null> {
-  const origin = configuredCheckoutOrigin();
-  if (!origin || typeof window === "undefined" || window.location.protocol !== "https:") return null;
-  try {
-    const res = await fetch("/api/commerce/bazzaro/v2/checkout-capabilities", {cache:"no-store"});
-    if (!res.ok) return null;
-    const capability = await res.json();
-    return capability?.razorpay === true && capability?.paymentOrigin === origin ? origin : null;
   } catch { return null; }
 }
 
-export async function beginHostedCheckout(data: object, allowedOrigin: string, expectedTotal: number) {
-  const res = await fetch("/api/commerce/bazzaro/v2/checkout", {
-    method:"POST",
+export type CommerceCapability = { origin: string; cod: boolean; razorpayOrigin: string | null };
+
+// Order details must never traverse the existing plain-HTTP Vercel proxy.
+export async function checkCommerceCheckout(): Promise<CommerceCapability | null> {
+  const origin = trustedHttpsOrigin(import.meta.env?.PUBLIC_COMMERCE_ORDER_ORIGIN);
+  const paymentOrigin = trustedHttpsOrigin(import.meta.env?.PUBLIC_RAZORPAY_CHECKOUT_ORIGIN);
+  if (!origin || typeof window === "undefined" || window.location.protocol !== "https:") return null;
+  try {
+    const res = await fetch(origin + "/wp-json/bazzaro/v2/checkout-capabilities", {cache:"no-store", redirect:"error", signal: AbortSignal.timeout(15000)});
+    if (!res.ok) return null;
+    const capability = await res.json();
+    return {origin, cod: capability?.cod === true, razorpayOrigin: capability?.razorpay === true && paymentOrigin && capability?.paymentOrigin === paymentOrigin ? paymentOrigin : null};
+  } catch { return null; }
+}
+
+export async function beginHostedCheckout(data: object, apiOrigin: string, allowedOrigin: string, expectedTotal: number) {
+  const origin = trustedHttpsOrigin(apiOrigin);
+  if (!origin) throw new Error("Secure order service is not configured");
+  const res = await fetch(origin + "/wp-json/bazzaro/v2/checkout", {
+    method:"POST", redirect:"error", signal: AbortSignal.timeout(15000),
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify(data),
   });

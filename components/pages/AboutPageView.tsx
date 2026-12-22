@@ -9,9 +9,9 @@ const PILLARS = [
   {
     num: "01",
     title: "Surgical 316L Stainless Steel",
-    subtitle: "100% Waterproof, Anti-Tarnish & Sweatproof",
+    subtitle: "Everyday jewellery with a gold-tone finish",
     description:
-      "Every piece is precision-crafted from medical-grade 316L surgical stainless steel. It will never corrode, rust, tarnish, or turn skin green, engineered for daily showers, workouts, and swimming.",
+      "Stainless steel is used for our sculptural earrings. Follow each product’s material and care instructions to preserve the finish.",
   },
   {
     num: "02",
@@ -23,24 +23,24 @@ const PILLARS = [
   {
     num: "03",
     title: "Archival Organic Canvas",
-    subtitle: "18oz GOTS-certified unbleached cotton duck",
+    subtitle: "Heavyweight cotton canvas",
     description:
       "Our tote silhouettes are architectural objects crafted from heavyweight unbleached 18oz cotton canvas, finished with box-cross saddle stitching, interior brass zip security, and non-toxic botanical water-based dyes.",
   },
   {
     num: "04",
     title: "Direct Atelier Integrity",
-    subtitle: "Honest pricing with zero middleman markup",
+    subtitle: "Clear product details and transparent pricing",
     description:
-      "We design and retail directly from our independent atelier. No distributor markups, no synthetic fast-fashion waste, and recyclable plastic-free presentation packaging.",
+      "Our online collection highlights considered designs, with clear prices, product details and delivery terms.",
   },
 ];
 
 const MILESTONES = [
-  { year: "2023", title: "The Foundation", desc: "Developing durable, hypoallergenic 316L surgical stainless steel everyday earrings that resist water and sweat." },
-  { year: "2024", title: "Atelier Prototyping", desc: "Refining lost-wax casting and durable gold-tone finishes for long-lasting anti-tarnish jewelry." },
-  { year: "2025", title: "Archival Carry Launch", desc: "Debuting our 18oz architectural canvas series with custom solid brass hardware." },
-  { year: "2026", title: "Beyond Ordinary", desc: "Expanding nationwide delivery across India with custom presentation gifting suites." },
+  { year: "01", title: "Everyday jewellery", desc: "Sculptural hoops, drops and huggies for a considered ear stack." },
+  { year: "02", title: "Gold-tone finishes", desc: "Distinct silhouettes and finishes, with practical material care guidance." },
+  { year: "03", title: "Canvas carry", desc: "Canvas tote designs to complement everyday routines." },
+  { year: "04", title: "Beyond Ordinary", desc: "Explore the collection, with delivery and exchange information available before purchase." },
 ];
 
 export function AboutPageView() {
@@ -168,9 +168,9 @@ export function AboutPageView() {
         <Container>
           <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-12 items-center">
             <div className="space-y-6">
-              <span className="micro-label text-caramel">CHRONOLOGY</span>
+              <span className="micro-label text-caramel">OUR COLLECTIONS</span>
               <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
-                From an intimate sketchbook to a global atelier.
+                Jewellery and carry for everyday rituals.
               </h2>
               <div className="space-y-6 mt-8">
                 {MILESTONES.map((m) => (

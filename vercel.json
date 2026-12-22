@@ -3,9 +3,7 @@
   "buildCommand": "astro build",
   "outputDirectory": "dist",
   "rewrites": [
-    {
-      "source": "/api/commerce/(.*)",
-      "destination": "http://137.23.36.156/wp-json/$1"
-    }
+    { "source": "/api/commerce/bazzaro/v1/products", "destination": "http://137.23.36.156/wp-json/bazzaro/v1/products" },
+    { "source": "/api/commerce/bazzaro/v1/guides", "destination": "http://137.23.36.156/wp-json/bazzaro/v1/guides" }
   ]
 }

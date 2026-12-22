@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Clock, ArrowLeft, ArrowUpRight } from "lucide-react";
-import type { Guide } from "@/lib/data/guides";
+import type { Guide } from "@/lib/types";
 
 const ARTICLE_IMAGES: Record<string, string> = {
   "stainless-steel-pvd-care": "/images/monograph_candid.jpg", // slug: stainless-steel-pvd-care
@@ -20,6 +20,10 @@ interface GuideDetailPageViewProps {
 
 export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
   const heroImg = ARTICLE_IMAGES[guide.slug] || "/images/hero_model_2k.jpg";
+  const topic = guide.slug + " " + guide.category.toLowerCase();
+  const relatedCategory = /stainless|jewellery|earring|casting/.test(topic) ? { url: "/category/jewellery/", label: "Explore stainless steel earrings" }
+    : /canvas|tote/.test(topic) ? { url: "/category/canvas/", label: "Explore canvas tote bags" }
+    : { url: "/shop/", label: "Explore the collection" };
 
   return (
     <div className="bg-canvas min-h-screen text-ink">
@@ -83,6 +87,13 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
             <p key={i}>{paragraph}</p>
           ))}
         </div>
+
+        <aside className="mt-10 rounded-brand border border-line bg-surface p-6 sm:p-8">
+          <h2 className="font-serif text-2xl text-ink">Put the guide into practice</h2>
+          <p className="mt-2 text-sm text-ink/70">Compare the actual materials, dimensions and other details on each product page before buying.</p>
+          <Link href={relatedCategory.url} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cocoa underline underline-offset-4">{relatedCategory.label}<ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <div className="mt-3 text-xs text-ink/70"><Link href="/shipping/" className="underline underline-offset-4">Delivery and exchange policy</Link></div>
+        </aside>
 
         {/* Article Footer & Nav */}
         <div className="mt-16 pt-8 border-t border-line flex flex-wrap items-center justify-between gap-4">

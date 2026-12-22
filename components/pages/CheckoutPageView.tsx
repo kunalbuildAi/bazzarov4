@@ -10,7 +10,7 @@ import { saveOrder } from "@/lib/lastOrder";
 import type { Order } from "@/lib/data/orders";
 import { createWordPressOrder } from "@/lib/wordpress";
 import { checkoutQuote, reviewCodOrder } from "@/lib/checkoutPolicy";
-import { checkHostedCheckout, beginHostedCheckout } from "@/lib/checkoutGateway";
+import { checkCommerceCheckout, beginHostedCheckout, type CommerceCapability } from "@/lib/checkoutGateway";
 import { trackCommerce } from "@/lib/analytics";
 
 type Status = "form" | "submitting" | "needs-review";
@@ -22,7 +22,10 @@ export function CheckoutPageView() {
   const { user, isLoggedIn } = useAuth();
   const [status, setStatus] = useState<Status>("form");
   const [paymentMethod, setPaymentMethod] = useState<"cod" | "online">("cod");
-  const [razorpayOrigin, setRazorpayOrigin] = useState<string | null>(null);
+  const [commerce, setCommerce] = useState<CommerceCapability | null>(null);
+  const [capabilityChecked, setCapabilityChecked] = useState(false);
+  const razorpayOrigin = commerce?.razorpayOrigin ?? null;
+  const canSubmit = paymentMethod === "cod" ? commerce?.cod === true : !!razorpayOrigin;
   const submittingRef = useRef(false);
   const requestIdRef = useRef<string | null>(null);
   const trackedCheckout = useRef(false);
@@ -47,7 +50,7 @@ export function CheckoutPageView() {
 
   useEffect(() => {
     let active = true;
-    checkHostedCheckout().then((origin) => { if (active) setRazorpayOrigin(origin); });
+    checkCommerceCheckout().then((result) => { if (active) { setCommerce(result); setCapabilityChecked(true); if (result && !result.cod && result.razorpayOrigin) setPaymentMethod("online"); } });
     return () => { active = false; };
   }, []);
 
@@ -83,6 +86,7 @@ export function CheckoutPageView() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (submittingRef.current || status !== "form" || cart.length === 0) return;
+    if (!commerce || !canSubmit) { setError("Secure checkout is currently unavailable. Your bag is saved."); return; }
     const phone = form.phone.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
     if (!/^[6-9]\d{9}$/.test(phone) || !/^\d{6}$/.test(form.postcode.trim())) {
       setError("Enter a valid Indian mobile number and six-digit pincode.");
@@ -115,13 +119,13 @@ export function CheckoutPageView() {
       };
       if (paymentMethod === "online") {
         if (!razorpayOrigin) throw new Error("Online payment unavailable");
-        const hosted = await beginHostedCheckout(orderInput, razorpayOrigin, total);
+        const hosted = await beginHostedCheckout(orderInput, commerce.origin, razorpayOrigin, total);
         if (!hosted) throw new Error("Payment handoff could not be verified");
         // Do not empty the cart or claim success before WooCommerce/Razorpay confirms payment.
         window.location.assign(hosted.url);
         return;
       }
-      const wpOrder = await createWordPressOrder(orderInput);
+      const wpOrder = await createWordPressOrder(orderInput, commerce.origin);
       const review = reviewCodOrder(wpOrder, total);
       if (review.kind !== "confirmed") {
         setError(review.message);
@@ -347,11 +351,11 @@ export function CheckoutPageView() {
               <h2 className="micro-label text-caramel border-b border-line/60 pb-3">03 · PAYMENT METHOD</h2>
               <label className="flex items-start gap-4 rounded-brand border border-line p-5 cursor-pointer">
                 <input type="radio" name="paymentMethod" value="cod" checked={paymentMethod === "cod"}
-                  onChange={() => setPaymentMethod("cod")} disabled={submitting || needsReview} className="mt-1 accent-caramel" />
+                  onChange={() => setPaymentMethod("cod")} disabled={submitting || needsReview || !commerce?.cod} className="mt-1 accent-caramel" />
                 <Banknote size={20} className="text-cocoa shrink-0" aria-hidden="true" />
                 <div>
                   <p className="font-semibold text-sm text-ink">Cash on delivery (COD)</p>
-                  <p className="mt-1 text-xs text-ink/70">Pay when your order arrives.</p>
+                  <p className="mt-1 text-xs text-ink/70">{commerce?.cod ? "Pay when your order arrives." : "Cash on delivery is currently unavailable."}</p>
                 </div>
               </label>
               {razorpayOrigin ? (
@@ -376,12 +380,12 @@ export function CheckoutPageView() {
 
             <button
               type="submit"
-              disabled={submitting || needsReview}
+              disabled={submitting || needsReview || !canSubmit}
               className="w-full bg-brand-cocoa text-ivory text-xs uppercase tracking-widest rounded-brand px-8 py-4 hover:bg-ink transition-all duration-300 disabled:opacity-50 font-semibold cursor-pointer flex items-center justify-center gap-2"
             >
               <Lock size={14} className="text-champagne" />
               <span>
-                {submitting ? "Placing your order…" : needsReview ? "Order needs review" : `Place order · ${formatPrice(total)}`}
+                {submitting ? "Placing your order…" : needsReview ? "Order needs review" : !canSubmit ? (capabilityChecked ? "Secure checkout unavailable" : "Checking checkout availability…") : `Place order · ${formatPrice(total)}`}
               </span>
             </button>
           </form>

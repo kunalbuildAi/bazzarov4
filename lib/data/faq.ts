@@ -18,15 +18,15 @@ export const FAQ_DATA: FAQCategory[] = [
       },
       {
         q: "How does your gold-tone finish compare to standard fashion plating?",
-        a: "Standard flash plating on cheap brass or alloy chips and wears off in weeks. BAZZARO jewellery is crafted on solid medical-grade 316L surgical stainless steel with a durable anti-tarnish finish. The result is resilient to everyday water, sweat, and daily wear.",
+        a: "Our gold-tone earrings use a stainless steel base. Finish durability depends on care and wear; avoid harsh chemicals and consult the care instructions for each piece.",
       },
       {
         q: "Can I wear BAZZARO earrings in the shower, pool, or gym?",
-        a: "Yes, 100%. Our 316L stainless steel pieces are fully waterproof and sweatproof. You can shower, swim, work out, and apply perfumes or lotions without worrying about tarnishing, fading, or corrosion.",
+        a: "To keep your finish looking its best, remove jewellery before swimming, bathing or strenuous exercise. Dry it after incidental moisture and avoid direct contact with perfume, lotions and cleaning chemicals.",
       },
       {
         q: "Will BAZZARO stainless steel earrings turn my skin green?",
-        a: "Never. Green skin discoloration occurs when cheap copper or brass alloys oxidize upon contact with skin sweat. BAZZARO jewellery contains zero copper, brass, or cheap base alloys. Surgical 316L stainless steel is biologically inert and will never discolor your skin.",
+        a: "Stainless steel is corrosion-resistant, but individual skin reactions and finishing materials vary. We do not guarantee that any jewellery will be suitable for every skin type.",
       },
       {
         q: "Are BAZZARO earrings safe for sensitive earlobes?",
@@ -34,7 +34,7 @@ export const FAQ_DATA: FAQCategory[] = [
       },
       {
         q: "How should I clean and care for my stainless steel jewellery?",
-        a: "Because 316L stainless steel is naturally rust-proof and tough, maintenance is simple. Simply rinse with warm water and mild soap if needed, then wipe dry with a soft cloth. Store in your complimentary linen pouch when traveling.",
+        a: "Wipe your jewellery with a soft cloth after wear. If needed, use a slightly damp cloth and mild soap, then dry thoroughly. Store separately to help protect the finish.",
       },
     ],
   },
@@ -43,15 +43,15 @@ export const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         q: "What makes BAZZARO canvas totes distinct from common canvas bags?",
-        a: "Our totes are engineered as architectural carrying objects. We utilize 18oz unbleached GOTS-certified organic cotton duck canvas (over 500 GSM), reinforced with heavy box-cross structural saddle stitching, custom antiqued solid brass hardware, and concealed interior zip pockets tailored for a 16-inch laptop.",
+        a: "Compare the individual tote listings for material weight, dimensions, stitching, pockets and closures. These details vary by style; measure your laptop before choosing a bag.",
       },
       {
         q: "How should I clean and maintain my archival canvas tote?",
-        a: "Because we use water-based non-toxic botanical pigments and natural unbleached fibers, spot cleaning with cool water and mild organic soap is recommended. Never tumble dry. Allow the bag to air dry naturally to retain its structured silhouette.",
+        a: "Spot cleaning with cool water and mild soap is recommended. Test on a small inconspicuous area first. Never tumble dry. Allow the bag to air dry naturally to retain its structured silhouette.",
       },
       {
         q: "Does the canvas soften and develop a patina?",
-        a: "Yes. Heavy unbleached cotton is like raw selvedge denim: it breaks in gracefully according to your carrying posture while preserving its structural strength for decades.",
+        a: "Yes. Heavy unbleached cotton is like raw selvedge denim: it breaks in gracefully according to your carrying posture with regular wear.",
       },
     ],
   },

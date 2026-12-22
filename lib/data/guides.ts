@@ -5,13 +5,13 @@ export const guides: Guide[] = [
   {
     slug: "stainless-steel-pvd-care",
     title: "Stainless Steel Gold-Tone Care: The Anti-Tarnish Manual",
-    excerpt: "Surgical-grade 316L stainless steel with an anti-tarnish gold-tone finish is 100% waterproof and built to endure. Here is how to maintain its radiant finish.",
+    excerpt: "A practical routine for caring for stainless steel earrings and keeping gold-tone finishes looking their best.",
     category: "Jewellery Care",
     publishedAt: "2026-06-15",
     readTime: "4 min read",
     content: [
-      "316L surgical-grade stainless steel with an anti-tarnish gold-tone finish is virtually indestructible: 100% waterproof, sweatproof, and resistant to environmental oxidation. Unlike cheap brass or fashion alloys, it will never flake, rust, or turn your skin green.",
-      "You can comfortably wear BAZZARO earrings in the shower, during high-intensity gym sessions, and through humid monsoons. The surgical steel base and durable finish provide high resistance to moisture and daily wear.",
+      "Stainless steel is corrosion-resistant, but no jewellery finish is indestructible. Gold-tone surfaces can be affected by repeated exposure to moisture, sweat, abrasion and cosmetics.",
+      "For longer-lasting finishes, remove earrings before bathing, swimming or exercising when possible. Dry them after incidental moisture exposure, and avoid direct contact with perfume and cleaning products.",
       "To maintain mirror luster, simply rinse with lukewarm water and mild organic soap if needed, then wipe dry with a soft cloth. Store each pair in its unbleached linen pouch when traveling to prevent scratch friction from keys or other hard items.",
     ],
   },
@@ -19,14 +19,14 @@ export const guides: Guide[] = [
     slug: "lost-wax-casting-atelier",
     title: "Precision Metallurgy: From Sculpted Wax to Surgical Steel",
     excerpt:
-      "Inside our atelier: how our sculptural earrings and chunky hoops are cast and finished for lifelong waterproof wear.",
+      "How lost-wax casting can create sculptural shapes and the design details to consider when shopping for earrings.",
     category: "Craftsmanship",
     publishedAt: "2026-06-01",
     readTime: "5 min read",
     content: [
-      "Every BAZZARO jewellery piece begins with a sculpted physical wax model. We carve organic silhouettes by hand, exploring fluid contours and balanced weight distribution.",
+      "Lost-wax casting begins with a model, traditionally shaped from wax. The method can reproduce sculptural forms and organic curves. Actual manufacturing methods vary by product.",
       "Once perfected, the wax form is encased in a ceramic investment plaster and placed in a high-temperature kiln. The wax melts away entirely, hence 'lost wax', leaving behind a pristine negative cavity of microscopic precision.",
-      "Certified surgical 316L stainless steel is cast into the chamber, filling every contour. After cooling, each piece is hand-deburred, ultrasonic cleaned, polished to a mirror sheen, and given a protective anti-tarnish gold-tone finish.",
+      "After casting, metal pieces can be polished and finished. When choosing earrings, check the actual product material, dimensions, closure type and finish; a finish description does not prove a lifetime warranty.",
     ],
   },
   {
@@ -61,13 +61,13 @@ export const guides: Guide[] = [
     slug: "caring-for-canvas-totes",
     title: "A Guide to Caring for Archival Canvas Carry",
     excerpt:
-      "18oz unbleached organic cotton duck canvas is engineered for decades. Here is how to maintain the weave.",
+      "Simple cleaning and storage habits for heavyweight canvas tote bags.",
     category: "Care",
     publishedAt: "2026-04-18",
     readTime: "3 min read",
     content: [
       "Natural unbleached duck canvas softens gracefully over time. Small smudges can be spot-cleaned with a cool damp cloth and mild organic soap rather than washing the entire tote.",
-      "Because our pieces are screenprinted with non-toxic botanical water-based pigments, avoid chlorine bleaches and petroleum solvents.",
+      "Printed or dyed canvas can be sensitive to harsh chemicals. Avoid chlorine bleach and solvents; test a mild cleaner on an inconspicuous spot first.",
       "Air dry flat or hang away from harsh direct sunlight. Never tumble dry: gentle air drying keeps the canvas weave taut and the solid brass hardware spotless.",
     ],
   },
@@ -80,9 +80,9 @@ export const guides: Guide[] = [
     publishedAt: "2026-04-01",
     readTime: "4 min read",
     content: [
-      "An everyday tote should fit a 15 or 16-inch laptop, water flask, leather notebook, and personal essentials with room to spare.",
-      "Our interior pockets feature brass zipper security so passport, keys, and phone stay upright and accessible rather than sinking to the bottom of the bag.",
-      "Check the handle drop: a 28cm drop provides comfortable shoulder clearance even over heavyweight winter coats.",
+      "Measure your laptop and daily essentials before you choose a tote. Compare their dimensions against the listed bag dimensions, including the opening and any padded compartment.",
+      "Check the individual listing for pockets and closures, especially if you carry keys, a phone or travel documents.",
+      "Check the handle drop and whether the bag can be comfortably carried over the clothes you normally wear.",
     ],
   },
 ];

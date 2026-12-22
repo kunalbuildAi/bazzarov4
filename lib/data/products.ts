@@ -1482,6 +1482,9 @@ function omitUnverifiedMaterialClaims(value: string): string {
     .replace(/\b(?:100%\s+)?hypoallergenic\s+/gi, "")
     .replace(/\b(?:100%\s+)?hypoallergenic\b/gi, "material suitability varies")
     .replace(/guaranteed\s+zero\s+green\s+skin/gi, "corrosion-resistant material")
+    .replace(/100%\s+waterproof,?\s*(?:and|&)?\s*/gi, "")
+    .replace(/GOTS[- ]certified/gi, "")
+    .replace(/\s{2,}/g, " ")
     .trim();
 }
 function safeProductCopy(product: Product): Product {
@@ -1490,18 +1493,22 @@ function safeProductCopy(product: Product): Product {
     description: omitUnverifiedMaterialClaims(product.description),
     details: product.details.map(omitUnverifiedMaterialClaims),
     seoDescription: product.seoDescription ? omitUnverifiedMaterialClaims(product.seoDescription) : undefined,
+    seoTitle: product.seoTitle ? omitUnverifiedMaterialClaims(product.seoTitle) : undefined,
+    material: product.material ? omitUnverifiedMaterialClaims(product.material) : undefined,
+    bestFor: product.bestFor?.map(omitUnverifiedMaterialClaims),
+    keywords: product.keywords?.filter(k => !/hypoallergenic|nickel[- ]free|guaranteed zero/i.test(k)),
   };
 }
 
 async function loadProducts(): Promise<Product[]> {
-  if (!wordpressEnabled && !medusaEnabled) return products.map(safeProductCopy);
+  if (!wordpressEnabled && !medusaEnabled) return products.map(p => safeProductCopy({...p, stock: undefined}));
   try {
     const remote = wordpressEnabled
       ? await fetchWordPressProducts()
       : await fetchMedusaProducts();
-    if (!remote.length) return products.map(safeProductCopy);
+    if (!remote.length) return products.map(p => safeProductCopy({...p, stock: undefined}));
     // Base catalog from products.ts maintains rich editorial details & fine jewellery.
-    const localMap = new Map(products.map((p) => [p.slug, p]));
+    const localMap = new Map<string, Product>(products.map((p) => [p.slug, {...p, stock: undefined}]));
     for (const r of remote) {
       if (localMap.has(r.slug)) {
         const local = localMap.get(r.slug)!;
@@ -1511,7 +1518,7 @@ async function loadProducts(): Promise<Product[]> {
           description: r.description || local.description,
           price: Number.isFinite(r.price) && r.price > 0 ? r.price : local.price,
           compareAtPrice: r.compareAtPrice ?? local.compareAtPrice,
-          stock: r.stock ?? local.stock,
+          stock: typeof r.stock === "number" && Number.isFinite(r.stock) && r.stock >= 0 ? r.stock : undefined,
           isNew: r.isNew ?? local.isNew,
           isSale: r.isSale ?? local.isSale,
           material: r.material || local.material,
@@ -1528,7 +1535,7 @@ async function loadProducts(): Promise<Product[]> {
     }
     return Array.from(localMap.values()).map(safeProductCopy);
   } catch {
-    return products.map(safeProductCopy);
+    return products.map(p => safeProductCopy({...p, stock: undefined}));
   }
 }
 

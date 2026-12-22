@@ -1,4 +1,4 @@
-import { Product } from "@/lib/types";
+import type { Product } from "@/lib/types";
 
 /** Unknown availability cannot be treated as confirmed inventory. */
 export function isInStock(product: Product): boolean {

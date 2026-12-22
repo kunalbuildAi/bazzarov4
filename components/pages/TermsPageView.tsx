@@ -25,7 +25,7 @@ export function TermsPageView() {
               1. Atelier Nature of Creations
             </h2>
             <p>
-              Each BAZZARO joaillerie piece and canvas carry item is handcrafted in deliberate, numbered batches. Due to organic lost-wax cast metallurgy, slight variations in texture, satin lustre, and molten contours are hallmarks of authentic artisan fabrication, not factory flaws.
+              Product photographs and descriptions show each design. Natural variations in colour and finish may occur; contact us if a delivered item differs materially from its description.
             </p>
           </section>
 
@@ -34,7 +34,7 @@ export function TermsPageView() {
               2. Hallmark &amp; Material Certification
             </h2>
             <p>
-              All BAZZARO anti-tarnish joaillerie is crafted from certified surgical 316L stainless steel, hypoallergenic, waterproof, and finished to a permanent mirror or hammered polish. Every precious edition is inspected, laser-hallmarked, and accompanied by a signed Certificate of Provenance. Canvas editions are engineered with 100% heavyweight 18oz GOTS-certified organic cotton duck.
+              Refer to the individual product page for the materials, dimensions and applicable care guidance. Product-specific guarantees or certifications apply only where expressly stated and documented.
             </p>
           </section>
 

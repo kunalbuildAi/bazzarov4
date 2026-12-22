@@ -20,7 +20,7 @@ test("missing API response does not confirm an order", () => {
 test("rejected, pending, mismatched or non-INR order is not confirmed", () => {
   for (const result of [{id:9,status:"failed",total:1499},
       {id:9,status:"pending",total:1499},{id:9,status:"processing",total:1644},
-      {id:9,status:"processing",total:1499,currency:"USD"}]) {
+      {id:9,status:"processing",total:1499,currency:"USD"}, {id:9,status:"processing",total:1499}]) {
     assert.equal(reviewCodOrder(result,1499).kind,"review");
   }
 });

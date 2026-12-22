@@ -1,4 +1,6 @@
-import { Product, Guide, Category, SubCategory } from "@/lib/types";
+import type { Product, Guide } from "@/lib/types";
+import { checkoutQuote } from "./checkoutPolicy.ts";
+import { isInStock } from "./inventory.ts";
 
 export const SITE =
   (typeof process !== "undefined" && process?.env?.PUBLIC_SITE_URL) ||
@@ -18,9 +20,6 @@ export function productJsonLd({
   const absoluteImages = images.map((img) =>
     img.startsWith("http") ? img : `${SITE}${img.startsWith("/") ? "" : "/"}${img}`
   );
-  if (absoluteImages.length === 0) {
-    absoluteImages.push(`${SITE}/icon.svg`);
-  }
 
   const isJewellery = product.categorySlug === "jewellery";
 
@@ -29,9 +28,9 @@ export function productJsonLd({
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: absoluteImages.length === 1 ? absoluteImages[0] : absoluteImages,
-    sku: product.slug,
-    mpn: `BAZ-${product.slug.toUpperCase()}`,
+    ...(absoluteImages.length ? { image: absoluteImages } : {}),
+    url: `${SITE}/product/${product.slug}/`,
+    "@id": `${SITE}/product/${product.slug}/#product`,
     itemCondition: "https://schema.org/NewCondition",
     brand: {
       "@type": "Brand",
@@ -44,22 +43,12 @@ export function productJsonLd({
     ...(product.material ? { material: product.material } : {}),
     ...(product.dimensions ? { size: product.dimensions } : {}),
     color: product.colors.join(", "),
-    countryOfOrigin: {
-      "@type": "Country",
-      name: "India",
-    },
     offers: {
       "@type": "Offer",
       url: `${SITE}/product/${product.slug}/`,
       priceCurrency: product.currency || "INR",
       price: product.price,
-      priceValidUntil: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365)
-        .toISOString()
-        .slice(0, 10),
-      availability:
-        product.stock === 0
-          ? "https://schema.org/OutOfStock"
-          : "https://schema.org/InStock",
+      availability: isInStock(product) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       seller: {
         "@type": "Organization",
         name: "BAZZARO",
@@ -70,14 +59,13 @@ export function productJsonLd({
         applicableCountry: "IN",
         returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
         merchantReturnDays: 7,
-        returnMethod: "https://schema.org/ReturnByMail",
-        returnFees: "https://schema.org/FreeReturn",
+        merchantReturnLink: `${SITE}/shipping/`,
       },
       shippingDetails: {
         "@type": "OfferShippingDetails",
         shippingRate: {
           "@type": "MonetaryAmount",
-          value: product.price >= 999 ? "0" : "99",
+          value: checkoutQuote(product.price, true).shippingCost,
           currency: "INR",
         },
         shippingDestination: {
@@ -95,7 +83,7 @@ export function productJsonLd({
           transitTime: {
             "@type": "QuantitativeValue",
             minValue: 2,
-            maxValue: 4,
+            maxValue: 6,
             unitCode: "d",
           },
         },
@@ -111,63 +99,20 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": ["Organization", "OnlineStore"],
     name: "BAZZARO",
-    alternateName: [
-      "Bazaaro",
-      "Bazaro",
-      "Bazaaro Bag",
-      "Bazzaro Bag",
-      "Bazarro",
-      "BAZZARO Bags",
-      "Bazaaro Bags",
-      "Bazaaro Purse",
-      "BAZZARO Atelier",
-    ],
-    legalName: "BAZZARO Atelier Privé",
+    "@id": `${SITE}/#organization`,
     url: SITE,
-    logo: `${SITE}/icon.svg`,
-    image: `${SITE}/images/hero_model_2k.jpg`,
-    description:
-      "Modern Indian atelier crafting waterproof 316L surgical stainless steel earrings and archival 18oz organic canvas carry. Gold-tone finishes and everyday designs.",
+    logo: `${SITE}/images/bazzaro_logo_dark_v2.png`,
+    description: "Indian online store offering stainless steel earrings and canvas tote bags.",
     slogan: "Beyond Ordinary. Craft as Devotion.",
     currenciesAccepted: "INR",
-    paymentAccepted: "Credit Card, Debit Card, UPI, Net Banking, Cash on Delivery",
-    priceRange: "₹600 - ₹2,500",
-    foundingLocation: {
-      "@type": "Place",
-      name: "India",
+    areaServed: "IN",
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: "IN",
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: 7,
+      merchantReturnLink: `${SITE}/shipping/`,
     },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Colaba Causeway, Fort",
-      addressLocality: "Mumbai",
-      addressRegion: "Maharashtra",
-      postalCode: "400001",
-      addressCountry: "IN",
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-        ],
-        opens: "10:00",
-        closes: "20:00",
-      },
-    ],
-    knowsAbout: [
-      "316L Stainless Steel",
-      "Waterproof Stainless Steel Jewellery",
-      "Hypoallergenic Earrings",
-      "Anti-Tarnish Jewellery",
-      "Lost-Wax Casting",
-      "Chunky Hoop Earrings",
-      "GOTS-Certified Organic Canvas Totes",
-    ],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -187,7 +132,8 @@ export function websiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "BAZZARO",
-    alternateName: ["Bazaaro", "Bazaro", "Bazaaro Bag", "BAZZARO Bag"],
+    "@id": `${SITE}/#website`,
+    publisher: { "@id": `${SITE}/#organization` },
     url: SITE,
     description:
       "Shop waterproof stainless steel earrings, chunky hoops, baroque pearl drops, and 18oz organic canvas tote bags in India.",
@@ -269,10 +215,10 @@ export function articleJsonLd(guide: Guide) {
     headline: guide.title,
     description: guide.excerpt,
     url: `${SITE}/guide/${guide.slug}/`,
-    image: `${SITE}/images/hero_model_2k.jpg`,
+    ...( /^\d{4}-\d{2}-\d{2}$/.test(guide.publishedAt) ? { datePublished: guide.publishedAt } : {}),
     author: {
       "@type": "Organization",
-      name: "BAZZARO Atelier Directorate",
+      name: "BAZZARO",
       url: SITE,
     },
     publisher: {
@@ -280,7 +226,7 @@ export function articleJsonLd(guide: Guide) {
       name: "BAZZARO",
       logo: {
         "@type": "ImageObject",
-        url: `${SITE}/icon.svg`,
+        url: `${SITE}/images/bazzaro_logo_dark_v2.png`,
       },
     },
     mainEntityOfPage: {
@@ -288,4 +234,9 @@ export function articleJsonLd(guide: Guide) {
       "@id": `${SITE}/guide/${guide.slug}/`,
     },
   };
+}
+
+/** Remote product and article text is untrusted. Prevent HTML script breakout. */
+export function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 }

@@ -6,26 +6,32 @@ payment credentials or customer data through an unverified or unencrypted path.
 
 Use the existing WooCommerce store with the official Razorpay plugin
 (https://razorpay.com/docs/payments/payment-gateway/ecommerce-plugins/woocommerce/integration-steps).
-The checked-in frontend handoff is disabled unless PUBLIC_RAZORPAY_CHECKOUT_ORIGIN
-is explicitly configured as the HTTPS origin of the trusted WooCommerce hosted
-checkout AND GET /api/commerce/bazzaro/v2/checkout-capabilities confirms the
-gateway is available. The browser never handles payment card/CVC details.
+The checked-in frontend disables both COD and Razorpay until a trusted bare HTTPS
+`PUBLIC_COMMERCE_ORDER_ORIGIN` is configured and GET `/wp-json/bazzaro/v2/checkout-capabilities`
+reports the appropriate enabled capability. Razorpay also requires
+`PUBLIC_RAZORPAY_CHECKOUT_ORIGIN` matching the returned payment origin. The browser
+sends order info directly to the trusted HTTPS origin, refusing redirects. The old
+Vercel proxy is narrowed to public product and guide reads; no PII goes through it.
+Allow only the approved Vercel storefront/preview origins using narrow CORS;
+reject untrusted Origins and enforce request validation/rate limits server-side.
+The browser never handles payment card/CVC details.
 Do not enable until staging tests pass. No key secret goes in browser or git.
 
 ## Backend implementation contract (requires actual WordPress plugin source)
 1. Install or verify the official Razorpay WooCommerce plugin in **test mode**.
    Require HTTPS to the WordPress server, and update the Vercel commerce rewrite
-   to the verified HTTPS backend before handling customer details.
-2. GET /bazzaro/v2/checkout-capabilities returns
-   { "razorpay": true, "paymentOrigin": "https://<actual secure WooCommerce origin>" }
+   to the verified HTTPS backend for public data when available. Customer data must use direct HTTPS on the explicitly configured order origin.
+2. GET /wp-json/bazzaro/v2/checkout-capabilities returns
+   { "cod": true, "razorpay": true, "paymentOrigin": "https://<actual secure WooCommerce origin>" }
    only if payment gateway is enabled and the backend contract is ready.
-3. POST /bazzaro/v2/checkout receives validated domestic recipient, item slugs,
+3. POST /wp-json/bazzaro/v2/checkout receives validated domestic recipient, item slugs,
    qty, variants, expectedTotal, currency=INR, paymentMethod=online,
    clientRequestId. Resolve canonical product IDs/variants, prices, stock,
    tax-inclusive price treatment, shipping and discount exclusively on server.
    Confirmed merchant policies: free delivery above ₹999; ₹99 otherwise; 5% off
    all prepaid orders; never add included GST once more.
    Check expected total before placing order; return a 409 on price/stock mismatch.
+   POST `/wp-json/bazzaro/v2/orders` is the separate COD endpoint; validate the same request totals and persist exactly one confirmed COD order. Return `id`, `orderNumber`, `status`, `total`, and `currency: "INR"`.
 4. Enforce durable uniqueness on clientRequestId (idempotent retry), rate limits
    and input validation. Persist exactly one pending WooCommerce order and return
    { "status":"pending_payment", "orderId":"...", "currency":"INR",

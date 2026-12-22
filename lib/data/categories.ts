@@ -5,9 +5,9 @@ export const categories: Category[] = [
   {
     slug: "jewellery",
     name: "Fine Jewellery",
-    description: "Sculptural Surgical 316L Stainless Steel hoop earrings, drops, and huggies. 100% waterproof, hypoallergenic, and anti-tarnish.",
+    description: "Sculptural stainless steel hoop earrings, drops, and huggies with gold-tone finishes.",
     seoTitle: "Anti-Tarnish Stainless Steel Jewellery & Earrings | BAZZARO",
-    seoDescription: "Shop waterproof 316L stainless steel earrings and chunky hoops. 100% hypoallergenic, sweatproof, and anti-tarnish across India.",
+    seoDescription: "Shop stainless steel earrings and chunky hoops in India. Explore classic and sculptural gold-tone designs.",
     subCategories: [
       {
         slug: "earrings",
@@ -20,9 +20,9 @@ export const categories: Category[] = [
     slug: "canvas",
     name: "Canvas Totes",
     description:
-      "100% heavyweight cotton canvas art-print totes at ₹600: durable, spacious, and screen-printed by BAZZARO.",
-    seoTitle: "BAZZARO Bags & Canvas Art Totes (₹600) | Heavy Organic Carry",
-    seoDescription: "Shop authentic BAZZARO bags and 100% heavyweight cotton canvas art-print tote bags for flat ₹600. Aesthetic prints, reinforced stitching, 38x40cm volume, and fast insured delivery across India.",
+      "Heavyweight cotton canvas art-print totes in a range of designs and sizes.",
+    seoTitle: "BAZZARO Canvas Art Tote Bags | Everyday Carry",
+    seoDescription: "Shop BAZZARO heavyweight canvas art-print tote bags. Compare dimensions, prints and details before choosing your everyday carry.",
     subCategories: [
       {
         slug: "everyday",
@@ -35,9 +35,9 @@ export const categories: Category[] = [
     slug: "botanical-floral",
     name: "Botanical & Floral",
     description:
-      "Vintage botanical studies, rose illustrations, and loose wildflower meadows printed on cream canvas for ₹600.",
-    seoTitle: "Vintage Botanical & Floral Canvas Totes (₹600) | BAZZARO",
-    seoDescription: "Shop aesthetic vintage floral and botanical canvas tote bags for ₹600 at BAZZARO. Featuring vintage roses, blush blooms, and wildflowers on natural cotton.",
+      "Vintage botanical studies, rose illustrations, and loose wildflower meadows printed on cream canvas.",
+    seoTitle: "Vintage Botanical & Floral Canvas Totes | BAZZARO",
+    seoDescription: "Shop aesthetic vintage floral and botanical canvas tote bags at BAZZARO. Featuring vintage roses, blush blooms, and wildflowers on natural cotton.",
     subCategories: [
       {
         slug: "everyday",
@@ -50,9 +50,9 @@ export const categories: Category[] = [
     slug: "anime-manga",
     name: "Architectural & Studio",
     description:
-      "Minimalist architectural studies and graphic storyboard panels on heavy unbleached cream cotton canvas for ₹600.",
-    seoTitle: "Architectural & Studio Canvas Tote Bags (₹600) | BAZZARO",
-    seoDescription: "Shop architectural and studio graphic canvas totes for ₹600 at BAZZARO. Bold geometric linework on durable 100% cotton canvas with fast pan-India delivery.",
+      "Minimalist architectural studies and graphic storyboard panels on heavy unbleached cream cotton canvas.",
+    seoTitle: "Architectural & Studio Canvas Tote Bags | BAZZARO",
+    seoDescription: "Shop architectural and studio graphic canvas totes at BAZZARO. Bold geometric linework on durable 100% cotton canvas with fast pan-India delivery.",
     subCategories: [
       {
         slug: "everyday",
@@ -65,9 +65,9 @@ export const categories: Category[] = [
     slug: "graphic-prints",
     name: "Graphic & Art",
     description:
-      "Whimsical penguins, mindful statements, wizarding iconography, and artist sketchbook prints for ₹600.",
-    seoTitle: "Graphic Print & Slogan Canvas Totes (₹600) | BAZZARO",
-    seoDescription: "Explore graphic art and slogan canvas totes for ₹600 at BAZZARO. Slogan prints, penguin parade, and sketchbook art on heavy cotton canvas with fast shipping.",
+      "Whimsical penguins, mindful statements, wizarding iconography, and artist sketchbook prints.",
+    seoTitle: "Graphic Print & Slogan Canvas Totes | BAZZARO",
+    seoDescription: "Explore graphic art and slogan canvas totes at BAZZARO. Slogan prints, penguin parade, and sketchbook art on heavy cotton canvas with fast shipping.",
     subCategories: [
       {
         slug: "everyday",

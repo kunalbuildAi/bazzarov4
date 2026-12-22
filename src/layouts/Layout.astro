@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import { StoreAppShell } from "@/components/layout/StoreAppShell";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { organizationJsonLd, websiteJsonLd, serializeJsonLd } from "@/lib/jsonld";
 import { getProductsAsync } from "@/lib/data/products";
 import { productImage } from "@/lib/images";
 
@@ -105,12 +105,12 @@ const extraSchemas = jsonLd
     />
 
     <!-- Core Entity Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(orgJson)} />
-    <script type="application/ld+json" set:html={JSON.stringify(siteJson)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(orgJson)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(siteJson)} />
 
     <!-- Page Specific Structured Data (Product, Breadcrumbs, FAQ, Article, Collection) -->
     {extraSchemas.map((schema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
     ))}
   </head>
   <body class="min-h-screen flex flex-col bg-canvas text-ink font-sans selection:bg-brand-caramel selection:text-ivory overflow-x-clip">
