@@ -75,7 +75,7 @@ export function ProductPageView({
                   <p className="mb-2 text-xs text-muted">
                     {brand ? brand.name : category?.name ?? "BAZZARO"}
                   </p>
-                  <h1 className="font-sans text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.1] tracking-tight text-ink font-medium">
+                  <h1 className="font-serif text-[clamp(2rem,3.2vw,3rem)] leading-[1.03] tracking-tight text-ink font-medium">
                     {product.name}
                   </h1>
                 </div>
@@ -158,30 +158,16 @@ export function ProductPageView({
                   label="Core Material"
                   value={product.material ?? (product.categorySlug === "jewellery" ? "316L Surgical Stainless Steel" : "18oz Cotton Canvas")}
                 />
-                <Fact
-                  label="Weight & Feel"
-                  value={
-                    product.categorySlug === "jewellery" || /earrings|ring|pendant/i.test(product.slug)
-                      ? (/earrings/i.test(product.slug) ? "7.2g · Featherlight ear comfort" : "9.8g · Solid metal weight")
-                      : "480g · Dense structured canvas"
-                  }
-                />
+                {product.details.find((detail) => /\b\d+(?:\.\d+)?\s*g\b/i.test(detail)) && (
+                  <Fact label="Weight &amp; feel" value={product.details.find((detail) => /\b\d+(?:\.\d+)?\s*g\b/i.test(detail))!} />
+                )}
                 <Fact
                   label="Dimensions"
-                  value={dimensions ?? product.dimensions ?? "Handcrafted standard"}
+                  value={dimensions ?? product.dimensions ?? "See product details"}
                 />
-                <Fact
-                  label="Closure / Post"
-                  value={
-                    product.categorySlug === "jewellery" || /earrings|ring|pendant/i.test(product.slug)
-                      ? (/earrings/i.test(product.slug) ? "Surgical 316L post / secure click" : "Comfort rounded profile")
-                      : "Reinforced webbing handles"
-                  }
-                />
-                <Fact
-                  label="Skin Safety"
-                  value="100% Nickel & Lead Free"
-                />
+                {product.categorySlug === "jewellery" && (
+                  <Fact label="Material care" value="Check suitability for metal sensitivities" />
+                )}
                 <Fact
                   label="Sizing"
                   value={sizing}
@@ -279,7 +265,7 @@ export function ProductPageView({
           currentSlug={product.slug}
           imageSrcBySlug={recentImageSrcBySlug}
         />
-        <TrackView slug={product.slug} />
+        <TrackView slug={product.slug} price={product.price} />
         <StickyAddBar product={product} image={galleryImages[0]} />
       </Container>
     </div>

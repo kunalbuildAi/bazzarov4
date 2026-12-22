@@ -112,9 +112,9 @@ export function ProductOptions({
           className="group w-full relative overflow-hidden bg-brand hover:bg-ink text-white px-6 py-4 text-[13px] font-bold uppercase tracking-[0.06em] transition-all duration-300 rounded-brand flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
         >
           <Zap className="size-4 text-champagne fill-champagne" />
-          <span>Buy with UPI / Card · Extra 5% Off</span>
+          <span>Buy now</span>
           <span className="text-micro bg-white/20 px-2 py-0.5 rounded-brand font-sans tabular-nums normal-case tracking-normal">
-            ₹{Math.round(product.price * 0.95)}
+            ₹{product.price}
           </span>
         </button>
 
@@ -135,7 +135,7 @@ export function ProductOptions({
         {/* Micro-incentive note */}
         <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-muted">
           <ShieldCheck className="size-3.5 text-brand-cocoa" />
-          <span>Guaranteed Safe Checkout · UPI, Credit/Debit, Netbanking & COD</span>
+          <span>Cash on delivery available</span>
         </div>
       </div>
 

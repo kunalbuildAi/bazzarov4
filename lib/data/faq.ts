@@ -14,7 +14,7 @@ export const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         q: "What material is BAZZARO jewellery crafted from?",
-        a: "All BAZZARO jewellery is crafted from certified surgical-grade 316L stainless steel with an anti-tarnish gold-tone finish. It is 100% waterproof, sweatproof, rust-resistant, hypoallergenic, and will never turn your skin green.",
+        a: "Our jewellery uses 316L stainless steel with a gold-tone finish. Follow the product care instructions and avoid harsh chemicals.",
       },
       {
         q: "How does your gold-tone finish compare to standard fashion plating?",
@@ -30,7 +30,7 @@ export const FAQ_DATA: FAQCategory[] = [
       },
       {
         q: "Are BAZZARO earrings safe for sensitive earlobes?",
-        a: "Yes, absolutely. 316L stainless steel is medical and surgical grade, the exact grade used in surgical tools and piercing studs. It is completely nickel-free, lead-free, and hypoallergenic, making it ideal for easily irritated or sensitive ears.",
+        a: "Our jewellery uses 316L stainless steel. Skin sensitivities vary; if you have a known metal allergy, check the specific material details before wearing.",
       },
       {
         q: "How should I clean and care for my stainless steel jewellery?",
@@ -81,7 +81,7 @@ export const FAQ_DATA: FAQCategory[] = [
       },
       {
         q: "What are the shipping fees across India?",
-        a: "We offer complimentary insured express shipping across India on all orders over ₹999. For orders below, a flat dispatch fee of ₹99 applies.",
+        a: "We offer complimentary insured express shipping across India on all orders over ₹999. For orders of ₹999 or less, a ₹99 shipping fee applies.",
       },
     ],
   },
@@ -90,11 +90,11 @@ export const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         q: "What is the BAZZARO returns policy?",
-        a: "We offer a 7-day hassle-free return or exchange window for unworn jewellery and unused totes in their original presentation packaging with security tags intact. Custom monogrammed items are final sale.",
+        a: "We offer a 7-day exchange or store-credit window for unworn jewellery and unused totes in their original presentation packaging with security tags intact. Custom monogrammed items are final sale.",
       },
       {
-        q: "How do I initiate a return or exchange?",
-        a: "Reach out to concierge@bazzaro.in or message our WhatsApp desk with your order number. We will arrange a complimentary insured courier pickup directly from your doorstep.",
+        q: "How do I request an exchange or store credit?",
+        a: "Reach out to concierge@bazzaro.in or message our WhatsApp desk with your order number. Our team will confirm eligibility and pickup instructions.",
       },
     ],
   },

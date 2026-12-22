@@ -7,8 +7,9 @@ import {
   useMemo,
   useSyncExternalStore,
 } from "react";
-import { Order, mockOrders } from "@/lib/data/orders";
-import { wordpressEnabled } from "@/lib/wordpress";
+import type { Order } from "@/lib/data/orders";
+import { getFirebaseAuth } from "@/lib/firebase";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 
 export interface UserAddress {
   id: string;
@@ -46,21 +47,32 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-const STORAGE_KEY = "bazzaro-auth-user-v2";
+const STORAGE_KEY = "bazzaro-auth-user-v3";
 
-const DEFAULT_DEMO_ADDRESSES: UserAddress[] = [
-  {
-    id: "addr-1",
-    fullName: "Eleanor Vance",
-    phone: "+91 98110 24890",
-    addressLine1: "Residence 4B, The Oberoi Enclave",
-    addressLine2: "Golf Links",
-    city: "New Delhi",
-    state: "Delhi",
-    postalCode: "110003",
-    isDefault: true,
-  },
-];
+// Local profile data is never proof of authentication.
+const normalPhone = (value?: string | null) => (value || "").replace(/\D/g, "");
+let verifiedPhone: string | null = null;
+let observeAuth = false;
+const verifiedListeners = new Set<() => void>();
+function subscribeVerified(listener: () => void) {
+  verifiedListeners.add(listener);
+  if (!observeAuth) {
+    observeAuth = true;
+    try {
+      const auth = getFirebaseAuth();
+      if (auth) onAuthStateChanged(auth, (user) => {
+        verifiedPhone = user?.phoneNumber || null;
+        verifiedListeners.forEach((l) => l());
+      });
+    } catch {
+      verifiedPhone = null;
+    }
+  }
+  return () => { verifiedListeners.delete(listener); };
+}
+function useVerifiedPhone() {
+  return useSyncExternalStore(subscribeVerified, () => verifiedPhone, () => null);
+}
 
 // Persistent store helper (identical to store.tsx pattern)
 function createPersistedAuthStore<T>(key: string, fallback: T) {
@@ -126,27 +138,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     () => null
   );
 
-  const isLoggedIn = Boolean(user && user.phone);
+  const firebasePhone = useVerifiedPhone();
+  const isLoggedIn = Boolean(user && firebasePhone && normalPhone(user.phone) === normalPhone(firebasePhone));
 
   const login = useCallback(
     (phone: string, email = "", name = "") => {
-      const current = authStore.getSnapshot();
-      const newUser: UserProfile = {
-        phone,
-        email: email || current?.email || "client@bazzaro.in",
-        fullName: name || current?.fullName || "Private Atelier Client",
-        memberSince: current?.memberSince || "2026",
-        tier: current?.tier || "Tier I Client",
-        addresses: current?.addresses?.length ? current.addresses : DEFAULT_DEMO_ADDRESSES,
-        orders: current?.orders?.length ? current.orders : (wordpressEnabled ? [] : mockOrders),
-      };
-      authStore.set(newUser);
+      let authPhone: string | null | undefined;
+      try { authPhone = getFirebaseAuth()?.currentUser?.phoneNumber; } catch { return; }
+      if (!authPhone || normalPhone(phone) !== normalPhone(authPhone)) return;
+      const saved = authStore.getSnapshot();
+      const current = saved && normalPhone(saved.phone) === normalPhone(authPhone) ? saved : null;
+      authStore.set({
+        phone: authPhone,
+        email: email || current?.email || "",
+        fullName: name || current?.fullName || "BAZZARO client",
+        memberSince: current?.memberSince || String(new Date().getFullYear()),
+        tier: current?.tier || "Client",
+        addresses: current?.addresses || [],
+        orders: [],
+      });
     },
     []
   );
 
   const logout = useCallback(() => {
     authStore.set(null);
+    try { const auth = getFirebaseAuth(); if (auth) void signOut(auth).catch(() => {}); } catch {}
   }, []);
 
   const updateProfile = useCallback((data: Partial<UserProfile>) => {
@@ -155,6 +172,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     authStore.set({
       ...current,
       ...data,
+      phone: current.phone,
     });
   }, []);
 
@@ -207,7 +225,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<AuthContextValue>(
     () => ({
-      user,
+      user: isLoggedIn ? user : null,
       isLoggedIn,
       login,
       logout,
@@ -241,27 +259,32 @@ export function useAuth(): AuthContextValue {
     () => null
   );
 
-  const isLoggedIn = Boolean(user && user.phone);
+  const firebasePhone = useVerifiedPhone();
+  const isLoggedIn = Boolean(user && firebasePhone && normalPhone(user.phone) === normalPhone(firebasePhone));
 
   const login = useCallback(
     (phone: string, email = "", name = "") => {
-      const current = authStore.getSnapshot();
-      const newUser: UserProfile = {
-        phone,
-        email: email || current?.email || "client@bazzaro.in",
-        fullName: name || current?.fullName || "Private Atelier Client",
-        memberSince: current?.memberSince || "2026",
-        tier: current?.tier || "Tier I Client",
-        addresses: current?.addresses?.length ? current.addresses : DEFAULT_DEMO_ADDRESSES,
-        orders: current?.orders?.length ? current.orders : (wordpressEnabled ? [] : mockOrders),
-      };
-      authStore.set(newUser);
+      let authPhone: string | null | undefined;
+      try { authPhone = getFirebaseAuth()?.currentUser?.phoneNumber; } catch { return; }
+      if (!authPhone || normalPhone(phone) !== normalPhone(authPhone)) return;
+      const saved = authStore.getSnapshot();
+      const current = saved && normalPhone(saved.phone) === normalPhone(authPhone) ? saved : null;
+      authStore.set({
+        phone: authPhone,
+        email: email || current?.email || "",
+        fullName: name || current?.fullName || "BAZZARO client",
+        memberSince: current?.memberSince || String(new Date().getFullYear()),
+        tier: current?.tier || "Client",
+        addresses: current?.addresses || [],
+        orders: [],
+      });
     },
     []
   );
 
   const logout = useCallback(() => {
     authStore.set(null);
+    try { const auth = getFirebaseAuth(); if (auth) void signOut(auth).catch(() => {}); } catch {}
   }, []);
 
   const updateProfile = useCallback((data: Partial<UserProfile>) => {
@@ -270,6 +293,7 @@ export function useAuth(): AuthContextValue {
     authStore.set({
       ...current,
       ...data,
+      phone: current.phone,
     });
   }, []);
 
@@ -323,7 +347,7 @@ export function useAuth(): AuthContextValue {
   if (ctx) return ctx;
 
   return {
-    user,
+    user: isLoggedIn ? user : null,
     isLoggedIn,
     login,
     logout,

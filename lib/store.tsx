@@ -8,6 +8,8 @@ import {
   useSyncExternalStore,
 } from "react";
 
+import { trackCommerce } from "@/lib/analytics";
+
 export interface CartItem {
   /** Unique key per variant: `<productSlug>:<size>:<color>`. */
   key: string;
@@ -158,6 +160,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             .map((c) => (c.key === key ? { ...c, qty: c.qty + 1 } : c))
         : [...cartStore.getSnapshot(), { ...item, name: safeName, key, qty: 1 }]
     );
+    trackCommerce("add_to_cart", [item]);
   }, []);
 
   const removeFromCart = useCallback((key: string) => {

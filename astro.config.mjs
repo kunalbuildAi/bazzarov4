@@ -19,7 +19,7 @@ export default defineConfig({
     sitemap({
       // Transactional and internal-search routes have no SEO value.
       filter: (page) =>
-        !/\/(search|cart|checkout|account|wishlist|admin)\/?$/.test(
+        !/^\/(search|cart|checkout|account|wishlist|admin)(?:\/|$)/.test(
           new URL(page).pathname
         ),
     }),

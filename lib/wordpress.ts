@@ -33,7 +33,7 @@ async function wpFetch<T>(path: string, init?: RequestInit): Promise<T | null> {
         ? `/api/commerce/${path.slice("/wp-json/".length)}`
         : path;
     const url = `${base}${resolvedPath}`;
-    const res = await fetch(url, init);
+    const res = await fetch(url, { ...init, signal: init?.signal ?? AbortSignal.timeout(15000) });
     if (!res.ok) return null;
     const text = (await res.text()).trim().replace(/^\uFEFF/, "");
     return JSON.parse(text) as T;
@@ -62,6 +62,9 @@ export interface WordPressOrderInput {
   city: string;
   postcode: string;
   paymentMethod: "online" | "cod";
+  expectedTotal?: number;
+  currency?: "INR";
+  clientRequestId?: string;
   items: Array<{
     productSlug: string;
     qty: number;
@@ -104,16 +107,25 @@ export interface WordPressOrderRecord {
   eta: string;
 }
 
-export async function fetchWordPressOrders(
-  email?: string,
-  phone?: string
-): Promise<WordPressOrderRecord[]> {
-  if (!email && !phone) return [];
-  const params = new URLSearchParams();
-  if (email) params.set("email", email);
-  if (phone) params.set("phone", phone);
-  const data = await wpFetch<{ orders?: WordPressOrderRecord[] }>(
-    `/wp-json/bazzaro/v1/orders?${params.toString()}`
-  );
-  return Array.isArray(data?.orders) ? data.orders : [];
+// Never fetch customer history from an email/phone-only public endpoint.
+// The actual hosted v2 API must verify the Firebase ID token and enforce
+// order ownership on the server. A missing integration is unavailable, not zero orders.
+export async function fetchWordPressOrders(): Promise<WordPressOrderRecord[] | null> {
+  if (typeof window === "undefined") return null;
+  const raw = import.meta.env?.PUBLIC_CUSTOMER_ORDERS_ORIGIN;
+  if (!raw) return null;
+  try {
+    const origin = new URL(raw);
+    if (origin.protocol !== "https:" || origin.username || origin.password || origin.pathname !== "/" || origin.search || origin.hash) return null;
+    const { getFirebaseAuth } = await import("@/lib/firebase");
+    const user = getFirebaseAuth()?.currentUser;
+    if (!user?.phoneNumber) return null;
+    const token = await user.getIdToken();
+    const response = await fetch(origin.origin + "/wp-json/bazzaro/v2/customer/orders", {
+      headers: { Authorization: "Bearer " + token }, cache: "no-store",
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return Array.isArray(data?.orders) ? data.orders : null;
+  } catch { return null; }
 }

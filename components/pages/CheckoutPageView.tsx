@@ -1,29 +1,31 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { CreditCard, Banknote, ShieldCheck, CheckCircle2, Lock, ArrowUpRight, UserCheck } from "lucide-react";
+import { Banknote, CreditCard, ShieldCheck, Lock, ArrowUpRight, UserCheck } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
 import { formatPrice } from "@/lib/format";
 import { saveOrder } from "@/lib/lastOrder";
 import type { Order } from "@/lib/data/orders";
-import { cn } from "@/lib/cn";
-import { createMedusaOrder } from "@/lib/medusa";
-import { wordpressEnabled, createWordPressOrder } from "@/lib/wordpress";
+import { createWordPressOrder } from "@/lib/wordpress";
+import { checkoutQuote, reviewCodOrder } from "@/lib/checkoutPolicy";
+import { checkHostedCheckout, beginHostedCheckout } from "@/lib/checkoutGateway";
+import { trackCommerce } from "@/lib/analytics";
 
-type Status = "form" | "submitting";
-
-const SHIPPING = 149;
-const TAX_RATE = 0.05;
-const ONLINE_DISCOUNT_PERCENT = 0.05;
+type Status = "form" | "submitting" | "needs-review";
+const PENDING_CHECKOUT_KEY = "bazzaro-checkout-pending-v1";
 
 export function CheckoutPageView() {
   const router = useRouter();
   const { cart, subtotal, clearCart } = useStore();
-  const { user, isLoggedIn, addOrder } = useAuth();
+  const { user, isLoggedIn } = useAuth();
   const [status, setStatus] = useState<Status>("form");
-  const [paymentMethod, setPaymentMethod] = useState<"online" | "cod">("online");
+  const [paymentMethod, setPaymentMethod] = useState<"cod" | "online">("cod");
+  const [razorpayOrigin, setRazorpayOrigin] = useState<string | null>(null);
+  const submittingRef = useRef(false);
+  const requestIdRef = useRef<string | null>(null);
+  const trackedCheckout = useRef(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState({
     email: "",
@@ -31,11 +33,30 @@ export function CheckoutPageView() {
     address: "",
     city: "",
     postcode: "",
-    country: "India",
-    cardNumber: "",
-    expiry: "",
-    cvc: "",
+    phone: "",
   });
+
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(PENDING_CHECKOUT_KEY)) {
+        setStatus("needs-review");
+        setError("A previous checkout attempt still needs confirmation. Please contact support before placing another order.");
+      }
+    } catch { /* storage may be unavailable */ }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    checkHostedCheckout().then((origin) => { if (active) setRazorpayOrigin(origin); });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (cart.length && !trackedCheckout.current) {
+      trackedCheckout.current = true;
+      trackCommerce("begin_checkout", cart);
+    }
+  }, [cart]);
 
   // Pre-fill user profile and default shipping address if logged in
   useEffect(() => {
@@ -45,20 +66,15 @@ export function CheckoutPageView() {
         ...prev,
         name: prev.name || user.fullName || "",
         email: prev.email || user.email || "",
-        address: prev.address || defaultAddr?.street || "",
+        address: prev.address || defaultAddr?.addressLine1 || "",
         city: prev.city || defaultAddr?.city || "",
-        postcode: prev.postcode || defaultAddr?.pincode || "",
-        country: defaultAddr?.country || prev.country || "India",
+        postcode: prev.postcode || defaultAddr?.postalCode || "",
+        phone: prev.phone || user.phone || "",
       }));
     }
   }, [user]);
 
-  const isOnline = paymentMethod === "online";
-  const onlineDiscount = isOnline ? Math.round(subtotal * ONLINE_DISCOUNT_PERCENT) : 0;
-  const shippingCost = cart.length > 0 && subtotal < 2999 ? SHIPPING : 0;
-  const taxableAmount = Math.max(0, subtotal - onlineDiscount);
-  const tax = Math.round(taxableAmount * TAX_RATE);
-  const total = Math.max(0, subtotal - onlineDiscount + shippingCost + (cart.length > 0 ? tax : 0));
+  const { shippingCost, discount, total } = checkoutQuote(subtotal, cart.length > 0, paymentMethod);
 
   function update<K extends keyof typeof form>(key: K, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -66,96 +82,82 @@ export function CheckoutPageView() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (submittingRef.current || status !== "form" || cart.length === 0) return;
+    const phone = form.phone.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+    if (!/^[6-9]\d{9}$/.test(phone) || !/^\d{6}$/.test(form.postcode.trim())) {
+      setError("Enter a valid Indian mobile number and six-digit pincode.");
+      return;
+    }
+    submittingRef.current = true;
     setError("");
     setStatus("submitting");
 
-    let orderId = `BAZ-2026-${String(Math.floor(Math.random() * 9000) + 1000)}`;
     try {
-      if (wordpressEnabled) {
-        const wpOrder = await createWordPressOrder({
-          email: form.email,
-          name: form.name,
-          phone: user?.phone || "",
-          address: form.address,
-          city: form.city,
-          postcode: form.postcode,
-          paymentMethod,
-          items: cart.map((item) => ({
-            productSlug: item.productSlug,
-            qty: item.qty,
-            color: item.color,
-            size: item.size,
-          })),
-        });
-
-        if (wpOrder) {
-          orderId = wpOrder.orderNumber
-            ? `BAZ-#${wpOrder.orderNumber}`
-            : wpOrder.id;
-        }
-      } else {
-        const medusaOrder = await createMedusaOrder({
-          email: form.email,
-          name: form.name,
-          address: form.address,
-          city: form.city,
-          postcode: form.postcode,
-          paymentMethod,
-          items: cart.map((item) => ({
-            productSlug: item.productSlug,
-            qty: item.qty,
-            color: item.color,
-            size: item.size,
-          })),
-        });
-
-        if (medusaOrder) {
-          orderId = medusaOrder.displayId
-            ? `BAZ-#${medusaOrder.displayId}`
-            : medusaOrder.id;
-        }
+      requestIdRef.current ??= crypto.randomUUID();
+      try { window.sessionStorage.setItem(PENDING_CHECKOUT_KEY, requestIdRef.current); } catch {}
+      const orderInput = {
+        email: form.email.trim(),
+        name: form.name.trim(),
+        phone,
+        address: form.address.trim(),
+        city: form.city.trim(),
+        postcode: form.postcode.trim(),
+        paymentMethod,
+        expectedTotal: total,
+        currency: "INR" as const,
+        clientRequestId: requestIdRef.current,
+        items: cart.map((item) => ({
+          productSlug: item.productSlug,
+          qty: item.qty,
+          color: item.color,
+          size: item.size,
+        })),
+      };
+      if (paymentMethod === "online") {
+        if (!razorpayOrigin) throw new Error("Online payment unavailable");
+        const hosted = await beginHostedCheckout(orderInput, razorpayOrigin, total);
+        if (!hosted) throw new Error("Payment handoff could not be verified");
+        // Do not empty the cart or claim success before WooCommerce/Razorpay confirms payment.
+        window.location.assign(hosted.url);
+        return;
       }
-    } catch (err) {
-      console.error("Order placement error:", err);
-    }
-    const order: Order = {
-      id: orderId,
-      placedAt: new Date().toISOString(),
-      status: "processing",
-      total,
-      currency: "INR",
-      paymentMethod,
-      discount: onlineDiscount,
-
-      items: cart.map((item) => ({
-        slug: item.productSlug,
-        name: item.name,
-        price: item.price,
-        currency: item.currency,
-        qty: item.qty,
-        color: item.color,
-        size: item.size,
-      })),
-      eta: "Insured Air Transit · 2–4 Business Days",
-    };
-    saveOrder(order);
-
-    // Persist to user's registered account history
-    if (addOrder) {
-      addOrder({
+      const wpOrder = await createWordPressOrder(orderInput);
+      const review = reviewCodOrder(wpOrder, total);
+      if (review.kind !== "confirmed") {
+        setError(review.message);
+        setStatus("needs-review");
+        return;
+      }
+      const orderId = review.id;
+      const order: Order = {
         id: orderId,
-        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
-        total: `₹${total.toLocaleString("en-IN")}`,
-        status: "Processing",
-        itemsCount: cart.reduce((acc, it) => acc + it.qty, 0),
-        itemsSummary: cart.map((it) => `${it.qty}× ${it.name}`).join(", "),
-        eta: "Insured Air Transit · 2–4 Business Days",
-      });
+        placedAt: new Date().toISOString(),
+        status: "processing",
+        total: review.total,
+        currency: "INR",
+        paymentMethod: "cod",
+        serverConfirmed: true,
+        items: cart.map((item) => ({
+          slug: item.productSlug,
+          name: item.name,
+          price: item.price,
+          currency: item.currency,
+          qty: item.qty,
+          color: item.color,
+          size: item.size,
+        })),
+      };
+      saveOrder(order);
+      try { window.sessionStorage.removeItem(PENDING_CHECKOUT_KEY); } catch {}
+      trackCommerce("order_submitted", cart);
+      clearCart();
+      router.push("/checkout/success/?id=" + encodeURIComponent(orderId));
+    } catch {
+      setError("We could not confirm your order. Your bag is still saved. Please contact support before trying again.");
+      setStatus("needs-review");
+    } finally {
+      submittingRef.current = false;
     }
-
-    clearCart();
-    router.push(`/checkout/success/?id=${orderId}`);
   }
 
   if (cart.length === 0) {
@@ -182,6 +184,7 @@ export function CheckoutPageView() {
   }
 
   const submitting = status === "submitting";
+  const needsReview = status === "needs-review";
 
   return (
     <div className="bg-canvas min-h-screen text-ink py-10 md:py-16">
@@ -191,17 +194,17 @@ export function CheckoutPageView() {
             Catalogue
           </Link>
           <span className="mx-2 text-line" aria-hidden="true">/</span>
-          <span className="text-espresso">Checkout Sanctuary</span>
+          <span className="text-espresso">Checkout</span>
         </nav>
 
         <div className="flex flex-wrap items-baseline justify-between gap-4 mt-4 pb-6 border-b border-line">
           <div>
             <span className="foil-stamp text-xs">INSURED ATELIER TRANSIT</span>
-            <h1 className="font-serif text-3xl sm:text-5xl text-ink mt-1">Checkout Sanctuary</h1>
+            <h1 className="font-serif text-3xl sm:text-5xl text-ink mt-1">Checkout</h1>
           </div>
           <div className="flex items-center gap-2 text-xs font-sans tabular-nums text-cocoa bg-caramel/10 px-3.5 py-1 rounded-brand border border-caramel/25">
             <Lock size={12} className="text-caramel" />
-            <span>256-Bit Encrypted TLS</span>
+            <span>Secure checkout</span>
           </div>
         </div>
 
@@ -258,7 +261,7 @@ export function CheckoutPageView() {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <label className="block sm:col-span-2">
-                  <span className="micro-label text-cocoa text-micro">Email Dispatch Address *</span>
+                  <span className="micro-label text-cocoa text-micro">Email address *</span>
                   <input
                     type="email"
                     required
@@ -270,7 +273,7 @@ export function CheckoutPageView() {
                   />
                 </label>
                 <label className="block sm:col-span-2">
-                  <span className="micro-label text-cocoa text-micro">Recipient Full Name *</span>
+                  <span className="micro-label text-cocoa text-micro">Full name *</span>
                   <input
                     type="text"
                     required
@@ -281,12 +284,18 @@ export function CheckoutPageView() {
                     className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
                   />
                 </label>
+                <label className="block sm:col-span-2">
+                  <span className="micro-label text-cocoa text-micro">Mobile number *</span>
+                  <input type="tel" required autoComplete="tel" value={form.phone}
+                    onChange={(e) => update("phone", e.target.value)} placeholder="10-digit mobile number"
+                    disabled={submitting} className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink focus:outline-none focus:ring-1 focus:ring-caramel" />
+                </label>
               </div>
             </div>
 
             <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-line/60">
-                <span className="micro-label text-caramel">02 · DISPATCH DESTINATION</span>
+                <span className="micro-label text-caramel">02 · DELIVERY ADDRESS</span>
                 <span className="text-xs text-ink/50 font-sans">Tamper-Proof Delivery</span>
               </div>
 
@@ -327,160 +336,36 @@ export function CheckoutPageView() {
                     className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink placeholder:text-ink/35 focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
                   />
                 </label>
-                <label className="block sm:col-span-2">
-                  <span className="micro-label text-cocoa text-micro">Country *</span>
-                  <select
-                    required
-                    value={form.country}
-                    onChange={(e) => update("country", e.target.value)}
-                    disabled={submitting}
-                    className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-3 mt-1.5 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel transition-all disabled:opacity-50"
-                  >
-                    <option value="India">India (Insured Air Express)</option>
-                    <option value="United States">United States</option>
-                    <option value="United Kingdom">United Kingdom</option>
-                    <option value="United Arab Emirates">United Arab Emirates</option>
-                    <option value="Singapore">Singapore</option>
-                    <option value="France">France</option>
-                  </select>
-                </label>
+                <div className="block sm:col-span-2">
+                  <span className="micro-label text-cocoa text-micro">Country</span>
+                  <p className="mt-1 text-sm text-ink">India</p>
+                </div>
               </div>
             </div>
 
-            <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card space-y-6">
-              <div className="flex items-center justify-between pb-3 border-b border-line/60">
-                <span className="micro-label text-caramel">03 · PAYMENT METHOD</span>
-                <span className="text-xs text-caramel font-sans tabular-nums font-medium">⚡ 5% Instant Savings</span>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 p-4 rounded-brand bg-caramel/10 border border-caramel/30 text-cocoa">
-                <div className="flex items-center gap-2.5">
-                                    <span className="text-xs font-semibold tracking-wide">
-                    Atelier Privilege: 5% Additional Saving on Prepaid Dispatches
-                  </span>
+            <div className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card space-y-4">
+              <h2 className="micro-label text-caramel border-b border-line/60 pb-3">03 · PAYMENT METHOD</h2>
+              <label className="flex items-start gap-4 rounded-brand border border-line p-5 cursor-pointer">
+                <input type="radio" name="paymentMethod" value="cod" checked={paymentMethod === "cod"}
+                  onChange={() => setPaymentMethod("cod")} disabled={submitting || needsReview} className="mt-1 accent-caramel" />
+                <Banknote size={20} className="text-cocoa shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-sm text-ink">Cash on delivery (COD)</p>
+                  <p className="mt-1 text-xs text-ink/70">Pay when your order arrives.</p>
                 </div>
-                <span className="text-micro uppercase font-sans tabular-nums px-2 py-0.5 rounded-brand bg-caramel text-ivory font-bold shrink-0">
-                  SAVE 5%
-                </span>
-              </div>
-
-              <div className="space-y-4">
-                <div
-                  onClick={() => setPaymentMethod("online")}
-                  className={cn(
-                    "relative rounded-brand border p-5 transition-all cursor-pointer",
-                    isOnline
-                      ? "border-caramel bg-caramel/5 ring-1 ring-caramel "
-                      : "border-line hover:border-brand-caramel bg-canvas/30"
-                  )}
-                >
-                  <div className="flex items-start gap-4">
-                    <input
-                      type="radio"
-                      id="pay-online"
-                      name="paymentMethod"
-                      value="online"
-                      checked={isOnline}
-                      onChange={() => setPaymentMethod("online")}
-                      className="mt-1 size-4 accent-caramel cursor-pointer"
-                    />
-                    <div className="flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <label htmlFor="pay-online" className="flex items-center gap-2 cursor-pointer font-semibold text-sm text-ink">
-                          <CreditCard size={16} className="text-cocoa" />
-                          <span>Prepaid Online (UPI / GPay / Cards / Netbanking)</span>
-                        </label>
-                        <span className="inline-flex items-center gap-1 rounded-brand bg-success/15 px-2.5 py-0.5 text-micro font-bold uppercase tracking-wider text-success">
-                          ✓ 5% Off Deducted
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs text-ink/70 leading-relaxed font-sans">
-                        Instant 5% discount deducted at checkout. Full support for UPI, Credit/Debit cards, and Netbanking.
-                      </p>
-
-                      {isOnline && (
-                        <div className="mt-4 pt-4 border-t border-line/60 space-y-4">
-                          <div className="grid sm:grid-cols-[1fr_120px_80px] gap-4">
-                            <label className="block sm:col-span-3">
-                              <span className="micro-label text-cocoa text-micro">Card Number or UPI ID</span>
-                              <input
-                                type="text"
-                                value={form.cardNumber}
-                                onChange={(e) => update("cardNumber", e.target.value)}
-                                placeholder="Card Number or yourname@upi"
-                                disabled={submitting}
-                                className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
-                              />
-                            </label>
-                            <label className="block sm:col-span-2">
-                              <span className="micro-label text-cocoa text-micro">Expiry (MM / YY)</span>
-                              <input
-                                type="text"
-                                value={form.expiry}
-                                onChange={(e) => update("expiry", e.target.value)}
-                                placeholder="MM / YY"
-                                disabled={submitting}
-                                className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
-                              />
-                            </label>
-                            <label className="block">
-                              <span className="micro-label text-cocoa text-micro">CVC</span>
-                              <input
-                                type="text"
-                                value={form.cvc}
-                                onChange={(e) => update("cvc", e.target.value)}
-                                placeholder="CVC"
-                                disabled={submitting}
-                                className="w-full bg-canvas/40 border border-line rounded-brand px-4 py-2.5 mt-1 text-sm text-ink focus:outline-none focus:border-caramel focus:ring-1 focus:ring-caramel"
-                              />
-                            </label>
-                          </div>
-                          <div className="flex items-center gap-1.5 text-xs text-success pt-1 font-medium">
-                            <ShieldCheck size={14} className="shrink-0" />
-                            <span>Extra 5% Online Discount (-{formatPrice(onlineDiscount)}) applied.</span>
-                          </div>
-                        </div>
-                      )}
-                    </div>
+              </label>
+              {razorpayOrigin ? (
+                <label className="flex items-start gap-4 rounded-brand border border-line p-5 cursor-pointer">
+                  <input type="radio" name="paymentMethod" value="online" checked={paymentMethod === "online"}
+                    onChange={() => setPaymentMethod("online")} disabled={submitting || needsReview} className="mt-1 accent-caramel" />
+                  <CreditCard size={20} className="text-cocoa shrink-0" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-sm text-ink">Pay online with Razorpay · 5% off</p>
+                    <p className="mt-1 text-xs text-ink/70">Continue to our hosted payment page to complete your payment.</p>
                   </div>
-                </div>
+                </label>
+              ) : <p className="text-xs text-muted">Online payment is currently unavailable.</p>}
 
-                <div
-                  onClick={() => setPaymentMethod("cod")}
-                  className={cn(
-                    "relative rounded-brand border p-5 transition-all cursor-pointer",
-                    !isOnline
-                      ? "border-caramel bg-caramel/5 ring-1 ring-caramel "
-                      : "border-line hover:border-brand-caramel bg-canvas/30"
-                  )}
-                >
-                  <div className="flex items-start gap-4">
-                    <input
-                      type="radio"
-                      id="pay-cod"
-                      name="paymentMethod"
-                      value="cod"
-                      checked={!isOnline}
-                      onChange={() => setPaymentMethod("cod")}
-                      className="mt-1 size-4 accent-caramel cursor-pointer"
-                    />
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <label htmlFor="pay-cod" className="flex items-center gap-2 cursor-pointer font-semibold text-sm text-ink">
-                          <Banknote size={16} className="text-cocoa" />
-                          <span>Cash on Delivery (COD)</span>
-                        </label>
-                        <span className="text-micro uppercase font-sans tracking-wider text-ink/50">
-                          Standard
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs text-ink/70 leading-relaxed font-sans">
-                        Pay upon courier arrival. (Online 5% discount is not applicable to COD).
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
 
             {error && (
@@ -491,12 +376,12 @@ export function CheckoutPageView() {
 
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || needsReview}
               className="w-full bg-brand-cocoa text-ivory text-xs uppercase tracking-widest rounded-brand px-8 py-4 hover:bg-ink transition-all duration-300 disabled:opacity-50 font-semibold cursor-pointer flex items-center justify-center gap-2"
             >
               <Lock size={14} className="text-champagne" />
               <span>
-                {submitting ? "Placing Your Order…" : `Place Order : ${formatPrice(total)}`}
+                {submitting ? "Placing your order…" : needsReview ? "Order needs review" : `Place order · ${formatPrice(total)}`}
               </span>
             </button>
           </form>
@@ -554,23 +439,11 @@ export function CheckoutPageView() {
 
                 <div className="flex justify-between text-ink/75">
                   <dt>Shipping (Insured Express Delivery)</dt>
-                  <dd className="font-sans tabular-nums">{subtotal >= 2999 ? "Free" : formatPrice(SHIPPING)}</dd>
+                  <dd className="font-sans tabular-nums">{shippingCost === 0 ? "Free" : formatPrice(shippingCost)}</dd>
                 </div>
 
-                {isOnline && onlineDiscount > 0 ? (
-                  <div className="flex justify-between text-success font-medium">
-                    <dt className="flex items-center gap-1.5">
-                      <CheckCircle2 size={13} className="text-success" />
-                      <span>Online Discount (5% OFF)</span>
-                    </dt>
-                    <dd className="font-sans tabular-nums">-{formatPrice(onlineDiscount)}</dd>
-                  </div>
-                ) : null}
-
-                <div className="flex justify-between text-ink/75">
-                  <dt>GST (Included)</dt>
-                  <dd className="font-sans tabular-nums">{formatPrice(tax)}</dd>
-                </div>
+                {discount > 0 && <div className="flex justify-between text-success"><dt>Prepaid discount (5%)</dt><dd>-{formatPrice(discount)}</dd></div>}
+                <div className="text-xs text-muted">GST is included in product prices.</div>
 
                 <div className="flex justify-between items-baseline border-t border-line pt-4 mt-2">
                   <dt className="font-serif text-lg text-ink">Total Amount</dt>

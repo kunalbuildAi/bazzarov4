@@ -10,7 +10,6 @@ import { ProductFilterSheet } from "@/components/shop/ProductFilterSheet";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { cn } from "@/lib/cn";
-import { productImage } from "@/lib/images";
 import { Product, Category } from "@/lib/types";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "newest";
@@ -40,16 +39,14 @@ function sortProducts(list: Product[], sort: Sort) {
 export function ShopPageView({
   categories,
   products,
+  imageSrcBySlug,
 }: {
   categories: Category[];
   products: Product[];
+  imageSrcBySlug: Record<string, string | null>;
 }) {
-  const [searchParams, setSearchParams] = useState<URLSearchParams>(() => {
-    if (typeof window !== "undefined") {
-      return new URLSearchParams(window.location.search);
-    }
-    return new URLSearchParams();
-  });
+  // Match the pre-rendered HTML first; load browser query after hydration.
+  const [searchParams, setSearchParams] = useState(() => new URLSearchParams());
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -178,7 +175,7 @@ export function ShopPageView({
               ) : (
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
                   {filtered.map((p) => (
-                    <ProductCardItem key={p.slug} product={p} />
+                    <ProductCard key={p.slug} product={p} imageSrc={imageSrcBySlug[p.slug] ?? undefined} />
                   ))}
                 </div>
               )}
@@ -188,9 +185,4 @@ export function ShopPageView({
       </Container>
     </div>
   );
-}
-
-function ProductCardItem({ product }: { product: Product }) {
-  const src = productImage(product.slug);
-  return <ProductCard product={product} imageSrc={src ?? undefined} />;
 }

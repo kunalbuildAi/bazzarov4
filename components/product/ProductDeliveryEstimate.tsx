@@ -28,29 +28,7 @@ const PINCODE_MAP: Record<string, string> = {
   "70": "Kolkata / West Bengal",
 };
 
-function getCalculatedDeliveryDate(daysFromNow: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + daysFromNow);
-  return d.toLocaleDateString("en-IN", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
-}
-
-function getInitialDeliveryRange(): string {
-  return `${getCalculatedDeliveryDate(3)} – ${getCalculatedDeliveryDate(5)}`;
-}
-
-/** Only surface stock when the catalogue's own count is genuinely low. */
-const LOW_STOCK_AT = 5;
-
-export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
-  const lowStock =
-    typeof product.stock === "number" && product.stock > 0 && product.stock <= LOW_STOCK_AT
-      ? product.stock
-      : null;
-  const [deliveryRange] = useState<string>(getInitialDeliveryRange);
+export function ProductDeliveryEstimate({ product: _product }: DeliveryEstimateProps) {
   const [pincode, setPincode] = useState("");
   const [checkedPincode, setCheckedPincode] = useState<string | null>(null);
   const [cityResult, setCityResult] = useState<string | null>(null);
@@ -97,22 +75,17 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
 
   return (
     <div className="my-5 border border-line p-4 space-y-4 text-xs text-ink/80">
-      {lowStock !== null && (
-        <p className="font-semibold text-ink" role="status">
-          Only {lowStock} left in stock
-        </p>
-      )}
       <div className="flex items-start gap-2.5">
         <Truck className="size-4 shrink-0 text-ink mt-0.5" strokeWidth={1.5} />
         <div>
           <p className="font-medium text-ink">
             Estimated delivery:{" "}
             <span className="font-semibold text-ink">
-              {checkedPincode ? `by ${getCalculatedDeliveryDate(3)}` : deliveryRange}
+              Estimated 2–6 business days after dispatch; varies by location.
             </span>
           </p>
           <p className="text-[11px] text-muted mt-0.5">
-            Insured delivery by Blue Dart or Delhivery with live SMS tracking. Free above ₹999.
+            Free delivery above ₹999; ₹99 otherwise. Confirm delivery availability with the store.
           </p>
         </div>
       </div>
@@ -122,7 +95,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
         <form onSubmit={handleCheckPincode} className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
             <label htmlFor="pincode-input" className="text-xs font-semibold text-ink flex items-center gap-1.5">
-              <MapPin className="size-3.5" aria-hidden="true" /> Check delivery to your pincode
+              <MapPin className="size-3.5" aria-hidden="true" /> Check pincode format and delivery region
             </label>
             {checkedPincode && (
               <button
@@ -171,8 +144,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
             <div className="mt-1 flex items-center gap-2 p-2.5 bg-sand text-xs text-ink">
               <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
               <span>
-                Delivering to <strong className="font-semibold">{cityResult} ({checkedPincode})</strong> by{" "}
-                <strong className="font-semibold">{getCalculatedDeliveryDate(3)}</strong> · COD available
+                Pincode format accepted: <strong className="font-semibold">{cityResult} ({checkedPincode})</strong>. Delivery and COD serviceability are not yet verified.
               </span>
             </div>
           )}
@@ -181,7 +153,7 @@ export function ProductDeliveryEstimate({ product }: DeliveryEstimateProps) {
 
       <div className="pt-3 border-t border-line flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-ink">
         <span className="inline-flex items-center gap-1.5 font-semibold">
-          <CheckCircle2 className="size-3" aria-hidden="true" /> 5% off on UPI payments
+          <CheckCircle2 className="size-3" aria-hidden="true" /> Cash on delivery available
         </span>
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="size-3 text-muted" aria-hidden="true" /> Linen dust pouch included

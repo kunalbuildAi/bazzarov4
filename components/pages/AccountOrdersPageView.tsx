@@ -8,17 +8,18 @@ import { cn } from "@/lib/cn";
 import { AccountLayoutView } from "@/components/layout/AccountLayoutView";
 import { OtpLoginView } from "@/components/auth/OtpLoginView";
 import { useAuth } from "@/lib/auth";
-import { wordpressEnabled, fetchWordPressOrders } from "@/lib/wordpress";
+import { fetchWordPressOrders } from "@/lib/wordpress";
 import type { Order } from "@/lib/data/orders";
 
 export function AccountOrdersPageView() {
   const { user, isLoggedIn } = useAuth();
-  const [remoteOrders, setRemoteOrders] = useState<Order[]>([]);
+  const [remoteOrders, setRemoteOrders] = useState<Order[] | null>(null);
 
   useEffect(() => {
-    if (!isLoggedIn || (!user?.email && !user?.phone) || !wordpressEnabled) return;
+    setRemoteOrders(null);
+    if (!isLoggedIn) return;
     let active = true;
-    fetchWordPressOrders(user?.email, user?.phone).then((list) => {
+    fetchWordPressOrders().then((list) => {
       if (active) {
         setRemoteOrders(list);
       }
@@ -26,7 +27,7 @@ export function AccountOrdersPageView() {
     return () => {
       active = false;
     };
-  }, [isLoggedIn, user?.email, user?.phone]);
+  }, [isLoggedIn, user?.phone]);
 
   if (!isLoggedIn) {
     return (
@@ -38,11 +39,7 @@ export function AccountOrdersPageView() {
     );
   }
 
-  const localOrders = user?.orders ?? [];
-  const mergedMap = new Map<string, Order>();
-  for (const o of localOrders) mergedMap.set(o.id, o);
-  for (const o of remoteOrders) mergedMap.set(o.id, o);
-  const orders = Array.from(mergedMap.values()).sort(
+  const orders = [...(remoteOrders ?? [])].sort(
     (a, b) => new Date(b.placedAt).getTime() - new Date(a.placedAt).getTime()
   );
 
@@ -57,11 +54,13 @@ export function AccountOrdersPageView() {
             <h2 className="font-serif text-2xl sm:text-3xl text-ink mt-1">My Orders &amp; Dispatches</h2>
           </div>
           <span className="text-xs text-muted font-sans tabular-nums px-3 py-1 rounded-brand bg-sand/30 border border-line">
-            {orders.length} {orders.length === 1 ? "Recorded Dispatch" : "Recorded Dispatches"}
+            {remoteOrders === null ? "Order history unavailable" : `${orders.length} ${orders.length === 1 ? "order" : "orders"}`}
           </span>
         </div>
 
-        {orders.length === 0 ? (
+        {remoteOrders === null ? (
+          <p className="text-sm text-muted">We could not verify your order history. If you need help tracking an order, contact <a className="underline" href="mailto:concierge@bazzaro.in">customer support</a> with your order reference.</p>
+        ) : orders.length === 0 ? (
           <div className="bg-surface rounded-brand p-10 sm:p-14 text-center border border-line">
             <div className="w-14 h-14 rounded-full bg-sand/40 border border-line flex items-center justify-center text-brand-cocoa mx-auto mb-4">
               <Package size={24} />

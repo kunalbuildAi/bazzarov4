@@ -41,7 +41,7 @@ export function PrivacyPageView() {
                 <strong>Custom Inscription Data:</strong> Custom monogram initials, ring circumference specs, or personalized hallmark requests submitted to our concierge.
               </li>
               <li>
-                <strong>Payment Verification:</strong> Transaction reference IDs processed securely via encrypted PCI-DSS Level 1 payment gateways (Razorpay, Stripe, UPI). We never store raw credit card numbers or banking passwords on our servers.
+                <strong>Payment Verification:</strong> Checkout does not request card details or banking passwords. We use order and delivery information to process cash-on-delivery orders.
               </li>
             </ul>
           </section>

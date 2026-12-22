@@ -39,7 +39,7 @@ const breadcrumbs = breadcrumbJsonLd([
 ---
 
 <Layout
-  title={`${category.seoTitle || category.name} | BAZZARO`}
+  title={category.seoTitle?.includes("BAZZARO") ? category.seoTitle : `${category.seoTitle || category.name} | BAZZARO`}
   description={category.seoDescription || category.description}
   jsonLd={[collectionSchema, breadcrumbs]}
 >

@@ -22,7 +22,7 @@ import { AccountLayoutView } from "@/components/layout/AccountLayoutView";
 import { OtpLoginView } from "@/components/auth/OtpLoginView";
 import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/store";
-import { wordpressEnabled, fetchWordPressOrders } from "@/lib/wordpress";
+import { fetchWordPressOrders } from "@/lib/wordpress";
 import type { Order } from "@/lib/data/orders";
 
 export function AccountProfilePageView() {
@@ -31,18 +31,19 @@ export function AccountProfilePageView() {
   const [editing, setEditing] = useState(false);
   const [editName, setEditName] = useState("");
   const [editEmail, setEditEmail] = useState("");
-  const [remoteOrders, setRemoteOrders] = useState<Order[]>([]);
+  const [remoteOrders, setRemoteOrders] = useState<Order[] | null>(null);
 
   useEffect(() => {
-    if (!isLoggedIn || (!user?.email && !user?.phone) || !wordpressEnabled) return;
+    setRemoteOrders(null);
+    if (!isLoggedIn) return;
     let active = true;
-    fetchWordPressOrders(user?.email, user?.phone).then((list) => {
+    fetchWordPressOrders().then((list) => {
       if (active) setRemoteOrders(list);
     });
     return () => {
       active = false;
     };
-  }, [isLoggedIn, user?.email, user?.phone]);
+  }, [isLoggedIn, user?.phone]);
 
   if (!isLoggedIn) {
     return (
@@ -54,11 +55,7 @@ export function AccountProfilePageView() {
     );
   }
 
-  const localOrders = user?.orders ?? [];
-  const mergedMap = new Map<string, Order>();
-  for (const o of localOrders) mergedMap.set(o.id, o);
-  for (const o of remoteOrders) mergedMap.set(o.id, o);
-  const orders = Array.from(mergedMap.values()).sort(
+  const orders = [...(remoteOrders ?? [])].sort(
     (a, b) => new Date(b.placedAt).getTime() - new Date(a.placedAt).getTime()
   );
   const totalSpent = orders.reduce((sum, o) => sum + (o.total || 0), 0);
@@ -116,7 +113,7 @@ export function AccountProfilePageView() {
                 Total Orders
               </span>
               <p className="font-serif text-2xl sm:text-3xl text-ink mt-1 font-semibold">
-                {orders.length}
+                {remoteOrders === null ? "—" : orders.length}
               </p>
             </div>
             <div className="pt-2 sm:pt-0 sm:pl-4">
@@ -129,10 +126,10 @@ export function AccountProfilePageView() {
             </div>
             <div className="pt-2 sm:pt-0 sm:pl-4">
               <span className="text-micro font-sans font-bold uppercase tracking-wider text-muted block">
-                Total Spent
+                Recorded order value
               </span>
               <p className="font-serif text-2xl sm:text-3xl text-ink mt-1 font-semibold">
-                {totalSpent > 0 ? formatPrice(totalSpent) : "₹0"}
+                {remoteOrders === null ? "—" : formatPrice(totalSpent)}
               </p>
             </div>
             <div className="pt-2 sm:pt-0 sm:pl-4">
@@ -352,7 +349,7 @@ export function AccountProfilePageView() {
             </li>
             <li className="flex items-start gap-2">
               <span className="text-brand-caramel font-bold">✓</span>
-              <span><strong>7-Day Hassle-Free Exchange:</strong> Direct courier pickup arranged across India for unblemished pieces.</span>
+              <span><strong>7-day exchange or store credit:</strong> Direct courier pickup arranged across India for unblemished pieces.</span>
             </li>
           </ul>
         </div>

@@ -10,13 +10,13 @@ export function ShippingPageView() {
 
         <header className="mt-8 mb-12 pb-8 border-b border-line/60">
           <span className="micro-label text-caramel tracking-widest-plus">
-            INSURED TRANSIT · 14-DAY ATELIER GUARANTEE
+            DELIVERY · 7-DAY EXCHANGE OR STORE CREDIT
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl text-espresso mt-2">
             Shipping &amp; Returns
           </h1>
           <p className="text-xs font-sans text-muted mt-3">
-            Complimentary Insured Air Courier on All Domestic Commissions
+            Free delivery across India above ₹999. ₹99 shipping at ₹999 or below.
           </p>
         </header>
 
@@ -24,7 +24,7 @@ export function ShippingPageView() {
           <div className="p-5 border border-line bg-surface flex items-start gap-4">
             <Truck className="h-5 w-5 text-caramel shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-serif text-lg text-espresso font-medium">Complimentary Air Express</h3>
+              <h3 className="font-serif text-lg text-espresso font-medium">Delivery across India</h3>
               <p className="text-xs text-ink/70 mt-1">2–4 business days delivery across metros via BlueDart Apex Air.</p>
             </div>
           </div>
@@ -40,8 +40,8 @@ export function ShippingPageView() {
           <div className="p-5 border border-line bg-surface flex items-start gap-4">
             <RotateCcw className="h-5 w-5 text-caramel shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-serif text-lg text-espresso font-medium">14-Day Atelier Exchanges</h3>
-              <p className="text-xs text-ink/70 mt-1">Hassle-free doorstep collection for unworn pieces in original wax packaging.</p>
+              <h3 className="font-serif text-lg text-espresso font-medium">7-day exchanges or store credit</h3>
+              <p className="text-xs text-ink/70 mt-1">Unworn jewellery and unused totes in original packaging with tags intact are eligible.</p>
             </div>
           </div>
 
@@ -71,13 +71,13 @@ export function ShippingPageView() {
 
           <section>
             <h2 className="font-serif text-2xl text-espresso mb-3 font-normal">
-              2. Atelier Return &amp; Exchange Protocol
+              2. Exchange &amp; store credit
             </h2>
             <p>
-              We want you to treasure your BAZZARO edition for life. If a piece does not suit you, request an exchange or credit within 14 days of delivery.
+              We want you to treasure your BAZZARO edition for life. If a piece does not suit you, request an exchange or store credit within 7 days of delivery.
             </p>
             <p className="mt-2">
-              To initiate a return, email <a href="mailto:concierge@bazzaro.in" className="text-cocoa underline">concierge@bazzaro.in</a> or message our WhatsApp desk with your Order ID. Our logistics team will arrange a complimentary insured courier pickup.
+              To request an exchange or store credit, email <a href="mailto:concierge@bazzaro.in" className="text-cocoa underline">concierge@bazzaro.in</a> or message our WhatsApp desk with your Order ID. Our team will confirm eligibility and pickup instructions.
             </p>
           </section>
         </div>

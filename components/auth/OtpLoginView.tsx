@@ -63,6 +63,10 @@ export function OtpLoginView({
     e.preventDefault();
     setError(null);
 
+    if (method !== "phone" || !isFirebaseConfigured()) {
+      setError("Mobile sign-in is currently unavailable. You can continue shopping as a guest.");
+      return;
+    }
     const cleanPhone = phone.replace(/\D/g, "");
     if (method === "phone") {
       if (cleanPhone.length < 10) {
@@ -132,14 +136,8 @@ export function OtpLoginView({
       }
     }
 
-    // Fallback: Instant Dev / Simulation flow
-    setTimeout(() => {
-      setLoading(false);
-      setStep("otp");
-      setCountdown(30);
-      setCanResend(false);
-      setTimeout(() => otpInputRefs[0].current?.focus(), 100);
-    }, 700);
+    setLoading(false);
+    setError("Mobile sign-in is unavailable. Please try again later.");
   }
 
   function handleOtpChange(index: number, val: string) {
@@ -211,17 +209,15 @@ export function OtpLoginView({
       }
     }
 
-    // Fallback simulation mode
-    setTimeout(() => {
-      setLoading(false);
-      setStep("name");
-    }, 600);
+    setLoading(false);
+    setError("No verified SMS challenge is active. Request a new code.");
   }
 
   function handleCompleteLogin(e: React.FormEvent) {
     e.preventDefault();
-    const finalPhone = method === "phone" ? `+91 ${phone.replace(/\D/g, "")}` : "+91 98110 24890";
-    const finalEmail = method === "email" ? email : (email || "client@bazzaro.in");
+    const finalPhone = getFirebaseAuth()?.currentUser?.phoneNumber;
+    if (!finalPhone) { setError("Please verify your mobile number first."); return; }
+    const finalEmail = email.trim();
     const finalName = fullName.trim() || "Atelier Private Client";
 
     login(finalPhone, finalEmail, finalName);
@@ -295,9 +291,9 @@ export function OtpLoginView({
             </button>
             <button
               type="button"
+              disabled
               onClick={() => {
-                setMethod("email");
-                setError(null);
+                setError("Email sign-in is not available. Use mobile OTP.");
               }}
               className={`flex-1 pb-2.5 text-xs font-sans tracking-wider uppercase transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                 method === "email"
@@ -306,7 +302,7 @@ export function OtpLoginView({
               }`}
             >
               <Mail size={13} />
-              Email OTP
+              Email OTP (unavailable)
             </button>
           </div>
 
@@ -327,14 +323,14 @@ export function OtpLoginView({
                   maxLength={10}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                  placeholder="98110 24890"
+                  placeholder="10-digit mobile number"
                   className="w-full px-3.5 py-3 text-sm text-ink outline-none bg-transparent font-sans tabular-nums tracking-wider placeholder:text-muted/50"
                   autoFocus
                 />
               </div>
               <p className="text-micro text-ink/70 mt-1 font-sans">
                 {firebaseActive
-                  ? "Real SMS OTP enabled via Firebase Google Cloud"
+                  ? "SMS verification available Google Cloud"
                   : "A 6-digit verification code will be sent via SMS"}
               </p>
             </div>
@@ -418,15 +414,7 @@ export function OtpLoginView({
               ))}
             </div>
 
-            {/* Helper Banner when in simulation/dev mode */}
-            {!firebaseActive && (
-              <div className="mt-3.5 p-2 bg-sand/20 border border-line/40 rounded text-center">
-                <p className="text-[11px] text-brand-cocoa font-sans font-medium">
-                  Simulation Mode: <span className="font-sans tabular-nums font-bold tracking-widest text-ink">123456</span>{" "}
-                  <span className="text-micro font-normal text-muted">(enter any 6 digits to test)</span>
-                </p>
-              </div>
-            )}
+
           </div>
 
           <div className="flex items-center justify-between text-xs font-sans text-muted">

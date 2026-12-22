@@ -14,18 +14,18 @@ const ITEMS: TrustItem[] = [
   },
   {
     icon: ShieldCheck,
-    title: "Hypoallergenic & Skin-Safe",
-    subtitle: "100% Nickel & Lead-free alloys",
+    title: "Material information",
+    subtitle: "316L stainless steel jewellery; check material details",
   },
   {
     icon: RotateCcw,
-    title: "7-Day Easy Doorstep Exchange",
-    subtitle: "No-questions-asked pickup",
+    title: "7-day exchange or store credit",
+    subtitle: "Eligibility and details in our policy",
   },
   {
     icon: Truck,
-    title: "Free Express Air Delivery",
-    subtitle: "COD & Extra 5% off on UPI",
+    title: "Delivery across India",
+    subtitle: "Free above ₹999; ₹99 otherwise",
   },
 ];
 

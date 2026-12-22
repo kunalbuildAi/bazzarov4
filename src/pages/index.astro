@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { AtelierHero } from "@/components/home/AtelierHero";
 import { CampaignHero } from "@/components/home/CampaignHero";
 import { CategoryCircles } from "@/components/home/CategoryCircles";
 import { ProductShelf } from "@/components/home/ProductShelf";
@@ -61,21 +60,13 @@ const homeFaqSchema = faqJsonLd(HOME_FAQ);
 
 <Layout
   title="BAZZARO : Beyond Ordinary | Waterproof Stainless Steel Jewellery & 18oz Carry"
-  description="Modern Indian atelier crafting waterproof 316L stainless steel earrings, chunky hoops, and archival 18oz organic canvas carry. 100% hypoallergenic, sweatproof, and anti-tarnish."
+  description="Modern Indian atelier crafting waterproof 316L stainless steel earrings, chunky hoops, and archival 18oz organic canvas carry. Gold-tone finishes and everyday designs."
   preloadImage="/images/hero_model_1200.webp"
   jsonLd={[homeFaqSchema]}
 >
   <div class="w-full flex flex-col bg-canvas text-ink overflow-x-hidden">
-    {/* Mobile: Restored cinematic visual hero & quick-navigation */}
-    <div class="md:hidden">
-      <AtelierHero client:load />
-    </div>
-
-    {/* Desktop: High-converting split stage & category circles */}
-    <div class="hidden md:block">
-      <CampaignHero fromPrice={fromPrice} />
-      <CategoryCircles />
-    </div>
+    <CampaignHero fromPrice={fromPrice} />
+    <CategoryCircles />
 
     <ProductShelf
       client:visible

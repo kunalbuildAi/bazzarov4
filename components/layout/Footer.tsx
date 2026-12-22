@@ -149,7 +149,7 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-ink/15 pt-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
           <span>© {new Date().getFullYear()} BAZZARO. All prices in INR.</span>
           <div className="flex flex-wrap items-center gap-2">
-            {["UPI", "RuPay", "Visa", "Mastercard", "Netbanking", "COD"].map((m) => (
+            {["COD"].map((m) => (
               <span key={m} className="rounded border border-ink/15 bg-surface px-2 py-1 font-bold text-ink/70">
                 {m}
               </span>

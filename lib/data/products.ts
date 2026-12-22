@@ -55,7 +55,7 @@ export const products: Product[] = [
       "Surgical-Grade 316L Stainless Steel (Anti-Tarnish Finish)",
       "Intertwined helical rope cable design",
       "Sturdy click-hinge closure with audible lock",
-      "100% Nickel-free, lead-free and hypoallergenic",
+      "316L stainless steel; check suitability for metal sensitivities",
       "Sweat, water, and humidity resilient"
     ],
     material: "Surgical 316L Stainless Steel",
@@ -272,7 +272,7 @@ export const products: Product[] = [
       "Fine vertical fluted ribbing across the face",
       "Snug clicker closure with recessed hinge",
       "Curved post engineered for sleeping comfort",
-      "Anti-tarnish, water-safe & 100% nickel free"
+      "Gold-tone 316L stainless steel finish"
     ],
     material: "Surgical 316L Stainless Steel",
     dimensions: "14 × 6 mm",
@@ -1462,13 +1462,44 @@ export function getSaleProducts(): Product[] {
 // ---------------------------------------------------------------------------
 // WordPress/WooCommerce & Medusa-backed accessors.
 // ---------------------------------------------------------------------------
+let serverCatalogueSnapshot: Promise<Product[]> | undefined;
+
+// One authoritative catalogue snapshot per static build avoids inconsistent
+// prices between templates and redundant calls to the commerce backend.
 export async function getProductsAsync(): Promise<Product[]> {
-  if (!wordpressEnabled && !medusaEnabled) return products;
+  if (typeof window !== "undefined") return loadProducts();
+  serverCatalogueSnapshot ??= loadProducts();
+  return serverCatalogueSnapshot;
+}
+
+function omitUnverifiedMaterialClaims(value: string): string {
+  return value
+    .replace(/100%\s+nickel[- ]free,?\s*(?:lead[- ]free)?(?:\s+and\s+hypoallergenic)?/gi, "316L stainless steel")
+    .replace(/nickel[- ]free,?\s*(?:lead[- ]free)?(?:\s+and\s+hypoallergenic)?/gi, "316L stainless steel")
+    .replace(/nickel[- ]free\s*(?:and|&)\s*skin-friendly/gi, "316L stainless steel")
+    .replace(/\b(?:100%\s+)?skin[- ]safe\s+/gi, "")
+    .replace(/\b(?:100%\s+)?hypoallergenic\s*(?:and|&)\s*/gi, "")
+    .replace(/\b(?:100%\s+)?hypoallergenic\s+/gi, "")
+    .replace(/\b(?:100%\s+)?hypoallergenic\b/gi, "material suitability varies")
+    .replace(/guaranteed\s+zero\s+green\s+skin/gi, "corrosion-resistant material")
+    .trim();
+}
+function safeProductCopy(product: Product): Product {
+  return {
+    ...product,
+    description: omitUnverifiedMaterialClaims(product.description),
+    details: product.details.map(omitUnverifiedMaterialClaims),
+    seoDescription: product.seoDescription ? omitUnverifiedMaterialClaims(product.seoDescription) : undefined,
+  };
+}
+
+async function loadProducts(): Promise<Product[]> {
+  if (!wordpressEnabled && !medusaEnabled) return products.map(safeProductCopy);
   try {
     const remote = wordpressEnabled
       ? await fetchWordPressProducts()
       : await fetchMedusaProducts();
-    if (!remote.length) return products;
+    if (!remote.length) return products.map(safeProductCopy);
     // Base catalog from products.ts maintains rich editorial details & fine jewellery.
     const localMap = new Map(products.map((p) => [p.slug, p]));
     for (const r of remote) {
@@ -1478,7 +1509,7 @@ export async function getProductsAsync(): Promise<Product[]> {
           ...local,
           name: r.name || local.name,
           description: r.description || local.description,
-          price: r.price || local.price,
+          price: Number.isFinite(r.price) && r.price > 0 ? r.price : local.price,
           compareAtPrice: r.compareAtPrice ?? local.compareAtPrice,
           stock: r.stock ?? local.stock,
           isNew: r.isNew ?? local.isNew,
@@ -1495,9 +1526,9 @@ export async function getProductsAsync(): Promise<Product[]> {
         localMap.set(r.slug, r);
       }
     }
-    return Array.from(localMap.values());
+    return Array.from(localMap.values()).map(safeProductCopy);
   } catch {
-    return products;
+    return products.map(safeProductCopy);
   }
 }
 

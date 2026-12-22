@@ -26,9 +26,9 @@ export function OfferTiles({ earringsUnder }: { earringsUnder: number }) {
       tone: "bg-ink text-canvas",
     },
     {
-      kicker: "Extra",
-      big: "5% off",
-      foot: "When you pay by UPI",
+      kicker: "Payment",
+      big: "COD",
+      foot: "Pay on delivery",
       tone: "bg-sand text-brand",
     },
     {

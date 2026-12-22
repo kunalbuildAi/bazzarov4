@@ -21,7 +21,7 @@ interface Props {
 
 const {
   title="BAZZARO : Beyond Ordinary | Waterproof Stainless Steel Jewellery & 18oz Carry",
-  description = "Modern Indian atelier crafting waterproof 316L stainless steel earrings, chunky hoops, and archival 18oz organic canvas carry. 100% hypoallergenic, sweatproof, and anti-tarnish.",
+  description = "Modern Indian atelier crafting waterproof 316L stainless steel earrings, chunky hoops, and archival 18oz organic canvas carry. Gold-tone finishes and thoughtful everyday designs.",
   ogImage = "/og-image.jpg",
   preloadImage,
   jsonLd,
@@ -45,6 +45,8 @@ const canonicalUrl =
   canonical ||
   (Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined);
 
+const shouldNoindex = noindex || /^\/(search|cart|checkout|account|wishlist|admin|404)(?:\/|$)/.test(Astro.url.pathname);
+
 const siteUrl = Astro.site ? Astro.site.href.replace(/\/$/, "") : "https://bazzaro.in";
 const absoluteOgImage = ogImage.startsWith("http")
   ? ogImage
@@ -64,17 +66,11 @@ const extraSchemas = jsonLd
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {shouldNoindex && <meta name="robots" content="noindex, nofollow" />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     {googleSiteVerification && (
       <meta name="google-site-verification" content={googleSiteVerification} />
     )}
-
-    <!-- Regional & Geotargeting SEO (India Flagship & Atelier) -->
-    <meta name="geo.region" content="IN-MH" />
-    <meta name="geo.placename" content="Mumbai" />
-    <meta name="geo.position" content="19.0760;72.8777" />
-    <meta name="ICBM" content="19.0760, 72.8777" />
 
     <!-- OpenGraph Metadata -->
     <meta property="og:site_name" content="BAZZARO" />
@@ -100,11 +96,11 @@ const extraSchemas = jsonLd
       <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
     )}
 
-    <!-- Google Fonts: Manrope, the single UI and display family -->
+    <!-- Google Fonts: Manrope for UI, Cormorant Garamond for display -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 

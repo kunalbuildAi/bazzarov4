@@ -127,7 +127,7 @@ export function organizationJsonLd() {
     logo: `${SITE}/icon.svg`,
     image: `${SITE}/images/hero_model_2k.jpg`,
     description:
-      "Modern Indian atelier crafting waterproof 316L surgical stainless steel earrings and archival 18oz organic canvas carry. 100% hypoallergenic, sweatproof, and anti-tarnish.",
+      "Modern Indian atelier crafting waterproof 316L surgical stainless steel earrings and archival 18oz organic canvas carry. Gold-tone finishes and everyday designs.",
     slogan: "Beyond Ordinary. Craft as Devotion.",
     currenciesAccepted: "INR",
     paymentAccepted: "Credit Card, Debit Card, UPI, Net Banking, Cash on Delivery",

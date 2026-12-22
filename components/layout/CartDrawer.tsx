@@ -312,7 +312,7 @@ export function CartDrawer({
             <div className="flex items-center gap-2 p-2.5 rounded-brand bg-success/10 border border-success/20 mb-3.5 text-success text-xs font-medium">
               <Check size={14} className="shrink-0 text-success" />
               <span className="leading-tight">
-                Pay <strong>Online</strong> at checkout &amp; get <strong>flat 5% extra OFF</strong>!
+                Cash on delivery is available. Prices include GST.
               </span>
             </div>
 

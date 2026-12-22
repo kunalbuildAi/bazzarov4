@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Check, Package, Truck, RefreshCcw, Mail, ArrowRight, ShieldCheck } from "lucide-react";
 import { formatPrice } from "@/lib/format";
@@ -10,18 +10,19 @@ import { products } from "@/lib/data/products";
 import { ProductGrid } from "@/components/ui/ProductGrid";
 
 export function OrderConfirmation({ orderId }: { orderId?: string }) {
-  const [order] = useState<Order | null>(() => {
+  const [order, setOrder] = useState<Order | null>(null);
+  useEffect(() => {
     const stored = readOrder();
-    return stored && (!orderId || stored.id === orderId) ? stored : null;
-  });
+    setOrder(orderId && stored?.serverConfirmed === true && stored.id === orderId ? stored : null);
+  }, [orderId]);
 
   if (!order) {
     return (
       <div className="bg-surface rounded-brand p-12 text-center border border-line shadow-card max-w-md mx-auto my-12">
         <span className="foil-stamp text-xs">DISPATCH DIRECTORY</span>
-        <h2 className="font-serif text-2xl text-ink mt-3">Commission Found</h2>
+        <h2 className="font-serif text-2xl text-ink mt-3">Order not verified</h2>
         <p className="text-sm text-ink/70 mt-3 font-sans">
-          You can inspect your recorded dispatches directly in your client suite.
+          We could not verify an order confirmation on this device. If you recently placed an order, contact support before submitting another one.
         </p>
         <Link
           href="/account/orders/"
@@ -49,7 +50,7 @@ export function OrderConfirmation({ orderId }: { orderId?: string }) {
           The Maison Welcomes You
         </h1>
         <p className="font-serif text-lg sm:text-xl text-ink/75 mt-3 max-w-lg mx-auto leading-relaxed">
-          Your commission has been registered at our atelier. A signed dispatch dossier and tracked air waybill will arrive in your inbox shortly.
+          Your order has been received. Save the order reference below and contact support if you need help.
         </p>
       </section>
 

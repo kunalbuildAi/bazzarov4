@@ -17,7 +17,7 @@ export function CategoryCircles() {
     <section aria-labelledby="cats-title" className="w-full bg-canvas py-10 md:py-14">
       <h2
         id="cats-title"
-        className="display flex items-center justify-center gap-3 px-4 text-center text-[clamp(1.6rem,3.6vw,2.75rem)]"
+        className="font-serif font-medium flex items-center justify-center gap-3 px-4 text-center text-[clamp(2rem,3.6vw,3.1rem)]"
       >
         Shop by category
       </h2>

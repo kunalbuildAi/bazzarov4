@@ -18,8 +18,8 @@ const FACTS = [
   },
   {
     icon: Wallet,
-    title: "COD & UPI",
-    body: "Cash on delivery, or 5% off when you pay by UPI.",
+    title: "Cash on delivery",
+    body: "Pay when your order arrives.",
     href: "/faq/",
     link: "Payment questions",
   },

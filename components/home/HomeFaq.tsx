@@ -7,7 +7,7 @@ export interface HomeFaqItem {
 export const HOME_FAQ: HomeFaqItem[] = [
   {
     q: "What is the jewellery made of?",
-    a: "Surgical-grade 316L stainless steel with a gold-tone finish. It is nickel-free, lead-free and hypoallergenic, so it suits sensitive ears.",
+    a: "316L stainless steel with a gold-tone finish. If you have a metal sensitivity, check the material details before purchasing.",
   },
   {
     q: "Can I wear it in the shower or at the gym?",

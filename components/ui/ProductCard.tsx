@@ -9,6 +9,7 @@ import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { WishlistButton } from "@/components/ui/WishlistButton";
 import { getClientProductImage } from "@/lib/clientImages";
 import { useStore } from "@/lib/store";
+import { isInStock } from "@/lib/inventory";
 
 /** The badge each range has earned from its own product data. */
 function badgeFor(product: Product): string | null {
@@ -33,10 +34,14 @@ export function ProductCard({
     ? Math.round(((product.compareAtPrice! - product.price) / product.compareAtPrice!) * 100)
     : 0;
   const badge = badgeFor(product);
+  const available = isInStock(product);
+  const needsOptions = product.sizes.length > 1 || product.colors.length > 1;
 
   function handleQuickAdd(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
+    if (!available) return;
+    if (needsOptions) { window.location.href = "/product/" + encodeURIComponent(product.slug) + "/"; return; }
     addToCart({
       productSlug: product.slug,
       name: product.name,
@@ -52,7 +57,7 @@ export function ProductCard({
   }
 
   return (
-    <article className="group relative flex h-full flex-col rounded-brand border border-line/80 bg-surface p-1.5 sm:p-2 transition-colors duration-300 hover:border-brand/40">
+    <article className="group relative flex h-full flex-col bg-canvas transition-colors duration-300">
       {/* Whole-card link */}
       <Link
         href={`/product/${product.slug}/`}
@@ -71,7 +76,7 @@ export function ProductCard({
         />
 
         {badge && (
-          <span className="pointer-events-none absolute left-0 top-2.5 z-20 bg-brand px-2 py-1 text-micro font-bold uppercase leading-none tracking-[0.06em] text-white">
+          <span className="pointer-events-none absolute left-0 top-2.5 z-20 bg-canvas/90 px-2 py-1 text-micro font-medium leading-none tracking-[0.02em] text-ink">
             {badge}
           </span>
         )}
@@ -84,8 +89,9 @@ export function ProductCard({
         <button
           type="button"
           onClick={handleQuickAdd}
-          aria-label={`Add ${product.name} to bag`}
-          className="absolute bottom-2 right-2 z-20 flex size-9 sm:size-10 items-center justify-center rounded-full bg-white/95 text-brand transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer"
+          disabled={!available}
+          aria-label={!available ? `${product.name} unavailable` : needsOptions ? `Choose options for ${product.name}` : `Add ${product.name} to bag`}
+          className="absolute bottom-2 right-2 z-20 flex size-9 sm:size-10 items-center justify-center rounded-full bg-white/95 text-brand disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer"
         >
           {added ? (
             <Check size={16} strokeWidth={2.2} />
@@ -110,7 +116,7 @@ export function ProductCard({
             </span>
           )}
           {discountPercent > 0 && (
-            <span className="rounded bg-brand-tint px-1.5 py-0.5 font-sans text-[11px] font-bold leading-none text-brand">
+            <span className="font-sans text-[11px] font-medium leading-none text-brand-cocoa">
               {discountPercent}% OFF
             </span>
           )}

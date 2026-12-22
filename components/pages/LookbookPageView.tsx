@@ -62,7 +62,7 @@ export function LookbookPageView({ scenes }: { scenes: LookbookScene[] }) {
               Looking for a specific heirloom or custom corporate edition?
             </h3>
             <p className="font-serif text-lg text-ivory/75 mt-4 leading-relaxed">
-              Explore our permanent jewelry edits, fine anti-tarnish stainless steel talismans, and heavyweight canvas carry with complimentary insured transit.
+              Explore our permanent jewelry edits, fine anti-tarnish stainless steel talismans, and heavyweight canvas carry with free domestic delivery on orders over ₹999.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mt-8">

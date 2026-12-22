@@ -42,7 +42,7 @@ export function getFirebaseAuth(): Auth | null {
   if (!authInstance) {
     if (!firebaseConfig.apiKey) {
       console.warn(
-        "[BAZZARO Auth] Firebase API key not found. Using local simulation mode."
+        "[BAZZARO Auth] Firebase sign-in is not configured."
       );
       return null;
     }

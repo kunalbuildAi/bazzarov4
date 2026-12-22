@@ -33,7 +33,7 @@ export function ProductShelf({
       <div className="mx-auto w-full max-w-[1720px] px-2.5 pt-10 sm:px-4 md:pt-16">
         <h2
           id={titleId}
-          className="display flex items-center gap-3 px-1.5 pb-5 text-[clamp(1.8rem,4.4vw,3.5rem)] sm:pb-7"
+          className="font-serif font-medium flex items-center gap-3 px-1.5 pb-5 text-[clamp(2rem,4.4vw,3.5rem)] sm:pb-7"
         >
           {title}
         </h2>

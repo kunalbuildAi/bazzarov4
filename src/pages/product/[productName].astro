@@ -45,7 +45,7 @@ const recentImageSrcBySlug = Object.fromEntries(
   allProducts.map((p) => [p.slug, productImages(p.slug)[0] ?? null])
 );
 const dimensions =
-  product.details.find((d) => /×/.test(d)) ?? subCategory?.description ?? null;
+  product.dimensions || product.details.find((d) => /×/.test(d)) || null;
 const sizing = product.sizes.length > 1 ? product.sizes.join(" / ") : "One size";
 const productCollections = collections.filter((c) =>
   c.productSlugs.includes(product.slug)
@@ -83,15 +83,15 @@ const productFaqs = isJewellery
   ? [
       {
         q: `What material is the ${product.name} crafted from?`,
-        a: `${product.name} is crafted from ${product.material || "surgical-grade 316L stainless steel"}. It is 100% hypoallergenic, nickel-free, lead-free, and safe for sensitive ears.`,
+        a: `${product.name} is crafted from ${product.material || "surgical-grade 316L stainless steel"}. If you have a metal sensitivity, check the material details before purchase.`,
       },
       {
         q: `Will ${product.name} tarnish or turn skin green?`,
-        a: `No. ${product.name} features solid 316L surgical stainless steel. It is 100% waterproof, sweatproof, and rust-resistant. It will not cause green discoloration or irritation.`,
+        a: `${product.name} features 316L stainless steel, a corrosion-resistant material. Follow the product care instructions; individual skin sensitivities vary.`,
       },
       {
         q: `What are the shipping timeline and return policy for ${product.name}?`,
-        a: `We provide free express insured shipping across India with dispatch within 24-48 hours (average delivery 2-4 business days). Every order is covered by our 7-day hassle-free return and exchange policy in original presentation packaging.`,
+        a: `Delivery across India is free on orders above ₹999; a ₹99 fee applies otherwise. Eligible unworn or unused items with original packaging and tags may be exchanged or returned for store credit within seven days.`,
       },
     ]
   : [
@@ -114,10 +114,10 @@ const faqLd = faqJsonLd(productFaqs);
 const defaultTitle = isJewellery
   ? `${product.name} | Waterproof 316L Stainless Steel | BAZZARO`
   : `${product.name} (₹${product.price}) | BAZZARO Bag : Heavy Canvas Tote`;
-const pageTitle = product.seoTitle || defaultTitle;
+const pageTitle = product.seoTitle?.replace(/₹[\d,]+/g, "₹" + product.price.toLocaleString("en-IN")) || defaultTitle;
 
 const defaultDescription = isJewellery
-  ? `${product.description} Waterproof, sweatproof, and hypoallergenic 316L surgical stainless steel with free delivery over ₹999.`
+  ? `${product.description} 316L stainless steel with free delivery over ₹999.`
   : `Shop the authentic ${product.name} by BAZZARO for ₹${product.price}. 100% heavyweight organic cotton canvas, reinforced handles, and spacious everyday volume across India.`;
 const pageDescription = product.seoDescription || defaultDescription;
 ---

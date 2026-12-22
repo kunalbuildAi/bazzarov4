@@ -90,16 +90,16 @@ export function PdpSections({ product }: { product: Product }) {
           {isJewellery ? (
             <>
               <div>
-                <p className="font-medium text-ink">Is this 100% hypoallergenic for sensitive ears?</p>
-                <p className="mt-1 text-ink/70">Yes. Crafted with medical-grade 316L stainless steel 100% free of nickel, lead, and brass.</p>
+                <p className="font-medium text-ink">What material should I check if I have sensitive ears?</p>
+                <p className="mt-1 text-ink/70">The jewellery is made from 316L stainless steel. Skin sensitivities vary; check the material details before purchasing.</p>
               </div>
               <div>
                 <p className="font-medium text-ink">Will it tarnish or turn skin green in water?</p>
-                <p className="mt-1 text-ink/70">No. No. 316L stainless steel is 100% waterproof, rust-proof, and sweatproof. It never oxidizes or turns skin green.</p>
+                <p className="mt-1 text-ink/70">316L stainless steel is corrosion-resistant. Follow the product care instructions and avoid harsh chemicals.</p>
               </div>
               <div>
                 <p className="font-medium text-ink">What is the shipping and return policy?</p>
-                <p className="mt-1 text-ink/70">Dispatched in 24–48 hours via insured air courier (Blue Dart/Delhivery). Free shipping over ₹999. Includes a 7-day hassle-free return window.</p>
+                <p className="mt-1 text-ink/70">Dispatched in 24–48 hours via insured air courier (Blue Dart/Delhivery). Free shipping over ₹999. Eligible items may be exchanged or returned for store credit within 7 days.</p>
               </div>
             </>
           ) : (

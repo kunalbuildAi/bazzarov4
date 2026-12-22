@@ -21,6 +21,7 @@ export interface Order {
   eta?: string;
   paymentMethod?: "online" | "cod";
   discount?: number;
+  serverConfirmed?: boolean;
 }
 
 export const mockOrders: Order[] = [

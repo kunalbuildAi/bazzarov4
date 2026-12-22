@@ -10,7 +10,7 @@ const LISTS: FactList[] = [
       ["Material", "Surgical 316L stainless steel"],
       ["Finish", "Gold-tone, anti-tarnish"],
       ["Water", "Waterproof and sweatproof"],
-      ["Skin", "Nickel-free, lead-free, hypoallergenic"],
+      ["Skin", "Check material suitability if you have metal sensitivities"],
       ["Build", "Hollow-form hoops for a lighter wear"],
     ],
   },
@@ -38,8 +38,8 @@ export function MaterialFacts() {
             What it&rsquo;s made of
           </h2>
           <p className="mt-3 font-sans text-sm text-muted max-w-[34ch] leading-relaxed">
-            No plating over brass, no mixed alloys. The same steel used for surgical tools and
-            piercing studs.
+            Gold-tone finishes on stainless steel. Check material and care details for each product, especially
+            if you have metal sensitivities.
           </p>
         </div>
 

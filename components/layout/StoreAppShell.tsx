@@ -3,7 +3,7 @@ import { StoreProvider } from "@/lib/store";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { FreeDeliveryPill } from "@/components/ui/FreeDeliveryPill";
+import { AnalyticsConsent } from "@/components/layout/AnalyticsConsent";
 import { Product } from "@/lib/types";
 
 export function StoreAppShell({
@@ -24,7 +24,7 @@ export function StoreAppShell({
           {children}
         </main>
         <Footer />
-        <FreeDeliveryPill />
+        <AnalyticsConsent />
       </SmoothScroll>
     </StoreProvider>
   );
