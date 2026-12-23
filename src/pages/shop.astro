@@ -14,9 +14,9 @@ const [categories, products] = await Promise.all([
 const imageSrcBySlug = Object.fromEntries(products.map((product) => [product.slug, productImage(product.slug)]));
 
 const shopCollectionLd = collectionPageJsonLd({
-  name: "Shop All Atelier Objects",
+  name: "Shop All BAZZARO Products",
   description:
-    "Explore the complete BAZZARO catalog: waterproof 316L stainless steel earrings, chunky hoops, baroque pearl drops, and archival heavyweight canvas tote bags.",
+    "Shop BAZZARO’s stainless steel hoop earrings, huggies, statement drops and printed cotton canvas tote bags in India.",
   url: "/shop/",
   products,
 });
@@ -28,8 +28,8 @@ const breadcrumbs = breadcrumbJsonLd([
 ---
 
 <Layout
-  title="Shop All Objects : Waterproof Stainless Steel Jewellery & 18oz Totes | BAZZARO"
-  description="Explore the complete BAZZARO catalog: waterproof 316L stainless steel earrings, chunky hoops, baroque pearl drops, and archival heavyweight canvas tote bags."
+  title="Shop Earrings & Printed Canvas Tote Bags | BAZZARO"
+  description="Shop BAZZARO’s stainless steel hoop earrings, huggies, statement drops and printed cotton canvas tote bags in India."
   jsonLd={[shopCollectionLd, breadcrumbs]}
 >
   <ShopPageView client:load categories={categories} products={products} imageSrcBySlug={imageSrcBySlug} />

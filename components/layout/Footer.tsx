@@ -10,8 +10,8 @@ const COLUMNS: Array<{ heading: string; links: Array<{ label: string; href: stri
     links: [
       { label: "All products", href: "/shop/" },
       { label: "Earrings", href: "/category/jewellery/earrings/" },
-      { label: "Hoops", href: "/search/?q=hoops" },
-      { label: "Drops", href: "/search/?q=drops" },
+      { label: "Hoops", href: "/category/jewellery/hoop-earrings/" },
+      { label: "Drops", href: "/category/jewellery/drop-earrings/" },
       { label: "Canvas totes", href: "/category/canvas/" },
       { label: "Best sellers", href: "/collection/best-sellers/" },
       { label: "New in", href: "/collection/new-in/" },

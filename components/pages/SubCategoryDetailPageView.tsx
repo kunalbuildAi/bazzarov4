@@ -45,6 +45,15 @@ export function SubCategoryDetailPageView({
       </section>
 
       <Container className="py-12 md:py-16">
+        {category.subCategories.length > 1 && (
+          <nav aria-label="Explore more styles" className="mb-8 flex flex-wrap gap-3">
+            {category.subCategories.filter((style) => style.slug !== sub.slug).map((style) => (
+              <a key={style.slug} href={`/category/${category.slug}/${style.slug}/`} className="rounded-brand border border-line px-4 py-2 text-sm font-medium hover:border-brand hover:text-brand">
+                {style.name}
+              </a>
+            ))}
+          </nav>
+        )}
         <Reveal>
           <ProductGrid products={productList} />
         </Reveal>

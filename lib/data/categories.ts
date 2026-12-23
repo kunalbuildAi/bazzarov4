@@ -4,25 +4,40 @@ import { medusaEnabled, fetchMedusaCategories } from "@/lib/medusa";
 export const categories: Category[] = [
   {
     slug: "jewellery",
-    name: "Fine Jewellery",
+    name: "Stainless Steel Jewellery",
     description: "Sculptural stainless steel hoop earrings, drops, and huggies with gold-tone finishes.",
-    seoTitle: "Anti-Tarnish Stainless Steel Jewellery & Earrings | BAZZARO",
+    seoTitle: "Stainless Steel Jewellery Online in India | BAZZARO",
     seoDescription: "Shop stainless steel earrings and chunky hoops in India. Explore classic and sculptural gold-tone designs.",
     subCategories: [
       {
         slug: "earrings",
-        name: "Earrings & Hoops",
-        description: "Waterproof Surgical 316L Stainless Steel chunky hoops, sculpted drops, and huggies.",
+        name: "Stainless Steel Earrings",
+        description: "Explore 316L stainless steel earrings in gold-tone finishes, from chunky hoops and small huggies to statement drops and studs.",
+      },
+      {
+        slug: "hoop-earrings",
+        name: "Hoop Earrings",
+        description: "Compare gold-tone stainless steel hoop earrings in braided, beaded, geometric and sculptural designs. Check each pair’s dimensions and closure to find a style for your everyday wardrobe.",
+      },
+      {
+        slug: "huggie-earrings",
+        name: "Huggie Earrings",
+        description: "Discover smaller, close-fitting hoop styles and sculptural gold-tone huggies. Compare the dimensions and closure on each product page before choosing your fit.",
+      },
+      {
+        slug: "drop-earrings",
+        name: "Drop Earrings",
+        description: "Discover statement drop earrings, from botanical and fan-inspired shapes to sculptural discs and pearl-accented styles. Compare length, material and design on each product page.",
       },
     ],
   },
   {
     slug: "canvas",
-    name: "Canvas Totes",
+    name: "Canvas Tote Bags",
     description:
       "Heavyweight cotton canvas art-print totes in a range of designs and sizes.",
-    seoTitle: "BAZZARO Canvas Art Tote Bags | Everyday Carry",
-    seoDescription: "Shop BAZZARO heavyweight canvas art-print tote bags. Compare dimensions, prints and details before choosing your everyday carry.",
+    seoTitle: "Canvas Tote Bags & Printed Cotton Totes in India | BAZZARO",
+    seoDescription: "Shop printed cotton canvas tote bags in India. Explore floral, graphic and architectural prints; compare bag dimensions and details for everyday carry.",
     subCategories: [
       {
         slug: "everyday",
@@ -36,7 +51,7 @@ export const categories: Category[] = [
     name: "Botanical & Floral",
     description:
       "Vintage botanical studies, rose illustrations, and loose wildflower meadows printed on cream canvas.",
-    seoTitle: "Vintage Botanical & Floral Canvas Totes | BAZZARO",
+    seoTitle: "Floral Canvas Tote Bags & Botanical Prints | BAZZARO",
     seoDescription: "Shop aesthetic vintage floral and botanical canvas tote bags at BAZZARO. Featuring vintage roses, blush blooms, and wildflowers on natural cotton.",
     subCategories: [
       {
@@ -52,7 +67,7 @@ export const categories: Category[] = [
     description:
       "Minimalist architectural studies and graphic storyboard panels on heavy unbleached cream cotton canvas.",
     seoTitle: "Architectural & Studio Canvas Tote Bags | BAZZARO",
-    seoDescription: "Shop architectural and studio graphic canvas totes at BAZZARO. Bold geometric linework on durable 100% cotton canvas with fast pan-India delivery.",
+    seoDescription: "Shop architectural and studio graphic canvas tote bags at BAZZARO. Explore geometric linework and illustrated designs on cotton canvas.",
     subCategories: [
       {
         slug: "everyday",
@@ -67,7 +82,7 @@ export const categories: Category[] = [
     description:
       "Whimsical penguins, mindful statements, wizarding iconography, and artist sketchbook prints.",
     seoTitle: "Graphic Print & Slogan Canvas Totes | BAZZARO",
-    seoDescription: "Explore graphic art and slogan canvas totes at BAZZARO. Slogan prints, penguin parade, and sketchbook art on heavy cotton canvas with fast shipping.",
+    seoDescription: "Explore printed canvas tote bags with graphic art, slogan prints and playful illustration on cotton canvas at BAZZARO.",
     subCategories: [
       {
         slug: "everyday",

@@ -1436,6 +1436,16 @@ export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
 
+/** Merchandising style facets, shared by static and fetched catalogue queries. */
+function matchesJewelleryStyle(product: Product, subCategorySlug?: string): boolean | undefined {
+  if (!subCategorySlug) return undefined;
+  const style = `${product.name} ${product.slug}`.toLowerCase();
+  if (subCategorySlug === "hoop-earrings") return /\b(?:hoops?|huggies?)\b/.test(style);
+  if (subCategorySlug === "huggie-earrings") return /\bhuggies?\b/.test(style);
+  if (subCategorySlug === "drop-earrings") return /\bdrops?\b/.test(style);
+  return undefined;
+}
+
 export function getProductsByCategory(categorySlug: string, subCategorySlug?: string): Product[] {
   if (categorySlug === "canvas") {
     return products.filter((p) => p.categorySlug !== "jewellery" || p.slug.includes("tote"));
@@ -1443,7 +1453,10 @@ export function getProductsByCategory(categorySlug: string, subCategorySlug?: st
   return products.filter(
     (p) =>
       p.categorySlug === categorySlug &&
-      (!subCategorySlug || p.subCategorySlug === subCategorySlug)
+      (!subCategorySlug ||
+        (categorySlug === "jewellery"
+          ? (matchesJewelleryStyle(p, subCategorySlug) ?? p.subCategorySlug === subCategorySlug)
+          : p.subCategorySlug === subCategorySlug))
   );
 }
 
@@ -1561,7 +1574,10 @@ export async function getProductsByCategoryAsync(
   return list.filter(
     (p) =>
       p.categorySlug === categorySlug &&
-      (!subCategorySlug || p.subCategorySlug === subCategorySlug)
+      (!subCategorySlug ||
+        (categorySlug === "jewellery"
+          ? (matchesJewelleryStyle(p, subCategorySlug) ?? p.subCategorySlug === subCategorySlug)
+          : p.subCategorySlug === subCategorySlug))
   );
 }
 

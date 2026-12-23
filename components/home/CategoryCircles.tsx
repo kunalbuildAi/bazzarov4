@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const ITEMS = [
-  { label: "Hoops", href: "/search/?q=hoops", img: "/images/circles/hoops.webp" },
-  { label: "Drops", href: "/search/?q=drops", img: "/images/circles/drops.webp" },
-  { label: "Huggies", href: "/search/?q=huggies", img: "/images/circles/huggies.webp" },
+  { label: "Hoops", href: "/category/jewellery/hoop-earrings/", img: "/images/circles/hoops.webp" },
+  { label: "Drops", href: "/category/jewellery/drop-earrings/", img: "/images/circles/drops.webp" },
+  { label: "Huggies", href: "/category/jewellery/huggie-earrings/", img: "/images/circles/huggies.webp" },
   { label: "All earrings", href: "/category/jewellery/earrings/", img: "/images/circles/earrings.webp" },
   { label: "Graphic totes", href: "/category/graphic-prints/", img: "/images/circles/graphic-totes.webp" },
   { label: "Botanical totes", href: "/category/botanical-floral/", img: "/images/circles/botanical-totes.webp" },

@@ -27,9 +27,13 @@ if (!category || !sub) {
 
 const productList = await getProductsByCategoryAsync(category.slug, sub.slug);
 
+const title = category.slug === "jewellery"
+  ? (sub.slug === "earrings" ? "Stainless Steel Earrings Online in India | BAZZARO" : `${sub.name} in Stainless Steel | BAZZARO`)
+  : `${sub.name} : ${category.name} | BAZZARO`;
+const description = sub.description;
 const collectionSchema = collectionPageJsonLd({
   name: `${sub.name} : ${category.name}`,
-  description: `Discover handcrafted ${sub.name.toLowerCase()} in our ${category.name} atelier. ${sub.description}`,
+  description,
   url: `/category/${category.slug}/${sub.slug}/`,
   products: productList,
 });
@@ -42,8 +46,8 @@ const breadcrumbs = breadcrumbJsonLd([
 ---
 
 <Layout
-  title={`${sub.name} : ${category.name} | BAZZARO`}
-  description={`Discover handcrafted ${sub.name.toLowerCase()} in our ${category.name} atelier. ${sub.description}`}
+  title={title}
+  description={description}
   jsonLd={[collectionSchema, breadcrumbs]}
 >
   <SubCategoryDetailPageView
