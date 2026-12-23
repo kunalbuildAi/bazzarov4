@@ -1,597 +1,172 @@
 "use client";
 
-import { useState } from "react";
-import { EditorialPanel } from "@/components/ui/EditorialPanel";
-import Link from "next/link";
-import {
-  ShieldCheck,
-  Truck,
-  Package,
-  Award,
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  Building,
-  Mail,
-  Phone,
-  Calendar,
-  Gift,
-} from "lucide-react";
+import { useState, type FormEvent } from "react";
 
-interface GiftSet {
-  id: string;
-  title: string;
-  tier: string;
-  priceNote: string;
-  description: string;
-
-  inclusions: string[];
-}
-
-const GIFT_SETS: GiftSet[] = [
-  {
-    id: "talisman",
-    title: "The Talisman Executive Suite",
-    tier: "Tier I · Minimum 25 Sets",
-    priceNote: "Indicative: ₹2,400 – ₹3,200 / set",
-    description:
-      "Handcrafted velvet coffret featuring pure 316L stainless steel earrings, hammered talisman pendant, and custom brass wax seal.",
-
-    inclusions: [
-      "2.5µm 316L surgical stainless steel Jewellery Piece",
-      "Rigid Caramel & Cocoa Keepsake Presentation Box",
-      "Brass Wax Seal with Custom Corporate Monogram",
-      "Insured Doorstep Air Dispatch Across India",
-    ],
-  },
-  {
-    id: "carryall",
-    title: "The Daily Carryall Pairing",
-    tier: "Tier II · Minimum 25 Sets",
-    priceNote: "Indicative: ₹1,450 – ₹1,950 / set",
-    description:
-      "18oz heavyweight double-fill duck canvas tote paired with debossed leather bag tag and solid brass desk bookmark.",
-
-    inclusions: [
-      "100% GOTS Organic Duck Canvas 18oz Tote",
-      "Debossed Custom Corporate Leather Luggage Tag",
-      "Solid Brass Atelier Bookmark & Stationery",
-      "Individual Kraft Gift Packaging & Ribbon",
-    ],
-  },
-  {
-    id: "haute",
-    title: "The Complete Atelier Hamper",
-    tier: "Tier III · Bespoke Milestone",
-    priceNote: "Indicative: ₹3,800 – ₹5,500 / set",
-    description:
-      "Our signature festive milestone pairing: dual anti-tarnish stainless steel jewellery pieces, heavyweight weekend tote, and bespoke CEO note.",
-
-    inclusions: [
-      "Croissant Dôme Hoops & Velvet Keepsake Box Duo",
-      "Archival Heavyweight Canvas Tote Bag",
-      "Handmade Seed Paper Founder Letter with Foil Logo",
-      "Individual Multi-City Pan-India Home Delivery",
-    ],
-  },
-];
+const CONTACT = "concierge@bazzaro.in";
+const OPTIONS = [
+  { value: "earrings", name: "Earrings", description: "Gold-tone stainless steel hoops and drop earrings. Choose a style from the current collection.", image: "/images/products/croissant-dome-hoops-2.jpg", alt: "Gold-tone Croissant Dôme hoop earrings on linen", width: 1376, height: 768, href: "/category/jewellery/", link: "Explore earrings" },
+  { value: "totes", name: "Canvas totes", description: "Printed canvas bags for everyday use. Explore the designs available in the current collection.", image: "/images/products/garden-bloom-tote-4.jpg", alt: "Garden Bloom printed canvas tote", width: 667, height: 1000, href: "/category/canvas/", link: "Explore totes" },
+] as const;
 
 const FAQS = [
-  {
-    q: "What is the minimum order quantity (MOQ) for corporate orders?",
-    a: "Our baseline corporate MOQ starts at 25 sets for standard catalogue packaging. For bespoke custom-dyed packaging or custom metal casting, our minimum order quantity is 50 sets.",
-  },
-  {
-    q: "Do you provide GST invoices with input tax credit?",
-    a: "Yes, 100% of corporate orders receive formal GST-compliant B2B invoices with your company's GSTIN and state code for full input tax credit claim.",
-  },
-  {
-    q: "Can you dispatch individually to employee and client home addresses?",
-    a: "Yes. We operate white-glove multi-destination air logistics. You provide an encrypted spreadsheet of recipient addresses, and our operations team dispatches insured couriers directly to each recipient's doorstep with tracking links.",
-  },
-  {
-    q: "What custom branding options are available?",
-    a: "We offer brass wax seals with your company crest, metallic gold-tone or silver foil hot stamping on keepsake gift boxes, debossed leather tags, and bespoke founder note cards printed on archival deckle-edge paper.",
-  },
-  {
-    q: "What is the typical production and delivery lead time?",
-    a: "Standard corporate collections dispatch within 5–7 business days from sample approval. Custom branded suites typically require 10–14 business days.",
-  },
+  { q: "Can I choose different products for my team?", a: "Tell us which designs you like and how many gifts you need. We can confirm availability and discuss the best combination with you." },
+  { q: "How much will my order cost?", a: "Pricing depends on the product selection, quantity, packaging and delivery requirements. Share your budget per person so we can discuss a suitable quote." },
+  { q: "Can I add my company name or a gift note?", a: "Include the branding or gift-note requirements in your enquiry. We will confirm which options are available before you approve a quote." },
+  { q: "Can you deliver to multiple addresses?", a: "Share the destination cities and required date initially. Delivery options, costs and timing will be confirmed with the quote. Please do not include recipients’ personal addresses in your initial enquiry." },
+  { q: "What about samples, minimum quantities and invoices?", a: "Ask about a sample, the minimum order quantity or invoice requirements when you send your brief. We will confirm what is available for your order." },
 ];
 
-export function CorporateGiftingPageView() {
-  const [selectedSet, setSelectedSet] = useState("talisman");
-  const [quantityBand, setQuantityBand] = useState("50-200");
-  const [budgetBand, setBudgetBand] = useState("2000-3500");
-  const [neededDate, setNeededDate] = useState("");
-  const [name, setName] = useState("");
-  const [company, setCompany] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [cities, setCities] = useState("");
-  const [notes, setNotes] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
+const inputClass = "block w-full min-h-12 px-4 py-3 border border-line bg-white text-ink text-sm rounded-brand focus-visible:outline-2 focus-visible:outline-brand-cocoa";
+const labelClass = "block text-sm font-medium mb-2";
 
-  const handleSubmit = (e: React.FormEvent) => {
+export function buildGiftingEnquiry(data: Record<string, string>) {
+  const fields = [
+    ["Name", data.name],
+    ["Company", data.company],
+    ["Work email", data.email],
+    ["Gifts", data.gift],
+    ["Quantity", data.quantity],
+    ["Budget per gift (INR)", data.budget],
+    ["Delivery date", data.date],
+    ["Destination cities", data.cities],
+    ["Notes", data.notes],
+  ];
+  const body = "Hello BAZZARO,\n\nI'd like to enquire about corporate gifting.\n\n" +
+    fields.map(([key, value]) => key + ": " + (value?.trim() || "Not specified")).join("\n") +
+    "\n\nPlease let me know the available options, pricing and delivery timeline.\n\nThank you.";
+  return { body, url: "mailto:" + CONTACT + "?subject=" + encodeURIComponent("Corporate gifting enquiry") + "&body=" + encodeURIComponent(body) };
+}
+
+export function CorporateGiftingPageView() {
+  const [gift, setGift] = useState("Not sure yet");
+  const [draft, setDraft] = useState<{ body: string; url: string } | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  function prepareEnquiry(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!name || !email || !company) return;
-    setSubmitted(true);
-  };
+    const values = Object.fromEntries(Array.from(new FormData(e.currentTarget), ([key, value]) => [key, String(value)]));
+    const next = buildGiftingEnquiry(values);
+    setDraft(next);
+    setCopied(false);
+  }
 
   return (
     <div className="w-full bg-surface text-ink">
-      {/* 1. HERO SECTION */}
-      <section className="relative bg-ink text-ivory py-16 sm:py-24 lg:py-28 px-6 sm:px-10 lg:px-16 overflow-hidden">
-        
-
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-brand bg-black/40 border border-champagne/40 text-champagne text-micro sm:text-[11px] font-sans uppercase tracking-widest">
-              
-              <span>B2B Bespoke Suite · Diwali &amp; Annual Milestone</span>
-            </div>
-
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight">
-              Gifts your team <br />
-              <span className="italic font-light text-champagne">will actually keep.</span>
-            </h1>
-
-            <p className="text-ivory/80 text-base sm:text-lg font-light leading-relaxed max-w-xl">
-              Move beyond disposable hampers and generic gift cards. Bazzaro curates heirloom 316L
-              anti-tarnish stainless steel jewellery and 18oz organic canvas carry designed for lasting daily appreciation.
+      <section className="bg-canvas border-b border-line">
+        <div className="max-w-[1440px] mx-auto grid lg:grid-cols-[1fr_0.86fr] items-stretch">
+          <div className="px-6 py-14 sm:px-12 sm:py-20 lg:px-20 lg:py-24 flex flex-col justify-center items-start">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-brand-cocoa">BAZZARO for businesses</p>
+            <h1 className="mt-5 text-[clamp(2.65rem,5vw,5rem)] font-medium tracking-[-0.055em] leading-[1.02] max-w-[13ch]">Corporate gifts for teams and clients.</h1>
+            <p className="mt-6 max-w-md text-base sm:text-lg leading-relaxed text-muted">
+              Choose from our gold-tone earrings and printed canvas totes for employee gifts, client thank-yous and celebrations.
             </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#quote-builder"
-                className="px-8 py-4 bg-brand-cocoa hover:bg-brand-cocoa text-ivory font-semibold text-xs tracking-widest uppercase transition-all duration-300 shadow-lg shadow-black/40"
-              >
-                Build Your Gift Quote
-              </a>
-              <a
-                href="#gift-sets"
-                className="px-7 py-4 border border-champagne/60 hover:bg-white/10 text-ivory font-medium text-xs tracking-widest uppercase transition-all duration-300"
-              >
-                View Curated Sets
-              </a>
-            </div>
-
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 text-xs text-ivory/70">
-              <div>
-                <p className="font-bold text-ivory text-sm">25 Sets</p>
-                <p className="text-[11px] text-ivory/60">Minimum Order</p>
-              </div>
-              <div>
-                <p className="font-bold text-ivory text-sm">GST Invoice</p>
-                <p className="text-[11px] text-ivory/60">Full Tax Credit</p>
-              </div>
-              <div>
-                <p className="font-bold text-ivory text-sm">All-India</p>
-                <p className="text-[11px] text-ivory/60">Doorstep Dispatch</p>
-              </div>
-            </div>
+            <a href="#quote-builder" className="mt-8 inline-flex min-h-12 items-center justify-center bg-ink px-7 py-4 text-sm font-semibold text-white hover:bg-brand-cocoa transition-colors">
+              Request a quote <svg aria-hidden="true" className="ml-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </a>
+            <a href="#gift-sets" className="mt-5 text-sm font-medium underline underline-offset-4 decoration-brand-caramel">Explore gift ideas</a>
           </div>
-
-          <div className="lg:col-span-5 relative">
-            <div className="relative aspect-[4/5] rounded-brand overflow-hidden border border-champagne/40">
-              <EditorialPanel label="Corporate gifting" title="Thoughtfully given." tone="dark" />
-            </div>
-          </div>
+          <figure className="min-w-0 relative bg-sand m-0">
+            <img src="/images/products/croissant-dome-hoops-4.jpg" alt="Croissant Dôme earrings on a BAZZARO product card held in a hand" width="896" height="1200" className="block w-full h-full max-h-[620px] aspect-[4/4] lg:aspect-auto object-cover object-center" fetchPriority="high" />
+            <figcaption className="absolute bottom-0 left-0 bg-white/95 px-4 py-3 text-xs text-ink">From our earrings collection</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* 2. THREE CORE USE CASES */}
-      <section className="py-16 sm:py-20 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto border-b border-line/70">
-        <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-          <p className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
-            Designed for Meaningful Recognition
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink">
-            Built for occasions that matter.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-surface p-8 rounded-brand border border-line/60 space-y-4">
-            <div className="w-10 h-10 rounded-full bg-brand-caramel/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
-              01
-            </div>
-            <h3 className="font-serif text-xl font-medium text-ink">
-              Employee Festive Diwali Gifts
-            </h3>
-            <p className="text-sm text-ink/75 leading-relaxed font-light">
-              Reward teams with heirloom jewellery and practical everyday carry that feels personal,
-              tactile, and cherished across diverse age groups.
-            </p>
-          </div>
-
-          <div className="bg-surface p-8 rounded-brand border border-line/60 space-y-4">
-            <div className="w-10 h-10 rounded-full bg-brand-caramel/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
-              02
-            </div>
-            <h3 className="font-serif text-xl font-medium text-ink">
-              Client &amp; Partner Appreciation
-            </h3>
-            <p className="text-sm text-ink/75 leading-relaxed font-light">
-              Make a distinguished impression on board members, Tier-1 clients, and enterprise
-              partners with bespoke rigid presentation chests and brass wax seals.
-            </p>
-          </div>
-
-          <div className="bg-surface p-8 rounded-brand border border-line/60 space-y-4">
-            <div className="w-10 h-10 rounded-full bg-brand-caramel/20 text-brand-cocoa flex items-center justify-center font-serif font-bold text-lg">
-              03
-            </div>
-            <h3 className="font-serif text-xl font-medium text-ink">
-              Executive &amp; Founder Milestones
-            </h3>
-            <p className="text-sm text-ink/75 leading-relaxed font-light">
-              Celebrate work anniversaries, funding milestones, leadership summits, and retreats with
-              custom debossed luxury suites and personalized letters.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. CURATED GIFT SETS */}
-      <section id="gift-sets" className="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-line/70 pb-6 gap-4">
+      <section className="max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20" id="gift-sets">
+        <div className="flex flex-col md:flex-row justify-between md:items-end gap-4 pb-7 border-b border-line">
           <div>
-            <p className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
-              Catalogue Formats
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mt-1">
-              Curated Corporate Suites
-            </h2>
+            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-brand-cocoa">Gift ideas</p>
+            <h2 className="mt-2 text-3xl sm:text-4xl tracking-tight font-medium">Shop the collections.</h2>
           </div>
-          <p className="text-xs text-ink/60 uppercase tracking-wider">
-            All prices indicative · Final tier quotes based on volume &amp; customization
-          </p>
+          <p className="text-sm text-muted leading-relaxed max-w-sm">Browse the designs below. Available quantities, packaging and final prices are confirmed in your quote.</p>
         </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {GIFT_SETS.map((set) => (
-            <div
-              key={set.id}
-              className="bg-surface rounded-brand border border-line overflow-hidden flex flex-col justify-between hover: transition-shadow"
-            >
-              <div>
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand">
-                  <EditorialPanel label="Gifting suite" title={set.title} />
-                  <span className="absolute top-3 left-3 bg-ink/85 text-ivory font-sans tabular-nums text-micro uppercase tracking-wider px-2.5 py-1 rounded-brand">
-                    {set.tier}
-                  </span>
-                </div>
-
-                <div className="p-6 space-y-4">
-                  <div>
-                    <h3 className="font-serif text-xl font-medium text-ink">
-                      {set.title}
-                    </h3>
-                    <p className="font-sans tabular-nums text-xs text-brand-cocoa font-semibold mt-1">
-                      {set.priceNote}
-                    </p>
-                  </div>
-
-                  <p className="text-xs text-ink/75 leading-relaxed font-light">
-                    {set.description}
-                  </p>
-
-                  <div className="pt-2 border-t border-line space-y-2">
-                    <p className="text-micro font-sans tabular-nums uppercase tracking-wider text-ink/50">
-                      Inclusions:
-                    </p>
-                    {set.inclusions.map((inc) => (
-                      <div key={inc} className="flex items-start gap-2 text-xs text-ink/80">
-                        <span className="text-brand-caramel text-xs mt-0.5">·</span>
-                        <span>{inc}</span>
-                      </div>
-                    ))}
-                  </div>
+        <div className="grid md:grid-cols-2 gap-8 sm:gap-12 mt-8">
+          {OPTIONS.map(option => (
+            <article key={option.value} className="min-w-0">
+              <a href={option.href} aria-label={option.link} className="block overflow-hidden bg-sand">
+                <img src={option.image} alt={option.alt} width={option.width} height={option.height} loading="lazy" className="block w-full aspect-[4/5] object-cover object-center transition-transform duration-500 hover:scale-[1.025]" />
+              </a>
+              <div className="pt-5 flex flex-col gap-3">
+                <h3 className="text-2xl font-medium tracking-tight">{option.name}</h3>
+                <p className="text-sm sm:text-base leading-relaxed text-muted">{option.description}</p>
+                <div className="flex flex-wrap gap-5 items-center mt-1">
+                  <a href={option.href} className="text-sm font-semibold underline underline-offset-4">{option.link}</a>
+                  <a href="#quote-builder" onClick={() => { setGift(option.name); setDraft(null); }} className="text-sm font-semibold text-brand-cocoa hover:underline">Enquire about {option.name.toLowerCase()}</a>
                 </div>
               </div>
-
-              <div className="p-6 pt-0">
-                <a
-                  href="#quote-builder"
-                  onClick={() => setSelectedSet(set.id)}
-                  className="w-full inline-flex items-center justify-center py-3 bg-ink text-ivory hover:bg-brand-cocoa text-xs font-semibold tracking-widest uppercase transition-colors rounded-brand"
-                >
-                  Configure This Set
-                </a>
-              </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* 4. INTERACTIVE B2B QUOTE BUILDER (Screen 06 of bazzaro_design_v2.md) */}
-      <section
-        id="quote-builder"
-        className="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-canvas border-t border-b border-line"
-      >
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-12 space-y-3">
-            <span className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
-              Step-by-Step Quote Configurator
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink">
-              Request Your Custom B2B Proposal
-            </h2>
-            <p className="text-xs text-ink/70 leading-relaxed">
-              Tell us your volume, required dates, and preferred suites. Our enterprise concierge
-              prepares a detailed PDF quotation with mockup previews within 4 business hours.
-            </p>
+      <section className="bg-canvas border-y border-line" aria-labelledby="occasions-title">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 py-12 grid lg:grid-cols-[1fr_2fr] gap-8">
+          <div>
+            <h2 id="occasions-title" className="text-2xl sm:text-3xl tracking-tight font-medium">Who are you gifting?</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">Start with the occasion, and we’ll discuss options that fit your budget.</p>
           </div>
-
-          {submitted ? (
-            <div className="bg-surface p-10 rounded-brand border border-success text-center space-y-4 shadow-lg animate-fadeIn">
-              <div className="w-16 h-16 rounded-full bg-success/15 text-success flex items-center justify-center mx-auto text-3xl">
-                ✓
+          <div className="grid sm:grid-cols-3 gap-6">
+            {[
+              ["Team appreciation", "Joining kits, work anniversaries and employee recognition."],
+              ["Client gifts", "A thank-you after a launch, project or partnership."],
+              ["Festive gifting", "Diwali, year-end celebrations and special events."],
+            ].map(([title, description]) => (
+              <div key={title} className="border-t border-line pt-4">
+                <h3 className="font-semibold text-base">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
               </div>
-              <h3 className="font-serif text-2xl font-medium text-ink">
-                Quotation Request Received
-              </h3>
-              <p className="text-sm text-ink/80 max-w-md mx-auto leading-relaxed">
-                Thank you, <strong>{name}</strong> from <strong>{company}</strong>. Reference ID:{" "}
-                <span className="font-sans tabular-nums font-bold text-brand-cocoa">BZ-CORP-9482</span>. Your
-                assigned corporate concierge will email your custom proposal to{" "}
-                <strong>{email}</strong> within 4 business hours.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="mt-4 px-6 py-2.5 bg-ink text-ivory text-xs uppercase tracking-widest font-semibold rounded-brand"
-              >
-                Submit Another Request
-              </button>
-            </div>
-          ) : (
-            <form
-              onSubmit={handleSubmit}
-              className="bg-surface p-6 sm:p-10 rounded-brand border border-line space-y-8"
-            >
-              {/* STEP 1: SELECT GIFT SET */}
-              <div className="space-y-3">
-                <label className="block text-xs font-sans uppercase tracking-wider text-ink/70">
-                  1. Preferred Gift Suite
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {GIFT_SETS.map((s) => (
-                    <button
-                      type="button"
-                      key={s.id}
-                      onClick={() => setSelectedSet(s.id)}
-                      className={`p-3.5 rounded-brand border text-left cursor-pointer transition-all ${
-                        selectedSet === s.id
-                          ? "border-brand-caramel bg-surface ring-1 ring-brand-caramel"
-                          : "border-line hover:border-brand-cocoa"
-                      }`}
-                    >
-                      <p className="font-semibold text-xs text-ink">{s.title}</p>
-                      <p className="text-micro text-brand-cocoa mt-0.5">{s.tier}</p>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* STEP 2: QUANTITY & BUDGET BAND */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="block text-xs font-sans uppercase tracking-wider text-ink/70">
-                    2. Estimated Quantity Band
-                  </label>
-                  <select
-                    value={quantityBand}
-                    onChange={(e) => setQuantityBand(e.target.value)}
-                    className="w-full px-4 py-3 bg-surface border border-line rounded-brand text-sm text-ink focus:outline-none focus:border-brand-caramel"
-                  >
-                    <option value="25-50">25 to 50 Sets</option>
-                    <option value="50-200">50 to 200 Sets (Recommended)</option>
-                    <option value="200-500">200 to 500 Sets</option>
-                    <option value="500+">500+ Sets (Enterprise Tier)</option>
-                  </select>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="block text-xs font-sans uppercase tracking-wider text-ink/70">
-                    3. Target Budget Per Gift (INR)
-                  </label>
-                  <select
-                    value={budgetBand}
-                    onChange={(e) => setBudgetBand(e.target.value)}
-                    className="w-full px-4 py-3 bg-surface border border-line rounded-brand text-sm text-ink focus:outline-none focus:border-brand-caramel"
-                  >
-                    <option value="1200-2000">₹1,200 – ₹2,000 / set</option>
-                    <option value="2000-3500">₹2,000 – ₹3,500 / set</option>
-                    <option value="3500-5000">₹3,500 – ₹5,000 / set</option>
-                    <option value="5000+">₹5,000+ (Ultra-Luxury Milestone)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* STEP 3: CONTACT & COMPANY DETAILS */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-ink">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Aditi Sharma"
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-ink">
-                    Company Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="e.g. Razorpay, Zepto, CRED"
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-ink">
-                    Work Email *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="aditi@company.com"
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-ink">
-                    Phone / WhatsApp *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98765 43210"
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-ink">
-                    Required-By Date
-                  </label>
-                  <input
-                    type="date"
-                    value={neededDate}
-                    onChange={(e) => setNeededDate(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-ink">
-                    Destination Cities (or Pan-India)
-                  </label>
-                  <input
-                    type="text"
-                    value={cities}
-                    onChange={(e) => setCities(e.target.value)}
-                    placeholder="e.g. Mumbai, Bengaluru, Delhi NCR"
-                    className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
-                  />
-                </div>
-              </div>
-
-              {/* Notes */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-ink">
-                  Special Customization &amp; Branding Notes
-                </label>
-                <textarea
-                  rows={3}
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Need corporate brass seal with our logo, custom founder letter, and individual doorstep dispatch."
-                  className="w-full px-4 py-2.5 bg-surface border border-line rounded-brand text-sm focus:outline-none focus:border-brand-caramel"
-                />
-              </div>
-
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p className="text-[11px] text-ink/60 font-light">
-                  🔒 Strictly confidential. No spam. You will receive an official PDF proposal within 4 hours.
-                </p>
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto px-10 py-4 bg-ink hover:bg-brand-cocoa text-ivory font-semibold text-xs tracking-widest uppercase transition-colors rounded-brand cursor-pointer"
-                >
-                  Submit Quote Request
-                </button>
-              </div>
-            </form>
-          )}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 5. 5-STEP SIMPLE FULFILLMENT PROCESS */}
-      <section className="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
-        <div className="text-center max-w-xl mx-auto mb-14 space-y-3">
-          <p className="text-xs font-sans uppercase tracking-widest text-brand-caramel">
-            Direct Delivery
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink">
-            How Corporate Gifting Works
-          </h2>
+      <section className="max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20 grid lg:grid-cols-[0.75fr_1.25fr] gap-10 lg:gap-16 scroll-mt-24" id="quote-builder">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.14em] uppercase text-brand-cocoa">Let’s talk</p>
+          <h2 className="mt-3 text-4xl sm:text-5xl font-medium tracking-tight leading-[1.06]">Request a corporate quote.</h2>
+          <p className="mt-5 text-muted leading-relaxed">Share your brief to discuss product availability, volume pricing and delivery. No order or payment is placed by making an enquiry.</p>
+          <p className="mt-8 text-sm font-semibold">Prefer to email us directly?</p>
+          <a href={"mailto:" + CONTACT} className="mt-2 inline-block text-sm underline underline-offset-4 break-all">{CONTACT}</a>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-5 gap-6 text-center">
-          {[
-            { step: "01", title: "Share Brief", desc: "Select volume, budget & preferred sets online" },
-            { step: "02", title: "Sample Box", desc: "Receive physical sample coffret at your office" },
-            { step: "03", title: "Approve Quote", desc: "Lock in custom brass crest & GST invoice" },
-            { step: "04", title: "Batch Assembly", desc: "Quality inspection & hand-assembled presentation packaging" },
-            { step: "05", title: "White-Glove Air", desc: "Insured home dispatch across 19,000+ PINs" },
-          ].map((item) => (
-            <div key={item.step} className="p-6 bg-surface rounded-brand border border-line/60 space-y-2">
-              <span className="font-sans tabular-nums text-xl font-bold text-brand-caramel block">{item.step}</span>
-              <h4 className="font-sans text-base font-semibold text-ink">
-                {item.title}
-              </h4>
-              <p className="text-[11px] text-ink/70 leading-relaxed font-light">
-                {item.desc}
-              </p>
+        <form onSubmit={prepareEnquiry} onChange={() => { setDraft(null); setCopied(false); }} className="space-y-5">
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div><label htmlFor="g-name" className={labelClass}>Your name *</label><input className={inputClass} id="g-name" name="name" required autoComplete="name" maxLength={120} /></div>
+            <div><label htmlFor="g-company" className={labelClass}>Company *</label><input className={inputClass} id="g-company" name="company" required autoComplete="organization" maxLength={120} /></div>
+          </div>
+          <div><label htmlFor="g-email" className={labelClass}>Work email *</label><input className={inputClass} type="email" id="g-email" name="email" required autoComplete="email" maxLength={180} /></div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div><label htmlFor="g-gift" className={labelClass}>Gift preference</label><select className={inputClass} id="g-gift" name="gift" value={gift} onChange={e => setGift(e.target.value)}><option>Not sure yet</option><option>Earrings</option><option>Canvas totes</option><option>Both collections</option></select></div>
+            <div><label htmlFor="g-quantity" className={labelClass}>Approximate quantity *</label><input className={inputClass} id="g-quantity" type="number" min="1" max="100000" step="1" name="quantity" required placeholder="e.g. 50" /></div>
+            <div><label htmlFor="g-budget" className={labelClass}>Budget per gift (₹)</label><input className={inputClass} id="g-budget" type="number" min="0" max="1000000" name="budget" placeholder="e.g. 1500" /></div>
+            <div><label htmlFor="g-date" className={labelClass}>Required by</label><input className={inputClass} id="g-date" type="date" name="date" /></div>
+          </div>
+          <div><label htmlFor="g-cities" className={labelClass}>Destination cities</label><input className={inputClass} id="g-cities" name="cities" placeholder="e.g. Delhi, Mumbai" maxLength={200} /></div>
+          <div><label htmlFor="g-notes" className={labelClass}>Anything else?</label><textarea className={inputClass} id="g-notes" name="notes" rows={3} placeholder="Occasion, preferred designs or packaging requirements" maxLength={750} /></div>
+          <button type="submit" className="min-h-12 w-full sm:w-auto bg-ink text-white hover:bg-brand-cocoa px-7 py-3 text-sm font-semibold">Prepare enquiry email</button>
+          <p className="text-xs text-muted leading-relaxed">This prepares an email for you to review and send. Your details are not submitted to a server by this form.</p>
+          {draft && <div className="bg-canvas border border-line p-5 space-y-3" role="status">
+            <p className="font-semibold text-sm">Your email is ready to review.</p>
+            <p className="text-sm text-muted">Open it in your mail app and send it to {CONTACT}. Nothing has been sent yet.</p>
+            <textarea aria-label="Prepared enquiry" readOnly value={draft.body} rows={6} className={inputClass} />
+            <div className="flex flex-wrap gap-4">
+              <a className="text-sm font-semibold underline underline-offset-4" href={draft.url}>Open email draft</a>
+              <button type="button" className="text-sm font-semibold underline underline-offset-4" onClick={async () => { try { await navigator.clipboard.writeText(draft.body); setCopied(true); } catch { setCopied(false); } }}>{copied ? "Copied" : "Copy message"}</button>
             </div>
-          ))}
-        </div>
+          </div>}
+        </form>
       </section>
 
-      {/* 6. FAQ ACCORDION */}
-      <section className="py-16 sm:py-20 px-6 sm:px-10 lg:px-16 max-w-4xl mx-auto border-t border-line/70">
-        <h2 className="font-serif text-3xl font-normal text-center text-ink mb-10">
-          Frequently Asked Questions
-        </h2>
-
-        <div className="space-y-4">
-          {FAQS.map((faq, idx) => {
-            const isOpen = expandedFaq === idx;
-            return (
-              <div
-                key={faq.q}
-                className="border border-line rounded-brand overflow-hidden bg-surface"
-              >
-                <button
-                  type="button"
-                  onClick={() => setExpandedFaq(isOpen ? null : idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-ink cursor-pointer hover:bg-surface transition-colors"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown
-                    size={16}
-                    className={`transition-transform duration-200 text-brand-cocoa ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="p-5 pt-0 text-sm text-ink/80 leading-relaxed font-light border-t border-line/50">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+      <section className="border-t border-line bg-canvas">
+        <div className="max-w-4xl mx-auto px-6 sm:px-10 py-14 sm:py-20">
+          <h2 className="text-3xl font-medium tracking-tight mb-6">Before you order</h2>
+          <div className="divide-y divide-line border-y border-line">
+            {FAQS.map(({ q, a }) => (
+              <details className="group py-5" key={q}>
+                <summary className="font-medium text-sm sm:text-base cursor-pointer flex justify-between gap-4 list-none">{q}<span aria-hidden="true" className="group-open:rotate-45 text-xl leading-none transition-transform">+</span></summary>
+                <p className="mt-3 text-sm text-muted leading-relaxed max-w-2xl">{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </div>
