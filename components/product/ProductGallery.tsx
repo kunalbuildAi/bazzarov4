@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Product } from "@/lib/types";
 import { cn } from "@/lib/cn";
+import { isStudioPhoto } from "@/lib/productPhotos";
 
 export function ProductGallery({
   product,
@@ -26,11 +27,7 @@ export function ProductGallery({
         label: src === product.primaryImagePath && product.primaryImageAlt ? product.primaryImageAlt : `Reference image ${i + 1} for ${product.name}`,
         indexStr: String(i + 1).padStart(2, "0"),
       }))
-    : [
-        { src: null, label: `Image unavailable for ${product.name}`, indexStr: "01" },
-        { src: null, label: `Image unavailable for ${product.name}`, indexStr: "02" },
-        { src: null, label: `Image unavailable for ${product.name}`, indexStr: "03" },
-      ];
+    : [];
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -97,7 +94,7 @@ export function ProductGallery({
     setActiveSlide(index);
   };
 
-  if (product.copyReviewStatus === "image-mismatch") return <div className="flex aspect-[4/5] items-center justify-center rounded-brand bg-sand p-8 text-center text-muted">Product imagery is being verified.</div>;
+  if (!shots.length || product.copyReviewStatus === "image-mismatch") return <div className="flex aspect-[4/5] items-center justify-center rounded-brand bg-sand p-8 text-center text-muted">Product imagery is being verified.</div>;
 
   return (
     <div className="w-full">
@@ -106,7 +103,7 @@ export function ProductGallery({
           ======================================================== */}
       <div className="hidden lg:flex flex-col gap-5">
         {/* 2-Image Grid (Zara Signature 2-Column Desktop Architecture) */}
-        <div className="grid grid-cols-2 gap-3.5 lg:gap-4">
+        <div className={cn("grid gap-3.5 lg:gap-4", shots.length === 1 ? "grid-cols-1" : "grid-cols-2")}>
           {shots.map((shot, i) => (
             <div
               key={`grid-${shot.label}-${i}`}
@@ -121,7 +118,7 @@ export function ProductGallery({
                 {i === 0 ? (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-brand bg-canvas/90 border border-ink/10 text-micro uppercase tracking-[0.18em] text-ink/80 font-medium">
                     
-                    <span>Studio Art</span>
+                    <span>{isStudioPhoto(shot.src) ? "AI-assisted studio view" : "Product reference"}</span>
                   </span>
                 ) : (
                   <span className="text-micro font-sans tabular-nums tracking-widest text-ink/60 bg-canvas/80 px-2 py-0.5 rounded-brand border border-ink/10">
@@ -150,7 +147,7 @@ export function ProductGallery({
                   fill
                   priority={i < 2}
                   sizes="(max-width: 1280px) 30vw, 380px"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="object-contain bg-white"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center text-ink/40 gap-2">
@@ -188,7 +185,7 @@ export function ProductGallery({
                   fill
                   priority={i === 0}
                   sizes="100vw"
-                  className="object-cover"
+                  className="object-contain bg-white"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center text-ink/40 gap-2">
@@ -201,7 +198,7 @@ export function ProductGallery({
           {/* Top Overlays */}
           <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between pointer-events-none">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-brand bg-canvas/90 border border-ink/10 text-micro uppercase tracking-[0.16em] text-ink/80 font-medium">
-              Studio Edition
+              {isStudioPhoto(shots[activeSlide]?.src) ? "AI-assisted studio view" : "Product reference"}
             </span>
             <button
               type="button"
@@ -240,6 +237,7 @@ export function ProductGallery({
         </div>
       </div>
 
+      {shots.some(shot => isStudioPhoto(shot.src)) && <p className="mt-3 text-xs text-muted">First photo uses an AI-assisted white-background studio visual. View the original reference beside it for product details.</p>}
       {/* ========================================================
           3. FULLSCREEN HIGH-RES LIGHTBOX
           ======================================================== */}

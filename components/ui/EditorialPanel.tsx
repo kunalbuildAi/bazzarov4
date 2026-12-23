@@ -1,5 +1,11 @@
+import { releasedPhoto } from "@/lib/productPhotos";
 /** Typography-only editorial artwork. Decorative, not a product image. */
-export function EditorialPanel({ label, title, tone = "light" }: { label: string; title: string; tone?: "light" | "dark" }) {
+export function EditorialPanel({ label, title, tone = "light", photoSlug }: { label: string; title: string; tone?: "light" | "dark"; photoSlug?: string }) {
+  const photo = photoSlug ? releasedPhoto(photoSlug) : undefined;
+  if (photo) return <figure className="absolute inset-0 m-0 flex items-center justify-center bg-white">
+    <img src={photo.primary} alt={photo.alt} width="1120" height="1493" className="h-full w-full object-contain" loading="lazy" />
+    {photo.isStudio && <figcaption className="absolute left-2 bottom-2 rounded bg-white/90 px-2 py-1 text-[10px] text-muted">AI-assisted studio view</figcaption>}
+  </figure>;
   const dark = tone === "dark";
   return (
     <div aria-hidden="true" className={`absolute inset-0 isolate overflow-hidden flex flex-col items-center justify-center p-7 text-center ${dark ? "bg-ink text-ivory" : "bg-sand text-ink"}`}>

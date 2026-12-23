@@ -8,6 +8,7 @@ import { formatPrice } from "@/lib/format";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { WishlistButton } from "@/components/ui/WishlistButton";
 import { getClientProductImage } from "@/lib/clientImages";
+import { isStudioPhoto } from "@/lib/productPhotos";
 import { useStore } from "@/lib/store";
 import { isInStock } from "@/lib/inventory";
 
@@ -56,6 +57,8 @@ export function ProductCard({
     window.setTimeout(() => setAdded(false), 2000);
   }
 
+  if (!resolvedImg || product.copyReviewStatus === "image-mismatch") return null;
+  const studio = isStudioPhoto(resolvedImg);
   return (
     <article className="group relative flex h-full flex-col bg-canvas transition-colors duration-300">
       {/* Whole-card link */}
@@ -72,7 +75,8 @@ export function ProductCard({
           material={product.categorySlug}
           src={resolvedImg}
           rounded={false}
-          className="h-full w-full transition duration-700 ease-out group-hover:scale-[1.04]"
+          fit="contain"
+          className="h-full w-full bg-white"
         />
 
         {badge && (
@@ -91,7 +95,7 @@ export function ProductCard({
           onClick={handleQuickAdd}
           disabled={!available}
           aria-label={!available ? `${product.name} unavailable` : needsOptions ? `Choose options for ${product.name}` : `Add ${product.name} to bag`}
-          className="absolute bottom-2 right-2 z-20 flex size-9 sm:size-10 items-center justify-center rounded-full bg-white/95 text-brand disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer"
+          className="absolute bottom-2 left-2 z-20 flex size-9 sm:size-10 items-center justify-center rounded-full bg-white/95 text-brand disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer"
         >
           {added ? (
             <Check size={16} strokeWidth={2.2} />
@@ -105,6 +109,7 @@ export function ProductCard({
         <p className="line-clamp-2 min-h-[2.6em] font-sans text-[13px] leading-snug text-ink sm:text-sm">
           {product.name}
         </p>
+        {studio && <span className="mt-1 text-[10px] text-muted">AI-assisted studio view</span>}
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-sans text-sm font-bold text-ink sm:text-[15px]">
             {formatPrice(product.price, product.currency)}

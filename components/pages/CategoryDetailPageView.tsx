@@ -27,7 +27,7 @@ export function CategoryDetailPageView({
         />
 
         <div className="flex flex-wrap gap-2.5 mb-10 pb-4 border-b border-line/60">
-          {category.subCategories.map((sub) => (
+          {category.subCategories.filter(sub => productList.some(p => p.subCategorySlug === sub.slug || (category.slug === "jewellery" && (sub.slug === "earrings" || (sub.slug === "hoop-earrings" && /hoops?|huggies?/i.test(p.slug)) || (sub.slug === "huggie-earrings" && /huggies?/i.test(p.slug)) || (sub.slug === "drop-earrings" && /drops?/i.test(p.slug)))))).map((sub) => (
             <Link
               key={sub.slug}
               href={`/category/${category.slug}/${sub.slug}/`}

@@ -7,6 +7,7 @@ import { Heart, Minus, Plus, X, Check } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { formatPrice } from "@/lib/format";
 import { getProduct } from "@/lib/data/products";
+import { getClientProductImage } from "@/lib/clientImages";
 import { cn } from "@/lib/cn";
 
 export type DrawerMode = "cart" | "wishlist";
@@ -182,14 +183,14 @@ export function CartDrawer({
                   {cart.map((item) => (
                     <li key={item.key} className="flex gap-4">
                       <div className="w-16 h-20 bg-sand rounded-brand shrink-0 relative overflow-hidden">
-                        {item.imageSrc ? (
+                        {getClientProductImage(item.productSlug) ? (
                           <Image
-                            src={item.imageSrc}
+                            src={getClientProductImage(item.productSlug)!}
                             alt=""
                             fill
                             sizes="64px"
                             unoptimized
-                            className="object-cover"
+                            className="object-contain bg-white"
                           />
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center text-micro uppercase tracking-widest text-ink/50 text-center px-1">

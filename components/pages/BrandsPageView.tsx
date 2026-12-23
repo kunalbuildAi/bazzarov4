@@ -8,7 +8,7 @@ import { Brand } from "@/lib/types";
 import { ArrowUpRight } from "lucide-react";
 
 
-export function BrandsPageView({ brands }: { brands: Brand[] }) {
+export function BrandsPageView({ brands, photoSlugs }: { brands: Brand[]; photoSlugs: Record<string, string> }) {
   return (
     <div className="bg-canvas min-h-screen text-ink">
       <section className="relative overflow-hidden border-b border-line bg-surface/40 pt-10 pb-12 md:pt-16 md:pb-16">
@@ -40,7 +40,7 @@ export function BrandsPageView({ brands }: { brands: Brand[] }) {
                   className="group block bg-surface rounded-brand overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-canvas">
-                    <EditorialPanel label="Atelier line" title={brand.name} tone="dark" />
+                    <EditorialPanel label="Atelier line" title={brand.name} tone="dark" photoSlug={photoSlugs[brand.slug]} />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 text-ivory micro-label tracking-widest text-micro">
                       ATELIER ARCHIVE

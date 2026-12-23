@@ -9,6 +9,7 @@ import { Category } from "@/lib/types";
 
 export interface CategoryCardData extends Category {
   productCount: number;
+  imageSlug?: string;
 }
 
 export function CategoriesPageView({
@@ -32,7 +33,7 @@ export function CategoriesPageView({
             <Reveal key={category.slug} delay={i * 80}>
               <Link href={`/category/${category.slug}/`} className="editorial-tile group block">
                 <div className="editorial-img-container aspect-[3/4] relative w-full border border-line">
-                  <EditorialPanel label="Department" title={String(i + 1).padStart(2, "0")} tone="dark" />
+                  <EditorialPanel label="Department" title={String(i + 1).padStart(2, "0")} tone="dark" photoSlug={category.imageSlug} />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
                   <div className="absolute top-3 left-3 z-10">

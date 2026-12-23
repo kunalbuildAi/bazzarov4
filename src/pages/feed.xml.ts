@@ -19,7 +19,8 @@ export const GET: APIRoute = async () => {
   const itemsXml = products
     .map((product) => {
       const isJewellery = product.categorySlug === "jewellery";
-      const images = productImages(product.slug);
+      const images = productImages(product.slug).filter(src => !src.startsWith("/images/studio-primary/"));
+      if (!images.length) return "";
       const mainImage = images[0]
         ? images[0].startsWith("http")
           ? images[0]
@@ -51,8 +52,8 @@ export const GET: APIRoute = async () => {
 
       const regularPriceStr = `${regularPrice.toFixed(2)} INR`;
       const salePriceStr = `${salePrice.toFixed(2)} INR`;
-      const availability = product.stock === 0 ? "out_of_stock" : "in_stock";
-      const shippingPrice = product.price >= 999 ? "0.00 INR" : "99.00 INR";
+      const availability = "out_of_stock"; // online checkout is paused
+      const shippingPrice = product.price > 999 ? "0.00 INR" : "99.00 INR";
       const sizeValue = product.sizes?.length ? product.sizes[0] : (product.dimensions || "One Size");
       const colorValue = product.colors?.length
         ? product.colors.join("/")
@@ -101,7 +102,7 @@ ${additionalImages.length ? additionalImages.join("\n") + "\n" : ""}\
   <channel>
     <title>BAZZARO Official Store Product Feed</title>
     <link>${SITE}</link>
-    <description>Official Google Merchant Center Product Feed for BAZZARO Waterproof Stainless Steel Jewellery &amp; Archival Carry</description>
+    <description>Official Google Merchant Center Product Feed for BAZZARO Earrings &amp; Canvas Tote Bags</description>
 ${itemsXml}
   </channel>
 </rss>`;

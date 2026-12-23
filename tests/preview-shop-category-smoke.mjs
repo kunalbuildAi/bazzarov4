@@ -11,8 +11,8 @@ assert(island,"Actual shop hydration island missing");
 const props=JSON.parse(decode(island.match(/props="([^"]*)"/)[1]));
 const revive=([tag,value])=>tag===0&&value&&typeof value==="object"?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,revive(v)])):tag===1?value.map(revive):value;
 const categories=revive(props.categories),products=revive(props.products);
-const expected=new Map([["jewellery",17],["canvas",18],["botanical-floral",6],["graphic-prints",11],["anime-manga",0]]);
-assert.equal(products.length,35,"Current published assortment changed; update expected snapshot after verifying catalogue.");
+const expected=new Map([["jewellery",17],["canvas",6],["botanical-floral",2],["graphic-prints",4],["anime-manga",0]]);
+assert.equal(products.length,23,"Current published assortment changed; update expected snapshot after verifying catalogue.");
 const links=new Set([...shop.matchAll(/href="([^"]*\/shop\/\?category=[^"]+)"/g)].map(m=>new URL(decode(m[1]),"https://bazzaro.in").searchParams.get("category")));
 for (const c of categories){
   const count=products.filter(p=>matchesCatalogueCategory(p,c.slug)).length;

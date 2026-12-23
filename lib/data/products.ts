@@ -2,6 +2,7 @@ import { Product } from "@/lib/types";
 import { fetchWordPressProducts } from "@/lib/wordpress";
 import { matchesCatalogueCategory } from "@/lib/catalogueCategory";
 import productEditorialCopy from "./productEditorialCopy.json";
+import { releasedPhoto, isCataloguePhotoReady } from "@/lib/productPhotos";
 
 const oneSize = ["One Size"];
 
@@ -1428,7 +1429,7 @@ const editorialProducts: Product[] = [
 ];
 
 // Editorial records are a browse-only fallback; static stock is never authoritative.
-export const products: Product[] = editorialProducts.map(p => safeProductCopy({...p, stock: undefined}));
+export const products: Product[] = editorialProducts.map(p => safeProductCopy({...p, stock: undefined})).filter(isCataloguePhotoReady);
 export const designTotes: Product[] = products;
 
 export function toInrPrice(usdPrice: number): number {
@@ -1511,7 +1512,7 @@ function safeProductCopy(product: Product): Product {
   }>)[product.slug];
   if (draft && draft.sourceCategory === product.categorySlug && draft.sourceDimensions === product.dimensions) {
     return {...product, name:draft.name, description:draft.description, seoTitle:draft.seoTitle, seoDescription:draft.seoDescription,
-      keywords:draft.keyword ? [draft.keyword] : [], primaryImageAlt:draft.primaryImageAlt, primaryImagePath:draft.primaryImagePath,
+      keywords:draft.keyword ? [draft.keyword] : [], primaryImageAlt:releasedPhoto(product.slug)?.alt ?? draft.primaryImageAlt, primaryImagePath:releasedPhoto(product.slug)?.primary ?? draft.primaryImagePath,
       copyReviewStatus:draft.reviewStatus,
       // Original catalogue values remain in the source and review snapshot. The
       // new editorial display never promises unverified certification, coating,
@@ -1536,7 +1537,7 @@ function safeProductCopy(product: Product): Product {
 async function loadProducts(): Promise<Product[]> {
   try {
     const remote = await fetchWordPressProducts();
-    if (!remote.length) return products.map(p => safeProductCopy({...p, stock: undefined}));
+    if (!remote.length) return products.map(p => safeProductCopy({...p, stock: undefined})).filter(isCataloguePhotoReady);
     // Base catalog from products.ts maintains rich editorial details & fine jewellery.
     const localMap = new Map<string, Product>(products.map((p) => [p.slug, {...p, stock: undefined}]));
     for (const r of remote) {
@@ -1572,9 +1573,9 @@ async function loadProducts(): Promise<Product[]> {
         localMap.set(r.slug, {...r, stock: verifiedStock});
       }
     }
-    return Array.from(localMap.values()).map(safeProductCopy);
+    return Array.from(localMap.values()).map(safeProductCopy).filter(isCataloguePhotoReady);
   } catch {
-    return products.map(p => safeProductCopy({...p, stock: undefined}));
+    return products.map(p => safeProductCopy({...p, stock: undefined})).filter(isCataloguePhotoReady);
   }
 }
 

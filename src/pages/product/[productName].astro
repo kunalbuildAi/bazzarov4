@@ -70,7 +70,7 @@ const breadcrumbItems = [
   { label: product.name, href: `/product/${product.slug}/` },
 ];
 
-const productLd = productJsonLd({product,image:galleryImages});
+const productLd = productJsonLd({product,image:galleryImages.filter(src => !src.startsWith("/images/studio-primary/"))});
 const breadcrumbLd = breadcrumbJsonLd(breadcrumbItems);
 const faqLd = faqJsonLd(productFaqs(product));
 const pageTitle = product.seoTitle?.replace(/₹[\d,]+/g, "₹" + product.price.toLocaleString("en-IN")) || `${product.name} | BAZZARO`;

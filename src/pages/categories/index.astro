@@ -13,6 +13,7 @@ const categoryData = await Promise.all(
     return {
       ...cat,
       productCount: prods.length,
+      imageSlug: prods[0]?.slug,
     };
   })
 );
@@ -28,5 +29,5 @@ const breadcrumbs = breadcrumbJsonLd([
   title="Browse Departments : Anti-Tarnish Earrings & Canvas Totes | BAZZARO"
   description="Browse the BAZZARO atelier departments: Waterproof & anti-tarnish 316L stainless steel earrings, chunky hoops, baroque pearl drops, and aesthetic canvas tote bags at ₹600."
  jsonLd={[breadcrumbs]}>
-  <CategoriesPageView categoryData={categoryData} />
+  <CategoriesPageView categoryData={categoryData.filter(c => c.productCount > 0)} />
 </Layout>

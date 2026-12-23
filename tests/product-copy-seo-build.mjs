@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync,existsSync} from "node:fs";
 import {join} from "node:path";
 const root=process.env.BAZZARO_BUILD_DIR||"dist";
 const copy=JSON.parse(readFileSync("lib/data/productEditorialCopy.json","utf8"));
+const photos=JSON.parse(readFileSync("lib/data/releasedProductPhotos.json","utf8"));
 const read=p=>readFileSync(join(root,p),"utf8");
 const decode=s=>s.replace(/&quot;/g,'"').replace(/&#39;|&#x27;/gi,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
 const normalize=s=>decode(s).replace(/<!--[^]*?-->/g,"").replace(/\s+/g," ").trim();
@@ -10,6 +11,7 @@ assert.equal(Object.keys(copy).length,35);
 const titleSet=new Set(),metaSet=new Set(),nameSet=new Set(),descriptionSet=new Set();
 let held=0,actualAlt=0;
 for(const [slug,d] of Object.entries(copy)){
+ if(d.reviewStatus==="image-mismatch"){held++;assert(!existsSync(join(root,"product/"+slug+"/index.html")),slug+" held route exists");continue;}
  const html=read("product/"+slug+"/index.html");
  const title=normalize(html.match(/<title>([^<]+)<\/title>/)[1]);
  const meta=decode(html.match(/<meta name="description" content="([^"]*)"/)[1]);
@@ -29,14 +31,12 @@ for(const [slug,d] of Object.entries(copy)){
  if(d.reviewStatus!=="image-mismatch"){assert.equal(product.offers.priceCurrency,"INR");assert.equal(product.offers.shippingDetails.deliveryTime,undefined);}
  assert(faq.mainEntity.length===3);
  for(const q of faq.mainEntity) {assert(normalize(html).includes(normalize(q.name)));assert(normalize(html).includes(normalize(q.acceptedAnswer.text)));}
- if(d.reviewStatus==="image-mismatch"){
-  held++;assert(name.includes("Details Under Review"));assert(!product.color);assert(!product.material);assert(!product.size);assert(!product.offers);assert(!product.image);
- }
- if(product.image?.includes("https://bazzaro.in"+d.primaryImagePath)){
-  assert(normalize(html).includes(normalize(d.primaryImageAlt)),slug+" expected primary alt missing");actualAlt++;
- }
+ const record=photos[slug];assert(record);
+ assert(product.image?.includes("https://bazzaro.in"+record.original),slug+" missing original reference schema");
+ assert(normalize(html).includes(normalize(record.alt)),slug+" primary alt missing");
+ assert(html.includes(record.primary),slug+" primary asset missing");actualAlt++;
  titleSet.add(title);metaSet.add(meta);nameSet.add(name);descriptionSet.add(product.description);
 }
-for(const set of [titleSet,metaSet,nameSet,descriptionSet])assert.equal(set.size,35);
+for(const set of [titleSet,metaSet,nameSet,descriptionSet])assert.equal(set.size,23);
 assert.equal(held,12);
-console.log("35 unique titles/meta/visible names/descriptions/canonical/schema/FAQ; 12 neutral held rows; "+actualAlt+" materialized primary image alt checks.");
+console.log("23 published unique titles/meta/visible names/descriptions/canonical/schema/FAQ; 12 held routes excluded; "+actualAlt+" materialized primary image alt checks.");

@@ -2,9 +2,12 @@
 import Layout from "../../layouts/Layout.astro";
 import { BrandsPageView } from "@/components/pages/BrandsPageView";
 import { getBrandsAsync } from "@/lib/data/brands";
+import { getProductsAsync } from "@/lib/data/products";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
-const brands = await getBrandsAsync();
+const products = await getProductsAsync();
+const brands = (await getBrandsAsync()).filter(b => products.some(p => p.brandSlug === b.slug));
+const photoSlugs = Object.fromEntries(brands.map(b => [b.slug, products.find(p => p.brandSlug === b.slug)!.slug]));
 const breadcrumbs = breadcrumbJsonLd([
   { label: "Home", href: "/" },
   { label: "Atelier Maisons", href: "/brands/" },
@@ -16,5 +19,5 @@ const breadcrumbs = breadcrumbJsonLd([
   description="Explore the specialized maisons of BAZZARO: BAZZARO Joaillerie (waterproof 316L stainless steel earrings) and BAZZARO Archival (18oz heavyweight canvas carry)."
   jsonLd={[breadcrumbs]}
 >
-  <BrandsPageView brands={brands} />
+  <BrandsPageView brands={brands} photoSlugs={photoSlugs} />
 </Layout>

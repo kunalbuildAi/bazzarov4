@@ -36,7 +36,7 @@ export function BrandDetailPageView({
             </div>
 
             <div className="relative aspect-[16/10] rounded-brand overflow-hidden border border-line shadow-card">
-              <EditorialPanel label="Design line" title={brand.name} tone="dark" />
+              <EditorialPanel label="Design line" title={brand.name} tone="dark" photoSlug={brandProducts[0]?.slug} />
             </div>
           </div>
         </Container>

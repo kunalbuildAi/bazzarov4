@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+const root=process.env.BAZZARO_BUILD_DIR||"dist";
+const photos=JSON.parse(readFileSync("lib/data/releasedProductPhotos.json","utf8"));
+const editorial=JSON.parse(readFileSync("lib/data/productEditorialCopy.json","utf8"));
+const read=p=>readFileSync(join(root,p),"utf8");
+assert.equal(Object.keys(photos).length,23);
+assert.equal(Object.values(photos).filter(x=>x.isStudio).length,20);
+const home=read("index.html"),shop=read("shop/index.html"),feed=read("feed.xml");
+const sitemap=read("sitemap-0.xml");
+for(const [slug,d] of Object.entries(editorial)){
+ const path="product/"+slug+"/index.html";
+ if(d.reviewStatus==="image-mismatch"){
+  assert(!photos[slug]);assert(!existsSync(join(root,path)),slug);
+  assert(!shop.includes('/product/'+slug+'/'),slug+" linked by shop");
+  assert(!feed.includes('<g:id>'+slug+'</g:id>'),slug+" in feed");
+  assert(!sitemap.includes('/product/'+slug+'/'),slug+" in sitemap");continue;
+ }
+ const p=photos[slug];assert(p);
+ for(const url of new Set([p.primary,p.original])){
+  const local=join(root,url.slice(1));assert(existsSync(local),url);assert(statSync(local).size>5000,url);
+ }
+ const html=read(path);
+ const galleryFirst=html.indexOf('src="'+p.primary+'"');
+ assert(galleryFirst>=0,slug+" primary not rendered");
+ if(p.isStudio){
+  const original=html.indexOf('src="'+p.original+'"');
+  assert(original>galleryFirst,slug+" original precedes studio");
+  assert(html.includes("AI-assisted studio view"),slug+" missing disclosure");
+  assert(p.primary.startsWith("/images/studio-primary/"));
+ }
+ assert(shop.includes(p.primary),slug+" missing primary in shop");
+ assert(feed.includes('<g:id>'+slug+'</g:id>'));
+ assert(sitemap.includes('/product/'+slug+'/'));
+}
+assert(home.includes('/images/studio-primary/goccia-teardrop-hoops.webp'));
+assert(home.includes('/images/studio-primary/rustic-bloom-tote.webp'));
+assert(home.includes('AI-assisted studio views'));
+assert(home.includes('Online checkout temporarily paused'));
+console.log('23 liveable products; 20 new studio photos first, 3 original-only, 12 held absent from shop/PDP/feed/sitemap. Homepage and file checks passed.');

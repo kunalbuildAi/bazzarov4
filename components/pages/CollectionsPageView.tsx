@@ -1,3 +1,4 @@
+import { releasedPhoto } from "@/lib/productPhotos";
 import React from "react";
 import Link from "next/link";
 import { EditorialPanel } from "@/components/ui/EditorialPanel";
@@ -66,8 +67,9 @@ export function CollectionsPageView({
 }: {
   collections: Collection[];
 }) {
-  const featured = collections[0];
-  const secondary = collections.slice(1);
+  const available = collections.filter(c => c.productSlugs.some(s => releasedPhoto(s)));
+  const featured = available[0];
+  const secondary = available.slice(1);
 
   return (
     <div className="w-full bg-canvas text-ink min-h-screen">
@@ -92,7 +94,7 @@ export function CollectionsPageView({
             <div className="bg-surface rounded-brand p-6 border border-line shadow-card space-y-3">
               <span className="foil-stamp text-xs">PORTFOLIO INDEX</span>
               <div className="flex flex-wrap gap-2 pt-2">
-                {collections.map((col) => (
+                {available.map((col) => (
                   <Link
                     key={col.slug}
                     href={`/collection/${col.slug}/`}
@@ -120,7 +122,7 @@ export function CollectionsPageView({
 
             <div className="bg-surface rounded-brand overflow-hidden border border-line shadow-card grid lg:grid-cols-[1.1fr_0.9fr] items-center">
               <div className="relative aspect-[4/3] lg:aspect-auto lg:h-[540px] overflow-hidden bg-canvas">
-                <EditorialPanel label="Featured edition" title={featured.name} tone="dark" />
+                <EditorialPanel label="Featured edition" title={featured.name} tone="dark" photoSlug={featured.productSlugs.find(s => releasedPhoto(s))} />
               </div>
 
               <div className="p-8 sm:p-12 lg:p-16 flex flex-col justify-between h-full space-y-6">
@@ -186,7 +188,7 @@ export function CollectionsPageView({
                     className="group block bg-surface rounded-brand overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col h-full"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-canvas">
-                      <EditorialPanel label={meta.vol} title={col.name} tone="dark" />
+                      <EditorialPanel label={meta.vol} title={col.name} tone="dark" photoSlug={col.productSlugs.find(s => releasedPhoto(s))} />
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
                       
                       <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">

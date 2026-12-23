@@ -1,4 +1,4 @@
-import { EditorialPanel } from "@/components/ui/EditorialPanel";
+import { releasedPhoto } from "@/lib/productPhotos";
 import Link from "next/link";
 
 /** Corporate and occasion gifting: one image, three sentences, two links. */
@@ -11,7 +11,13 @@ export function GiftingStrip() {
     >
       <div className="mx-auto grid w-full max-w-[1720px] overflow-hidden rounded-brand bg-ink text-canvas md:grid-cols-2">
         <div className="relative aspect-[4/3] bg-line md:aspect-auto md:min-h-[480px]">
-          <EditorialPanel label="For occasions" title="The gifting edit." />
+          <div className="grid h-full grid-cols-2 gap-px bg-line">
+            {["fleur-baroque-pearl-drops", "garden-bloom-tote"].map(slug => {
+              const photo = releasedPhoto(slug);
+              return photo ? <img key={slug} src={photo.primary} alt={photo.alt} width="1120" height="1493" className="h-full max-h-[520px] w-full bg-white object-contain" loading="lazy" /> : null;
+            })}
+          </div>
+          <span className="absolute bottom-3 left-3 bg-white/90 rounded px-2 py-1 text-[10px] text-muted">AI-assisted studio views; packaging on enquiry</span>
         </div>
         <div className="px-4 sm:px-6 lg:px-14 py-12 md:py-16 flex flex-col justify-center">
           <h2 id="gifting-title" className="display mt-3 text-[clamp(2.2rem,5vw,4.25rem)]">

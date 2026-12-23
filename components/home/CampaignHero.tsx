@@ -1,4 +1,4 @@
-import { EditorialPanel } from "@/components/ui/EditorialPanel";
+import { releasedPhoto } from "@/lib/productPhotos";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
 
@@ -28,7 +28,15 @@ export function CampaignHero({ fromPrice }: { fromPrice: number }) {
           {Number.isFinite(fromPrice) && <p className="mt-6 font-sans text-sm text-muted">Earrings from <strong className="font-semibold text-ink">{formatPrice(fromPrice)}</strong></p>}
         </div>
         <div className="relative order-2 min-h-[250px] sm:min-h-[340px] md:min-h-0">
-          <EditorialPanel label="The everyday edit" title="Make every day an occasion." tone="dark" />
+          <div className="grid h-full min-h-[280px] grid-cols-2 items-stretch gap-px bg-line">
+            {["goccia-teardrop-hoops", "rustic-bloom-tote"].map((slug) => {
+              const photo = releasedPhoto(slug);
+              return photo ? <Link key={slug} href={`/product/${slug}/`} className="relative flex min-h-[280px] items-center justify-center bg-white">
+                <img src={photo.primary} alt={photo.alt} width="1120" height="1493" className="h-full max-h-[650px] w-full object-contain" loading="eager" />
+              </Link> : null;
+            })}
+          </div>
+          <span className="absolute bottom-3 left-3 rounded-brand bg-white/95 px-2.5 py-1 text-[10px] text-muted">AI-assisted studio views</span>
         </div>
       </div>
     </section>

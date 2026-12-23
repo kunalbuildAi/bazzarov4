@@ -112,7 +112,7 @@ export function CollectionDetailPageView({
             </div>
 
             <div className="relative aspect-[4/3] rounded-brand overflow-hidden border border-line shadow-card bg-canvas">
-              <EditorialPanel label={banner.vol} title={collection.name} tone="dark" />
+              <EditorialPanel label={banner.vol} title={collection.name} tone="dark" photoSlug={collectionProducts[0]?.slug} />
             </div>
           </div>
         </Container>
