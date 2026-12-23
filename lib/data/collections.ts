@@ -1,5 +1,4 @@
 import { Collection } from "@/lib/types";
-import { medusaEnabled, fetchMedusaCollections } from "@/lib/medusa";
 
 export const collections: Collection[] = [
   {
@@ -125,28 +124,7 @@ export function getCollection(slug: string) {
 }
 
 export async function getCollectionsAsync(): Promise<Collection[]> {
-  if (!medusaEnabled) return collections;
-  try {
-    const remote = await fetchMedusaCollections();
-    if (!remote.length) return collections;
-    // Keep local collections authoritative for curation, productSlugs, and descriptions.
-    const localMap = new Map(collections.map((c) => [c.slug, c]));
-    for (const r of remote) {
-      if (localMap.has(r.slug)) {
-        const local = localMap.get(r.slug)!;
-        localMap.set(r.slug, {
-          ...local,
-          name: local.name || r.name,
-          productSlugs: local.productSlugs.length ? local.productSlugs : r.productSlugs,
-        });
-      } else {
-        localMap.set(r.slug, r);
-      }
-    }
-    return Array.from(localMap.values());
-  } catch {
-    return collections;
-  }
+  return collections;
 }
 
 export async function getCollectionAsync(slug: string): Promise<Collection | undefined> {

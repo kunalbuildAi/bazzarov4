@@ -18,7 +18,7 @@ BAZZARO is an independent Indian luxury atelier e-commerce maison. The platform 
 |---|---|---|
 | **Install** | `npm install` | Install dependencies |
 | **Dev** | `npm run dev` | Run local Astro dev server (`http://localhost:4321`) |
-| **Build** | `npm run build` | Compile static output to `dist/` (88 static pages + sitemap) |
+| **Build** | `npm run build` | Compile static output to `dist/` (static pages + sitemap) |
 | **Preview** | `npm run preview` | Preview production build locally |
 | **Lint** | `npm run lint` | Run ESLint checks |
 
@@ -26,7 +26,8 @@ BAZZARO is an independent Indian luxury atelier e-commerce maison. The platform 
 ```
 bazzaro/
 ├── .agents/          # Agent rules and local awwwards design skill
-├── app/              # Next.js app prototype / references
+├── app/              # Legacy inactive Next.js references; do not use for deployment
+├── backend/          # WordPress/WooCommerce integration documentation only
 ├── components/       # React UI components (home, product, shop, layout, ui)
 ├── lib/              # Data catalog, JSON-LD schemas, images, store, auth
 │   ├── data/         # Static product catalog, categories, collections, FAQ, guides
@@ -55,11 +56,9 @@ bazzaro/
 
 ## Environment Variables
 Declared in `.env.example`:
-- `NEXT_PUBLIC_SITE_URL`
-- `NEXT_PUBLIC_MEDUSA_BACKEND_URL`
-- `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY`
-- `NEXT_PUBLIC_RAZORPAY_KEY_ID`
-- `RAZORPAY_KEY_SECRET`
+- `PUBLIC_SITE_URL`
+- `PUBLIC_WORDPRESS_URL` (public catalogue and guides only)
+- `PUBLIC_COMMERCE_ORDER_ORIGIN`, `PUBLIC_RAZORPAY_CHECKOUT_ORIGIN`, `PUBLIC_CUSTOMER_ORDERS_ORIGIN` (verified HTTPS only)
 - `PUBLIC_FIREBASE_API_KEY`
 - `PUBLIC_FIREBASE_AUTH_DOMAIN`
 - `PUBLIC_FIREBASE_PROJECT_ID`

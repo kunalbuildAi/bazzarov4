@@ -40,8 +40,8 @@ const nextConfig: NextConfig = {
       // Razorpay iframe + checkout.
       "frame-src 'self' https://checkout.razorpay.com https://api.razorpay.com",
       "child-src 'self' https://checkout.razorpay.com",
-      // Fetch for XHR/fetch (allow self, Razorpay, and Medusa backend URL).
-      `connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com ${process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || ""} ${process.env.NEXT_PUBLIC_SITE_URL || ""}`.trim(),
+      // Fetch for XHR/fetch (allow self, Razorpay, and configured WordPress origin).
+      `connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com ${process.env.PUBLIC_WORDPRESS_URL || ""} ${process.env.NEXT_PUBLIC_SITE_URL || ""}`.trim(),
       // Form actions to self only.
       "form-action 'self'",
       // Embedding restrictions.

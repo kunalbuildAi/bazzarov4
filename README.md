@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BAZZARO storefront
 
-## Getting Started
+Astro static storefront with React islands, deployed to Vercel. WordPress/WooCommerce is the sole commerce backend for the public catalogue, editorial guides, inventory, verified checkout and customer order history. Firebase phone authentication remains separate authentication infrastructure.
 
-First, run the development server:
+## Local development
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run preview
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Astro uses `src/pages/`; the legacy Next.js `app/` prototype is not an active build target. Do not deploy it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Data and deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- WordPress public products and guides populate the static build. The editorial catalogue can still render when the feed is unavailable, but unconfirmed inventory stays unavailable for purchase.
+- Locally curated categories and collections organize the published products. They do not control inventory or orders.
+- Never supply payment secrets to the storefront; WordPress/WooCommerce exclusively handles the payment integration and verifies the order amount, currency, stock and payment state.
+- Checkout remains deliberately unavailable until the trusted HTTPS v2 endpoints and test-mode gateway are verified.
+- Read [WordPress integration and SEO](backend/LIGHTWEIGHT-WORDPRESS-SEO.md) and [secure Razorpay checkout](backend/RAZORPAY-CHECKOUT.md) before configuring production.
+- See [India keyword research](KEYWORD-RESEARCH-2026-12-23.md) for the measured search terms and category map.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The environment example contains public settings only. Do not commit API secrets.

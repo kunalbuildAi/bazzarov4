@@ -8,8 +8,6 @@ const eslintConfig = defineConfig([
     "dist/**",
     ".astro/**",
     "next-env.d.ts",
-    // The Medusa backend is a separate project with its own tooling/config.
-    "backend/**",
     "node_modules/**",
   ]),
 ]);

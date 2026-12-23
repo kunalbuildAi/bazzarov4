@@ -1,10 +1,9 @@
 import { Product } from "@/lib/types";
-import { medusaEnabled, fetchMedusaProducts } from "@/lib/medusa";
-import { wordpressEnabled, fetchWordPressProducts } from "@/lib/wordpress";
+import { fetchWordPressProducts } from "@/lib/wordpress";
 
 const oneSize = ["One Size"];
 
-export const products: Product[] = [
+const editorialProducts: Product[] = [
   {
     slug: "croissant-dome-hoops",
     name: "Croissant Dôme Chunky Hoops",
@@ -1426,6 +1425,8 @@ export const products: Product[] = [
   }
 ];
 
+// Editorial records are a browse-only fallback; static stock is never authoritative.
+export const products: Product[] = editorialProducts.map(p => safeProductCopy({...p, stock: undefined}));
 export const designTotes: Product[] = products;
 
 export function toInrPrice(usdPrice: number): number {
@@ -1473,7 +1474,7 @@ export function getSaleProducts(): Product[] {
 }
 
 // ---------------------------------------------------------------------------
-// WordPress/WooCommerce & Medusa-backed accessors.
+// WordPress/WooCommerce-backed accessors.
 // ---------------------------------------------------------------------------
 let serverCatalogueSnapshot: Promise<Product[]> | undefined;
 
@@ -1514,24 +1515,24 @@ function safeProductCopy(product: Product): Product {
 }
 
 async function loadProducts(): Promise<Product[]> {
-  if (!wordpressEnabled && !medusaEnabled) return products.map(p => safeProductCopy({...p, stock: undefined}));
   try {
-    const remote = wordpressEnabled
-      ? await fetchWordPressProducts()
-      : await fetchMedusaProducts();
+    const remote = await fetchWordPressProducts();
     if (!remote.length) return products.map(p => safeProductCopy({...p, stock: undefined}));
     // Base catalog from products.ts maintains rich editorial details & fine jewellery.
     const localMap = new Map<string, Product>(products.map((p) => [p.slug, {...p, stock: undefined}]));
     for (const r of remote) {
+      if (!r || typeof r.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)) continue;
+      const hasValidPrice = r.currency === "INR" && typeof r.price === "number" && Number.isFinite(r.price) && r.price > 0;
+      const verifiedStock = hasValidPrice && typeof r.stock === "number" && Number.isFinite(r.stock) && r.stock >= 0 ? r.stock : undefined;
       if (localMap.has(r.slug)) {
         const local = localMap.get(r.slug)!;
         localMap.set(r.slug, {
           ...local,
           name: r.name || local.name,
           description: r.description || local.description,
-          price: Number.isFinite(r.price) && r.price > 0 ? r.price : local.price,
+          price: hasValidPrice ? r.price : local.price,
           compareAtPrice: r.compareAtPrice ?? local.compareAtPrice,
-          stock: typeof r.stock === "number" && Number.isFinite(r.stock) && r.stock >= 0 ? r.stock : undefined,
+          stock: verifiedStock,
           isNew: r.isNew ?? local.isNew,
           isSale: r.isSale ?? local.isSale,
           material: r.material || local.material,
@@ -1543,7 +1544,13 @@ async function loadProducts(): Promise<Product[]> {
           keywords: r.keywords?.length ? r.keywords : local.keywords,
         });
       } else {
-        localMap.set(r.slug, r);
+        // New entries must carry an INR price and sufficient published product data.
+        if (!hasValidPrice || typeof r.name !== "string" || !r.name.trim() ||
+            typeof r.description !== "string" || !Array.isArray(r.details) ||
+            !Array.isArray(r.sizes) || !Array.isArray(r.colors) ||
+            typeof r.categorySlug !== "string" || typeof r.subCategorySlug !== "string" ||
+            typeof r.brandSlug !== "string" || !["cream", "black"].includes(r.imageTone)) continue;
+        localMap.set(r.slug, {...r, stock: verifiedStock});
       }
     }
     return Array.from(localMap.values()).map(safeProductCopy);

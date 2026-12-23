@@ -1,5 +1,4 @@
 import { Category } from "@/lib/types";
-import { medusaEnabled, fetchMedusaCategories } from "@/lib/medusa";
 
 export const categories: Category[] = [
   {
@@ -103,9 +102,7 @@ export function getSubCategory(categorySlug: string, subCategorySlug: string) {
 }
 
 export async function getCategoriesAsync(): Promise<Category[]> {
-  if (!medusaEnabled) return categories;
-  const remote = await fetchMedusaCategories();
-  return remote.length ? remote : categories;
+  return categories;
 }
 
 export async function getCategoryAsync(slug: string): Promise<Category | undefined> {

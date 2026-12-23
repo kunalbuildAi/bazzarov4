@@ -30,7 +30,7 @@ BAZZARO is an independent direct-to-consumer digital maison combining quiet-luxu
 - Comprehensive customer service portal (Shipping, Returns, FAQ, Sustainability, Contact).
 
 ### Scope: Later
-- Live server-side inventory synchronization with Medusa headless commerce backend.
+- Live inventory and price synchronization with WordPress/WooCommerce.
 - Automated WhatsApp shipment notification webhooks.
 - Multi-currency international checkout (USD, EUR, GBP) with localized taxation.
 
@@ -161,7 +161,7 @@ interface Product {
 - **Custom XML Route (`/feed.xml.ts`)**: Built natively to eliminate external Shopify/WooCommerce feed subscription costs.
 
 ## Open Questions
-1. When should live Medusa backend API synchronization replace the local static catalog in `lib/data/products.ts`?
+1. Verify the HTTPS WordPress/WooCommerce catalogue and secure order API, with stock unknown when the remote feed is unavailable.
 2. Which third-party SMS gateway or WhatsApp Business API should be connected for post-purchase delivery tracking?
 3. Should Razorpay live webhook order ingestion be automated to sync directly with fulfillment partners (e.g. Shiprocket/Delhivery)?
 

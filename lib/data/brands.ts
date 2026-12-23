@@ -1,5 +1,4 @@
 import { Brand } from "@/lib/types";
-import { medusaEnabled, fetchMedusaBrands } from "@/lib/medusa";
 
 export const brands: Brand[] = [
   {
@@ -29,9 +28,7 @@ export function getBrand(slug: string) {
 }
 
 export async function getBrandsAsync(): Promise<Brand[]> {
-  if (!medusaEnabled) return brands;
-  const remote = await fetchMedusaBrands();
-  return remote.length ? remote : brands;
+  return brands;
 }
 
 export async function getBrandAsync(slug: string): Promise<Brand | undefined> {

@@ -66,10 +66,6 @@ not design awards.
                                                                               pages, commerce UX                           
                                                                               primitives                                   
 
-  **Medusa DTC   Official repo: https://github.com/medusajs/dtc-starter       Variant catalog,    Architecture reference   Overengineering
-  Starter**                                                                   cart promotions,    for states and data      backend before UI
-                                                                              checkout, accounts  model                    validation
-
   **Mejuri /     Comparative review:                                          On-body scale,      Pair isolated packshots  Product photos
   Stone and      https://www.zarla.com/inspiration/jewelry                    jewellery styling,  with human-scale styling without size
   Strand                                                                      small collections   images                   context
@@ -719,8 +715,7 @@ applicable; avoid sensitive form contents in analytics.
     policy, payment provider.
 5.  Approved photography, logo, tagline, tone and sample product
     catalogue.
-6.  Shopify vs Medusa vs custom backend (Stitch is the **UI design
-    workflow**, not the ecommerce backend).
+6.  Astro storefront with WordPress/WooCommerce as the sole commerce backend.
 
 **Recommended principle:** *Editorial where it inspires; precise where
 it sells.*
@@ -735,8 +730,6 @@ it sells.*
     https://www.vendry.io/case-study/aroz-jewelry-custom-eshop
 -   Vercel Commerce official repository ---
     https://github.com/vercel/commerce
--   Medusa DTC Starter official repository ---
-    https://github.com/medusajs/dtc-starter
 -   Jewellery storefront design review ---
     https://www.zarla.com/inspiration/jewelry
 
