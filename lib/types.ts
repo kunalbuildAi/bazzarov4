@@ -50,6 +50,9 @@ export interface Product {
   seoDescription?: string;
   /** Search keywords / tags. */
   keywords?: string[];
+  primaryImageAlt?: string;
+  primaryImagePath?: string;
+  copyReviewStatus?: "image-mismatch" | "reference-review";
 }
 
 export interface Collection {

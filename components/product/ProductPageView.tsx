@@ -111,7 +111,7 @@ export function ProductPageView({
                 {product.description}
               </p>
 
-              {bestFor.length > 0 && (
+              {bestFor.length > 0 && !product.copyReviewStatus && (
                 <div className="mt-5 flex flex-wrap gap-2">
                   {bestFor.slice(0, 3).map((item) => (
                     <span key={item} className="border border-line/80 bg-surface/60 px-3 py-1.5 micro-label text-micro text-muted">
@@ -152,14 +152,14 @@ export function ProductPageView({
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-1">
                 <Fact
                   label="Core Material"
-                  value={product.material ?? (product.categorySlug === "jewellery" ? "316L Surgical Stainless Steel" : "18oz Cotton Canvas")}
+                  value={product.material ?? "Composition pending verification"}
                 />
                 {product.details.find((detail) => /\b\d+(?:\.\d+)?\s*g\b/i.test(detail)) && (
                   <Fact label="Weight &amp; feel" value={product.details.find((detail) => /\b\d+(?:\.\d+)?\s*g\b/i.test(detail))!} />
                 )}
                 <Fact
                   label="Dimensions"
-                  value={dimensions ?? product.dimensions ?? "See product details"}
+                  value={product.copyReviewStatus === "image-mismatch" ? "Pending verification" : dimensions ?? product.dimensions ?? "See product details"}
                 />
                 {product.categorySlug === "jewellery" && (
                   <Fact label="Material care" value="Check suitability for metal sensitivities" />

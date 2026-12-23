@@ -1,6 +1,7 @@
 import { Product } from "@/lib/types";
 import { fetchWordPressProducts } from "@/lib/wordpress";
 import { matchesCatalogueCategory } from "@/lib/catalogueCategory";
+import productEditorialCopy from "./productEditorialCopy.json";
 
 const oneSize = ["One Size"];
 
@@ -1503,6 +1504,23 @@ function omitUnverifiedMaterialClaims(value: string): string {
     .trim();
 }
 function safeProductCopy(product: Product): Product {
+  const draft = (productEditorialCopy as Record<string, {
+    name:string; description:string; seoTitle:string; seoDescription:string; keyword:string|null;
+    primaryImageAlt:string; primaryImagePath:string; reviewStatus:"image-mismatch"|"reference-review";
+    sourceCategory:string; sourceDimensions:string|null; sourceCurrentName:string;
+  }>)[product.slug];
+  if (draft && draft.sourceCategory === product.categorySlug && draft.sourceDimensions === product.dimensions) {
+    return {...product, name:draft.name, description:draft.description, seoTitle:draft.seoTitle, seoDescription:draft.seoDescription,
+      keywords:draft.keyword ? [draft.keyword] : [], primaryImageAlt:draft.primaryImageAlt, primaryImagePath:draft.primaryImagePath,
+      copyReviewStatus:draft.reviewStatus,
+      // Original catalogue values remain in the source and review snapshot. The
+      // new editorial display never promises unverified certification, coating,
+      // material, fit, pockets or quality. Keep exact price, stock and identity.
+      material:undefined, bestFor:undefined,
+      details:draft.reviewStatus==="image-mismatch" ? ["Product imagery and specifications are being verified."] :
+        [product.dimensions ? "Catalogue-listed dimensions: "+product.dimensions : "Measurements pending confirmation.",
+         "Confirm composition and care instructions before purchase."]};
+  }
   return {
     ...product,
     description: omitUnverifiedMaterialClaims(product.description),

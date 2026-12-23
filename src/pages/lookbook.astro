@@ -1,184 +1,27 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { LookbookPageView } from "@/components/pages/LookbookPageView";
-import { getProductsAsync } from "@/lib/data/products";
-import type { LookbookScene, LookbookItem } from "@/components/lookbook/LookbookInteractive";
-
-const RAW_SCENES = [
-  {
-    id: "scene-solis-gold",
-    sceneNumber: "SCENE 01",
-    label: "The Molten Solis",
-    season: "Permanent Joaillerie",
-    location: "Editorial Studio",
-    image: "/images/hero_model_2k.jpg",
-    tone: "cream" as const,
-    headline: "Waterproof 316L stainless steel talismans, sun-drenched skin, and sculptural forms.",
-    description:
-      "Captured in the warm afternoon glow. Sculptural form cast in surgical 316L stainless steel with an anti-tarnish mirror finish. Designed to catch light dynamically as you move.",
-    stylingTip:
-      "Pair our statement chunky hoops against an open collar linen shirt or style evening looks with Baroque pearl drops.",
-    materials: [
-      "Surgical-Grade 316L Stainless Steel",
-      "Anti-Tarnish Protective Finish",
-      "Hand-finished Satin Lustre",
-      "See individual product care details",
-    ],
-    palette: [
-      { name: "316L Steel", hex: "#C7AA7A" },
-      { name: "Warm Parchment", hex: "#F4EBDD" },
-      { name: "Caramel Bronze", hex: "#A9855F" },
-      { name: "Deep Ink", hex: "#2B211B" },
-    ],
-    hotspots: [
-      { slug: "solaris-fan-tassel-drops", x: 48, y: 52 },
-      { slug: "corda-braided-rope-hoops", x: 28, y: 68 },
-      { slug: "croissant-dome-hoops", x: 72, y: 45 },
-    ],
-  },
-  {
-    id: "scene-archival-carry",
-    sceneNumber: "SCENE 02",
-    label: "Carry Different",
-    season: "Archival 18oz Edition",
-    location: "Archival Textile Studio",
-    image: "/images/tote_hero.jpg",
-    tone: "black" as const,
-    headline: "Architectural carry objects crafted in 18oz unbleached organic canvas.",
-    description:
-      "A radical departure from flimsy throwaway cotton bags. Heavy unbleached duck canvas over 500 GSM, reinforced with double box-cross saddle stitching, interior brass zipper security, and balanced strap drops.",
-    stylingTip:
-      "Pairs with tailored trench coats, raw Japanese denim, or relaxed monochrome tailoring.",
-    materials: [
-      "Heavyweight cotton canvas",
-      "Solid Antiqued Brass Hardware",
-      "Concealed 16-Inch Laptop Sleeve",
-      "Water-based Botanical Pigments",
-    ],
-    palette: [
-      { name: "Raw Ecru", hex: "#EAE0CF" },
-      { name: "Espresso Ink", hex: "#2B211B" },
-      { name: "Cocoa Canvas", hex: "#806044" },
-      { name: "Solid Brass", hex: "#B89758" },
-    ],
-    hotspots: [
-      { slug: "archival-everyday-tote", x: 42, y: 46 },
-      { slug: "botanical-blush-tote", x: 62, y: 70 },
-      { slug: "rosa-floral-tote", x: 25, y: 60 },
-    ],
-  },
-  {
-    id: "scene-nocturne-moment",
-    sceneNumber: "SCENE 03",
-    label: "The Cinematic Evening",
-    season: "Nocturne & Celebration",
-    location: "Editorial Studio",
-    image: "/images/moment_poster.jpg",
-    tone: "cream" as const,
-    headline: "High drama, brutalist geometry, and captivating evening radiance.",
-    description:
-      "Sculptural drops and chunky earrings in waterproof 316L stainless steel that reflect light with every movement. Designed for transitions from day to evening celebration.",
-    stylingTip:
-      "Wear as a singular focal statement with dramatic backless evening wear or sharp structured silhouettes.",
-    materials: [
-      "Surgical 316L Stainless Steel",
-      "Anti-Tarnish Protective Finish",
-      "Waterproof & Sweatproof Finish",
-      "Microfiber Preservation Pouch",
-    ],
-    palette: [
-      { name: "Gold-Tone Finish", hex: "#D4AF37" },
-      { name: "Nocturne Espresso", hex: "#1F1713" },
-      { name: "Caramel Patina", hex: "#A9855F" },
-      { name: "Oatmeal Linen", hex: "#E8DEC8" },
-    ],
-    hotspots: [
-      { slug: "goccia-teardrop-hoops", x: 50, y: 40 },
-      { slug: "astraea-star-hoops", x: 30, y: 65 },
-      { slug: "caviar-beaded-hoops", x: 70, y: 55 },
-    ],
-  },
-  {
-    id: "scene-gifting-monograph",
-    sceneNumber: "SCENE 04",
-    label: "Custom Gifting Suites",
-    season: "Atelier Gifting Monograph",
-    location: "BAZZARO Private Salon, Mumbai",
-    image: "/images/gifting_diwali.jpg",
-    tone: "black" as const,
-    headline: "Personalized wax seals, hot-stamped metallic foil, and linen keepsake boxes.",
-    description:
-      "From custom wedding favours to Fortune 500 festive tokens. Each suite is presented in rigid linen-embossed keepsake boxes with custom wax seals and certificates of hallmark authenticity.",
-    stylingTip:
-      "Inquire with our Gifting Directorate for custom monogramming, engraved talismans, and bulk luxury suites.",
-    materials: [
-      "Rigid Linen-Embossed Presentation Box",
-      "Hand-poured Wax Seal with Ribbon",
-      "Foil-stamped Serigraph Cards",
-      "Tamper-proof Courier Envelopes",
-    ],
-    palette: [
-      { name: "Gold Foil", hex: "#C7AA7A" },
-      { name: "Festive Crimson", hex: "#631A24" },
-      { name: "Ivory Parchment", hex: "#FFFDF8" },
-      { name: "Cocoa Deep", hex: "#1A120E" },
-    ],
-    hotspots: [
-      { slug: "solaris-fan-tassel-drops", x: 45, y: 48 },
-      { slug: "croissant-dome-hoops", x: 25, y: 62 },
-      { slug: "archival-everyday-tote", x: 75, y: 55 },
-    ],
-  },
-];
-
-const allProducts = await getProductsAsync();
-const productMap = new Map(allProducts.map((p) => [p.slug, p]));
-
-const scenes: LookbookScene[] = RAW_SCENES.map((rawScene) => {
-  const items: LookbookItem[] = rawScene.hotspots.map((h) => {
-    const prod = productMap.get(h.slug);
-    return {
-      slug: h.slug,
-      name: prod?.name || h.slug.replace(/-/g, " "),
-      price: prod?.price ?? 2450,
-      compareAtPrice: prod?.compareAtPrice ?? 3800,
-      currency: prod?.currency || "INR",
-      imageSrc: `/images/products/${h.slug}.jpg`,
-      category: prod?.categorySlug,
-      material: prod?.material,
-      stock: prod?.stock ?? 50,
-      x: h.x,
-      y: h.y,
-    };
-  });
-
-  return {
-    id: rawScene.id,
-    sceneNumber: rawScene.sceneNumber,
-    label: rawScene.label,
-    season: rawScene.season,
-    location: rawScene.location,
-    image: rawScene.image,
-    tone: rawScene.tone,
-    headline: rawScene.headline,
-    description: rawScene.description,
-    stylingTip: rawScene.stylingTip,
-    materials: rawScene.materials,
-    palette: rawScene.palette,
-    items,
-  };
-});
 import { breadcrumbJsonLd } from "@/lib/jsonld";
-
-const breadcrumbs = breadcrumbJsonLd([
-  { label: "Home", href: "/" },
-  { label: "Visual Lookbook", href: "/lookbook/" },
-]);
+const edits = [
+  { label: "01 · The everyday", title: "Hoops and huggies", detail: "Explore rounded shapes and smaller silhouettes. Compare the individual dimensions and clasp details before selecting your pair.", href: "/category/jewellery/hoop-earrings/" },
+  { label: "02 · The statement", title: "Statement drops", detail: "Let a longer earring be the focal point of an outfit. Read the product measurements and finish information for the piece you choose.", href: "/category/jewellery/drop-earrings/" },
+  { label: "03 · The carry edit", title: "Canvas totes", detail: "Choose printed or simple canvas styles for your daily routine. Check each bag’s listed dimensions for the items you intend to carry.", href: "/category/canvas/" },
+  { label: "04 · The occasion", title: "Gifting", detail: "Browse gifting options and ask the concierge about specific pieces and availability before confirming an event or bulk order.", href: "/corporate-gifting/" },
+];
+const breadcrumbs = breadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Style Edit", href: "/lookbook/" }]);
 ---
-
-<Layout
-  title="Visual Lookbook : Waterproof Stainless Steel & Archival Carry | BAZZARO"
-  description="Explore the BAZZARO Visual Lookbook: Sculptural waterproof 316L stainless steel earrings and 18oz unbleached organic canvas carry captured in motion."
-  jsonLd={[breadcrumbs]}>
-  <LookbookPageView client:load scenes={scenes} />
+<Layout title="Style Edit: Earrings & Canvas Carry | BAZZARO" description="Explore the BAZZARO style edit, from hoop earrings and statement drops to canvas totes and gifting options." jsonLd={[breadcrumbs]}>
+  <main class="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 md:py-20">
+    <nav aria-label="Breadcrumb" class="font-sans text-xs text-muted"><a class="underline" href="/">Home</a> / Style edit</nav>
+    <p class="micro-label mt-10 text-brand-cocoa">BAZZARO · The edit</p>
+    <h1 class="font-serif mt-4 max-w-[18ch] text-[clamp(3rem,7vw,6rem)] font-medium leading-[1] tracking-tight">Everyday styling, considered.</h1>
+    <p class="mt-6 max-w-[55ch] text-base leading-relaxed text-muted">A selection of ways to explore the catalogue, with direct links to products and their actual details.</p>
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2">
+      {edits.map((edit, i) => (
+        <li class={`flex min-h-[250px] flex-col justify-between rounded-brand border border-line p-8 md:p-12 ${i % 2 === 0 ? "bg-ink text-ivory" : "bg-sand text-ink"}`}>
+          <div><p class="micro-label opacity-75">{edit.label}</p><h2 class="mt-4 font-serif text-4xl leading-tight">{edit.title}</h2><p class="mt-4 max-w-[45ch] text-sm leading-relaxed opacity-85">{edit.detail}</p></div>
+          <a class="mt-7 inline-flex items-center gap-2 self-start py-2.5 font-sans text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2" href={edit.href}>Explore the edit <span aria-hidden="true">→</span></a>
+        </li>
+      ))}
+    </ul>
+  </main>
 </Layout>

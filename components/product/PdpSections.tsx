@@ -1,7 +1,8 @@
 import { Product } from "@/lib/types";
+import { productFaqs } from "@/lib/productFaq";
 
 export function PdpSections({ product }: { product: Product }) {
-  const isJewellery = product.categorySlug === "jewellery";
+
 
   return (
     <div className="mt-12 border-t border-ink/15">
@@ -56,7 +57,7 @@ export function PdpSections({ product }: { product: Product }) {
               <dd className="text-ink/80">{product.material}</dd>
             </>
           )}
-          {product.dimensions && (
+          {product.dimensions && product.copyReviewStatus !== "image-mismatch" && (
             <>
               <dt className="text-[11px] uppercase tracking-widest-plus text-ink/60 self-start">
                 Dimensions
@@ -68,10 +69,10 @@ export function PdpSections({ product }: { product: Product }) {
             Sizes
           </dt>
           <dd className="text-ink/80">{product.sizes.join(", ")}</dd>
-          <dt className="text-[11px] uppercase tracking-widest-plus text-ink/60 self-start">
-            Colors
-          </dt>
-          <dd className="text-ink/80">{product.colors.join(", ")}</dd>
+          {product.copyReviewStatus !== "image-mismatch" && <>
+            <dt className="text-[11px] uppercase tracking-widest-plus text-ink/60 self-start">Catalogue-listed colours</dt>
+            <dd className="text-ink/80">{product.colors.join(", ")}</dd>
+          </>}
         </dl>
       </details>
 
@@ -87,37 +88,12 @@ export function PdpSections({ product }: { product: Product }) {
           </span>
         </summary>
         <div className="mt-4 space-y-4 text-[13px] text-ink/80 leading-relaxed max-w-[680px]">
-          {isJewellery ? (
-            <>
-              <div>
-                <p className="font-medium text-ink">What material should I check if I have sensitive ears?</p>
-                <p className="mt-1 text-ink/70">The jewellery is made from 316L stainless steel. Skin sensitivities vary; check the material details before purchasing.</p>
-              </div>
-              <div>
-                <p className="font-medium text-ink">Will it tarnish or turn skin green in water?</p>
-                <p className="mt-1 text-ink/70">316L stainless steel is corrosion-resistant. Follow the product care instructions and avoid harsh chemicals.</p>
-              </div>
-              <div>
-                <p className="font-medium text-ink">What is the shipping and return policy?</p>
-                <p className="mt-1 text-ink/70">Dispatched in 24–48 hours via insured air courier (Blue Dart/Delhivery). Free shipping over ₹999. Eligible items may be exchanged or returned for store credit within 7 days.</p>
-              </div>
-            </>
-          ) : (
-            <>
-              <div>
-                <p className="font-medium text-ink">How durable is the 18oz canvas fabric?</p>
-                <p className="mt-1 text-ink/70">Woven from heavy 100% organic cotton duck canvas with reinforced box-cross saddle stitching, built to hold daily work essentials and 16-inch laptops comfortably.</p>
-              </div>
-              <div>
-                <p className="font-medium text-ink">How should I wash and care for this tote?</p>
-                <p className="mt-1 text-ink/70">Spot clean with cold water and mild soap. Air dry naturally to preserve the structured silhouette and non-toxic botanical print integrity.</p>
-              </div>
-              <div>
-                <p className="font-medium text-ink">What is the delivery timeline?</p>
-                <p className="mt-1 text-ink/70">Pan-India express delivery within 2–4 business days with end-to-end tracking.</p>
-              </div>
-            </>
-          )}
+          {productFaqs(product).map(({q,a}) => (
+            <div key={q}>
+              <p className="font-medium text-ink">{q}</p>
+              <p className="mt-1 text-ink/70">{a}</p>
+            </div>
+          ))}
         </div>
       </details>
     </div>

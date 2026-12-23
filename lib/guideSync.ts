@@ -18,3 +18,13 @@ export function validatedPublishedGuides(value: unknown): Guide[] | null {
   }
   return guides;
 }
+
+// Known legacy articles occasionally return stale, stronger marketing claims from
+// WordPress. Keep their reviewed editorial version until the CMS copy is corrected;
+// new or updated articles without these terms still sync normally.
+export function preferReviewedGuide(remote: Guide, reviewed?: Guide): Guide {
+  const legacyClaim = /waterproof|sweatproof|nickel.free|hypoallergenic|zero green skin/i;
+  if (!reviewed || reviewed.slug !== remote.slug ||
+      !legacyClaim.test([remote.title, remote.excerpt, ...remote.content].join(" "))) return remote;
+  return { ...reviewed, publishedAt: remote.publishedAt };
+}

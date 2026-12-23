@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -20,7 +20,7 @@ export function SustainabilityPageView() {
             <h1 className="font-serif text-4xl sm:text-6xl mt-5 leading-tight">Made part of your everyday.</h1>
             <p className="mt-6 text-lg text-ink/75 leading-relaxed">Thoughtful design begins with choosing a piece that fits your life, then caring for it properly. Explore practical material and maintenance guidance for jewellery and canvas carry.</p>
           </div>
-          <div className="relative aspect-[4/5] rounded-brand overflow-hidden bg-surface"><Image src="/images/hero_model_2k.jpg" alt="BAZZARO jewellery styled with everyday clothing" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" /></div>
+          <div className="relative aspect-[4/5] rounded-brand overflow-hidden bg-surface"><EditorialPanel label="Materials & care" title="Care for the everyday." /></div>
         </div>
       </Container>
     </section>

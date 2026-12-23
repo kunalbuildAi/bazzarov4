@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -82,14 +82,7 @@ export function AboutPageView() {
         <Container>
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="relative aspect-[4/5] rounded-brand overflow-hidden bg-surface border border-line shadow-card">
-              <Image
-                src="/images/hero_model_2k.jpg"
-                alt="BAZZARO High Jewellery Atelier Craftsmanship"
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
+              <EditorialPanel label="Our atelier" title="Everyday objects." />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-ivory">
                 <p className="micro-label tracking-widest text-champagne/90">ATELIER ARCHIVES</p>
@@ -187,20 +180,10 @@ export function AboutPageView() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="relative aspect-[3/4] rounded-brand overflow-hidden border border-line shadow-card">
-                <Image
-                  src="/images/monograph_candid.jpg"
-                  alt="Sculptural anti-tarnish stainless steel Detail"
-                  fill
-                  className="object-cover"
-                />
+                <EditorialPanel label="The jewellery edit" title="Sculptural forms." />
               </div>
               <div className="relative aspect-[3/4] rounded-brand overflow-hidden border border-line shadow-card mt-8">
-                <Image
-                  src="/images/tote_hero.jpg"
-                  alt="BAZZARO Archival 18oz Tote Bag"
-                  fill
-                  className="object-cover"
-                />
+                <EditorialPanel label="The canvas edit" title="Carry essentials." tone="dark" />
               </div>
             </div>
           </div>

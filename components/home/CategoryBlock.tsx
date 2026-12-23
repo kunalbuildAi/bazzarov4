@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/ui/ProductCard";
 import type { Product } from "@/lib/types";
@@ -7,10 +6,6 @@ interface CategoryBlockProps {
   id: string;
   title: string;
   subtitle: string;
-  banner: string;
-  bannerAlt: string;
-  /** CSS object-position for the banner crop. */
-  bannerPosition?: string;
   href: string;
   products: Product[];
   images: Record<string, string>;
@@ -22,9 +17,6 @@ export function CategoryBlock({
   id,
   title,
   subtitle,
-  banner,
-  bannerAlt,
-  bannerPosition = "50% 40%",
   href,
   products,
   images,
@@ -39,23 +31,12 @@ export function CategoryBlock({
         href={href}
         className="group relative mx-2.5 block overflow-hidden sm:mx-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
-        <div className="relative h-[58vw] max-h-[560px] min-h-[260px] sm:h-[42vw]">
-          <Image
-            src={banner}
-            alt={bannerAlt}
-            fill
-            sizes="100vw"
-            style={{ objectPosition: bannerPosition }}
-            className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-tr from-ink/65 via-ink/15 to-transparent" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-2.5 border border-white/70 sm:inset-4" />
-          <div className="absolute bottom-6 left-6 right-6 text-white sm:bottom-10 sm:left-10">
-            <h2 id={`${id}-title`} className="display text-[clamp(2.6rem,8vw,6.5rem)]">
-              {title}
-            </h2>
-            <p className="mt-2 font-sans text-sm font-semibold sm:text-base">{subtitle}</p>
-          </div>
+        <div className="relative flex min-h-[190px] flex-col justify-end bg-ink text-ivory px-7 py-8 md:min-h-[235px] md:px-12 md:py-12">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-white/20" />
+          <span className="micro-label text-ivory/65">BAZZARO · The edit</span>
+          <h2 id={`${id}-title`} className="font-serif mt-2 text-[clamp(2.7rem,6vw,5rem)] leading-[1.06]">{title}</h2>
+          <p className="mt-3 max-w-[55ch] text-sm leading-relaxed text-ivory/80 sm:text-base">{subtitle}</p>
+          <span aria-hidden="true" className="absolute right-7 top-7 text-2xl group-hover:translate-x-1 transition-transform">↗</span>
         </div>
       </Link>
 
@@ -70,7 +51,7 @@ export function CategoryBlock({
           href={href}
           className="font-sans text-sm font-bold underline decoration-2 underline-offset-4 hover:text-brand"
         >
-          View all {products.length}
+          Explore {title.toLowerCase()}
         </Link>
       </div>
     </section>

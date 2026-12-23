@@ -18,7 +18,6 @@ interface ProductShelfProps {
 export function ProductShelf({
   id,
   title,
-  total,
   href,
   products,
   images,
@@ -49,7 +48,7 @@ export function ProductShelf({
             href={href}
             className="font-sans text-sm font-bold underline decoration-2 underline-offset-4 hover:text-brand"
           >
-            View all {total}
+            Explore {title.toLowerCase()}
           </Link>
         </div>
       </div>

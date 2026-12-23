@@ -10,7 +10,8 @@ const source = readFileSync(new URL("../lib/data/products.ts", import.meta.url),
 async function loadCatalogue(remote) {
   const stub = remote === null ? 'throw new Error("feed offline");' : 'return '+JSON.stringify(remote)+';';
   const matcherUri="data:text/javascript;base64,"+Buffer.from(ts.transpileModule(readFileSync(new URL("../lib/catalogueCategory.ts",import.meta.url),"utf8"),{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText).toString("base64");
-  const fixture = source.replace('"@/lib/catalogueCategory"',JSON.stringify(matcherUri)).replace(
+  const editorialCopy=JSON.parse(readFileSync(new URL("../lib/data/productEditorialCopy.json",import.meta.url),"utf8"));
+  const fixture = source.replace('import productEditorialCopy from "./productEditorialCopy.json";','const productEditorialCopy='+JSON.stringify(editorialCopy)+';').replace('"@/lib/catalogueCategory"',JSON.stringify(matcherUri)).replace(
     'import { fetchWordPressProducts } from "@/lib/wordpress";',
     'async function fetchWordPressProducts() { '+stub+' }'
   );

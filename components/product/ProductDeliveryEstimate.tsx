@@ -81,7 +81,7 @@ export function ProductDeliveryEstimate({ product: _product }: DeliveryEstimateP
           <p className="font-medium text-ink">
             Estimated delivery:{" "}
             <span className="font-semibold text-ink">
-              Estimated 2–6 business days after dispatch; varies by location.
+              Delivery timing and availability are not yet verified.
             </span>
           </p>
           <p className="text-[11px] text-muted mt-0.5">
@@ -156,7 +156,7 @@ export function ProductDeliveryEstimate({ product: _product }: DeliveryEstimateP
           <CheckCircle2 className="size-3" aria-hidden="true" /> Checkout temporarily paused
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="size-3 text-muted" aria-hidden="true" /> Linen dust pouch included
+          <ShieldCheck className="size-3 text-muted" aria-hidden="true" /> Packaging details pending confirmation
         </span>
       </div>
     </div>

@@ -9,13 +9,13 @@ interface TrustItem {
 const ITEMS: TrustItem[] = [
   {
     icon: Droplets,
-    title: "Anti-Tarnish & Water Resistant",
-    subtitle: "316L stainless steel / dense canvas",
+    title: "Care information",
+    subtitle: "Confirm care instructions for your item",
   },
   {
     icon: ShieldCheck,
     title: "Material information",
-    subtitle: "316L stainless steel jewellery; check material details",
+    subtitle: "Composition and finish should be confirmed",
   },
   {
     icon: RotateCcw,

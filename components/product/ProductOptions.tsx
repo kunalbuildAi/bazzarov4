@@ -21,7 +21,7 @@ export function ProductOptions({
   const [color, setColor] = useState(product.colors[0]);
   const [added, setAdded] = useState(false);
   const { addToCart, openCart, cartCount } = useStore();
-  const inStock = isInStock(product);
+  const inStock = product.copyReviewStatus !== "image-mismatch" && isInStock(product);
 
   function addItem() {
     if (!inStock) return;
@@ -42,6 +42,8 @@ export function ProductOptions({
     openCart();
     window.setTimeout(() => setAdded(false), 1800);
   }
+
+  if (product.copyReviewStatus === "image-mismatch") return <p className="py-6 text-sm text-muted">Product imagery and options are being verified. This item is temporarily unavailable to add to bag.</p>;
 
   return (
     <div>

@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -10,44 +10,44 @@ import { Collection, Product } from "@/lib/types";
 const COLLECTION_BANNERS: Record<
   string,
   {
-    image: string;
+
     vol: string;
     material: string;
     curatorQuote: string;
   }
 > = {
   "new-in": {
-    image: "/images/hero_model_2k.jpg",
+
     vol: "VOLUME 01",
     material: "316L surgical stainless steel · 18oz Duck Canvas",
     curatorQuote: "“Wearable sculpture and tactile objects forged for the cadence of now.”",
   },
   "solis-joaillerie": {
-    image: "/images/monograph_solis.jpg",
+
     vol: "VOLUME 02",
     material: "Surgical 316L Stainless Steel",
     curatorQuote: "“Sculptural silhouettes engineered in surgical 316L stainless steel for daily wear.”",
   },
   "best-sellers": {
-    image: "/images/monograph_candid.jpg",
+
     vol: "VOLUME 03",
     material: "Waterproof Jewellery & Archival Carry",
     curatorQuote: "“Our most coveted creations, proven through daily wear, swimming, and celebrations across India.”",
   },
   "archival-carry": {
-    image: "/images/tote_hero.jpg",
+
     vol: "VOLUME 04",
     material: "Heavyweight cotton canvas",
     curatorQuote: "“Carrying objects engineered with architectural volume and zero planned obsolescence.”",
   },
   "everyday-essentials": {
-    image: "/images/shop_rings.jpg",
+
     vol: "VOLUME 05",
     material: "Minimalist Sculptural anti-tarnish stainless steel & Archival Canvas",
     curatorQuote: "“The quiet signatures you put on without thinking and refuse to take off.”",
   },
   "gifting-editions": {
-    image: "/images/gifting_diwali.jpg",
+
     vol: "VOLUME 06",
     material: "Deep Cocoa Presentation Boxes · Beeswax Seals",
     curatorQuote: "“For leaders and loved ones: tangible remembrance preserved in fine metallurgy.”",
@@ -64,7 +64,7 @@ export function CollectionDetailPageView({
   otherCollections: Collection[];
 }) {
   const banner = COLLECTION_BANNERS[collection.slug] || {
-    image: "/images/hero_model_2k.jpg",
+
     vol: "ATELIER VOLUME",
     material: "316L stainless steel & Archival Canvas",
     curatorQuote: "“Curated with deliberate care in limited editions.”",
@@ -112,23 +112,7 @@ export function CollectionDetailPageView({
             </div>
 
             <div className="relative aspect-[4/3] rounded-brand overflow-hidden border border-line shadow-card bg-canvas">
-              <Image
-                src={banner.image}
-                alt={collection.name}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 45vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 text-ivory">
-                <span className="micro-label text-champagne text-micro tracking-widest block">
-                  ATELIER PROVENANCE
-                </span>
-                <p className="font-serif text-lg italic truncate">
-                  Waterproof Surgical 316L Stainless Steel
-                </p>
-              </div>
+              <EditorialPanel label={banner.vol} title={collection.name} tone="dark" />
             </div>
           </div>
         </Container>

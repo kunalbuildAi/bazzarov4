@@ -10,24 +10,24 @@ export const HOME_FAQ: HomeFaqItem[] = [
     a: "316L stainless steel with a gold-tone finish. If you have a metal sensitivity, check the material details before purchasing.",
   },
   {
-    q: "Can I wear it in the shower or at the gym?",
-    a: "Yes. The steel is waterproof and sweatproof, so water, sweat and everyday lotions will not corrode or tarnish it.",
+    q: "How do I care for gold-tone stainless steel earrings?",
+    a: "Wipe with a soft cloth after wearing, store dry and remove before swimming or applying cosmetics. No finish is immune to wear.",
   },
   {
-    q: "Will it turn my skin green?",
-    a: "No. Green marks come from copper and brass alloys reacting with sweat. BAZZARO jewellery is solid stainless steel with no copper or brass.",
+    q: "Are stainless steel earrings suitable for sensitive ears?",
+    a: "Skin reactions vary. Stainless steel can contain nickel; check the individual product material and avoid jewellery that causes irritation.",
   },
   {
     q: "What are the printed canvas totes made of, and what size are they?",
-    a: "18oz organic cotton canvas, screen-printed, at 38 × 40 cm, priced at ₹600. Other totes in the range are listed with their own size and price.",
+    a: "The collection includes printed cotton canvas tote bags. Check each product listing for its dimensions, design and current price.",
   },
   {
     q: "How much is delivery and how long does it take?",
-    a: "Delivery is free across India on orders above ₹999 and ₹99 below that. Orders ship insured by Blue Dart or Delhivery and reach the metros in 2–4 business days.",
+    a: "Standard delivery is free across India for orders above ₹999 and ₹99 for orders of ₹999 or less. See Shipping & Returns for delivery details. Online ordering is temporarily paused.",
   },
   {
     q: "How do exchanges work?",
-    a: "Email concierge@bazzaro.in with your order number and we will arrange a courier pickup. The full policy is on the Shipping & Returns page.",
+    a: "Eligible items can be exchanged or returned for store credit within 7 days. Contact concierge@bazzaro.in with your order number and see Shipping & Returns for the full policy.",
   },
 ];
 

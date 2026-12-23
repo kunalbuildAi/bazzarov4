@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -35,14 +35,7 @@ export function LocationDetailPageView({ location }: LocationDetailPageViewProps
       <Container className="py-14 md:py-20">
         <div className="grid md:grid-cols-[1fr_1fr] gap-12 items-start">
           <div className="relative aspect-[4/3] rounded-brand overflow-hidden border border-line shadow-card bg-surface">
-            <Image
-              src="/images/hero_model_2k.jpg"
-              alt={`BAZZARO ${location.city}`}
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
+            <EditorialPanel label="BAZZARO" title={location.city} />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
             <div className="absolute bottom-5 left-5 text-ivory">
               <span className="micro-label text-champagne text-micro">PRIVATE SALON APPOINTMENT</span>

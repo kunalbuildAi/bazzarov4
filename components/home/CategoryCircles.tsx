@@ -1,15 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const ITEMS = [
-  { label: "Hoops", href: "/category/jewellery/hoop-earrings/", img: "/images/circles/hoops.webp" },
-  { label: "Drops", href: "/category/jewellery/drop-earrings/", img: "/images/circles/drops.webp" },
-  { label: "Huggies", href: "/category/jewellery/huggie-earrings/", img: "/images/circles/huggies.webp" },
-  { label: "All earrings", href: "/category/jewellery/earrings/", img: "/images/circles/earrings.webp" },
-  { label: "Graphic totes", href: "/category/graphic-prints/", img: "/images/circles/graphic-totes.webp" },
-  { label: "Botanical totes", href: "/category/botanical-floral/", img: "/images/circles/botanical-totes.webp" },
-  { label: "Archival tote", href: "/product/archival-everyday-tote/", img: "/images/circles/archival-tote.webp" },
-  { label: "Gift sets", href: "/corporate-gifting/", img: "/images/circles/gifting.webp" },
+  { label: "Hoop earrings", href: "/category/jewellery/hoop-earrings/" },
+  { label: "Drop earrings", href: "/category/jewellery/drop-earrings/" },
+  { label: "Huggie earrings", href: "/category/jewellery/huggie-earrings/" },
+  { label: "Stainless steel earrings", href: "/category/jewellery/earrings/" },
+  { label: "Printed tote bags", href: "/category/graphic-prints/" },
+  { label: "Floral tote bags", href: "/category/botanical-floral/" },
+  { label: "Canvas tote bags", href: "/category/canvas/" },
+  { label: "Gift sets", href: "/corporate-gifting/" },
 ];
 
 export function CategoryCircles() {
@@ -23,20 +22,14 @@ export function CategoryCircles() {
       </h2>
 
       <ul className="no-scrollbar mx-auto mt-7 flex max-w-[1720px] snap-x gap-4 overflow-x-auto px-4 sm:gap-7 sm:px-6 lg:justify-center lg:px-12">
-        {ITEMS.map((item) => (
+        {ITEMS.map((item, i) => (
           <li key={item.label} className="shrink-0 snap-start">
             <Link
               href={item.href}
               className="group flex w-[84px] flex-col items-center gap-2.5 text-center sm:w-[116px] focus-visible:outline-none"
             >
-              <span className="relative block size-[84px] overflow-hidden rounded-full bg-sand ring-2 ring-line transition-[box-shadow] duration-200 group-hover:ring-brand group-focus-visible:ring-brand sm:size-[116px]">
-                <Image
-                  src={item.img}
-                  alt=""
-                  fill
-                  sizes="116px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
+              <span className="grid place-items-center size-[72px] rounded-full border border-line bg-sand font-serif text-2xl text-brand-cocoa transition-colors duration-200 group-hover:border-brand group-focus-visible:border-brand sm:size-[92px]">
+                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               </span>
               <span className="font-sans text-[11px] font-bold uppercase leading-tight tracking-[0.04em] group-hover:text-brand sm:text-[13px]">
                 {item.label}

@@ -12,6 +12,7 @@ import { collections } from "@/lib/data/collections";
 import { productImages } from "@/lib/images";
 import { deriveBestFor } from "@/lib/bestFor";
 import { productJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
+import { productFaqs } from "@/lib/productFaq";
 
 export async function getStaticPaths() {
   const list = await getProductsAsync();
@@ -39,7 +40,7 @@ const related = (
     product.subCategorySlug
   )
 ).filter((p) => p.slug !== product.slug);
-const galleryImages = productImages(product.slug);
+const galleryImages = product.copyReviewStatus === "image-mismatch" ? [] : productImages(product.slug);
 const allProducts = await getProductsAsync();
 const recentImageSrcBySlug = Object.fromEntries(
   allProducts.map((p) => [p.slug, productImages(p.slug)[0] ?? null])
@@ -69,57 +70,11 @@ const breadcrumbItems = [
   { label: product.name, href: `/product/${product.slug}/` },
 ];
 
-const isJewellery = product.categorySlug === "jewellery";
-
-// Generative Engine & Answer Engine Optimization (GEO/AEO) Structured Data
-const productLd = productJsonLd({
-  product,
-  image: galleryImages,
-});
-
+const productLd = productJsonLd({product,image:galleryImages});
 const breadcrumbLd = breadcrumbJsonLd(breadcrumbItems);
-
-const productFaqs = isJewellery
-  ? [
-      {
-        q: `What material is the ${product.name} crafted from?`,
-        a: `${product.name} is crafted from ${product.material || "surgical-grade 316L stainless steel"}. If you have a metal sensitivity, check the material details before purchase.`,
-      },
-      {
-        q: `Will ${product.name} tarnish or turn skin green?`,
-        a: `${product.name} features 316L stainless steel, a corrosion-resistant material. Follow the product care instructions; individual skin sensitivities vary.`,
-      },
-      {
-        q: `What are the shipping timeline and return policy for ${product.name}?`,
-        a: `Delivery across India is free on orders above ₹999; a ₹99 fee applies otherwise. Eligible unworn or unused items with original packaging and tags may be exchanged or returned for store credit within seven days.`,
-      },
-    ]
-  : [
-      {
-        q: `What material is the ${product.name} made of?`,
-        a: `${product.name} is constructed from 18oz heavy organic cotton duck canvas with reinforced box-cross saddle stitching and solid antiqued brass hardware.`,
-      },
-      {
-        q: `What are the care instructions for ${product.name}?`,
-        a: `Spot clean with cold water and mild soap. Air dry naturally to preserve the structured silhouette and non-toxic botanical print integrity.`,
-      },
-      {
-        q: `What are the shipping details for ${product.name}?`,
-        a: `Dispatched within 24 hours via express insured air courier with full tracking across India. Free shipping on qualifying orders over ₹999.`,
-      },
-    ];
-
-const faqLd = faqJsonLd(productFaqs);
-
-const defaultTitle = isJewellery
-  ? `${product.name} | Waterproof 316L Stainless Steel | BAZZARO`
-  : `${product.name} (₹${product.price}) | BAZZARO Bag : Heavy Canvas Tote`;
-const pageTitle = product.seoTitle?.replace(/₹[\d,]+/g, "₹" + product.price.toLocaleString("en-IN")) || defaultTitle;
-
-const defaultDescription = isJewellery
-  ? `${product.description} 316L stainless steel with free delivery over ₹999.`
-  : `Shop the authentic ${product.name} by BAZZARO for ₹${product.price}. 100% heavyweight organic cotton canvas, reinforced handles, and spacious everyday volume across India.`;
-const pageDescription = product.seoDescription || defaultDescription;
+const faqLd = faqJsonLd(productFaqs(product));
+const pageTitle = product.seoTitle?.replace(/₹[\d,]+/g, "₹" + product.price.toLocaleString("en-IN")) || `${product.name} | BAZZARO`;
+const pageDescription = product.seoDescription || product.description;
 ---
 
 <Layout

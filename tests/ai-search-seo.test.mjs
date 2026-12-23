@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {validatedPublishedGuides} from "../lib/guideSync.ts";
+import {validatedPublishedGuides,preferReviewedGuide} from "../lib/guideSync.ts";
 import {productJsonLd, organizationJsonLd, articleJsonLd, serializeJsonLd} from "../lib/jsonld.ts";
 const product={slug:"sample", name:"Sample earrings",description:"Sample",price:999,categorySlug:"jewellery",currency:"INR",colors:["Gold"],stock:0};
 test("visible delivery and stock policy in search metadata",()=>{
@@ -38,4 +38,12 @@ test("remote JSON-LD text cannot escape its script element",()=>{
  const value={description:"</script><script>bad()</script>&"};
  const serialized=serializeJsonLd(value);
  assert(!serialized.includes("<"));assert(!serialized.includes("&"));assert.deepEqual(JSON.parse(serialized),value);
+});
+
+test("known stale WordPress claims use reviewed guide copy without blocking clean updates",()=>{
+ const reviewed={slug:"earring-care",title:"Care guide",excerpt:"Care for gold-tone earrings",category:"Care",publishedAt:"2026-01-01",readTime:"2 min read",content:["Use a soft cloth."]};
+ const stale={...reviewed,publishedAt:"2026-03-01",excerpt:"100% waterproof",content:["Guaranteed sweatproof."]};
+ assert.deepEqual(preferReviewedGuide(stale,reviewed),{...reviewed,publishedAt:"2026-03-01"});
+ const clean={...reviewed,content:["Wipe after use."]};assert.deepEqual(preferReviewedGuide(clean,reviewed),clean);
+ assert.deepEqual(preferReviewedGuide(stale,undefined),stale);
 });

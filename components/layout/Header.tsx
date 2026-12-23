@@ -22,8 +22,8 @@ const primaryLinks = [
 const OFFERS = [
   "Free delivery on orders above ₹999",
   "Online checkout temporarily paused",
-  "Waterproof 316L stainless steel earrings",
-  "Printed canvas totes at ₹600",
+  "Gold-tone stainless steel earrings",
+  "Printed canvas tote bags",
 ];
 
 const mobileLinks = [

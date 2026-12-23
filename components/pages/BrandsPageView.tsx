@@ -1,17 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
 import { Brand } from "@/lib/types";
 import { ArrowUpRight } from "lucide-react";
 
-const BRAND_IMAGES: Record<string, string> = {
-  "bazzaro-studio": "/images/hero_model_2k.jpg",
-  "bazzaro-joaillerie": "/images/monograph_candid.jpg",
-  "bazzaro-archival": "/images/tote_hero.jpg",
-};
 
 export function BrandsPageView({ brands }: { brands: Brand[] }) {
   return (
@@ -37,7 +32,7 @@ export function BrandsPageView({ brands }: { brands: Brand[] }) {
       <Container className="py-14 md:py-20">
         <div className="grid md:grid-cols-3 gap-8">
           {brands.map((brand, i) => {
-            const imgSrc = BRAND_IMAGES[brand.slug] || "/images/hero_model_2k.jpg";
+
             return (
               <Reveal key={brand.slug} delay={i * 90}>
                 <Link
@@ -45,13 +40,7 @@ export function BrandsPageView({ brands }: { brands: Brand[] }) {
                   className="group block bg-surface rounded-brand overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-canvas">
-                    <Image
-                      src={imgSrc}
-                      alt={brand.name}
-                      fill
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
+                    <EditorialPanel label="Atelier line" title={brand.name} tone="dark" />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 text-ivory micro-label tracking-widest text-micro">
                       ATELIER ARCHIVE

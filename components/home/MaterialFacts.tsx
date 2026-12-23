@@ -7,20 +7,20 @@ const LISTS: FactList[] = [
   {
     heading: "Jewellery",
     rows: [
-      ["Material", "Surgical 316L stainless steel"],
-      ["Finish", "Gold-tone, anti-tarnish"],
-      ["Water", "Waterproof and sweatproof"],
+      ["Material", "316L stainless steel"],
+      ["Finish", "Gold-tone finish"],
+      ["Water", "Keep dry; avoid prolonged exposure"],
       ["Skin", "Check material suitability if you have metal sensitivities"],
-      ["Build", "Hollow-form hoops for a lighter wear"],
+      ["Build", "See individual product details"],
     ],
   },
   {
     heading: "Printed canvas totes",
     rows: [
-      ["Fabric", "18oz organic cotton canvas"],
-      ["Size", "38 × 40 cm"],
-      ["Print", "Screen-printed"],
-      ["Price", "₹600"],
+      ["Fabric", "Cotton canvas; see product details"],
+      ["Size", "See individual product dimensions"],
+      ["Print", "See each print design"],
+      ["Price", "See current product price"],
     ],
   },
 ];

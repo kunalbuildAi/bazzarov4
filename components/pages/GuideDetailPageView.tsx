@@ -1,25 +1,17 @@
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Clock, ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Guide } from "@/lib/types";
 
-const ARTICLE_IMAGES: Record<string, string> = {
-  "stainless-steel-pvd-care": "/images/monograph_candid.jpg", // slug: stainless-steel-pvd-care
-  "lost-wax-casting-atelier": "/images/hero_model_2k.jpg",
-  "bespoke-gifting-etiquette": "/images/gifting_diwali.jpg", // slug: bespoke-gifting-etiquette
-  "how-to-style-a-tote-bag": "/images/tote_hero.jpg",
-  "caring-for-canvas-totes": "/images/monograph_tote.jpg",
-  "choosing-the-right-tote-size": "/images/moment_poster.jpg",
-};
 
 interface GuideDetailPageViewProps {
   guide: Guide;
 }
 
 export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
-  const heroImg = ARTICLE_IMAGES[guide.slug] || "/images/hero_model_2k.jpg";
+
   const topic = guide.slug + " " + guide.category.toLowerCase();
   const relatedCategory = /stainless|jewellery|earring|casting/.test(topic) ? { url: "/category/jewellery/", label: "Explore stainless steel earrings" }
     : /canvas|tote/.test(topic) ? { url: "/category/canvas/", label: "Explore canvas tote bags" }
@@ -66,14 +58,7 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
       <Container className="py-12 md:py-16 max-w-4xl">
         {/* Featured Image */}
         <div className="relative aspect-[16/9] rounded-brand overflow-hidden border border-line shadow-card mb-12 bg-surface">
-          <Image
-            src={heroImg}
-            alt={guide.title}
-            fill
-            priority
-            className="object-cover"
-            sizes="(max-width: 900px) 100vw, 900px"
-          />
+          <EditorialPanel label="BAZZARO Journal" title={guide.category} />
         </div>
 
         {/* Lead Excerpt */}

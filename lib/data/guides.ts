@@ -1,5 +1,6 @@
 import { Guide } from "@/lib/types";
 import { wordpressEnabled, fetchWordPressGuides } from "@/lib/wordpress";
+import { preferReviewedGuide } from "@/lib/guideSync";
 
 export const guides: Guide[] = [
   {
@@ -39,8 +40,8 @@ export const guides: Guide[] = [
     readTime: "4 min read",
     content: [
       "In an era overwhelmed by ephemeral plastic novelty items, executive recipients appreciate weight and silence. A thoughtful gift should feel like an heirloom from the very moment the wax seal is broken.",
-      "Our Gifting Directorate works with wedding parties and corporate executives to create custom gifting suites: waterproof 316L stainless steel talismans, hot-stamped metallic foil linen boxes, and custom embroidered 18oz canvas carry.",
-      "Lead time for custom monograms is typically 10 to 14 days. Every suite is shipped in insured tamper-evident packaging directly to recipients or presented in collective vanity trunks.",
+      "For corporate or wedding gifting, choose pieces based on the recipient and the occasion. Contact BAZZARO to confirm product materials, available packaging and customization options.",
+      "Confirm quantities, delivery timelines, packaging and any custom work with the gifting team before placing an order.",
     ],
   },
   {
@@ -94,5 +95,5 @@ export function getGuide(slug: string) {
 export async function getGuidesAsync(): Promise<Guide[]> {
   if (!wordpressEnabled) return guides;
   const remote = await fetchWordPressGuides();
-  return remote.length ? remote : guides;
+  return remote.length ? remote.map(guide => preferReviewedGuide(guide, getGuide(guide.slug))) : guides;
 }

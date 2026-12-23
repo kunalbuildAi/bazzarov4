@@ -10,33 +10,26 @@ import { GiftingStrip } from "@/components/home/GiftingStrip";
 import { ServiceFacts } from "@/components/home/ServiceFacts";
 import { MaterialFacts } from "@/components/home/MaterialFacts";
 import { HomeFaq, HOME_FAQ } from "@/components/home/HomeFaq";
-import { getProductsAsync } from "@/lib/data/products";
+import { getProductsAsync, getProductsByCategoryAsync } from "@/lib/data/products";
 import { getCollectionAsync } from "@/lib/data/collections";
+import { getGuidesAsync } from "@/lib/data/guides";
 import { productImage } from "@/lib/images";
 import { faqJsonLd } from "@/lib/jsonld";
 import type { Product } from "@/lib/types";
 
-const allProducts = await getProductsAsync();
+const catalog = await getProductsAsync();
+// Do not feature items whose product identity / photography is still being verified.
+const allProducts = catalog.filter(p => p.copyReviewStatus !== "image-mismatch");
 const bySlug = new Map(allProducts.map((p) => [p.slug, p]));
 
 const jewellery = allProducts.filter((p) => p.categorySlug === "jewellery");
-const totes = allProducts.filter((p) => p.categorySlug !== "jewellery");
-const botanical = allProducts.filter((p) => p.categorySlug === "botanical-floral");
+const availableForHome = (items: Product[]) => items.filter(p => p.copyReviewStatus !== "image-mismatch");
+const totes = availableForHome(await getProductsByCategoryAsync("canvas"));
+const botanical = availableForHome(await getProductsByCategoryAsync("botanical-floral"));
 
-// Same matching rules as the search page, so "View all N" equals what the shopper lands on.
-function searchMatches(term: string): Product[] {
-  const t = term.toLowerCase();
-  const hits = allProducts.filter((p) =>
-    [p.name, p.description, p.categorySlug, p.subCategorySlug, p.brandSlug, p.material, ...p.colors, ...(p.keywords || [])]
-      .join(" ")
-      .toLowerCase()
-      .includes(t)
-  );
-  const named = (p: Product) => (p.name.toLowerCase().includes(t) ? 0 : 1);
-  return hits.sort((a, b) => named(a) - named(b));
-}
-const hoops = searchMatches("hoops");
-const drops = searchMatches("drops");
+// Share the actual category filtering, not broad keyword matching across descriptions.
+const hoops = availableForHome(await getProductsByCategoryAsync("jewellery", "hoop-earrings"));
+const drops = availableForHome(await getProductsByCategoryAsync("jewellery", "drop-earrings"));
 
 const bestSellerCollection = await getCollectionAsync("best-sellers");
 const bestSellers = (bestSellerCollection?.productSlugs ?? [])
@@ -56,13 +49,22 @@ for (const p of [...bestSellers, ...hoops, ...drops, ...totes]) {
 
 // The structured data is generated from the same list the visitor reads.
 const homeFaqSchema = faqJsonLd(HOME_FAQ);
+const guides = await getGuidesAsync();
+const featuredGuides = guides.filter(g => ["stainless-steel-pvd-care", "caring-for-canvas-totes", "choosing-the-right-tote-size"].includes(g.slug)).slice(0, 3);
 ---
 
 <Layout
   title="Stainless Steel Earrings & Canvas Tote Bags | BAZZARO India"
-  description="Explore gold-tone 316L stainless steel earrings, hoops, huggies and statement drops, plus printed cotton canvas tote bags, at BAZZARO India."
-  preloadImage="/images/hero_model_1200.webp"
-  jsonLd={[homeFaqSchema]}
+  description="Discover gold-tone 316L stainless steel hoop, huggie and drop earrings, plus printed cotton canvas tote bags. Explore BAZZARO’s collections in India."
+
+  jsonLd={[homeFaqSchema, {
+    "@context": "https://schema.org", "@type": "WebPage",
+    "@id": "https://bazzaro.in/#homepage", url: "https://bazzaro.in/",
+    name: "Stainless Steel Earrings & Canvas Tote Bags | BAZZARO India",
+    isPartOf: { "@id": "https://bazzaro.in/#website" },
+    about: { "@id": "https://bazzaro.in/#organization" },
+    inLanguage: "en-IN"
+  }]}
 >
   <div class="w-full flex flex-col bg-canvas text-ink overflow-x-hidden">
     <CampaignHero fromPrice={fromPrice} />
@@ -71,7 +73,7 @@ const homeFaqSchema = faqJsonLd(HOME_FAQ);
     <ProductShelf
       client:visible
       id="best-sellers"
-      title="Best sellers"
+      title="Featured earrings & totes"
       total={bestSellers.length}
       href="/collection/best-sellers/"
       products={bestSellers}
@@ -83,11 +85,9 @@ const homeFaqSchema = faqJsonLd(HOME_FAQ);
     <CategoryBlock
       client:visible
       id="hoops"
-      title="Hoops"
+      title="Hoop earrings"
       subtitle="Chunky, beaded and sculpted gold-tone hoop earrings."
-      banner="/images/banner_earrings.webp"
-      bannerAlt="Model touching a gold-tone hoop earring in warm sunlight"
-      bannerPosition="50% 35%"
+
       href="/category/jewellery/hoop-earrings/"
       products={hoops}
       images={images}
@@ -98,7 +98,7 @@ const homeFaqSchema = faqJsonLd(HOME_FAQ);
     <ProductShelf
       client:visible
       id="drops"
-      title="Statement drops"
+      title="Statement drop earrings"
       total={drops.length}
       href="/category/jewellery/drop-earrings/"
       products={drops}
@@ -108,11 +108,9 @@ const homeFaqSchema = faqJsonLd(HOME_FAQ);
     <CategoryBlock
       client:visible
       id="totes"
-      title="Canvas totes"
-      subtitle="Heavy cotton canvas, printed. Printed totes at ₹600."
-      banner="/images/banner_totes.webp"
-      bannerAlt="Two women walking with canvas tote bags"
-      bannerPosition="50% 45%"
+      title="Canvas tote bags"
+      subtitle="Printed cotton canvas tote bags for everyday carry. Compare designs, dimensions and prices."
+
       href="/category/canvas/"
       products={totes}
       images={images}
@@ -121,11 +119,9 @@ const homeFaqSchema = faqJsonLd(HOME_FAQ);
     <CategoryBlock
       client:visible
       id="botanical"
-      title="Botanical"
+      title="Botanical & floral tote bags"
       subtitle="Florals and wildflowers on natural canvas."
-      banner="/images/banner_botanical.webp"
-      bannerAlt="A botanical print canvas tote on a stone ledge beside dried flowers"
-      bannerPosition="60% 50%"
+
       href="/category/botanical-floral/"
       products={botanical}
       images={images}
@@ -134,6 +130,20 @@ const homeFaqSchema = faqJsonLd(HOME_FAQ);
     <GiftingStrip />
     <ServiceFacts />
     <div class="pt-10 md:pt-16"><MaterialFacts /></div>
+    <section aria-labelledby="home-guides" class="mx-auto w-full max-w-[1720px] px-4 sm:px-6 lg:px-12 py-12 md:py-20">
+      <h2 id="home-guides" class="font-serif text-[clamp(2rem,4vw,3.5rem)]">Jewellery &amp; tote bag buying guides</h2>
+      <p class="mt-3 max-w-[65ch] text-muted">Choose earrings that suit your style, compare tote dimensions and learn how to care for your everyday accessories.</p>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {featuredGuides.map(g => (
+          <a href={`/guide/${g.slug}/`} class="block border border-line rounded-brand p-5 hover:border-brand focus-visible:outline focus-visible:outline-2">
+            <h3 class="font-semibold text-ink">{g.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{g.excerpt}</p>
+            <span class="mt-4 inline-block text-sm font-semibold underline">Read guide →</span>
+          </a>
+        ))}
+      </div>
+      <a href="/guides/" class="inline-block mt-6 text-sm font-semibold underline underline-offset-4">Explore all jewellery and tote bag guides →</a>
+    </section>
     <div class="pt-10 md:pt-14"><HomeFaq /></div>
   </div>
 </Layout>

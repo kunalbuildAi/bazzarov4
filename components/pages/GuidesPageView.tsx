@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
@@ -7,14 +7,6 @@ import { guides as staticGuides } from "@/lib/data/guides";
 import type { Guide } from "@/lib/types";
 import { Clock, ArrowUpRight } from "lucide-react";
 
-const ARTICLE_IMAGES: Record<string, string> = {
-  "stainless-steel-pvd-care": "/images/monograph_candid.jpg", // slug: stainless-steel-pvd-care
-  "lost-wax-casting-atelier": "/images/hero_model_2k.jpg",
-  "bespoke-gifting-etiquette": "/images/gifting_diwali.jpg", // slug: bespoke-gifting-etiquette
-  "how-to-style-a-tote-bag": "/images/tote_hero.jpg",
-  "caring-for-canvas-totes": "/images/monograph_tote.jpg",
-  "choosing-the-right-tote-size": "/images/moment_poster.jpg",
-};
 
 export function GuidesPageView({ guides = staticGuides }: { guides?: Guide[] }) {
   return (
@@ -40,7 +32,7 @@ export function GuidesPageView({ guides = staticGuides }: { guides?: Guide[] }) 
       <Container className="py-14 md:py-20">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {guides.map((guide, i) => {
-            const imgSrc = ARTICLE_IMAGES[guide.slug] || "/images/hero_model_2k.jpg";
+
             return (
               <Reveal key={guide.slug} delay={i * 70}>
                 <Link
@@ -48,13 +40,7 @@ export function GuidesPageView({ guides = staticGuides }: { guides?: Guide[] }) 
                   className="group block bg-surface rounded-brand overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col h-full"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-canvas">
-                    <Image
-                      src={imgSrc}
-                      alt={guide.title}
-                      fill
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
+                    <EditorialPanel label="Journal" title={String(i + 1).padStart(2,"0")} tone="dark" />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
                     <span className="absolute bottom-3.5 left-4 text-ivory micro-label text-micro tracking-widest">
                       {guide.category}

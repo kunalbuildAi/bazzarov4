@@ -1,16 +1,11 @@
 import React from "react";
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ProductGrid } from "@/components/ui/ProductGrid";
 import { Reveal } from "@/components/motion/Reveal";
 import { Brand, Product } from "@/lib/types";
 
-const BRAND_HERO_IMAGES: Record<string, string> = {
-  "bazzaro-studio": "/images/hero_model_2k.jpg",
-  "bazzaro-joaillerie": "/images/monograph_candid.jpg",
-  "bazzaro-archival": "/images/tote_hero.jpg",
-};
 
 export function BrandDetailPageView({
   brand,
@@ -19,7 +14,7 @@ export function BrandDetailPageView({
   brand: Brand;
   brandProducts: Product[];
 }) {
-  const heroImg = BRAND_HERO_IMAGES[brand.slug] || "/images/hero_model_2k.jpg";
+
 
   return (
     <div className="bg-canvas min-h-screen text-ink">
@@ -41,14 +36,7 @@ export function BrandDetailPageView({
             </div>
 
             <div className="relative aspect-[16/10] rounded-brand overflow-hidden border border-line shadow-card">
-              <Image
-                src={heroImg}
-                alt={brand.name}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 40vw"
-              />
+              <EditorialPanel label="Design line" title={brand.name} tone="dark" />
             </div>
           </div>
         </Container>

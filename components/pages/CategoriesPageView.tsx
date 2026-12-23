@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -8,7 +8,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Category } from "@/lib/types";
 
 export interface CategoryCardData extends Category {
-  imageSrc: string;
   productCount: number;
 }
 
@@ -33,14 +32,7 @@ export function CategoriesPageView({
             <Reveal key={category.slug} delay={i * 80}>
               <Link href={`/category/${category.slug}/`} className="editorial-tile group block">
                 <div className="editorial-img-container aspect-[3/4] relative w-full border border-line">
-                  <Image
-                    src={category.imageSrc}
-                    alt={category.name}
-                    fill
-                    priority={i < 2}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="editorial-img object-cover"
-                  />
+                  <EditorialPanel label="Department" title={String(i + 1).padStart(2, "0")} tone="dark" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
                   <div className="absolute top-3 left-3 z-10">

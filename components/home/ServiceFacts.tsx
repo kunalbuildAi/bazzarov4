@@ -5,14 +5,14 @@ const FACTS = [
   {
     icon: Truck,
     title: "Free delivery",
-    body: "On orders above ₹999. Insured, by Blue Dart or Delhivery.",
+    body: "Free above ₹999; ₹99 at or below ₹999.",
     href: "/shipping/",
-    link: "Delivery times",
+    link: "Shipping policy",
   },
   {
     icon: RefreshCcw,
     title: "Easy exchange",
-    body: "Unworn pieces can be exchanged. We arrange the pickup.",
+    body: "Eligible items: 7 days for exchange or store credit.",
     href: "/shipping/",
     link: "Exchange policy",
   },

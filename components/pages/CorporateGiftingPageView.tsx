@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import Link from "next/link";
 import {
   ShieldCheck,
@@ -24,7 +24,7 @@ interface GiftSet {
   tier: string;
   priceNote: string;
   description: string;
-  image: string;
+
   inclusions: string[];
 }
 
@@ -36,7 +36,7 @@ const GIFT_SETS: GiftSet[] = [
     priceNote: "Indicative: ₹2,400 – ₹3,200 / set",
     description:
       "Handcrafted velvet coffret featuring pure 316L stainless steel earrings, hammered talisman pendant, and custom brass wax seal.",
-    image: "/images/gifting_diwali.jpg",
+
     inclusions: [
       "2.5µm 316L surgical stainless steel Jewellery Piece",
       "Rigid Caramel & Cocoa Keepsake Presentation Box",
@@ -51,7 +51,7 @@ const GIFT_SETS: GiftSet[] = [
     priceNote: "Indicative: ₹1,450 – ₹1,950 / set",
     description:
       "18oz heavyweight double-fill duck canvas tote paired with debossed leather bag tag and solid brass desk bookmark.",
-    image: "/images/tote_hero.jpg",
+
     inclusions: [
       "100% GOTS Organic Duck Canvas 18oz Tote",
       "Debossed Custom Corporate Leather Luggage Tag",
@@ -66,7 +66,7 @@ const GIFT_SETS: GiftSet[] = [
     priceNote: "Indicative: ₹3,800 – ₹5,500 / set",
     description:
       "Our signature festive milestone pairing: dual anti-tarnish stainless steel jewellery pieces, heavyweight weekend tote, and bespoke CEO note.",
-    image: "/images/gifting_hero.jpg",
+
     inclusions: [
       "Croissant Dôme Hoops & Velvet Keepsake Box Duo",
       "Archival Heavyweight Canvas Tote Bag",
@@ -175,14 +175,7 @@ export function CorporateGiftingPageView() {
 
           <div className="lg:col-span-5 relative">
             <div className="relative aspect-[4/5] rounded-brand overflow-hidden border border-champagne/40">
-              <Image
-                src="/images/gifting_diwali.jpg"
-                alt="Bazzaro Festive Diwali Corporate Gifting Coffret"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-                priority
-              />
+              <EditorialPanel label="Corporate gifting" title="Thoughtfully given." tone="dark" />
             </div>
           </div>
         </div>
@@ -265,7 +258,7 @@ export function CorporateGiftingPageView() {
             >
               <div>
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand">
-                  <Image src={set.image} alt={set.title} fill className="object-cover" />
+                  <EditorialPanel label="Gifting suite" title={set.title} />
                   <span className="absolute top-3 left-3 bg-ink/85 text-ivory font-sans tabular-nums text-micro uppercase tracking-wider px-2.5 py-1 rounded-brand">
                     {set.tier}
                   </span>

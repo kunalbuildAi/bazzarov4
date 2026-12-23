@@ -13,7 +13,7 @@ import { isInStock } from "@/lib/inventory";
 
 /** The badge each range has earned from its own product data. */
 function badgeFor(product: Product): string | null {
-  if (product.categorySlug === "jewellery") return "Waterproof";
+  if (product.copyReviewStatus === "image-mismatch") return "Details under review";
   return null;
 }
 
@@ -27,14 +27,14 @@ export function ProductCard({
 }) {
   const [added, setAdded] = useState(false);
   const { addToCart, openCart } = useStore();
-  const resolvedImg = imageSrc ?? getClientProductImage(product.slug);
+  const resolvedImg = product.copyReviewStatus === "image-mismatch" ? undefined : imageSrc ?? getClientProductImage(product.slug);
 
   const hasDiscount = Boolean(product.compareAtPrice && product.compareAtPrice > product.price);
   const discountPercent = hasDiscount
     ? Math.round(((product.compareAtPrice! - product.price) / product.compareAtPrice!) * 100)
     : 0;
   const badge = badgeFor(product);
-  const available = isInStock(product);
+  const available = product.copyReviewStatus !== "image-mismatch" && isInStock(product);
   const needsOptions = product.sizes.length > 1 || product.colors.length > 1;
 
   function handleQuickAdd(e: React.MouseEvent) {
@@ -67,7 +67,7 @@ export function ProductCard({
 
       <div className="relative aspect-[4/5] overflow-hidden rounded-brand bg-sand">
         <PlaceholderImage
-          label={product.name}
+          label={product.copyReviewStatus === "image-mismatch" ? "Product imagery being verified" : resolvedImg === product.primaryImagePath && product.primaryImageAlt ? product.primaryImageAlt : product.name}
           tone={product.imageTone}
           material={product.categorySlug}
           src={resolvedImg}

@@ -20,18 +20,16 @@ export function ProductGallery({
   product: Product;
   images?: string[];
 }) {
-  const isJewellery = product.categorySlug === "jewellery";
-  const materialLabel = isJewellery ? "Waterproof 316L Stainless Steel" : "18oz Heavy Organic Canvas";
   const shots = images.length
     ? images.map((src, i) => ({
         src,
-        label: `${product.name} (${materialLabel}) - photograph ${i + 1}`,
+        label: src === product.primaryImagePath && product.primaryImageAlt ? product.primaryImageAlt : `Reference image ${i + 1} for ${product.name}`,
         indexStr: String(i + 1).padStart(2, "0"),
       }))
     : [
-        { src: null, label: `${product.name} (${materialLabel}) - studio front`, indexStr: "01" },
-        { src: null, label: `${product.name} (${materialLabel}) - detail 2`, indexStr: "02" },
-        { src: null, label: `${product.name} (${materialLabel}) - detail 3`, indexStr: "03" },
+        { src: null, label: `Image unavailable for ${product.name}`, indexStr: "01" },
+        { src: null, label: `Image unavailable for ${product.name}`, indexStr: "02" },
+        { src: null, label: `Image unavailable for ${product.name}`, indexStr: "03" },
       ];
 
   const [activeSlide, setActiveSlide] = useState(0);
@@ -98,6 +96,8 @@ export function ProductGallery({
     });
     setActiveSlide(index);
   };
+
+  if (product.copyReviewStatus === "image-mismatch") return <div className="flex aspect-[4/5] items-center justify-center rounded-brand bg-sand p-8 text-center text-muted">Product imagery is being verified.</div>;
 
   return (
     <div className="w-full">

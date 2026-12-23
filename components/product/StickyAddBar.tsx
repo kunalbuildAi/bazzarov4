@@ -33,7 +33,7 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
     openCart();
   }
 
-  if (!visible || !isInStock(product) || product.sizes.length > 1 || product.colors.length > 1) return null;
+  if (!visible || product.copyReviewStatus === "image-mismatch" || !isInStock(product) || product.sizes.length > 1 || product.colors.length > 1) return null;
 
   return (
     <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-surface/95 border-t border-line px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-[0_-4px_16px_rgba(43,33,27,0.12)]">

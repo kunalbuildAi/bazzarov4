@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { EditorialPanel } from "@/components/ui/EditorialPanel";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
@@ -10,7 +10,7 @@ import { ArrowUpRight, ArrowRight } from "lucide-react";
 const COLLECTION_VISUALS: Record<
   string,
   {
-    image: string;
+
     vol: string;
     materials: string;
     tagline: string;
@@ -18,42 +18,42 @@ const COLLECTION_VISUALS: Record<
   }
 > = {
   "new-in": {
-    image: "/images/hero_model_2k.jpg",
+
     vol: "Vol. 01",
     materials: "316L stainless steel & 18oz Canvas",
     tagline: "Latest Arrivals Collection",
     badge: "Just Released",
   },
   "solis-joaillerie": {
-    image: "/images/monograph_solis.jpg",
+
     vol: "Vol. 02",
     materials: "stainless steel layer · surgical stainless steel Core",
     tagline: "Lost-Wax Cast Joaillerie",
     badge: "Haute Edition",
   },
   "best-sellers": {
-    image: "/images/monograph_candid.jpg",
+
     vol: "Vol. 03",
     materials: "Fine anti-tarnish stainless steel & Archival Canvas",
     tagline: "Most Coveted Atelier Icons",
     badge: "Signature",
   },
   "archival-carry": {
-    image: "/images/tote_hero.jpg",
+
     vol: "Vol. 04",
     materials: "18oz GOTS Organic Canvas & Solid Brass",
     tagline: "Carry Different · 18oz Canvas",
     badge: "Archival Series",
   },
   "everyday-essentials": {
-    image: "/images/shop_rings.jpg",
+
     vol: "Vol. 05",
     materials: "Wearable Sculpture for Daily Cadence",
     tagline: "Permanent Atelier Objects",
     badge: "Permanent",
   },
   "gifting-editions": {
-    image: "/images/gifting_diwali.jpg",
+
     vol: "Vol. 06",
     materials: "Custom Linen Boxes · Wax Seals",
     tagline: "Custom Festive & Corporate Suites",
@@ -120,23 +120,7 @@ export function CollectionsPageView({
 
             <div className="bg-surface rounded-brand overflow-hidden border border-line shadow-card grid lg:grid-cols-[1.1fr_0.9fr] items-center">
               <div className="relative aspect-[4/3] lg:aspect-auto lg:h-[540px] overflow-hidden bg-canvas">
-                <Image
-                  src={COLLECTION_VISUALS[featured.slug]?.image || "/images/hero_model_2k.jpg"}
-                  alt={featured.name}
-                  fill
-                  priority
-                  className="object-cover transition-transform duration-700 hover:scale-105"
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 text-ivory">
-                  <span className="micro-label text-champagne text-micro tracking-widest">
-                    {COLLECTION_VISUALS[featured.slug]?.vol || "VOL. 01"} · NUMBERED DROP
-                  </span>
-                  <p className="font-serif text-2xl italic mt-1">
-                    {COLLECTION_VISUALS[featured.slug]?.materials}
-                  </p>
-                </div>
+                <EditorialPanel label="Featured edition" title={featured.name} tone="dark" />
               </div>
 
               <div className="p-8 sm:p-12 lg:p-16 flex flex-col justify-between h-full space-y-6">
@@ -188,7 +172,7 @@ export function CollectionsPageView({
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {secondary.map((col, idx) => {
               const meta = COLLECTION_VISUALS[col.slug] || {
-                image: "/images/shop_earrings.jpg",
+
                 vol: `Vol. 0${idx + 2}`,
                 materials: "Handcrafted Atelier Series",
                 tagline: col.name,
@@ -202,13 +186,7 @@ export function CollectionsPageView({
                     className="group block bg-surface rounded-brand overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col h-full"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-canvas">
-                      <Image
-                        src={meta.image}
-                        alt={col.name}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                      />
+                      <EditorialPanel label={meta.vol} title={col.name} tone="dark" />
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
                       
                       <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
@@ -220,14 +198,6 @@ export function CollectionsPageView({
                         </span>
                       </div>
 
-                      <div className="absolute bottom-3.5 left-4 right-4 text-ivory">
-                        <span className="micro-label text-champagne text-micro tracking-widest block">
-                          MATERIALITY
-                        </span>
-                        <p className="font-sans text-sm italic truncate">
-                          {meta.materials}
-                        </p>
-                      </div>
                     </div>
 
                     <div className="p-7 flex-1 flex flex-col justify-between space-y-4">

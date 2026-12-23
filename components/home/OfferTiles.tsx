@@ -14,14 +14,14 @@ export function OfferTiles({ earringsUnder }: { earringsUnder: number }) {
     {
       kicker: `${earringsUnder} earrings`,
       big: "Under ₹1,000",
-      foot: "Shop now",
+      foot: "Browse earrings",
       href: "/shop/?category=jewellery&sort=price-asc",
       tone: "bg-brand text-white",
     },
     {
       kicker: "Printed canvas totes",
       big: "₹600",
-      foot: "Shop totes",
+      foot: "Browse printed totes",
       href: "/category/graphic-prints/",
       tone: "bg-ink text-canvas",
     },

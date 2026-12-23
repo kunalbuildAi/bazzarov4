@@ -41,8 +41,8 @@ export function productJsonLd({
       ? "Apparel & Accessories > Jewelry > Earrings"
       : "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Tote Bags",
     ...(product.material ? { material: product.material } : {}),
-    ...(product.dimensions ? { size: product.dimensions } : {}),
-    color: product.colors.join(", "),
+    ...(product.dimensions && product.copyReviewStatus !== "image-mismatch" ? { size: product.dimensions } : {}),
+    ...(product.copyReviewStatus === "image-mismatch" ? {} : { color: product.colors.join(", ") }),
     offers: {
       "@type": "Offer",
       url: `${SITE}/product/${product.slug}/`,
@@ -72,25 +72,12 @@ export function productJsonLd({
           "@type": "DefinedRegion",
           addressCountry: "IN",
         },
-        deliveryTime: {
-          "@type": "ShippingDeliveryTime",
-          handlingTime: {
-            "@type": "QuantitativeValue",
-            minValue: 1,
-            maxValue: 2,
-            unitCode: "d",
-          },
-          transitTime: {
-            "@type": "QuantitativeValue",
-            minValue: 2,
-            maxValue: 6,
-            unitCode: "d",
-          },
-        },
+
       },
     },
   };
 
+  if (product.copyReviewStatus === "image-mismatch") delete ld.offers;
   return ld;
 }
 
@@ -136,7 +123,7 @@ export function websiteJsonLd() {
     publisher: { "@id": `${SITE}/#organization` },
     url: SITE,
     description:
-      "Shop waterproof stainless steel earrings, chunky hoops, baroque pearl drops, and 18oz organic canvas tote bags in India.",
+      "Browse earrings, chunky hoops, huggies, drop earrings and canvas tote bags in India.",
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE}/search/?q={search_term_string}`,
