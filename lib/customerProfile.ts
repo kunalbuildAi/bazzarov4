@@ -128,3 +128,13 @@ export async function requestCustomerProfile(
     return profile && (!pending || (change && confirmsChange(pending.before,profile,change))) ? profile : null;
   } catch { return null; }
 }
+
+// Explicitly invoked only after successful mobile OTP, never on page refresh.
+export async function provisionCustomerSession(originValue:unknown,identity:CustomerIdentity,token:string):Promise<VerifiedCustomerProfile|null>{
+  const origin=customerProfileOrigin(originValue);
+  if(!origin||!identity.uid||!indianPhone(identity.phone)||typeof token!=="string"||!token||/\s/.test(token))return null;
+  try {
+    const response=await fetch(origin+"/wp-json/bazzaro/v2/customer/session",{method:"POST",credentials:"omit",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(15000),headers:{Authorization:"Bearer "+token}});
+    return response.ok?validateCustomerProfile(await response.json(),identity):null;
+  }catch{return null;}
+}

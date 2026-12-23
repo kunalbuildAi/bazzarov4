@@ -81,13 +81,13 @@ test("address addition, removal, default require persisted change; failed or amb
     assert.equal(await requestCustomerProfile(origin,A,token,{before,change:{type:"delete-address",id:"address-a"}}),null);
   } finally { globalThis.fetch=original; }
 });
-test("auth source removes legacy PII storage, scopes async results to current identity and checkout explicitly remains guest",()=>{
+test("auth source removes legacy PII storage, scopes async results to current identity and checkout explicitly remains disabled",()=>{
   const auth=readFileSync(new URL("../lib/auth.tsx",import.meta.url),"utf8");
   assert(!/localStorage\.(?:getItem|setItem)/.test(auth));
   assert(auth.includes('localStorage.removeItem("bazzaro-auth-user-v3")'));
   assert(auth.includes("same(identity,currentIdentity())")&&auth.includes("epoch===generation"));
   const checkout=readFileSync(new URL("../components/pages/CheckoutPageView.tsx",import.meta.url),"utf8");
-  assert(checkout.includes("This checkout is treated as a guest order"));
+  assert(checkout.includes("No guest or prepaid order can be submitted here"));
 });
 
 test("customer order projection validates INR status and values and rejects unsupported status without fake success",async()=>{

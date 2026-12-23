@@ -58,7 +58,7 @@ bazzaro/
 Declared in `.env.example`:
 - `PUBLIC_SITE_URL`
 - `PUBLIC_WORDPRESS_URL` (public catalogue and guides only)
-- `PUBLIC_COMMERCE_ORDER_ORIGIN`, `PUBLIC_RAZORPAY_CHECKOUT_ORIGIN`, `PUBLIC_CUSTOMER_ORDERS_ORIGIN` (verified HTTPS only)
+- `PUBLIC_ORACLE_V2_ORIGIN`, `PUBLIC_ORACLE_V2_STAGE_READY` (verified isolated HTTPS staging only; checkout stays paused)
 - `PUBLIC_FIREBASE_API_KEY`
 - `PUBLIC_FIREBASE_AUTH_DOMAIN`
 - `PUBLIC_FIREBASE_PROJECT_ID`

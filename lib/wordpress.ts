@@ -1,7 +1,6 @@
 import type { Guide, Product } from "@/lib/types";
-import { trustedHttpsOrigin } from "./checkoutGateway";
 import { validatedPublishedGuides } from "./guideSync";
-import { validateCustomerOrders, type WordPressOrderRecord } from "./customerOrders";
+import { configuredOracleOrigin, readCandidateOrders, type CandidateOrder } from "./oracleCheckout";
 
 const DEFAULT_WP_URL = "http://137.23.36.156";
 
@@ -56,70 +55,20 @@ export async function fetchWordPressGuides(): Promise<Guide[]> {
   return validatedPublishedGuides(data?.guides) ?? [];
 }
 
-export interface WordPressOrderInput {
-  email: string;
-  name: string;
-  phone?: string;
-  address: string;
-  city: string;
-  postcode: string;
-  paymentMethod: "online" | "cod";
-  expectedTotal?: number;
-  currency?: "INR";
-  clientRequestId?: string;
-  items: Array<{
-    productSlug: string;
-    qty: number;
-    color?: string;
-    size?: string;
-  }>;
-}
-
-export interface WordPressOrderResult {
-  id: string;
-  orderNumber: string;
-  status: string;
-  total: number;
-  currency: "INR";
-}
-
-export async function createWordPressOrder(
-  params: WordPressOrderInput,
-  apiOrigin: string,
-): Promise<WordPressOrderResult | null> {
-  const origin = trustedHttpsOrigin(apiOrigin);
-  if (!origin) return null;
-  try {
-    const res = await fetch(origin + "/wp-json/bazzaro/v2/orders", {
-      method: "POST", redirect: "error", signal: AbortSignal.timeout(15000),
-      headers: { "Content-Type": "application/json" }, body: JSON.stringify(params),
-    });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch { return null; }
-}
-
 // Never fetch customer history from an email/phone-only public endpoint.
 // The actual hosted v2 API must verify the Firebase ID token and enforce
 // order ownership on the server. A missing integration is unavailable, not zero orders.
-export async function fetchWordPressOrders(expectedUid:string): Promise<WordPressOrderRecord[] | null> {
+export async function fetchWordPressOrders(expectedUid:string): Promise<CandidateOrder[] | null> {
   if (typeof window === "undefined" || window.location.protocol !== "https:" || !expectedUid) return null;
-  const raw = import.meta.env?.PUBLIC_CUSTOMER_ORDERS_ORIGIN;
-  if (!raw) return null;
+  const origin=configuredOracleOrigin();
+  if (!origin) return null;
   try {
-    const origin = new URL(raw);
-    if (origin.protocol !== "https:" || origin.username || origin.password || origin.pathname !== "/" || origin.search || origin.hash) return null;
-    const { getFirebaseAuth } = await import("@/lib/firebase");
-    const auth = getFirebaseAuth();
-    const user = auth?.currentUser;
-    if (!user?.phoneNumber || user.uid !== expectedUid) return null;
-    const token = await user.getIdToken();
-    if (auth?.currentUser?.uid !== expectedUid) return null;
-    const response = await fetch(origin.origin + "/wp-json/bazzaro/v2/customer/orders", {
-      headers: { Authorization: "Bearer " + token }, cache: "no-store", credentials:"omit", redirect:"error", signal:AbortSignal.timeout(15000),
-    });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return auth?.currentUser?.uid === expectedUid ? validateCustomerOrders(data) : null;
-  } catch { return null; }
+    const {getFirebaseAuth}=await import("@/lib/firebase");
+    const auth=getFirebaseAuth(),user=auth?.currentUser;
+    if (!user?.phoneNumber||user.uid!==expectedUid) return null;
+    const token=await user.getIdToken();
+    if(auth?.currentUser?.uid!==expectedUid)return null;
+    const orders=await readCandidateOrders({origin,stageReady:true,uid:expectedUid,token});
+    return auth?.currentUser?.uid===expectedUid?orders:null;
+  }catch{return null;}
 }

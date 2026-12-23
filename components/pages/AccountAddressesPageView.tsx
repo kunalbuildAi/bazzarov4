@@ -86,7 +86,7 @@ export function AccountAddressesPageView() {
         </div>
 
         {profileStatus !== "ready" && <div role="status" className="text-sm text-muted">
-          {profileStatus === "loading" ? "Checking your saved addresses…" : profileStatus === "saving" ? "Confirming your change…" : "Saved account addresses are currently unavailable. You may still enter delivery details at checkout without saving them to your account."}
+          {profileStatus === "loading" ? "Checking your saved addresses…" : profileStatus === "saving" ? "Confirming your change…" : "Saved account addresses are currently unavailable. Checkout is also paused until secure ordering is verified."}
           {profileStatus === "unavailable" && profileConfigured && <button type="button" onClick={()=>void refreshProfile()} className="ml-2 underline">Refresh addresses</button>}
         </div>}
         {saveError && <p role="alert" className="text-sm text-error">{saveError}</p>}

@@ -1,4 +1,6 @@
 # Razorpay production integration handoff
+
+> **Historical contract:** The isolated Oracle v2 candidate differs. Follow [ORACLE-V2-STAGING.md](ORACLE-V2-STAGING.md) for current route shapes and release gates. Active checkout is paused, and no historical checkout-capability, guest or hosted-checkout route is used.
 The existing deployed WordPress REST namespace exposes products, guides, and
 GET/POST orders. It has **no verified payment-start or payment-verification
 endpoint**. The Vercel rewrite also forwards to a plain HTTP IP. Do not process

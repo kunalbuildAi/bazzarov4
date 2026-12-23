@@ -18,7 +18,7 @@ Astro uses `src/pages/`; the legacy Next.js `app/` prototype is not an active bu
 - WordPress public products and guides populate the static build. The editorial catalogue can still render when the feed is unavailable, but unconfirmed inventory stays unavailable for purchase.
 - Locally curated categories and collections organize the published products. They do not control inventory or orders.
 - Never supply payment secrets to the storefront; WordPress/WooCommerce exclusively handles the payment integration and verifies the order amount, currency, stock and payment state.
-- Checkout remains deliberately unavailable until the trusted HTTPS v2 endpoints and test-mode gateway are verified.
+- Checkout remains paused until exact Woo product/variation mapping, expected quote guard, authenticated Oracle v2 and test-mode gateway pass verification. See [Oracle staging contract](backend/ORACLE-V2-STAGING.md).
 - Read [WordPress integration and SEO](backend/LIGHTWEIGHT-WORDPRESS-SEO.md) and [secure Razorpay checkout](backend/RAZORPAY-CHECKOUT.md) before configuring production. See [customer profile contract](backend/CUSTOMER-PROFILE-CONTRACT.md) for account integration.
 - See [India keyword research](KEYWORD-RESEARCH-2026-12-23.md) for the measured search terms and category map.
 

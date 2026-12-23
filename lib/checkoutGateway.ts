@@ -37,29 +37,7 @@ export function trustedHttpsOrigin(raw: unknown): string | null {
   } catch { return null; }
 }
 
-export type CommerceCapability = { origin: string; cod: boolean; razorpayOrigin: string | null };
-
-// Order details must never traverse the existing plain-HTTP Vercel proxy.
-export async function checkCommerceCheckout(): Promise<CommerceCapability | null> {
-  const origin = trustedHttpsOrigin(import.meta.env?.PUBLIC_COMMERCE_ORDER_ORIGIN);
-  const paymentOrigin = trustedHttpsOrigin(import.meta.env?.PUBLIC_RAZORPAY_CHECKOUT_ORIGIN);
-  if (!origin || typeof window === "undefined" || window.location.protocol !== "https:") return null;
-  try {
-    const res = await fetch(origin + "/wp-json/bazzaro/v2/checkout-capabilities", {cache:"no-store", redirect:"error", signal: AbortSignal.timeout(15000)});
-    if (!res.ok) return null;
-    const capability = await res.json();
-    return {origin, cod: capability?.cod === true, razorpayOrigin: capability?.razorpay === true && paymentOrigin && capability?.paymentOrigin === paymentOrigin ? paymentOrigin : null};
-  } catch { return null; }
-}
-
-export async function beginHostedCheckout(data: object, apiOrigin: string, allowedOrigin: string, expectedTotal: number) {
-  const origin = trustedHttpsOrigin(apiOrigin);
-  if (!origin) throw new Error("Secure order service is not configured");
-  const res = await fetch(origin + "/wp-json/bazzaro/v2/checkout", {
-    method:"POST", redirect:"error", signal: AbortSignal.timeout(15000),
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(data),
-  });
-  if (!res.ok) throw new Error("Order could not be confirmed");
-  return validateHostedPayment(await res.json(), allowedOrigin, expectedTotal);
+// Retired hosted-checkout contract, retained only for historical validation tests.
+export async function beginHostedCheckout(_data:object,_apiOrigin:string,_allowedOrigin:string,_expectedTotal:number):Promise<never>{
+  throw new Error("Secure order service unavailable: legacy checkout route retired");
 }

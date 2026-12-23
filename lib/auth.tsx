@@ -4,9 +4,10 @@ import { useMemo, useSyncExternalStore } from "react";
 import { getFirebaseAuth } from "@/lib/firebase";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import {
-  customerProfileOrigin, indianPhone, normalizeProfileChange, requestCustomerProfile,
+  indianPhone, normalizeProfileChange, requestCustomerProfile, provisionCustomerSession,
   type CustomerIdentity, type CustomerAddress, type VerifiedCustomerProfile, type ProfileChange,
 } from "./customerProfile";
+import { configuredOracleOrigin } from "./oracleCheckout";
 
 export type UserAddress = CustomerAddress;
 export interface UserProfile {
@@ -20,7 +21,7 @@ let session = initial;
 let subscribed = false;
 let generation = 0;
 const listeners = new Set<() => void>();
-const profileOrigin = () => customerProfileOrigin(import.meta.env?.PUBLIC_CUSTOMER_PROFILE_ORIGIN);
+const profileOrigin = configuredOracleOrigin;
 const publish = (next: Session) => { session = next; listeners.forEach(fn=>fn()); };
 const same = (a: CustomerIdentity | null,b: CustomerIdentity | null) => a?.uid===b?.uid && a?.phone===b?.phone;
 function removeLegacyProfile() {
@@ -37,7 +38,7 @@ function currentIdentity(): CustomerIdentity | null {
 function isCurrent(identity: CustomerIdentity, epoch: number) {
   return epoch===generation && same(identity,session.identity) && same(identity,currentIdentity());
 }
-async function refreshProfile() {
+async function refreshProfile(provision=false) {
   const identity=session.identity;
   if (!identity || session.status==="saving" || typeof window==="undefined" || window.location.protocol!=="https:" || !profileOrigin()) return false;
   if (!same(identity,currentIdentity())) return false;
@@ -47,7 +48,7 @@ async function refreshProfile() {
     const token=await getFirebaseAuth()?.currentUser?.getIdToken();
     if (!isCurrent(identity,epoch)) return false;
     if (!token) { publish({identity,profile:null,status:"unavailable"}); return false; }
-    const profile=await requestCustomerProfile(profileOrigin(),identity,token);
+    const profile=await (provision ? provisionCustomerSession(profileOrigin(),identity,token) : requestCustomerProfile(profileOrigin(),identity,token));
     if (!isCurrent(identity,epoch)) return false;
     publish({identity,profile,status:profile?"ready":"unavailable"});
     return Boolean(profile);
@@ -56,12 +57,12 @@ async function refreshProfile() {
     return false;
   }
 }
-function syncIdentity(identity: CustomerIdentity | null) {
+function syncIdentity(identity: CustomerIdentity | null, read=true) {
   if (same(identity,session.identity)) return;
   generation++;
   removeLegacyProfile();
   publish({identity,profile:null,status:"unavailable"});
-  if (identity) void refreshProfile();
+  if (identity && read) void refreshProfile();
 }
 function subscribe(listener: ()=>void) {
   listeners.add(listener);
@@ -98,7 +99,7 @@ async function mutateProfile(input: ProfileChange): Promise<boolean> {
 }
 function login(phone:string,_email?:string,_name?:string) {
   const identity=currentIdentity();
-  if (identity && identity.phone===indianPhone(phone)) syncIdentity(identity);
+  if (identity && identity.phone===indianPhone(phone)) { syncIdentity(identity,false); void refreshProfile(true); }
 }
 function logout() {
   generation++;
@@ -117,7 +118,7 @@ export function useAuth() {
   return {
     user,isLoggedIn:Boolean(identity),identityKey:identity?.uid||null,
     profileStatus:status,profileConfigured:Boolean(profileOrigin()),
-    login,logout,refreshProfile,
+    login,logout,refreshProfile:()=>refreshProfile(false),
     updateProfile:(data: {fullName:string})=>mutateProfile({type:"set-name",fullName:data.fullName}),
     addAddress:(address:Omit<UserAddress,"id">)=>mutateProfile({type:"add-address",address}),
     deleteAddress:(id:string)=>mutateProfile({type:"delete-address",id}),

@@ -1,5 +1,7 @@
 # BAZZARO: lightweight WordPress and AI search visibility
 
+> **Historical contract:** The isolated Oracle v2 candidate differs. Follow [ORACLE-V2-STAGING.md](ORACLE-V2-STAGING.md) for current route shapes and release gates. Active checkout is paused, and no historical checkout-capability, guest or hosted-checkout route is used.
+
 Keep Astro/Vercel for public customer pages and existing Oracle WordPress/WooCommerce for editorial content, canonical products/stock and persisted orders. Do not migrate the storefront or replace the existing database. WordPress remains the admin/editorial source, not a second public shop competing for indexation. The existing public `/api/commerce/bazzaro/v1/guides` endpoint returned six published articles during the audit; frontend validates the payload and produces static `/guide/{slug}/` pages. The legacy public HTTP proxy is restricted to product/guide reads; replace those upstreams with a verified HTTPS endpoint when provisioned. No order information is allowed through the legacy proxy.
 
 ## Lightweight host checklist (requires secure Oracle access)

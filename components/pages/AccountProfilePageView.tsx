@@ -23,7 +23,7 @@ import { OtpLoginView } from "@/components/auth/OtpLoginView";
 import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/store";
 import { fetchWordPressOrders } from "@/lib/wordpress";
-import type { Order } from "@/lib/data/orders";
+import type { CandidateOrder } from "@/lib/oracleCheckout";
 
 export function AccountProfilePageView() {
   const { user, isLoggedIn, identityKey, logout, updateProfile, profileStatus, profileConfigured, refreshProfile } = useAuth();
@@ -32,7 +32,7 @@ export function AccountProfilePageView() {
   const editing = Boolean(identityKey && editOwner === identityKey);
   const [saveError, setSaveError] = useState("");
   const [editName, setEditName] = useState("");
-  const [orderResult, setOrderResult] = useState<{identityKey:string,list:Order[] | null} | null>(null);
+  const [orderResult, setOrderResult] = useState<{identityKey:string,list:CandidateOrder[] | null} | null>(null);
   const remoteOrders = orderResult?.identityKey === identityKey ? orderResult?.list ?? null : null;
 
   useEffect(() => {
@@ -59,10 +59,8 @@ export function AccountProfilePageView() {
     );
   }
 
-  const orders = [...(remoteOrders ?? [])].sort(
-    (a, b) => new Date(b.placedAt).getTime() - new Date(a.placedAt).getTime()
-  );
-  const totalSpent = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+  const orders = remoteOrders ?? [];
+  const totalSpent = orders.filter(o=>o.paymentStatus==="paid").reduce((sum,o)=>sum+o.totalPaise,0)/100;
   const latestOrder = orders.length > 0 ? orders[0] : null;
 
   function startEdit() {
@@ -129,7 +127,7 @@ export function AccountProfilePageView() {
             </div>
             <div className="pt-2 sm:pt-0 sm:pl-4">
               <span className="text-micro font-sans font-bold uppercase tracking-wider text-muted block">
-                Recorded order value
+                Recorded paid order value
               </span>
               <p className="font-serif text-2xl sm:text-3xl text-ink mt-1 font-semibold">
                 {remoteOrders === null ? "—" : formatPrice(totalSpent)}
@@ -137,10 +135,10 @@ export function AccountProfilePageView() {
             </div>
             <div className="pt-2 sm:pt-0 sm:pl-4">
               <span className="text-micro font-sans font-bold uppercase tracking-wider text-muted block">
-                Courier Priority
+                Account status
               </span>
               <p className="font-sans text-xs text-brand-cocoa font-bold uppercase tracking-wider mt-2.5">
-                Blue Dart Air
+                {profileStatus === "ready" ? "Profile verified" : "Mobile verified"}
               </p>
             </div>
           </div>
@@ -163,8 +161,8 @@ export function AccountProfilePageView() {
             <h3 className="font-serif text-xl text-ink mt-4">Orders &amp; Tracking</h3>
             <p className="text-xs text-muted mt-1 font-sans leading-relaxed">
               {latestOrder
-                ? `Latest: ${latestOrder.id} (${latestOrder.status})`
-                : "Track current air express dispatches and receipts."}
+                ? `Order #${latestOrder.orderNumber} (${latestOrder.status})`
+                : "View verified order records when available."}
             </p>
           </Link>
 
