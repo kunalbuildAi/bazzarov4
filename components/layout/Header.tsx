@@ -21,7 +21,7 @@ const primaryLinks = [
 /** Standing offers for the ticker. Only list what checkout honours today. */
 const OFFERS = [
   "Free delivery on orders above ₹999",
-  "Cash on delivery available",
+  "Online checkout temporarily paused",
   "Waterproof 316L stainless steel earrings",
   "Printed canvas totes at ₹600",
 ];

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Zap, ShoppingBag, ShieldCheck } from "lucide-react";
+import { ShoppingBag, ShieldCheck } from "lucide-react";
 import { Product } from "@/lib/types";
 import { getSwatch } from "@/lib/colors";
 import { cn } from "@/lib/cn";
@@ -41,13 +41,6 @@ export function ProductOptions({
     setAdded(true);
     openCart();
     window.setTimeout(() => setAdded(false), 1800);
-  }
-
-  function handleInstantBuy() {
-    if (!inStock) return;
-    addItem();
-    // Direct 1-click checkout flow (Salty / GoKwik pattern)
-    window.location.href = "/checkout/";
   }
 
   return (
@@ -104,20 +97,6 @@ export function ProductOptions({
 
       {/* Dual CTA Conversion System */}
       <div className="py-6 space-y-3">
-        {/* Instant 1-Click UPI Buy Button (Salty GoKwik Pattern) */}
-        <button
-          type="button"
-          disabled={(product.sizes.length > 1 && !size) || !inStock}
-          onClick={handleInstantBuy}
-          className="group w-full relative overflow-hidden bg-brand hover:bg-ink text-white px-6 py-4 text-[13px] font-bold uppercase tracking-[0.06em] transition-all duration-300 rounded-brand flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
-        >
-          <Zap className="size-4 text-champagne fill-champagne" />
-          <span>Buy now</span>
-          <span className="text-micro bg-white/20 px-2 py-0.5 rounded-brand font-sans tabular-nums normal-case tracking-normal">
-            ₹{product.price}
-          </span>
-        </button>
-
         {/* Standard Add to Bag Button */}
         <MagneticButton className="block w-full">
           <button
@@ -128,14 +107,14 @@ export function ProductOptions({
             className="w-full border-2 border-ink bg-transparent hover:bg-ink hover:text-white px-8 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-ink transition-colors rounded-brand flex items-center justify-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
             <ShoppingBag className="size-4" />
-            <span>{inStock ? (added ? "Added to Bag" : "Add to Bag") : "Sold Out"}</span>
+            <span>{inStock ? (added ? "Added to Bag" : "Add to Bag") : "Unavailable"}</span>
           </button>
         </MagneticButton>
 
         {/* Micro-incentive note */}
         <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-muted">
           <ShieldCheck className="size-3.5 text-brand-cocoa" />
-          <span>Cash on delivery available</span>
+          <span>Checkout temporarily unavailable. Save items in your bag.</span>
         </div>
       </div>
 

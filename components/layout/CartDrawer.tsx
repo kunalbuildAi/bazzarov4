@@ -305,14 +305,14 @@ export function CartDrawer({
               </span>
             </div>
             <p className="text-[11px] text-ink/60 mb-3">
-              Shipping and taxes calculated at checkout.
+              Prices include GST. Delivery estimate shown in your bag review.
             </p>
 
             {/* 5% Online Discount Promo Badge */}
             <div className="flex items-center gap-2 p-2.5 rounded-brand bg-success/10 border border-success/20 mb-3.5 text-success text-xs font-medium">
               <Check size={14} className="shrink-0 text-success" />
               <span className="leading-tight">
-                Cash on delivery is available. Prices include GST.
+                Checkout temporarily unavailable. Your bag is saved.
               </span>
             </div>
 
@@ -321,7 +321,7 @@ export function CartDrawer({
               onClick={onClose}
               className="block w-full text-center bg-brand-cocoa text-white text-xs uppercase tracking-widest rounded-brand px-8 py-3.5 hover:bg-ink active:scale-[0.99] transition-all font-semibold cursor-pointer"
             >
-              Proceed to Checkout →
+              Review bag total →
             </Link>
             <button
               onClick={clearCart}

@@ -9,7 +9,6 @@ import { ProductGrid } from "@/components/ui/ProductGrid";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductOptions } from "@/components/product/ProductOptions";
 import { ProductDeliveryEstimate } from "@/components/product/ProductDeliveryEstimate";
-import { ProductAddons } from "@/components/product/ProductAddons";
 import { PdpSections } from "@/components/product/PdpSections";
 import { TrustStrip } from "@/components/product/TrustStrip";
 import { Reveal } from "@/components/motion/Reveal";
@@ -135,9 +134,6 @@ export function ProductPageView({
                 <NotifyMe productSlug={product.slug} productName={product.name} />
               </div>
             )}
-
-            {/* Pairs Well With / Accessories Cross-Sell & Complete the Look */}
-            <ProductAddons product={product} />
 
             {product.sizes.length > 1 && <SizeGuideMount product={product} />}
 

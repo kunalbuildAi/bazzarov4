@@ -18,8 +18,8 @@ const FACTS = [
   },
   {
     icon: Wallet,
-    title: "Cash on delivery",
-    body: "Pay when your order arrives.",
+    title: "Checkout paused",
+    body: "Browse the collection and save items in your bag. Online ordering is temporarily unavailable.",
     href: "/faq/",
     link: "Payment questions",
   },

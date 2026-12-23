@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {join} from "node:path";
+import {matchesCatalogueCategory} from "../lib/catalogueCategory.ts";
+const root=process.env.BAZZARO_BUILD_DIR||"dist";
+const read=p=>readFileSync(join(root,p),"utf8");
+const shop=read("shop/index.html");
+const decode=s=>s.replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
+const island=[...shop.matchAll(/<astro-island\b[^>]+>/g)].map(m=>m[0]).find(t=>t.includes('component-export="ShopPageView"'));
+assert(island,"Actual shop hydration island missing");
+const props=JSON.parse(decode(island.match(/props="([^"]*)"/)[1]));
+const revive=([tag,value])=>tag===0&&value&&typeof value==="object"?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,revive(v)])):tag===1?value.map(revive):value;
+const categories=revive(props.categories),products=revive(props.products);
+const expected=new Map([["jewellery",17],["canvas",18],["botanical-floral",6],["graphic-prints",11],["anime-manga",0]]);
+assert.equal(products.length,35,"Current published assortment changed; update expected snapshot after verifying catalogue.");
+const links=new Set([...shop.matchAll(/href="([^"]*\/shop\/\?category=[^"]+)"/g)].map(m=>new URL(decode(m[1]),"https://bazzaro.in").searchParams.get("category")));
+for (const c of categories){
+  const count=products.filter(p=>matchesCatalogueCategory(p,c.slug)).length;
+  assert.equal(count,expected.get(c.slug),c.slug+" incorrect membership against actual serialized catalogue");
+  assert.equal(links.has(c.slug),count>0,c.slug+" emitted filter inconsistent with actual membership");
+  console.log(c.slug,count,links.has(c.slug)?"linked":"empty facet omitted");
+}
+for(const link of links) assert(expected.get(link)>0,"Unexpected category link "+link);
+assert(!matchesCatalogueCategory({categorySlug:"unrelated"},"canvas"));
+assert(!matchesCatalogueCategory({categorySlug:"jewellery",slug:"some-tote"},"canvas"));
+assert(matchesCatalogueCategory({categorySlug:"totes"},"canvas"));
+assert(matchesCatalogueCategory({categorySlug:"canvas"},"canvas"));
+const pdp=read("product/riviera-ribbed-huggies/index.html");
+assert(!pdp.includes("Microfibre Lustre Cloth")&&!pdp.includes("Travel Jewellery Roll")&&!pdp.includes("Complete The Look · Save 10%"));
+assert(!pdp.includes("Cash on delivery available")&&!pdp.includes(">Buy now<"));
+assert(pdp.includes("Checkout temporarily unavailable"));
+console.log("Shop category hydration dataset, all rendered category links, and PDP offer/CTA checks passed.");

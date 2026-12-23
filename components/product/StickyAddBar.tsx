@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Zap } from "lucide-react";
 import { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { useStore } from "@/lib/store";
@@ -34,19 +33,6 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
     openCart();
   }
 
-  function buyNow() {
-    addToCart({
-      productSlug: product.slug,
-      name: product.name,
-      price: product.price,
-      currency: product.currency,
-      imageSrc: image,
-      size: product.sizes[0],
-      color: product.colors[0],
-    });
-    window.location.href = "/checkout/";
-  }
-
   if (!visible || !isInStock(product) || product.sizes.length > 1 || product.colors.length > 1) return null;
 
   return (
@@ -71,14 +57,6 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
           className="border border-line bg-surface text-ink text-micro uppercase tracking-wider font-semibold rounded-brand px-3 py-2.5 active:scale-95 transition-all cursor-pointer"
         >
           Add
-        </button>
-        <button
-          type="button"
-          onClick={buyNow}
-          className="bg-brand-cocoa hover:bg-ink text-ivory text-micro uppercase tracking-wider font-semibold rounded-brand px-3.5 py-2.5 active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
-        >
-          <Zap className="size-3 text-champagne fill-champagne" />
-          <span>Buy Now</span>
         </button>
       </div>
     </div>

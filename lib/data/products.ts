@@ -1,5 +1,6 @@
 import { Product } from "@/lib/types";
 import { fetchWordPressProducts } from "@/lib/wordpress";
+import { matchesCatalogueCategory } from "@/lib/catalogueCategory";
 
 const oneSize = ["One Size"];
 
@@ -1449,7 +1450,7 @@ function matchesJewelleryStyle(product: Product, subCategorySlug?: string): bool
 
 export function getProductsByCategory(categorySlug: string, subCategorySlug?: string): Product[] {
   if (categorySlug === "canvas") {
-    return products.filter((p) => p.categorySlug !== "jewellery" || p.slug.includes("tote"));
+    return products.filter((p) => matchesCatalogueCategory(p, categorySlug) && (!subCategorySlug || p.subCategorySlug === subCategorySlug));
   }
   return products.filter(
     (p) =>
@@ -1576,7 +1577,7 @@ export async function getProductsByCategoryAsync(
 ): Promise<Product[]> {
   const list = await getProductsAsync();
   if (categorySlug === "canvas") {
-    return list.filter((p) => p.categorySlug !== "jewellery" || p.slug.includes("tote"));
+    return list.filter((p) => matchesCatalogueCategory(p, categorySlug) && (!subCategorySlug || p.subCategorySlug === subCategorySlug));
   }
   return list.filter(
     (p) =>

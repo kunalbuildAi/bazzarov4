@@ -27,8 +27,8 @@ export function OfferTiles({ earringsUnder }: { earringsUnder: number }) {
     },
     {
       kicker: "Payment",
-      big: "COD",
-      foot: "Pay on delivery",
+      big: "Checkout paused",
+      foot: "Save items in your bag",
       tone: "bg-sand text-brand",
     },
     {

@@ -153,7 +153,7 @@ export function ProductDeliveryEstimate({ product: _product }: DeliveryEstimateP
 
       <div className="pt-3 border-t border-line flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-ink">
         <span className="inline-flex items-center gap-1.5 font-semibold">
-          <CheckCircle2 className="size-3" aria-hidden="true" /> Cash on delivery available
+          <CheckCircle2 className="size-3" aria-hidden="true" /> Checkout temporarily paused
         </span>
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="size-3 text-muted" aria-hidden="true" /> Linen dust pouch included

@@ -9,7 +9,8 @@ const source = readFileSync(new URL("../lib/data/products.ts", import.meta.url),
 // feed; no live order, secret, third-party service, or database is involved.
 async function loadCatalogue(remote) {
   const stub = remote === null ? 'throw new Error("feed offline");' : 'return '+JSON.stringify(remote)+';';
-  const fixture = source.replace(
+  const matcherUri="data:text/javascript;base64,"+Buffer.from(ts.transpileModule(readFileSync(new URL("../lib/catalogueCategory.ts",import.meta.url),"utf8"),{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText).toString("base64");
+  const fixture = source.replace('"@/lib/catalogueCategory"',JSON.stringify(matcherUri)).replace(
     'import { fetchWordPressProducts } from "@/lib/wordpress";',
     'async function fetchWordPressProducts() { '+stub+' }'
   );

@@ -11,6 +11,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { cn } from "@/lib/cn";
 import { Product, Category } from "@/lib/types";
+import { matchesCatalogueCategory } from "@/lib/catalogueCategory";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "newest";
 
@@ -71,7 +72,7 @@ export function ShopPageView({
 
   const filtered = useMemo(() => {
     let list = products;
-    if (categoryParam) list = list.filter((p) => p.categorySlug === categoryParam);
+    if (categoryParam) list = list.filter((p) => matchesCatalogueCategory(p, categoryParam));
     if (sizeParam) {
       const sizeMap: Record<string, string> = {
         mini: "mini",
@@ -88,6 +89,9 @@ export function ShopPageView({
     if (newParam) list = list.filter((p) => p.isNew);
     return sortProducts(list, activeSort);
   }, [products, categoryParam, sizeParam, colorParam, brandParam, saleParam, newParam, activeSort]);
+
+  // Do not advertise globally empty facets; counts otherwise use the same predicate.
+  const availableCategories = categories.filter(c => products.some(p => matchesCatalogueCategory(p, c.slug)));
 
   const active = {
     category: categoryParam,
@@ -126,7 +130,7 @@ export function ShopPageView({
 
         <div className="grid lg:grid-cols-[240px_1fr] gap-8 lg:gap-12">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <FilterSidebar categories={categories} active={active} />
+            <FilterSidebar categories={availableCategories} active={active} />
           </div>
 
           <div>
@@ -155,7 +159,7 @@ export function ShopPageView({
 
               {/* Mobile Filter Sheet Drawer */}
               <ProductFilterSheet
-                categories={categories}
+                categories={availableCategories}
                 active={active}
                 totalCount={filtered.length}
                 basePath="/shop/"
