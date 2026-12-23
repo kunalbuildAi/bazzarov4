@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
 
+const retired=JSON.parse(readFileSync(new URL("../lib/data/retiredProductSlugs.json", import.meta.url), "utf8"));
 const source = readFileSync(new URL("../lib/data/products.ts", import.meta.url), "utf8");
 
 // Exercise the real catalogue accessor in isolation with a substitute public
@@ -14,7 +15,7 @@ async function loadCatalogue(remote) {
   const photoManifest=JSON.parse(readFileSync(new URL("../lib/data/releasedProductPhotos.json",import.meta.url),"utf8"));
   const photoSource=readFileSync(new URL("../lib/productPhotos.ts",import.meta.url),"utf8").replace('import releasedProductPhotos from "./data/releasedProductPhotos.json";','const releasedProductPhotos='+JSON.stringify(photoManifest)+';');
   const photoUri="data:text/javascript;base64,"+Buffer.from(ts.transpileModule(photoSource,{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText).toString("base64");
-  const fixture = source.replace('"@/lib/productPhotos"',JSON.stringify(photoUri)).replace('import productEditorialCopy from "./productEditorialCopy.json";','const productEditorialCopy='+JSON.stringify(editorialCopy)+';').replace('"@/lib/catalogueCategory"',JSON.stringify(matcherUri)).replace(
+  const fixture = source.replace('import retiredProductSlugs from "./retiredProductSlugs.json";','const retiredProductSlugs='+JSON.stringify(retired)+';').replace('"@/lib/productPhotos"',JSON.stringify(photoUri)).replace('import productEditorialCopy from "./productEditorialCopy.json";','const productEditorialCopy='+JSON.stringify(editorialCopy)+';').replace('"@/lib/catalogueCategory"',JSON.stringify(matcherUri)).replace(
     'import { fetchWordPressProducts } from "@/lib/wordpress";',
     'async function fetchWordPressProducts() { '+stub+' }'
   );
@@ -70,10 +71,16 @@ test("new WordPress products without reviewed photos and malformed rows remain h
   assert(!list.some(p=>p.slug==="bad/item"||p.slug==="missing-description"));
 });
 
-test("previously mismatched photo rows stay unpublished even if WordPress supplies stock", async () => {
-  const m=await loadCatalogue([{slug:"botanical-blush-tote",currency:"INR",price:600,stock:12}]);
+test("all 12 retired products remain absent even if stale WordPress feed reports stock", async () => {
+  const rows=retired.map(slug=>({slug,name:"Retired item",description:"Retired",currency:"INR",price:600,stock:12,details:[],sizes:["One Size"],colors:["Ecru"],categorySlug:"canvas",subCategorySlug:"everyday",brandSlug:"bazzaro-studio",imageTone:"cream"}));
+  assert.equal(rows.length,12);
+  const m=await loadCatalogue(rows);
   const list=await m.getProductsAsync();
   assert.equal(list.length,23);
-  assert(!list.some(p=>p.slug==="botanical-blush-tote"));
-  assert.equal(await m.getProductAsync("botanical-blush-tote"),undefined);
+  for(const slug of retired) {
+    assert(!list.some(p=>p.slug===slug));
+    assert.equal(m.getProduct(slug),undefined);
+    assert.equal(await m.getProductAsync(slug),undefined);
+  }
+  assert.equal(await m.getProductAsync("classic-canvas-tote"),undefined);
 });

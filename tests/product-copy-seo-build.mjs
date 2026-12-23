@@ -7,11 +7,14 @@ const photos=JSON.parse(readFileSync("lib/data/releasedProductPhotos.json","utf8
 const read=p=>readFileSync(join(root,p),"utf8");
 const decode=s=>s.replace(/&quot;/g,'"').replace(/&#39;|&#x27;/gi,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
 const normalize=s=>decode(s).replace(/<!--[^]*?-->/g,"").replace(/\s+/g," ").trim();
-assert.equal(Object.keys(copy).length,35);
+const retired=JSON.parse(readFileSync("lib/data/retiredProductSlugs.json","utf8"));
+assert.equal(Object.keys(copy).length,23);
+assert.equal(retired.length,12);
+for(const slug of retired) {assert(!copy[slug]);assert(!photos[slug]);assert(!existsSync(join(root,"product/"+slug+"/index.html")),slug);}
 const titleSet=new Set(),metaSet=new Set(),nameSet=new Set(),descriptionSet=new Set();
-let held=0,actualAlt=0;
+let actualAlt=0;
 for(const [slug,d] of Object.entries(copy)){
- if(d.reviewStatus==="image-mismatch"){held++;assert(!existsSync(join(root,"product/"+slug+"/index.html")),slug+" held route exists");continue;}
+ assert.equal(d.reviewStatus,"reference-review");
  const html=read("product/"+slug+"/index.html");
  const title=normalize(html.match(/<title>([^<]+)<\/title>/)[1]);
  const meta=decode(html.match(/<meta name="description" content="([^"]*)"/)[1]);
@@ -38,5 +41,5 @@ for(const [slug,d] of Object.entries(copy)){
  titleSet.add(title);metaSet.add(meta);nameSet.add(name);descriptionSet.add(product.description);
 }
 for(const set of [titleSet,metaSet,nameSet,descriptionSet])assert.equal(set.size,23);
-assert.equal(held,12);
-console.log("23 published unique titles/meta/visible names/descriptions/canonical/schema/FAQ; 12 held routes excluded; "+actualAlt+" materialized primary image alt checks.");
+
+console.log("23 published unique titles/meta/visible names/descriptions/canonical/schema/FAQ; 12 retired routes excluded; "+actualAlt+" materialized primary image alt checks.");

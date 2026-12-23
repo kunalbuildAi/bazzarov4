@@ -9,14 +9,19 @@ assert.equal(Object.keys(photos).length,23);
 assert.equal(Object.values(photos).filter(x=>x.isStudio).length,20);
 const home=read("index.html"),shop=read("shop/index.html"),feed=read("feed.xml");
 const sitemap=read("sitemap-0.xml");
+const retired=JSON.parse(readFileSync("lib/data/retiredProductSlugs.json","utf8"));
+assert.equal(retired.length,12);
+assert.equal(Object.keys(editorial).length,23);
+for(const slug of retired) {
+ assert(!editorial[slug] && !photos[slug]);
+ assert(!existsSync(join(root,"product/"+slug+"/index.html")),slug);
+ assert(!shop.includes('/product/'+slug+'/'),slug+" linked by shop");
+ assert(!feed.includes('<g:id>'+slug+'</g:id>'),slug+" in feed");
+ assert(!sitemap.includes('/product/'+slug+'/'),slug+" in sitemap");
+}
 for(const [slug,d] of Object.entries(editorial)){
+ assert.equal(d.reviewStatus,"reference-review");
  const path="product/"+slug+"/index.html";
- if(d.reviewStatus==="image-mismatch"){
-  assert(!photos[slug]);assert(!existsSync(join(root,path)),slug);
-  assert(!shop.includes('/product/'+slug+'/'),slug+" linked by shop");
-  assert(!feed.includes('<g:id>'+slug+'</g:id>'),slug+" in feed");
-  assert(!sitemap.includes('/product/'+slug+'/'),slug+" in sitemap");continue;
- }
  const p=photos[slug];assert(p);
  for(const url of new Set([p.primary,p.original])){
   const local=join(root,url.slice(1));assert(existsSync(local),url);assert(statSync(local).size>5000,url);
@@ -38,4 +43,4 @@ assert(home.includes('/images/studio-primary/goccia-teardrop-hoops.webp'));
 assert(home.includes('/images/studio-primary/rustic-bloom-tote.webp'));
 assert(home.includes('AI-assisted studio views'));
 assert(home.includes('Online checkout temporarily paused'));
-console.log('23 liveable products; 20 new studio photos first, 3 original-only, 12 held absent from shop/PDP/feed/sitemap. Homepage and file checks passed.');
+console.log('23 liveable products; 20 new studio photos first, 3 original-only, 12 retired absent from shop/PDP/feed/sitemap. Homepage and file checks passed.');
