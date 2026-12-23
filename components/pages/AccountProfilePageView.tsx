@@ -26,24 +26,28 @@ import { fetchWordPressOrders } from "@/lib/wordpress";
 import type { Order } from "@/lib/data/orders";
 
 export function AccountProfilePageView() {
-  const { user, isLoggedIn, logout, updateProfile } = useAuth();
+  const { user, isLoggedIn, identityKey, logout, updateProfile, profileStatus, profileConfigured, refreshProfile } = useAuth();
   const { wishlist } = useStore();
-  const [editing, setEditing] = useState(false);
+  const [editOwner, setEditOwner] = useState<string | null>(null);
+  const editing = Boolean(identityKey && editOwner === identityKey);
+  const [saveError, setSaveError] = useState("");
   const [editName, setEditName] = useState("");
-  const [editEmail, setEditEmail] = useState("");
-  const [remoteOrders, setRemoteOrders] = useState<Order[] | null>(null);
+  const [orderResult, setOrderResult] = useState<{identityKey:string,list:Order[] | null} | null>(null);
+  const remoteOrders = orderResult?.identityKey === identityKey ? orderResult?.list ?? null : null;
 
   useEffect(() => {
-    setRemoteOrders(null);
-    if (!isLoggedIn) return;
+    setOrderResult(null);
+    if (!isLoggedIn || !identityKey) return;
     let active = true;
-    fetchWordPressOrders().then((list) => {
-      if (active) setRemoteOrders(list);
+    fetchWordPressOrders(identityKey).then((list) => {
+      if (active) setOrderResult({identityKey,list});
     });
     return () => {
       active = false;
     };
-  }, [isLoggedIn, user?.phone]);
+  }, [isLoggedIn, identityKey]);
+
+  useEffect(()=>{ setEditOwner(null); setEditName(""); setSaveError(""); },[identityKey]);
 
   if (!isLoggedIn) {
     return (
@@ -63,17 +67,16 @@ export function AccountProfilePageView() {
 
   function startEdit() {
     setEditName(user?.fullName || "");
-    setEditEmail(user?.email || "");
-    setEditing(true);
+    setSaveError("");
+    setEditOwner(identityKey);
   }
 
-  function handleSaveEdit(e: React.FormEvent) {
+  async function handleSaveEdit(e: React.FormEvent) {
     e.preventDefault();
-    updateProfile({
-      fullName: editName.trim() || user?.fullName,
-      email: editEmail.trim() || user?.email,
-    });
-    setEditing(false);
+    if (!editing || profileStatus !== "ready") return;
+    setSaveError("");
+    if (await updateProfile({fullName:editName.trim()})) setEditOwner(null);
+    else setSaveError("We could not confirm this save. Refresh your account details before trying again.");
   }
 
   return (
@@ -84,7 +87,7 @@ export function AccountProfilePageView() {
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-line">
             <div>
               <span className="foil-stamp text-xs uppercase tracking-widest text-brand-cocoa font-semibold">
-                {user?.tier || "PATRON SUITE"}
+                {user?.tier || "Mobile verified"}
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl text-ink mt-1">
                 {user?.fullName || "Private Client"}
@@ -92,7 +95,7 @@ export function AccountProfilePageView() {
             </div>
             <div className="flex items-center gap-3">
               <span className="text-micro font-sans px-3 py-1 rounded-brand bg-brand-caramel/15 border border-brand-caramel/30 text-brand-cocoa font-semibold uppercase tracking-wider">
-                Verified Session
+                Mobile verified
               </span>
               <button
                 type="button"
@@ -179,7 +182,7 @@ export function AccountProfilePageView() {
             </div>
             <h3 className="font-serif text-xl text-ink mt-4">Delivery Addresses</h3>
             <p className="text-xs text-muted mt-1 font-sans leading-relaxed">
-              Saved addresses for fast, 1-click verified checkout.
+              View or manage addresses once your account storage is available.
             </p>
           </Link>
 
@@ -223,8 +226,8 @@ export function AccountProfilePageView() {
         {/* Profile Details & Coordinates */}
         <div className="bg-surface rounded-brand p-6 sm:p-8 border border-line">
           <div className="flex items-center justify-between pb-4 border-b border-line">
-            <h3 className="font-serif text-xl text-ink">Client Coordinates</h3>
-            {!editing && (
+            <h3 className="font-serif text-xl text-ink">Account Details</h3>
+            {!editing && profileStatus === "ready" && (
               <button
                 type="button"
                 onClick={startEdit}
@@ -236,6 +239,13 @@ export function AccountProfilePageView() {
             )}
           </div>
 
+          {profileStatus !== "ready" && (
+            <div role="status" className="mt-4 text-sm text-muted">
+              {profileStatus === "loading" ? "Checking your saved account details…" : profileStatus === "saving" ? "Confirming your change…" : "Your mobile is verified, but saved account details are currently unavailable. No account data has been saved on this device."}
+              {profileStatus === "unavailable" && profileConfigured && <button type="button" onClick={()=>void refreshProfile()} className="ml-2 underline">Refresh details</button>}
+            </div>
+          )}
+          {saveError && <p role="alert" className="mt-3 text-sm text-error">{saveError}</p>}
           {editing ? (
             <form onSubmit={handleSaveEdit} className="mt-6 space-y-4">
               <div>
@@ -251,22 +261,12 @@ export function AccountProfilePageView() {
                 />
               </div>
 
-              <div>
-                <label className="block text-micro uppercase tracking-wider text-muted font-bold mb-1 font-sans">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  value={editEmail}
-                  onChange={(e) => setEditEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm text-ink border border-line focus:border-brand-cocoa outline-none bg-surface font-sans rounded-brand"
-                  required
-                />
-              </div>
+              <p className="text-xs text-muted">Email and phone changes require separate verification and cannot be edited here.</p>
 
               <div className="flex items-center gap-3 pt-2">
                 <button
                   type="submit"
+                  disabled={profileStatus !== "ready"}
                   className="px-5 py-2.5 bg-ink text-ivory text-xs uppercase tracking-wider font-sans font-bold flex items-center gap-1.5 rounded-brand hover:bg-brand-cocoa transition-colors cursor-pointer"
                 >
                   <Check size={14} />
@@ -274,7 +274,7 @@ export function AccountProfilePageView() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setEditing(false)}
+                  onClick={() => { setEditOwner(null); setSaveError(""); }}
                   className="px-4 py-2.5 border border-line text-xs uppercase tracking-wider font-sans text-muted hover:text-ink rounded-brand transition-colors cursor-pointer"
                 >
                   <X size={14} />
@@ -308,9 +308,9 @@ export function AccountProfilePageView() {
               <div className="flex justify-between items-center pt-3">
                 <dt className="text-muted text-xs uppercase tracking-wider flex items-center gap-1.5">
                   <Mail size={13} className="text-brand-caramel" />
-                  Registered Email
+                  Account email
                 </dt>
-                <dd className="font-semibold text-ink">{user?.email || "Not registered"}</dd>
+                <dd className="font-semibold text-ink">{user?.email || "Unavailable"}</dd>
               </div>
 
               <div className="flex justify-between items-center pt-3">
@@ -318,7 +318,7 @@ export function AccountProfilePageView() {
                   <Clock size={13} className="text-brand-caramel" />
                   Member Since
                 </dt>
-                <dd className="font-semibold text-ink">{user?.memberSince || "2026"}</dd>
+                <dd className="font-semibold text-ink">{user?.memberSince || "Unavailable"}</dd>
               </div>
 
               <div className="flex justify-between items-center pt-3">

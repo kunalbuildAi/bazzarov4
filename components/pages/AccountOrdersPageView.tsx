@@ -12,22 +12,23 @@ import { fetchWordPressOrders } from "@/lib/wordpress";
 import type { Order } from "@/lib/data/orders";
 
 export function AccountOrdersPageView() {
-  const { user, isLoggedIn } = useAuth();
-  const [remoteOrders, setRemoteOrders] = useState<Order[] | null>(null);
+  const { isLoggedIn, identityKey } = useAuth();
+  const [orderResult, setOrderResult] = useState<{identityKey:string,list:Order[] | null} | null>(null);
+  const remoteOrders = orderResult?.identityKey === identityKey ? orderResult?.list ?? null : null;
 
   useEffect(() => {
-    setRemoteOrders(null);
-    if (!isLoggedIn) return;
+    setOrderResult(null);
+    if (!isLoggedIn || !identityKey) return;
     let active = true;
-    fetchWordPressOrders().then((list) => {
+    fetchWordPressOrders(identityKey).then((list) => {
       if (active) {
-        setRemoteOrders(list);
+        setOrderResult({identityKey,list});
       }
     });
     return () => {
       active = false;
     };
-  }, [isLoggedIn, user?.phone]);
+  }, [isLoggedIn, identityKey]);
 
   if (!isLoggedIn) {
     return (

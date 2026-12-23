@@ -1,6 +1,7 @@
 import type { Guide, Product } from "@/lib/types";
 import { trustedHttpsOrigin } from "./checkoutGateway";
 import { validatedPublishedGuides } from "./guideSync";
+import { validateCustomerOrders, type WordPressOrderRecord } from "./customerOrders";
 
 const DEFAULT_WP_URL = "http://137.23.36.156";
 
@@ -98,42 +99,27 @@ export async function createWordPressOrder(
   } catch { return null; }
 }
 
-export interface WordPressOrderRecord {
-  id: string;
-  placedAt: string;
-  status: "processing" | "shipped" | "delivered";
-  total: number;
-  currency: "INR";
-  paymentMethod?: "online" | "cod";
-  items: Array<{
-    slug: string;
-    name: string;
-    price: number;
-    currency: "INR";
-    qty: number;
-  }>;
-  eta: string;
-}
-
 // Never fetch customer history from an email/phone-only public endpoint.
 // The actual hosted v2 API must verify the Firebase ID token and enforce
 // order ownership on the server. A missing integration is unavailable, not zero orders.
-export async function fetchWordPressOrders(): Promise<WordPressOrderRecord[] | null> {
-  if (typeof window === "undefined") return null;
+export async function fetchWordPressOrders(expectedUid:string): Promise<WordPressOrderRecord[] | null> {
+  if (typeof window === "undefined" || window.location.protocol !== "https:" || !expectedUid) return null;
   const raw = import.meta.env?.PUBLIC_CUSTOMER_ORDERS_ORIGIN;
   if (!raw) return null;
   try {
     const origin = new URL(raw);
     if (origin.protocol !== "https:" || origin.username || origin.password || origin.pathname !== "/" || origin.search || origin.hash) return null;
     const { getFirebaseAuth } = await import("@/lib/firebase");
-    const user = getFirebaseAuth()?.currentUser;
-    if (!user?.phoneNumber) return null;
+    const auth = getFirebaseAuth();
+    const user = auth?.currentUser;
+    if (!user?.phoneNumber || user.uid !== expectedUid) return null;
     const token = await user.getIdToken();
+    if (auth?.currentUser?.uid !== expectedUid) return null;
     const response = await fetch(origin.origin + "/wp-json/bazzaro/v2/customer/orders", {
-      headers: { Authorization: "Bearer " + token }, cache: "no-store",
+      headers: { Authorization: "Bearer " + token }, cache: "no-store", credentials:"omit", redirect:"error", signal:AbortSignal.timeout(15000),
     });
     if (!response.ok) return null;
     const data = await response.json();
-    return Array.isArray(data?.orders) ? data.orders : null;
+    return auth?.currentUser?.uid === expectedUid ? validateCustomerOrders(data) : null;
   } catch { return null; }
 }

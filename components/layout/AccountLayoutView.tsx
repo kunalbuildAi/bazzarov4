@@ -40,7 +40,7 @@ export function AccountLayoutView({ currentPath = "/account/", children }: Accou
             <p className="font-sans text-sm sm:text-base text-muted mt-2 sm:mt-3 leading-relaxed max-w-xl">
               {isLoggedIn
                 ? "Personal commissions, tracked Blue Dart express dispatches, and atelier coordinates."
-                : "Sign in with your verified mobile number to view personal commissions and express courier status."}
+                : "Verify your mobile number to access account details when the secure account service is available."}
             </p>
           </div>
 

@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Plus, CheckCircle2, ShieldCheck, Trash2, X, MapPin } from "lucide-react";
 import { AccountLayoutView } from "@/components/layout/AccountLayoutView";
 import { OtpLoginView } from "@/components/auth/OtpLoginView";
-import { useAuth, UserAddress } from "@/lib/auth";
+import { useAuth } from "@/lib/auth";
 
 export function AccountAddressesPageView() {
-  const { user, isLoggedIn, addAddress, deleteAddress, setDefaultAddress } = useAuth();
-  const [showAddForm, setShowAddForm] = useState(false);
+  const { user, isLoggedIn, identityKey, profileStatus, profileConfigured, refreshProfile, addAddress, deleteAddress, setDefaultAddress } = useAuth();
+  const [formOwner, setFormOwner] = useState<string | null>(null);
+  const showAddForm = Boolean(identityKey && formOwner === identityKey);
+  const [saveError, setSaveError] = useState("");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [addressLine1, setAddressLine1] = useState("");
@@ -17,6 +19,11 @@ export function AccountAddressesPageView() {
   const [state, setState] = useState("");
   const [postalCode, setPostalCode] = useState("");
   const [isDefault, setIsDefault] = useState(false);
+
+  useEffect(()=>{
+    setFormOwner(null); setFullName(""); setPhone(""); setAddressLine1(""); setAddressLine2("");
+    setCity(""); setState(""); setPostalCode(""); setIsDefault(false); setSaveError("");
+  },[identityKey]);
 
   if (!isLoggedIn) {
     return (
@@ -30,11 +37,13 @@ export function AccountAddressesPageView() {
 
   const addresses = user?.addresses ?? [];
 
-  function handleAddAddress(e: React.FormEvent) {
+  async function handleAddAddress(e: React.FormEvent) {
     e.preventDefault();
-    addAddress({
-      fullName: fullName.trim() || user?.fullName || "Private Client",
-      phone: phone.trim() || user?.phone || "+91 98110 24890",
+    if (!showAddForm || profileStatus !== "ready") return;
+    setSaveError("");
+    const ok = await addAddress({
+      fullName: fullName.trim(),
+      phone: phone.trim(),
       addressLine1,
       addressLine2,
       city,
@@ -42,7 +51,8 @@ export function AccountAddressesPageView() {
       postalCode,
       isDefault,
     });
-    // Reset form
+    if (!ok) { setSaveError("We could not confirm this address save. Check the details or refresh before retrying."); return; }
+    // Reset form only after verified persistence
     setFullName("");
     setPhone("");
     setAddressLine1("");
@@ -51,7 +61,13 @@ export function AccountAddressesPageView() {
     setState("");
     setPostalCode("");
     setIsDefault(false);
-    setShowAddForm(false);
+    setFormOwner(null);
+  }
+
+  async function changeSavedAddress(id:string,action:"default"|"delete") {
+    setSaveError("");
+    const ok=await (action==="default" ? setDefaultAddress(id) : deleteAddress(id));
+    if (!ok) setSaveError("We could not confirm this change. Refresh your saved addresses before retrying.");
   }
 
   return (
@@ -65,10 +81,15 @@ export function AccountAddressesPageView() {
             <h2 className="font-serif text-2xl sm:text-3xl text-ink mt-1">Saved Addresses</h2>
           </div>
           <span className="text-xs text-muted font-sans tabular-nums px-3 py-1 rounded-brand bg-sand/30 border border-line">
-            {addresses.length} {addresses.length === 1 ? "Residence" : "Residences"} Saved
+            {profileStatus === "ready" ? `${addresses.length} saved` : "Not confirmed"}
           </span>
         </div>
 
+        {profileStatus !== "ready" && <div role="status" className="text-sm text-muted">
+          {profileStatus === "loading" ? "Checking your saved addresses…" : profileStatus === "saving" ? "Confirming your change…" : "Saved account addresses are currently unavailable. You may still enter delivery details at checkout without saving them to your account."}
+          {profileStatus === "unavailable" && profileConfigured && <button type="button" onClick={()=>void refreshProfile()} className="ml-2 underline">Refresh addresses</button>}
+        </div>}
+        {saveError && <p role="alert" className="text-sm text-error">{saveError}</p>}
         {/* Address Cards Grid */}
         <div className="grid sm:grid-cols-2 gap-5">
           {addresses.map((addr) => (
@@ -88,7 +109,8 @@ export function AccountAddressesPageView() {
                   ) : (
                     <button
                       type="button"
-                      onClick={() => setDefaultAddress(addr.id)}
+                      disabled={profileStatus !== "ready"}
+                      onClick={() => void changeSavedAddress(addr.id,"default")}
                       className="text-micro font-semibold uppercase tracking-wider text-muted hover:text-brand-cocoa cursor-pointer font-sans"
                     >
                       Set as Default
@@ -118,10 +140,10 @@ export function AccountAddressesPageView() {
                   <ShieldCheck size={12} className="text-brand-caramel" />
                   Insured Blue Dart Air Zone
                 </span>
-                {addresses.length > 1 && (
+                {profileStatus === "ready" && (
                   <button
                     type="button"
-                    onClick={() => deleteAddress(addr.id)}
+                    onClick={() => void changeSavedAddress(addr.id,"delete")}
                     className="text-muted hover:text-error p-1 cursor-pointer transition-colors"
                     title="Remove address"
                   >
@@ -133,13 +155,14 @@ export function AccountAddressesPageView() {
           ))}
 
           {/* Add New Address Action Card */}
-          {!showAddForm && (
+          {!showAddForm && profileStatus === "ready" && (
             <button
               type="button"
               onClick={() => {
                 setFullName(user?.fullName || "");
                 setPhone(user?.phone || "");
-                setShowAddForm(true);
+                setFormOwner(identityKey);
+                setSaveError("");
               }}
               className="bg-surface/60 rounded-brand p-6 border border-line hover:border-brand-cocoa hover:bg-surface text-center flex flex-col items-center justify-center gap-3 transition-colors min-h-[220px] cursor-pointer group"
             >
@@ -166,7 +189,7 @@ export function AccountAddressesPageView() {
               </div>
               <button
                 type="button"
-                onClick={() => setShowAddForm(false)}
+                onClick={() => setFormOwner(null)}
                 className="text-muted hover:text-ink cursor-pointer p-1"
                 aria-label="Close address form"
               >
@@ -289,13 +312,14 @@ export function AccountAddressesPageView() {
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
                 <button
                   type="button"
-                  onClick={() => setShowAddForm(false)}
+                  onClick={() => setFormOwner(null)}
                   className="px-4 py-2.5 rounded-brand text-xs uppercase tracking-wider text-muted hover:text-ink font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
+                  disabled={profileStatus !== "ready"}
                   className="px-6 py-2.5 rounded-brand bg-ink hover:bg-brand-cocoa text-surface text-xs uppercase tracking-wider font-semibold transition-colors"
                 >
                   Save Address

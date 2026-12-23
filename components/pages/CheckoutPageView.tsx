@@ -19,7 +19,8 @@ const PENDING_CHECKOUT_KEY = "bazzaro-checkout-pending-v1";
 export function CheckoutPageView() {
   const router = useRouter();
   const { cart, subtotal, clearCart } = useStore();
-  const { user, isLoggedIn } = useAuth();
+  const { user, isLoggedIn, identityKey } = useAuth();
+  const lastIdentity = useRef<string | null>(null);
   const [status, setStatus] = useState<Status>("form");
   const [paymentMethod, setPaymentMethod] = useState<"cod" | "online">("cod");
   const [commerce, setCommerce] = useState<CommerceCapability | null>(null);
@@ -61,8 +62,14 @@ export function CheckoutPageView() {
     }
   }, [cart]);
 
-  // Pre-fill user profile and default shipping address if logged in
+  // Verified profile data can pre-fill a guest checkout, not authorize order ownership.
   useEffect(() => {
+    const previous=lastIdentity.current;
+    lastIdentity.current=identityKey;
+    if (previous && previous !== identityKey) {
+      setForm({email:"",name:"",address:"",city:"",postcode:"",phone:""});
+      return;
+    }
     if (user) {
       const defaultAddr = user.addresses.find((a) => a.isDefault) || user.addresses[0];
       setForm((prev) => ({
@@ -75,7 +82,7 @@ export function CheckoutPageView() {
         phone: prev.phone || user.phone || "",
       }));
     }
-  }, [user]);
+  }, [user, identityKey]);
 
   const { shippingCost, discount, total } = checkoutQuote(subtotal, cart.length > 0, paymentMethod);
 
@@ -223,10 +230,10 @@ export function CheckoutPageView() {
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-semibold text-ink truncate">
-                      Signed in as {user?.fullName || "Member"}
+                      Mobile verified{user?.fullName ? ` · ${user.fullName}` : ""}
                     </div>
                     <div className="text-[11px] text-ink/60 truncate font-sans tabular-nums">
-                      {user?.phone ? `+91 ${user.phone}` : user?.email} · Default dispatch details pre-filled
+                      Account order linking is not available. This checkout is treated as a guest order.
                     </div>
                   </div>
                 </div>

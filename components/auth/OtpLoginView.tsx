@@ -18,11 +18,10 @@ export function OtpLoginView({
   redirectUrl?: string;
 }) {
   const { login } = useAuth();
-  const [step, setStep] = useState<"phone" | "otp" | "name">("phone");
+  const [step, setStep] = useState<"phone" | "otp">("phone");
   const [method, setMethod] = useState<"phone" | "email">("phone");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [fullName, setFullName] = useState("");
   const [otpDigits, setOtpDigits] = useState(["", "", "", "", "", ""]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -187,19 +186,10 @@ export function OtpLoginView({
         const result = await confirmationResultRef.current.confirm(entered);
         const fbUser = result.user;
         setLoading(false);
-        // If user already has profile details, finish login directly
-        login(
-          fbUser.phoneNumber || `+91 ${phone.replace(/\D/g, "")}`,
-          email || undefined,
-          fullName || "Private Atelier Client"
-        );
-        if (onSuccess) {
-          onSuccess();
-        } else if (redirectUrl) {
-          window.location.href = redirectUrl;
-        } else {
-          setStep("name");
-        }
+        if (!fbUser.phoneNumber) { setError("Mobile identity could not be verified."); return; }
+        login(fbUser.phoneNumber);
+        if (onSuccess) onSuccess();
+        else if (redirectUrl) window.location.href = redirectUrl;
         return;
       } catch (err: any) {
         setLoading(false);
@@ -211,22 +201,6 @@ export function OtpLoginView({
 
     setLoading(false);
     setError("No verified SMS challenge is active. Request a new code.");
-  }
-
-  function handleCompleteLogin(e: React.FormEvent) {
-    e.preventDefault();
-    const finalPhone = getFirebaseAuth()?.currentUser?.phoneNumber;
-    if (!finalPhone) { setError("Please verify your mobile number first."); return; }
-    const finalEmail = email.trim();
-    const finalName = fullName.trim() || "Atelier Private Client";
-
-    login(finalPhone, finalEmail, finalName);
-
-    if (onSuccess) {
-      onSuccess();
-    } else if (redirectUrl) {
-      window.location.href = redirectUrl;
-    }
   }
 
   function handleResendOtp() {
@@ -253,12 +227,10 @@ export function OtpLoginView({
         <h2 className="font-serif text-2xl sm:text-3xl font-light text-ink">
           {step === "phone" && "Private Client Access"}
           {step === "otp" && "Verify Passcode"}
-          {step === "name" && "Welcome to Bazzaro"}
         </h2>
         <p className="font-sans text-xs sm:text-sm text-muted mt-1.5 font-light">
           {step === "phone" && "Instant mobile passcode login. Zero passwords to remember."}
           {step === "otp" && `We've sent a 6-digit code to ${method === "phone" ? `+91 ${phone}` : email}.`}
-          {step === "name" && "Tell us your name so we can tailor your atelier experience."}
         </p>
       </div>
 
@@ -451,49 +423,6 @@ export function OtpLoginView({
         </form>
       )}
 
-      {/* STEP 3: Complete Name (Optional First Time Onboarding) */}
-      {step === "name" && (
-        <form onSubmit={handleCompleteLogin} className="mt-6 space-y-5">
-          <div>
-            <label htmlFor="client-name" className="block text-[11px] uppercase tracking-wider text-muted font-medium mb-1.5">
-              Full Name
-            </label>
-            <input
-              id="client-name"
-              type="text"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="e.g. Eleanor Vance"
-              className="w-full px-3.5 py-3 text-sm text-ink border border-line focus:border-brand-cocoa outline-none bg-white font-sans transition-colors placeholder:text-muted/50"
-              autoFocus
-            />
-          </div>
-
-          {method === "phone" && (
-            <div>
-              <label htmlFor="client-email" className="block text-[11px] uppercase tracking-wider text-muted font-medium mb-1.5">
-                Email Address (Optional)
-              </label>
-              <input
-                id="client-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="client@bazzaro.in"
-                className="w-full px-3.5 py-3 text-sm text-ink border border-line focus:border-brand-cocoa outline-none bg-white font-sans transition-colors placeholder:text-muted/50"
-              />
-            </div>
-          )}
-
-          <button
-            type="submit"
-            className="w-full py-3.5 bg-ink hover:bg-brand-cocoa text-surface font-sans text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer flex items-center justify-center gap-2"
-          >
-            <span>Enter Private Client Suite</span>
-            <ArrowRight size={14} />
-          </button>
-        </form>
-      )}
     </div>
   );
 }
