@@ -18,6 +18,9 @@ const COLLECTION_VISUALS: Record<
     badge: string;
   }
 > = {
+  "earrings-under-1000": {
+    vol: "Under ₹1,000", materials: "Gold-tone earrings", tagline: "Compare everyday earring styles", badge: "Price edit",
+  },
   "new-in": {
 
     vol: "Vol. 01",

@@ -18,8 +18,8 @@ export const HOME_FAQ: HomeFaqItem[] = [
     a: "Skin reactions vary. Stainless steel can contain nickel; check the individual product material and avoid jewellery that causes irritation.",
   },
   {
-    q: "What are the printed canvas totes made of, and what size are they?",
-    a: "The collection includes printed cotton canvas tote bags. Check each product listing for its dimensions, design and current price.",
+    q: "How much do BAZZARO canvas tote bags cost?",
+    a: "See each canvas tote bag listing for its current item price and dimensions.",
   },
   {
     q: "How much is delivery and how long does it take?",
@@ -31,7 +31,11 @@ export const HOME_FAQ: HomeFaqItem[] = [
   },
 ];
 
-export function HomeFaq() {
+export function homeFaqWithTotePrice(answer: string): HomeFaqItem[] {
+  return HOME_FAQ.map(item => item.q === "How much do BAZZARO canvas tote bags cost?" ? { ...item, a: answer } : item);
+}
+
+export function HomeFaq({ items = HOME_FAQ }: { items?: HomeFaqItem[] }) {
   return (
     <section aria-labelledby="faq-title" className="w-full bg-canvas text-ink">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-12 pt-6 pb-16 md:pb-24">
@@ -40,7 +44,7 @@ export function HomeFaq() {
         </h2>
 
         <div className="mt-6 border-t border-line">
-          {HOME_FAQ.map((item) => (
+          {items.map((item) => (
             <details key={item.q} className="group border-b border-line">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-sans text-[15px] sm:text-base font-medium [&::-webkit-details-marker]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
                 {item.q}

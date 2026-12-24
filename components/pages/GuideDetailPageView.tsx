@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Clock, ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Guide } from "@/lib/types";
+import { releasedPhoto } from "@/lib/productPhotos";
 
 
 interface GuideDetailPageViewProps {
@@ -16,6 +17,50 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
   const relatedCategory = /stainless|jewellery|earring|casting/.test(topic) ? { url: "/category/jewellery/", label: "Explore stainless steel earrings" }
     : /canvas|tote/.test(topic) ? { url: "/category/canvas/", label: "Explore canvas tote bags" }
     : { url: "/shop/", label: "Explore the collection" };
+
+  const relatedLinks: Record<string, { url: string; label: string }[]> = {
+    "huggie-vs-hoop-earrings": [
+      {url: "/category/jewellery/huggie-earrings/", label: "Compare huggie earrings"},
+      {url: "/category/jewellery/hoop-earrings/", label: "Browse hoop earrings"},
+      {url: "/product/riviera-ribbed-huggies/", label: "Riviera Mini Ribbed Huggies"},
+      {url: "/product/aurelia-tubular-hoops/", label: "Aurelia Polished Tubular Hoops"},
+    ],
+    "earrings-for-office-and-evenings": [
+      {url: "/category/jewellery/earrings/", label: "Browse stainless steel earrings"},
+      {url: "/category/jewellery/drop-earrings/", label: "Compare drop earrings"},
+      {url: "/product/quadra-hammered-studs/", label: "Quadra Hammered Molten Studs"},
+      {url: "/product/lunaire-double-disc-drops/", label: "Lunaire Double Molten Disc Drops"},
+    ],
+    "choosing-the-right-tote-size": [
+      {url: "/category/canvas/", label: "Compare printed canvas totes"},
+      {url: "/category/botanical-floral/", label: "Floral tote bags"},
+      {url: "/category/graphic-prints/", label: "Graphic and art-print totes"},
+      {url: "/product/garden-bloom-tote/", label: "Garden Bloom Tote"},
+      {url: "/product/penguin-parade-tote/", label: "Penguin Parade Tote"},
+    ],
+  };
+  const links = relatedLinks[guide.slug] ?? [relatedCategory];
+
+  // These original catalogue views already passed the product identity review.
+  // Do not use generated studio views, model simulations or extra image variants.
+  const originalGuidePhotos: Record<string, {slug: string; label: string}[]> = {
+    "huggie-vs-hoop-earrings": [
+      {slug: "riviera-ribbed-huggies", label: "Riviera Mini Ribbed Huggies – 14 × 6 mm"},
+      {slug: "aurelia-tubular-hoops", label: "Aurelia Polished Tubular Hoops – 25 mm diameter"},
+    ],
+    "earrings-for-office-and-evenings": [
+      {slug: "quadra-hammered-studs", label: "Quadra Hammered Molten Studs – 18 × 18 mm"},
+      {slug: "lunaire-double-disc-drops", label: "Lunaire Double Molten Disc Drops – 44 × 22 mm"},
+    ],
+    "choosing-the-right-tote-size": [
+      {slug: "garden-bloom-tote", label: "Garden Bloom Tote – 38 × 40 × 14 cm"},
+      {slug: "be-kind-tote", label: "Be Kind Tote – 36 × 38 × 12 cm"},
+    ],
+  };
+  const photos = (originalGuidePhotos[guide.slug] ?? []).flatMap(item => {
+    const photo = releasedPhoto(item.slug);
+    return photo?.original ? [{...item, src: photo.original}] : [];
+  });
 
   return (
     <div className="bg-canvas min-h-screen text-ink">
@@ -56,10 +101,25 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
       </section>
 
       <Container className="py-12 md:py-16 max-w-4xl">
-        {/* Featured Image */}
-        <div className="relative aspect-[16/9] rounded-brand overflow-hidden border border-line shadow-card mb-12 bg-surface">
-          <EditorialPanel label="BAZZARO Journal" title={guide.category} />
-        </div>
+        {/* Use the reviewed original product views for comparison guides. */}
+        {photos.length ? (
+          <div className="grid grid-cols-2 gap-4 mb-12" aria-label="Catalogue comparison photos">
+            {photos.map(photo => (
+              <figure key={photo.slug} className="m-0 overflow-hidden rounded-brand border border-line bg-surface">
+                <Link href={`/product/${photo.slug}/`} className="block">
+                  <div className="aspect-[3/4] bg-surface">
+                    <img src={photo.src} alt={photo.label} className="h-full w-full object-contain" loading="lazy" />
+                  </div>
+                  <figcaption className="p-3 text-xs sm:text-sm font-medium leading-relaxed">{photo.label}</figcaption>
+                </Link>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div className="relative aspect-[16/9] rounded-brand overflow-hidden border border-line shadow-card mb-12 bg-surface">
+            <EditorialPanel label="BAZZARO Journal" title={guide.category} />
+          </div>
+        )}
 
         {/* Lead Excerpt */}
         <p className="font-serif text-2xl sm:text-3xl text-ink/85 italic leading-relaxed pb-8 border-b border-line">
@@ -67,16 +127,20 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
         </p>
 
         {/* Article Body */}
-        <div className="mt-8 space-y-6 text-sm sm:text-base text-ink/80 font-sans leading-relaxed">
-          {guide.content.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
-        </div>
+        <article data-guide-copy className="mt-8 space-y-6 text-sm sm:text-base text-ink/80 font-sans leading-relaxed">
+          {guide.content.map((paragraph, i) =>
+            paragraph.startsWith("## ") && photos.length ? (
+              <h2 key={i} className="pt-5 font-serif text-2xl sm:text-3xl leading-tight text-ink">{paragraph.slice(3)}</h2>
+            ) : (
+              <p key={i}>{paragraph}</p>
+            )
+          )}
+        </article>
 
         <aside className="mt-10 rounded-brand border border-line bg-surface p-6 sm:p-8">
           <h2 className="font-serif text-2xl text-ink">Put the guide into practice</h2>
           <p className="mt-2 text-sm text-ink/70">Compare the actual materials, dimensions and other details on each product page before buying.</p>
-          <Link href={relatedCategory.url} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cocoa underline underline-offset-4">{relatedCategory.label}<ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <ul className="mt-4 space-y-3">{links.map(link => <li key={link.url}><Link href={link.url} className="inline-flex items-center gap-2 text-sm font-semibold text-cocoa underline underline-offset-4">{link.label}<ArrowUpRight size={14} aria-hidden="true" /></Link></li>)}</ul>
           <div className="mt-3 text-xs text-ink/70"><Link href="/shipping/" className="underline underline-offset-4">Delivery and exchange policy</Link></div>
         </aside>
 

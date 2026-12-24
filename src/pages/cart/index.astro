@@ -1,0 +1,10 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import { CartPageView } from "@/components/pages/CartPageView";
+import { getProductsAsync } from "@/lib/data/products";
+import { productImage } from "@/lib/images";
+const catalogue = (await getProductsAsync()).map(p=>({slug:p.slug,name:p.name,price:p.price,currency:p.currency,sizes:p.sizes,colors:p.colors,stock:p.stock,categorySlug:p.categorySlug,image:productImage(p.slug)}));
+---
+<Layout title="Your bag | BAZZARO" description="Review your bag and estimated delivery before checkout." noindex commerceMinimal>
+  <CartPageView client:load catalogue={catalogue}/>
+</Layout>

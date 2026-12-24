@@ -11,6 +11,7 @@ import { getClientProductImage } from "@/lib/clientImages";
 import { isStudioPhoto } from "@/lib/productPhotos";
 import { useStore } from "@/lib/store";
 import { isInStock } from "@/lib/inventory";
+import { productCardSrcSet, PRODUCT_CARD_SIZES } from "@/lib/responsiveProductImages";
 
 /** The badge each range has earned from its own product data. */
 function badgeFor(product: Product): string | null {
@@ -74,6 +75,8 @@ export function ProductCard({
           tone={product.imageTone}
           material={product.categorySlug}
           src={resolvedImg}
+          srcSet={productCardSrcSet(resolvedImg)}
+          sizes={PRODUCT_CARD_SIZES}
           rounded={false}
           fit="contain"
           className="h-full w-full bg-white"

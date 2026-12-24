@@ -17,6 +17,7 @@ interface Props {
   canonical?: string;
   /** Prevent indexing for private admin routes */
   noindex?: boolean;
+  commerceMinimal?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   jsonLd,
   canonical,
   noindex = false,
+  commerceMinimal = false,
 } = Astro.props;
 
 const products = await getProductsAsync();
@@ -114,7 +116,7 @@ const extraSchemas = jsonLd
     ))}
   </head>
   <body class="min-h-screen flex flex-col bg-canvas text-ink font-sans selection:bg-brand-caramel selection:text-ivory overflow-x-clip">
-    <StoreAppShell client:load featured={featured}>
+    <StoreAppShell client:load featured={featured} commerceMinimal={commerceMinimal}>
       <slot />
     </StoreAppShell>
   </body>

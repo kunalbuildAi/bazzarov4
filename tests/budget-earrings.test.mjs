@@ -1,0 +1,3 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import {selectBudgetEarrings} from '../lib/budgetEarrings.ts';
+const base={slug:'a',categorySlug:'jewellery',currency:'INR',price:999,stock:1,copyReviewStatus:'reference-review'};
+test('strict INR merchandise budget, photo and availability gate',()=>{const list=[{...base,slug:'z',price:799},{...base,slug:'b',stock:undefined},{...base,slug:'wrong',price:1000},{...base,slug:'usd',currency:'USD'},{...base,slug:'bag',categorySlug:'canvas'},{...base,slug:'sold',stock:0},{...base,slug:'mismatch',copyReviewStatus:'image-mismatch'},{...base,slug:'nophoto'}];assert.deepEqual(selectBudgetEarrings(list,p=>p.slug!=='nophoto').map(p=>p.slug),['z','b']);});

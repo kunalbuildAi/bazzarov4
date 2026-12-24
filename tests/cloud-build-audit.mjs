@@ -4,7 +4,7 @@ import {join} from "node:path";
 const root = process.env.BAZZARO_BUILD_DIR || "dist";
 const read = (path) => readFileSync(join(root,path),"utf8");
 const sitemap = read("sitemap-0.xml");
-for (const path of ["/account/","/account/orders/","/account/addresses/","/checkout/","/checkout/success/","/search/","/wishlist/","/admin/"]) {
+for (const path of ["/cart/","/account/","/account/orders/","/account/addresses/","/checkout/","/checkout/success/","/search/","/wishlist/","/admin/"]) {
   assert(!sitemap.includes("https://bazzaro.in"+path), "Private/transactional route in sitemap: "+path);
   const html=read(path.slice(1)+"index.html");
   assert(/<meta[^>]+name="robots"[^>]+content="noindex, nofollow"/.test(html),"Missing noindex: "+path);
@@ -21,7 +21,8 @@ const checkout=read("_astro/"+checkoutBundle);
 assert(!checkout.includes("Card Number or UPI ID")&&!checkout.includes("Expiry (MM / YY)"),"Unsafe card fields still in checkout bundle");
 const home=read("index.html");
 assert.equal((home.match(/<h1(?:\s|>)/g)||[]).length,1,"Homepage should have one H1");
-assert(home.includes("an occasion."),"New editorial hero not rendered");
+// Match the deployed homepage SEO release rather than the retired editorial headline.
+assert(/<h1[^>]*>Stainless steel earrings<br\s*\/?>(?:&amp;|&) canvas tote bags\.<\/h1>/.test(home),"Current homepage hero not rendered");
 const admin=read("admin/index.html");
 assert(!admin.includes("137.23.36.156")&&!admin.includes("pk_8fa95"),"Static admin still exposes operator infrastructure");
 const shipping=read("shipping/index.html");

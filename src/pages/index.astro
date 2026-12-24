@@ -9,8 +9,11 @@ import { TaglineBand } from "@/components/home/TaglineBand";
 import { GiftingStrip } from "@/components/home/GiftingStrip";
 import { ServiceFacts } from "@/components/home/ServiceFacts";
 import { MaterialFacts } from "@/components/home/MaterialFacts";
-import { HomeFaq, HOME_FAQ } from "@/components/home/HomeFaq";
+import { HomeFaq, homeFaqWithTotePrice } from "@/components/home/HomeFaq";
 import { getProductsAsync, getProductsByCategoryAsync } from "@/lib/data/products";
+import { selectBudgetEarrings } from "@/lib/budgetEarrings";
+import { isCataloguePhotoReady } from "@/lib/productPhotos";
+import { totePriceAnswer } from "@/lib/tote-price-answer";
 import { getCollectionAsync } from "@/lib/data/collections";
 import { getGuidesAsync } from "@/lib/data/guides";
 import { productImage } from "@/lib/images";
@@ -37,7 +40,7 @@ const bestSellers = (bestSellerCollection?.productSlugs ?? [])
   .filter((p): p is Product => Boolean(p));
 
 const fromPrice = Math.min(...jewellery.map((p) => p.price));
-const earringsUnder1000 = jewellery.filter((p) => p.price < 1000).length;
+const earringsUnder1000 = selectBudgetEarrings(jewellery, isCataloguePhotoReady).length;
 
 // Resolve each photograph on the server so cards never guess a file name.
 const images: Record<string, string> = {};
@@ -48,7 +51,9 @@ for (const p of [...bestSellers, ...hoops, ...drops, ...totes]) {
 }
 
 // The structured data is generated from the same list the visitor reads.
-const homeFaqSchema = faqJsonLd(HOME_FAQ);
+const totePrice = totePriceAnswer(totes, isCataloguePhotoReady);
+const homeFaq = homeFaqWithTotePrice(totePrice);
+const homeFaqSchema = faqJsonLd(homeFaq);
 const guides = await getGuidesAsync();
 const featuredGuides = guides.filter(g => ["stainless-steel-pvd-care", "caring-for-canvas-totes", "choosing-the-right-tote-size"].includes(g.slug)).slice(0, 3);
 ---
@@ -110,7 +115,7 @@ const featuredGuides = guides.filter(g => ["stainless-steel-pvd-care", "caring-f
       client:visible
       id="totes"
       title="Canvas tote bags"
-      subtitle="Printed cotton canvas tote bags for everyday carry. Compare designs, dimensions and prices."
+      subtitle={totePrice + " Browse botanical, lettering and illustrated art prints."}
 
       href="/category/canvas/"
       products={totes}
@@ -145,6 +150,6 @@ const featuredGuides = guides.filter(g => ["stainless-steel-pvd-care", "caring-f
       </div>
       <a href="/guides/" class="inline-block mt-6 text-sm font-semibold underline underline-offset-4">Explore all jewellery and tote bag guides →</a>
     </section>
-    <div class="pt-10 md:pt-14"><HomeFaq /></div>
+    <div class="pt-10 md:pt-14"><HomeFaq items={homeFaq} /></div>
   </div>
 </Layout>

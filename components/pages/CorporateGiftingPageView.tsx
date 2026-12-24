@@ -9,6 +9,7 @@ const OPTIONS = [
 ] as const;
 
 const FAQS = [
+  { q: "Can I request luxury corporate gifts or a bespoke gift hamper?", a: "Our corporate gifting enquiry starts with BAZZARO gold-tone earrings and illustrated canvas totes. Tell us the occasion, approximate quantity, budget per gift and delivery deadline. Any extra items, customised packaging or hamper assembly must be confirmed in writing before an order; we do not list a fixed ready-made hamper here." },
   { q: "Can I choose different products for my team?", a: "Tell us which designs you like and how many gifts you need. We can confirm availability and discuss the best combination with you." },
   { q: "How much will my order cost?", a: "Pricing depends on the product selection, quantity, packaging and delivery requirements. Share your budget per person so we can discuss a suitable quote." },
   { q: "Can I add my company name or a gift note?", a: "Include the branding or gift-note requirements in your enquiry. We will confirm which options are available before you approve a quote." },
@@ -58,7 +59,7 @@ export function CorporateGiftingPageView() {
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-brand-cocoa">BAZZARO for businesses</p>
             <h1 className="mt-5 text-[clamp(2.65rem,5vw,5rem)] font-medium tracking-[-0.055em] leading-[1.02] max-w-[13ch]">Corporate gifts for teams and clients.</h1>
             <p className="mt-6 max-w-md text-base sm:text-lg leading-relaxed text-muted">
-              Choose from our gold-tone earrings and printed canvas totes for employee gifts, client thank-yous and celebrations.
+              Choose from our gold-tone earrings and printed canvas totes for employee gifts, client thank-yous and celebrations. Request a tailored gifting quote, with available products, packaging and delivery terms confirmed before ordering.
             </p>
             <a href="#quote-builder" className="mt-8 inline-flex min-h-12 items-center justify-center bg-ink px-7 py-4 text-sm font-semibold text-white hover:bg-brand-cocoa transition-colors">
               Request a quote <svg aria-hidden="true" className="ml-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>

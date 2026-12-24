@@ -1,4 +1,7 @@
 import { Collection } from "@/lib/types";
+import { getProductsAsync } from "@/lib/data/products";
+import { isCataloguePhotoReady } from "@/lib/productPhotos";
+import { BUDGET_EARRINGS_SLUG, selectBudgetEarrings } from "@/lib/budgetEarrings";
 
 export const collections: Collection[] = [
   {
@@ -106,7 +109,16 @@ export function getCollection(slug: string) {
 }
 
 export async function getCollectionsAsync(): Promise<Collection[]> {
-  return collections;
+  const eligible = selectBudgetEarrings(await getProductsAsync(), isCataloguePhotoReady);
+  // Avoid a thin price-only doorway page if the actual assortment falls below three.
+  if (eligible.length < 3) return collections;
+  return [...collections, {
+    slug: BUDGET_EARRINGS_SLUG,
+    name: "Earrings under ₹1,000",
+    description: "Explore gold-tone hoops, huggies and studs below ₹1,000. Compare shapes and listed prices before choosing your next pair.",
+    seoDescription: "Browse BAZZARO earrings under ₹1,000 in India, including gold-tone hoops, huggies and studs. Compare real product photos, dimensions and delivery information.",
+    productSlugs: eligible.map(p => p.slug),
+  }];
 }
 
 export async function getCollectionAsync(slug: string): Promise<Collection | undefined> {

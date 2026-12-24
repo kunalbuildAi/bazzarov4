@@ -1,0 +1,508 @@
+{
+  "/images/studio-primary/astraea-star-hoops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "24b82348d2d889053fe2f9ec0c2351399fa9cfc14fc1eec358994eb8b709825f",
+    "sourceBytes": 53854,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/astraea-star-hoops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 10074,
+        "sha256": "deb67bd669477c25855dc6577fb78073eea60a823ff26753ddd7d2f6c04e1985"
+      },
+      {
+        "src": "/images/card-thumbnails/astraea-star-hoops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 20186,
+        "sha256": "3362cfb580cbf2efc226fe28f842590b8bebe28542da6db44ac523b464e51d8f"
+      }
+    ]
+  },
+  "/images/products/astral-solar-medallion-drops.jpg": {
+    "width": 896,
+    "height": 1200,
+    "sourceSha256": "f8f90660301ae71b88714e72565c7d4535fc68540e3a0507529f8392b6db4e78",
+    "sourceBytes": 306901,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/astral-solar-medallion-drops-480.webp",
+        "width": 480,
+        "height": 643,
+        "bytes": 74678,
+        "sha256": "7ac4f88bf486a0c2711977c0068660bcc4c942ac47898a9f240aea55c7569214"
+      },
+      {
+        "src": "/images/card-thumbnails/astral-solar-medallion-drops-768.webp",
+        "width": 768,
+        "height": 1029,
+        "bytes": 155520,
+        "sha256": "3be1fb5abff9c7a408d954f6fc8392f66c6d62b2244ffc397b391beb726ecfcd"
+      }
+    ]
+  },
+  "/images/studio-primary/aurelia-tubular-hoops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "add64834abc33bcceb83e1dfea1a591c3ab42f67141c234d160a7d9eac91fb28",
+    "sourceBytes": 62960,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/aurelia-tubular-hoops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 10528,
+        "sha256": "1b088d6ce969098352f295f03cfbbd46a221c1e665cbf06f1c4e525b7d7c7149"
+      },
+      {
+        "src": "/images/card-thumbnails/aurelia-tubular-hoops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 21316,
+        "sha256": "2af482ceae842b8a26abfaef8f22a8f16612c776fddd5c26ce95b5fb167e3204"
+      }
+    ]
+  },
+  "/images/studio-primary/be-kind-tote.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "5da51e5025635543d520a935dbdc2edb40cbc679e020a2e4f5c477cc73a4bd69",
+    "sourceBytes": 109216,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/be-kind-tote-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 9896,
+        "sha256": "56a6fca3f475ca01e1f8256e69a4d3e75dfef3d37d619fb7c1820ef1ffb6d067"
+      },
+      {
+        "src": "/images/card-thumbnails/be-kind-tote-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 21664,
+        "sha256": "8abacc56e862a137bd9913d1bd64cf1071299c3c2e6394d23de37164097a5dc5"
+      }
+    ]
+  },
+  "/images/products/bold-sculpted-oval-huggies.jpg": {
+    "width": 896,
+    "height": 1200,
+    "sourceSha256": "16e2f822606b98f79fceda2b4773a298d0ea4dc9915f6a83911254507ed5cae5",
+    "sourceBytes": 279357,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/bold-sculpted-oval-huggies-480.webp",
+        "width": 480,
+        "height": 643,
+        "bytes": 65042,
+        "sha256": "fa80e18daad8b48ddb7636a87f776a1fb8a2b5e57eec71bfea8b3d43012ba495"
+      },
+      {
+        "src": "/images/card-thumbnails/bold-sculpted-oval-huggies-768.webp",
+        "width": 768,
+        "height": 1029,
+        "bytes": 139146,
+        "sha256": "84620d40d78a7c7a72c1f46bf3d2a0d94cfad5b548ec7d54e8f027f614335c81"
+      }
+    ]
+  },
+  "/images/studio-primary/caviar-beaded-hoops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "ba7772031b588c6230ff3f4a10648e53dc46d3d852ec1a5f1cada2d30fe0a100",
+    "sourceBytes": 63630,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/caviar-beaded-hoops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 11702,
+        "sha256": "ed8ac3245065be10aeaecaf8839504386e7ac251c1cbf504a4373bff6db47752"
+      },
+      {
+        "src": "/images/card-thumbnails/caviar-beaded-hoops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 23600,
+        "sha256": "11b8b30e2b1865e953c0107b7100da7fbdc1ddd19d113f003e7845ce218ad8a2"
+      }
+    ]
+  },
+  "/images/studio-primary/corda-braided-rope-hoops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "c7357e113714a9a4a32508a56c8e53403eb2db550bcbf01151252d4ebd1b5f27",
+    "sourceBytes": 48530,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/corda-braided-rope-hoops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 8366,
+        "sha256": "c50dc0bbcfa6e4b4b880d102e96d2caa3f7c29a64179f4a151ccfa753ebfa1da"
+      },
+      {
+        "src": "/images/card-thumbnails/corda-braided-rope-hoops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 18158,
+        "sha256": "6144a1432b249c59444f08cf5a17a35c53ed4d176547a83c0700fb7905dda645"
+      }
+    ]
+  },
+  "/images/studio-primary/croissant-dome-hoops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "59aedab096bd33f59c7bac83a56dff837ae2233075dac010777c6e1982fd877d",
+    "sourceBytes": 51902,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/croissant-dome-hoops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 9582,
+        "sha256": "f4eb5e9ecfe4aeee8c9bf5e24e2355d8f447a6663b0af3e7c0fa4f89fd29bdd4"
+      },
+      {
+        "src": "/images/card-thumbnails/croissant-dome-hoops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 19364,
+        "sha256": "f44269c05036b6ab7322392c5d15ef919ffb56b963742ed46219fae436dc8dd5"
+      }
+    ]
+  },
+  "/images/studio-primary/fleur-baroque-pearl-drops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "bb9483680de118e397674e127ee4511b0b276a3a78f7004d06b8f6398143c98d",
+    "sourceBytes": 202578,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/fleur-baroque-pearl-drops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 34448,
+        "sha256": "50db67adfb6ab73d5d117cceb1d56fe55817fe71a377ddae798c8c8c4f3b5770"
+      },
+      {
+        "src": "/images/card-thumbnails/fleur-baroque-pearl-drops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 78618,
+        "sha256": "f519eb8336de91d53129ceee94d0776c8a619f69249599e619e727f36547af17"
+      }
+    ]
+  },
+  "/images/studio-primary/garden-bloom-tote.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "54197419ba7273b121201337d5d436f6c8594c1cafd35b0314a4171f200be165",
+    "sourceBytes": 112416,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/garden-bloom-tote-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 11042,
+        "sha256": "5bd9b4d09766c23062316387abf86573fd5527e0e86abb0ca6fb5f76317011d1"
+      },
+      {
+        "src": "/images/card-thumbnails/garden-bloom-tote-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 24700,
+        "sha256": "8051978a0b41c6525f66b0bed8cc42ebe61b39e60b87032210158d141cfed313"
+      }
+    ]
+  },
+  "/images/studio-primary/goccia-teardrop-hoops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "2495648c91c55d2486bde5f10b9bac09e9bbb4861a2add97e4eb7f3b318e090d",
+    "sourceBytes": 111212,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/goccia-teardrop-hoops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 17880,
+        "sha256": "1644be0804ef045cabc8dfd280282dda226009c7be933a0549e99337b01746ae"
+      },
+      {
+        "src": "/images/card-thumbnails/goccia-teardrop-hoops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 36498,
+        "sha256": "ab948591b645d37e1775ff290c9a78550c3cf59734057a3b76d022227c967e82"
+      }
+    ]
+  },
+  "/images/studio-primary/helios-sunburst-drops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "59d5b15f2d757445e09d036202d5cedb046c1179e5a60fa3a795e21c94cbe557",
+    "sourceBytes": 141492,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/helios-sunburst-drops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 25450,
+        "sha256": "ecebf84bccbff84821e7aec8e35236c09f6b107a16ab4d983c300e1624710377"
+      },
+      {
+        "src": "/images/card-thumbnails/helios-sunburst-drops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 55882,
+        "sha256": "3b68f3c4e1ab3c1edacdcb5e8f169c851b817e07c393cac8e5bf8fdad7e39c7f"
+      }
+    ]
+  },
+  "/images/products/lunaire-double-disc-drops.jpg": {
+    "width": 896,
+    "height": 1200,
+    "sourceSha256": "20020f750fb22af4d2ff7e6deedb6fd7818e6c03e3b15b3ce3b99ae335853d25",
+    "sourceBytes": 189125,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/lunaire-double-disc-drops-480.webp",
+        "width": 480,
+        "height": 643,
+        "bytes": 43930,
+        "sha256": "97200d2a920bf0f20d24d04f45535e3ddebe29b8e1812b0193e03be7e3e6bae6"
+      },
+      {
+        "src": "/images/card-thumbnails/lunaire-double-disc-drops-768.webp",
+        "width": 768,
+        "height": 1029,
+        "bytes": 89324,
+        "sha256": "f915d5f8a4489f3e7098f3320216183310f9b3c25bf2106a47765aafd8926b30"
+      }
+    ]
+  },
+  "/images/studio-primary/nocturne-onyx-blossom-drops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "6dddf78a66b30cab5a021efaf1785354fc71ad9e8f6fef27fa2eddccbd809233",
+    "sourceBytes": 103944,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/nocturne-onyx-blossom-drops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 18526,
+        "sha256": "8e56cfb7befd0d8012b6b720d888d3784bc106085e5f5933c8fcacae719fe75e"
+      },
+      {
+        "src": "/images/card-thumbnails/nocturne-onyx-blossom-drops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 40896,
+        "sha256": "8833db54132aff63dce8d1e4730535d59045ab4656846f3a79b0cf88e95388b5"
+      }
+    ]
+  },
+  "/images/studio-primary/palma-monstera-drops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "127c3dfb3a01797ac03f788195045f5301978b7d851cd7c707f24298e14e6271",
+    "sourceBytes": 114534,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/palma-monstera-drops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 20098,
+        "sha256": "62af5f0cf902fa138cf7d8e31c85de184fb1cde3f4b581fff3d7d012421031ab"
+      },
+      {
+        "src": "/images/card-thumbnails/palma-monstera-drops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 42646,
+        "sha256": "64b84d95e8294a2a4c2435a58b796489b0e37906afc9f885b394d7f9673210f9"
+      }
+    ]
+  },
+  "/images/studio-primary/penguin-parade-tote.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "5146c6e90776f46f69f48812db903f207e5c9abaf43eb519bf748ebc1b118a00",
+    "sourceBytes": 151806,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/penguin-parade-tote-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 15342,
+        "sha256": "fd94a7e22720e2a7cce1cfb365fd45ec65a377ed14abe1b52d433c50a00f8493"
+      },
+      {
+        "src": "/images/card-thumbnails/penguin-parade-tote-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 39666,
+        "sha256": "0c3b0dadb9a9a36922400302bb887b7cabe9c9de4776f46e5176340f90ea0d13"
+      }
+    ]
+  },
+  "/images/studio-primary/quadra-hammered-studs.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "93b4df98c3b2e6786674f76048f3155a1d0c0f6c4624f09bbe9da73166eb3fe4",
+    "sourceBytes": 116882,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/quadra-hammered-studs-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 21852,
+        "sha256": "d9472d0f3ea79c1b306bd30bc09b4f4ababde7808d622d05c150edbd51a63b6c"
+      },
+      {
+        "src": "/images/card-thumbnails/quadra-hammered-studs-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 45810,
+        "sha256": "08d468f34da55be35ffc87b4d843db023465c34fd75e8b0084f854b5eb9eaac6"
+      }
+    ]
+  },
+  "/images/studio-primary/riviera-ribbed-huggies.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "fc89bf1fdcb72b2af778dbed07d71254c02cd4d2607a596be77f8f2bad0b5fa8",
+    "sourceBytes": 66454,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/riviera-ribbed-huggies-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 12484,
+        "sha256": "4152913594598aab14e52e8e1fc7410023488ab07bef91193041a45131592223"
+      },
+      {
+        "src": "/images/card-thumbnails/riviera-ribbed-huggies-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 24842,
+        "sha256": "7c6b542042ee7b60893c4ea66339dcd5162f195849e6d80c3a5512b6d45d69e0"
+      }
+    ]
+  },
+  "/images/studio-primary/rustic-bloom-tote.webp": {
+    "width": 996,
+    "height": 1493,
+    "sourceSha256": "b03e955d53d0ec6c6702e4b7885bc68370b47aeb0e7b20d92b51da0594443c90",
+    "sourceBytes": 99464,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/rustic-bloom-tote-480.webp",
+        "width": 480,
+        "height": 720,
+        "bytes": 24180,
+        "sha256": "c9732cd26f2ad08186f160061c6994f347a2e5742abe1d1ea2f31d040e1c8ebc"
+      },
+      {
+        "src": "/images/card-thumbnails/rustic-bloom-tote-768.webp",
+        "width": 768,
+        "height": 1151,
+        "bytes": 44164,
+        "sha256": "e5629f5460f130908bb2e6674bcb3a1de854f9f191f2d9660b1398e6143c8aed"
+      }
+    ]
+  },
+  "/images/studio-primary/solaris-fan-tassel-drops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "abbbe8f80f482f4686b31202d83e9eaafbeb540c80f1f0be601d82cd307674be",
+    "sourceBytes": 109312,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/solaris-fan-tassel-drops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 19078,
+        "sha256": "347e94e6a77a9bcd08250ec552c57cf5500548d0e1363499f400aae100fe5b3b"
+      },
+      {
+        "src": "/images/card-thumbnails/solaris-fan-tassel-drops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 42108,
+        "sha256": "1daa6b685e9d891d67cec3fb9c8a63a8e79f2938ba2708b4147e88ccf0df3afd"
+      }
+    ]
+  },
+  "/images/studio-primary/solis-station-hoops.webp": {
+    "width": 1120,
+    "height": 1493,
+    "sourceSha256": "d292365e1782fb6843ae43d1fdbcd914a52070345535e2d55b46f688f4ea6f14",
+    "sourceBytes": 82412,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/solis-station-hoops-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 15008,
+        "sha256": "70240e0530ab1ec5c96ab20188816e1d3713b37e086174335f1c6b49d4a4e4a0"
+      },
+      {
+        "src": "/images/card-thumbnails/solis-station-hoops-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 29550,
+        "sha256": "d83eee777605a2c5afa5c2d118f958db6d6dc20c39536aada538e662ac2e3fd6"
+      }
+    ]
+  },
+  "/images/studio-primary/stay-safe-tote.webp": {
+    "width": 996,
+    "height": 1493,
+    "sourceSha256": "4084ee209fbef86f4032ea1dfa38fe35325716c573c8bb11a9c9c09b8a6839fc",
+    "sourceBytes": 118890,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/stay-safe-tote-480.webp",
+        "width": 480,
+        "height": 720,
+        "bytes": 18048,
+        "sha256": "ad77461d5f0e0d1250bbe9b680f9eba1bfeaf9a9e272bf62915c4977f640e536"
+      },
+      {
+        "src": "/images/card-thumbnails/stay-safe-tote-768.webp",
+        "width": 768,
+        "height": 1151,
+        "bytes": 36272,
+        "sha256": "5b258693aadb92400eb0364e0982715885970b332e81226a5b1035eef99e6f1c"
+      }
+    ]
+  },
+  "/images/studio-primary/we-are-all-won-tote.webp": {
+    "width": 996,
+    "height": 1493,
+    "sourceSha256": "95f0a1a9bd925b889f17ad1d208b183e32117ea1213e23f65d978b2a490bc93d",
+    "sourceBytes": 76518,
+    "variants": [
+      {
+        "src": "/images/card-thumbnails/we-are-all-won-tote-480.webp",
+        "width": 480,
+        "height": 720,
+        "bytes": 12244,
+        "sha256": "d0c725256edc40b7b9faf21ddcfea99d4dd1ad9ee4647c5720d3a8e8a842e3e8"
+      },
+      {
+        "src": "/images/card-thumbnails/we-are-all-won-tote-768.webp",
+        "width": 768,
+        "height": 1151,
+        "bytes": 25930,
+        "sha256": "351bef2f651c682b9fda5330e14cd6edc7a31d4d50c60b628c89f7da802fe883"
+      }
+    ]
+  }
+}

@@ -15,7 +15,7 @@ export function OfferTiles({ earringsUnder }: { earringsUnder: number }) {
       kicker: `${earringsUnder} earrings`,
       big: "Under ₹1,000",
       foot: "Browse earrings",
-      href: "/shop/?category=jewellery&sort=price-asc",
+      href: earringsUnder >= 3 ? "/collection/earrings-under-1000/" : "/shop/?category=jewellery&sort=price-asc",
       tone: "bg-brand text-white",
     },
     {

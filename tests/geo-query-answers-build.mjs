@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync("dist/"+p,"utf8");
+const schema=html=>[...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+const home=read("index.html"), canvas=read("category/canvas/index.html"), guide=read("guide/choosing-the-right-tote-size/index.html"), gifting=read("corporate-gifting/index.html");
+const products=["rustic-bloom-tote","penguin-parade-tote","be-kind-tote","garden-bloom-tote","stay-safe-tote","we-are-all-won-tote"];
+const prices=products.map(slug=>Number(schema(read("product/"+slug+"/index.html")).find(x=>x["@type"]==="Product").offers.price));
+const fmt=n=>"₹"+new Intl.NumberFormat("en-IN",{maximumFractionDigits:2}).format(n);
+const pricePhrase= Math.min(...prices) === Math.max(...prices) ? fmt(prices[0])+" each, before delivery" : fmt(Math.min(...prices))+" to "+fmt(Math.max(...prices))+" per bag, before delivery";
+assert(home.includes(pricePhrase));assert(canvas.includes(pricePhrase));
+const faq=schema(home).find(x=>x["@type"]==="FAQPage").mainEntity.find(q=>q.name==="How much do BAZZARO canvas tote bags cost?");
+assert(faq?.acceptedAnswer.text.includes(pricePhrase));
+assert(canvas.includes("Art print canvas tote bags"));
+assert(guide.includes("Canvas Tote Bag Size Guide for College and Work") && guide.includes("These are exterior dimensions, not guaranteed usable space"));
+assert(gifting.includes("Can I request luxury corporate gifts or a bespoke gift hamper?") && gifting.includes("must be confirmed in writing before an order"));
+assert(home.includes("Online checkout temporarily paused"));
+console.log("Direct GEO answers verified for existing homepage, canvas, size guide and gifting page; dynamic price matches product schemas.");

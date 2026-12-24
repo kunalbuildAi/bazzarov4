@@ -7,6 +7,8 @@ interface PlaceholderImageProps {
   aspect?: "portrait" | "square" | "landscape" | "wide";
   rounded?: boolean;
   priority?: boolean;
+  srcSet?: string;
+  sizes?: string;
   /** Explicit image source — overrides the stand-in. */
   src?: string;
   /** Category or brand name, for the stand-in graphic. */
@@ -31,6 +33,8 @@ export function PlaceholderImage({
   aspect = "portrait",
   rounded = true,
   priority = false,
+  srcSet,
+  sizes = "(max-width: 768px) 100vw, 50vw",
   src,
   material,
   dimensions,
@@ -56,7 +60,8 @@ export function PlaceholderImage({
           alt={label}
           fill
           priority={priority}
-          sizes="(max-width: 768px) 100vw, 50vw"
+          srcSet={srcSet}
+          sizes={sizes}
           className={cn(fit === "contain" ? "object-contain" : "object-cover", imgClassName)}
         />
       ) : (

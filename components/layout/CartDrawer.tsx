@@ -3,12 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { Heart, Minus, Plus, X, Check } from "lucide-react";
+import { Heart, Minus, Plus, X, Lock, ArrowRight } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { formatPrice } from "@/lib/format";
 import { getProduct } from "@/lib/data/products";
 import { getClientProductImage } from "@/lib/clientImages";
 import { cn } from "@/lib/cn";
+import { savedCartQuote, formatCommercePrice } from "@/lib/commerceReview";
+import { DeliveryProgress } from "@/components/commerce/CommerceReview";
 
 export type DrawerMode = "cart" | "wishlist";
 
@@ -29,9 +31,8 @@ export function CartDrawer({
     wishlist,
     removeFromCart,
     setQty,
-    clearCart,
     toggleWishlist,
-    subtotal,
+    cartCount,
   } = useStore();
 
   // Keep onClose stable: Header passes an inline arrow, so depending on it
@@ -65,7 +66,7 @@ export function CartDrawer({
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (e.shiftKey) {
-        if (document.activeElement === first) {
+        if (document.activeElement === first || document.activeElement === d) {
           e.preventDefault();
           last.focus();
         }
@@ -94,7 +95,8 @@ export function CartDrawer({
   }, [open]);
 
   const title = mode === "cart" ? "Your Bag" : "Wishlist";
-  const count = mode === "cart" ? cart.length : wishlist.length;
+  const count = mode === "cart" ? cartCount : wishlist.length;
+  const quote = cart.every(item=>Boolean(getProduct(item.productSlug))) ? savedCartQuote(cart) : null;
 
   const wishlistItems = wishlist
     .map((slug) => getProduct(slug))
@@ -116,15 +118,17 @@ export function CartDrawer({
       <div
         ref={drawerRef}
         role="dialog"
-        aria-modal="true"
+        aria-modal={open ? true : undefined}
+        aria-hidden={!open}
+        inert={!open}
         aria-label={title}
         tabIndex={-1}
         className={cn(
-          "fixed inset-y-0 right-0 z-[71] w-[90vw] max-w-[420px] bg-canvas border-l border-line flex flex-col outline-none transition-transform duration-500 ease-out-expo",
+          "fixed inset-y-0 right-0 z-[71] w-[min(100vw,440px)] bg-canvas border-l border-line flex flex-col min-h-0 outline-none transition-transform duration-500 ease-out-expo",
           open ? "translate-x-0" : "translate-x-full"
         )}
       >
-        <div className="flex items-center justify-between h-16 md:h-20 px-6 border-b border-line shrink-0">
+        <div className="flex items-center justify-between h-16 px-4 sm:px-6 border-b border-line shrink-0">
           <h2 className="font-serif text-xl">
             {title}
             {count > 0 && <span className="ml-2 text-ink/60">({count})</span>}
@@ -132,7 +136,7 @@ export function CartDrawer({
           <button
             aria-label="Close"
             onClick={onClose}
-            className="hover:text-red transition-colors"
+            className="size-11 grid place-items-center hover:text-error transition-colors"
           >
             <X size={22} strokeWidth={1.5} />
           </button>
@@ -169,7 +173,7 @@ export function CartDrawer({
             role="tabpanel"
             id="drawer-panel-cart"
             aria-labelledby="drawer-tab-cart"
-            className="flex-1 flex flex-col"
+            className="flex-1 min-h-0 flex flex-col"
           >
             {cart.length === 0 ? (
               <EmptyState
@@ -178,10 +182,11 @@ export function CartDrawer({
                 onClose={onClose}
               />
             ) : (
-              <div className="flex-1 overflow-y-auto px-6 py-6" data-lenis-prevent>
-                <ul className="space-y-6">
+              <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4" data-lenis-prevent>
+                {quote && <div className="mb-5"><DeliveryProgress subtotal={quote.subtotal} compact/></div>}
+                <ul className="divide-y divide-line">
                   {cart.map((item) => (
-                    <li key={item.key} className="flex gap-4">
+                    <li key={item.key} className="flex gap-4 py-4 first:pt-0">
                       <div className="w-16 h-20 bg-sand rounded-brand shrink-0 relative overflow-hidden">
                         {getClientProductImage(item.productSlug) ? (
                           <Image
@@ -200,17 +205,15 @@ export function CartDrawer({
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2">
-                          <Link
-                            href={`/product/${item.productSlug}/`}
-                            onClick={onClose}
-                            className="text-sm text-ink hover:text-red transition-colors"
-                          >
-                            {item.name || "Product"}
-                          </Link>
+                          {getProduct(item.productSlug) ? (
+                            <Link href={`/product/${item.productSlug}/`} onClick={onClose} className="text-sm text-ink hover:text-error transition-colors">
+                              {item.name || "Product"}
+                            </Link>
+                          ) : <span className="text-sm text-ink">{item.name || "Saved item"}<span className="block text-xs text-muted mt-1">Review this item in your bag.</span></span>}
                           <button
                             aria-label={`Remove ${item.name || "item"} from bag`}
                             onClick={() => removeFromCart(item.key)}
-                            className="text-ink/40 hover:text-red transition-colors"
+                            className="size-11 -mr-2 shrink-0 grid place-items-center text-muted hover:text-error transition-colors"
                           >
                             <X size={16} strokeWidth={1.5} />
                           </button>
@@ -225,7 +228,8 @@ export function CartDrawer({
                             <button
                               aria-label={`Decrease quantity of ${item.name}`}
                               onClick={() => setQty(item.key, item.qty - 1)}
-                              className="flex items-center justify-center size-7 hover:text-red"
+                              disabled={item.qty<=1}
+                              className="flex items-center justify-center size-11 hover:text-error disabled:opacity-40"
                             >
                               <Minus size={13} strokeWidth={1.5} />
                             </button>
@@ -235,13 +239,14 @@ export function CartDrawer({
                             <button
                               aria-label={`Increase quantity of ${item.name}`}
                               onClick={() => setQty(item.key, item.qty + 1)}
-                              className="flex items-center justify-center size-7 hover:text-red"
+                              disabled={item.qty>=10}
+                              className="flex items-center justify-center size-11 hover:text-error disabled:opacity-40"
                             >
                               <Plus size={13} strokeWidth={1.5} />
                             </button>
                           </div>
                           <span className="text-sm text-ink">
-                            {formatPrice(item.price * item.qty, item.currency)}
+                            {item.currency==="INR" && Number.isFinite(item.price*item.qty) ? formatPrice(item.price*item.qty) : "Review price"}
                           </span>
                         </div>
                       </div>
@@ -256,7 +261,7 @@ export function CartDrawer({
             role="tabpanel"
             id="drawer-panel-wishlist"
             aria-labelledby="drawer-tab-wishlist"
-            className="flex-1 flex flex-col"
+            className="flex-1 min-h-0 flex flex-col"
           >
             {wishlistItems.length === 0 ? (
               <EmptyState
@@ -265,7 +270,7 @@ export function CartDrawer({
                 onClose={onClose}
               />
             ) : (
-              <div className="flex-1 overflow-y-auto px-6 py-6" data-lenis-prevent>
+              <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4" data-lenis-prevent>
                 <ul className="space-y-5">
                   {wishlistItems.map((product) => (
                     <li key={product.slug} className="flex items-center gap-4">
@@ -294,42 +299,19 @@ export function CartDrawer({
           </div>
         )}
 
-        {/* Footer */}
+        {/* Footer: show a saved-bag estimate, never suggest checkout is live. */}
         {mode === "cart" && cart.length > 0 && (
-          <div className="border-t border-line px-6 py-5 shrink-0">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-[11px] uppercase tracking-widest text-ink/60">
-                Subtotal
-              </span>
-              <span className="font-serif text-lg">
-                {formatPrice(subtotal)}
-              </span>
-            </div>
-            <p className="text-[11px] text-ink/60 mb-3">
-              Prices include GST. Delivery estimate shown in your bag review.
-            </p>
-
-            {/* 5% Online Discount Promo Badge */}
-            <div className="flex items-center gap-2 p-2.5 rounded-brand bg-success/10 border border-success/20 mb-3.5 text-success text-xs font-medium">
-              <Check size={14} className="shrink-0 text-success" />
-              <span className="leading-tight">
-                Checkout temporarily unavailable. Your bag is saved.
-              </span>
-            </div>
-
-            <Link
-              href="/checkout/"
-              onClick={onClose}
-              className="block w-full text-center bg-brand-cocoa text-white text-xs uppercase tracking-widest rounded-brand px-8 py-3.5 hover:bg-ink active:scale-[0.99] transition-all font-semibold cursor-pointer"
-            >
-              Review bag total →
+          <div className="border-t border-line bg-surface px-4 sm:px-6 py-4 shrink-0 space-y-3">
+            {quote ? <dl className="text-sm space-y-1.5 tabular-nums">
+              <div className="flex justify-between gap-2"><dt className="text-muted">Subtotal</dt><dd>{formatCommercePrice(quote.subtotal)}</dd></div>
+              <div className="flex justify-between gap-2"><dt className="text-muted">Estimated delivery</dt><dd>{quote.shippingCost===0?"Free":formatCommercePrice(quote.shippingCost)}</dd></div>
+              <div className="flex justify-between items-baseline gap-2 border-t border-line pt-2"><dt className="font-semibold">Estimated total</dt><dd className="text-lg font-semibold">{formatCommercePrice(quote.total)}</dd></div>
+            </dl> : <p className="text-sm text-error">Review your saved items for an accurate total.</p>}
+            <p className="text-xs text-muted">GST included. 7-day exchange or store credit, subject to policy.</p>
+            <p className="flex gap-2 items-center text-xs text-muted"><Lock size={14} aria-hidden className="shrink-0"/>Checkout paused; your bag is saved.</p>
+            <Link href="/cart/" onClick={onClose} className="flex min-h-12 w-full items-center justify-center gap-2 bg-ink text-white text-sm font-semibold px-4 py-3 hover:bg-brand-cocoa transition-colors">
+              Review bag <ArrowRight size={16} aria-hidden/>
             </Link>
-            <button
-              onClick={clearCart}
-              className="w-full text-[11px] uppercase tracking-widest text-ink/50 hover:text-brand-cocoa mt-2.5 transition-colors cursor-pointer"
-            >
-              Clear bag
-            </button>
           </div>
         )}
       </div>

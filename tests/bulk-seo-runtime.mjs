@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import {readFileSync} from 'node:fs';
+const site=process.env.BASE_URL??'http://127.0.0.1:4878';
+const paths=[...readFileSync('dist/sitemap-0.xml','utf8').matchAll(/<loc>https:\/\/bazzaro\.in(.*?)<\/loc>/g)].map(m=>m[1]).filter(p=>/^\/(?:edit\/|edits\/|style-guides\/)/.test(p));
+assert.equal(paths.length,21);
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??'/tmp/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+try {
+ for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+  const context=await browser.newContext({viewport});
+  await context.route('**/*',route=>route.request().url().startsWith(site)?route.continue():route.abort());
+  const page=await context.newPage();const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  for(const p of paths){
+   const response=await page.goto(site+p,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,p);
+   await page.locator('main h1').waitFor({state:'visible'});
+   const h=await page.locator('main h1').count();assert.equal(h,1,p);
+   for(const img of await page.locator('main img').all()) {await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
+   assert(await page.locator('main img').count()>0,'No images '+p);
+   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert(!overflow,'Horizontal overflow '+p+' '+viewport.width);
+   assert.equal(await page.locator('main').count(),1);
+   if (['/edit/chunky-hoop-earrings/','/style-guides/how-to-choose-earrings-as-a-gift/','/style-guides/gold-tone-vs-gold-plated-vs-solid-gold/','/style-guides/earring-posts-and-backings-explained/','/edits/','/style-guides/how-to-measure-tote-handle-drop/','/style-guides/how-to-organise-a-canvas-tote/','/style-guides/how-to-compare-corporate-gift-quotes/','/style-guides/how-to-style-earrings-with-glasses/','/style-guides/how-to-read-earring-product-photographs/'].includes(p)) {
+     const result=await new AxeBuilder({page}).include('#main').analyze();const critical=result.violations.filter(x=>['serious','critical'].includes(x.impact));assert.equal(critical.length,0,p+' accessibility '+JSON.stringify(critical.map(x=>x.id)));}
+   console.log(viewport.width,p,'OK');
+  }
+  assert.deepEqual(errors,[]);await context.close();
+ }
+}finally{await browser.close()}

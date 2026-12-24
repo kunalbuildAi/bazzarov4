@@ -1,11 +1,14 @@
 ---
 import Layout from "@/src/layouts/Layout.astro";
 import { CheckoutPageView } from "@/components/pages/CheckoutPageView";
+import { getProductsAsync } from "@/lib/data/products";
+import { productImage } from "@/lib/images";
+const catalogue = (await getProductsAsync()).map(p=>({slug:p.slug,name:p.name,price:p.price,currency:p.currency,sizes:p.sizes,colors:p.colors,stock:p.stock,categorySlug:p.categorySlug,image:productImage(p.slug)}));
 ---
-
 <Layout
   title="Checkout | BAZZARO"
-  description="Complete your BAZZARO order. Shipping is free above ₹999 and ₹99 otherwise."
+  description="Review your BAZZARO order. Shipping is free above ₹999 and ₹99 otherwise."
+  noindex commerceMinimal
 >
-  <CheckoutPageView client:load />
+  <CheckoutPageView client:load catalogue={catalogue}/>
 </Layout>

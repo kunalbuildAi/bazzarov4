@@ -1,90 +1,58 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import Image from "next/image";
-import { Lock, ArrowUpRight, UserCheck } from "lucide-react";
+import { Lock, UserCheck } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
-import { formatPrice } from "@/lib/format";
-import { checkoutQuote } from "@/lib/checkoutPolicy";
+import { reviewCart, type CommerceProduct } from "@/lib/commerceReview";
+import { CartRows, CommerceEmpty, CommerceHeading, CommercePolicyLinks, CommerceSummary, commercePrimary, commerceSecondary, commerceTextLink } from "@/components/commerce/CommerceReview";
 
 const PENDING_CHECKOUT_KEY = "bazzaro-checkout-pending-v1";
-
-export function CheckoutPageView() {
-  const { cart, subtotal } = useStore();
-  const { isLoggedIn, profileStatus } = useAuth();
-  const [needsReview,setNeedsReview] = useState(false);
+export function CheckoutPageView({catalogue=[]}:{catalogue?:CommerceProduct[]}) {
+  const {cart,cartCount}=useStore();
+  const {isLoggedIn,profileStatus}=useAuth();
+  const [needsReview,setNeedsReview]=useState(false);
   useEffect(()=>{
     try { setNeedsReview(Boolean(window.sessionStorage.getItem(PENDING_CHECKOUT_KEY))); } catch {}
   },[]);
-  // A real Woo product/variation mapping and tested Razorpay integration are
-  // prerequisites. Do not collect recipient PII or call a legacy checkout API.
-  const safeSubtotal = Number.isFinite(subtotal)&&subtotal>=0?subtotal:0;
-  const {shippingCost,total}=checkoutQuote(safeSubtotal,cart.length>0,"cod");
-
-  if(!cart.length) return (
-    <div className="bg-canvas min-h-screen text-ink flex items-center justify-center p-6">
-      <div className="bg-surface rounded-brand p-10 sm:p-14 border border-line shadow-card text-center max-w-md w-full">
-        <span className="text-xs uppercase tracking-widest text-brand-cocoa font-medium">Checkout</span>
-        <h1 className="font-serif text-3xl mt-2 text-ink">Your Bag is Empty</h1>
-        <p className="text-sm text-muted mt-2">You have no items in your shopping bag yet.</p>
-        <Link href="/shop/" className="mt-8 inline-flex items-center gap-2 px-8 py-3.5 rounded-brand bg-brand-cocoa text-ivory text-xs uppercase tracking-widest font-semibold">Explore Collection <ArrowUpRight size={14}/></Link>
-      </div>
-    </div>
-  );
-
-  return (
-    <div className="bg-canvas min-h-screen text-ink py-10 md:py-16">
-      <div className="max-w-[1240px] mx-auto px-4 md:px-8">
-        <nav aria-label="Breadcrumb" className="micro-label text-cocoa">
-          <Link href="/shop/" className="hover:text-espresso">Catalogue</Link>
-          <span className="mx-2 text-line" aria-hidden="true">/</span>
-          <span className="text-espresso">Checkout</span>
-        </nav>
-        <h1 className="font-serif text-4xl sm:text-5xl mt-4">Checkout</h1>
-        <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-16 mt-10 items-start">
-          <section className="bg-surface rounded-brand p-7 sm:p-9 border border-line shadow-card space-y-6">
-            <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center"><Lock size={20}/></div>
-            <h2 className="font-serif text-2xl">Checkout temporarily unavailable</h2>
-            <p role="status" className="text-sm text-muted leading-relaxed">
-              {needsReview ? "A previous checkout attempt still needs confirmation. Please contact customer support with your reference before placing a new order. Your bag is saved."
-                : "Secure checkout is being verified. Your bag is saved; you can continue browsing while we complete the verification."}
+  const review=reviewCart(cart,catalogue);
+  // Fail closed. Do not collect recipient PII, invoke legacy checkout, or open
+  // a payment provider until the isolated auth/order/UI contract is verified.
+  return <div className="mx-auto max-w-[1140px] px-4 sm:px-7 py-8 sm:py-12">
+    {!cart.length?<CommerceEmpty reference={needsReview}/>:<>
+      <CommerceHeading title="Checkout" subtitle="Ordering is temporarily paused. Review your saved bag and estimated total." back="/cart/" backLabel="Back to your bag"/>
+      <div className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start gap-8 lg:gap-14">
+        <section className="min-w-0 space-y-8 order-2 lg:order-1">
+          <div className="bg-surface border border-line p-5 sm:p-8">
+            <div className="flex gap-3 items-center"><Lock size={22} strokeWidth={1.6} aria-hidden className="text-brand-cocoa"/><h2 className="font-semibold text-lg sm:text-xl">Checkout temporarily unavailable</h2></div>
+            <p className="text-sm mt-3 text-muted leading-relaxed" role="status">
+              {needsReview?"A previous checkout attempt needs confirmation. Check your order history or contact support before trying again.":"We’re verifying checkout and payment security. Your bag is saved. No payment or order can be submitted right now."}
             </p>
-            <div className="text-sm border-t border-line pt-4 flex flex-wrap items-center gap-3">
-              <UserCheck size={18}/>
-              <span>{isLoggedIn ? (profileStatus==="ready" ? "Mobile and saved account verified." : "Mobile verified. Account storage is not yet available.") : "A verified mobile account will be required for the new checkout."}</span>
-              <Link href="/account/" className="underline font-medium">{isLoggedIn?"Manage account":"Sign in"}</Link>
+            {needsReview&&<Link href="/account/orders/" className={commerceSecondary+" w-full mt-5"}>Check my orders</Link>}
+            <div className="border-t border-line mt-6 pt-5 flex flex-wrap gap-3 items-start">
+              <UserCheck size={20} aria-hidden className="text-brand-cocoa shrink-0"/>
+              <div className="flex-1 min-w-[150px]">
+                <p className="text-sm font-semibold">Customer account</p>
+                <p className="text-xs leading-relaxed text-muted mt-1">{isLoggedIn?(profileStatus==="ready"?"Your verified account is available.":"Signed in; saved account details are not yet available."):"Sign in to manage your saved account or view your orders. A verified account will be required for checkout."}</p>
+              </div>
+              <Link href="/account/" className={commerceTextLink}>{isLoggedIn?"Manage account":"Sign in"}</Link>
             </div>
-            <p className="text-xs text-muted">Cash on delivery and Razorpay will be available only after verification. No guest or prepaid order can be submitted here.</p>
-            <button type="button" disabled className="w-full bg-brand-cocoa text-ivory text-xs uppercase tracking-widest rounded-brand px-8 py-4 opacity-50 font-semibold flex items-center justify-center gap-2">
-              <Lock size={14}/> Checkout unavailable
-            </button>
-            <div className="flex items-center gap-3 flex-wrap text-sm">
-              <Link href="/shop/" className="underline">Continue shopping</Link>
-              <Link href="/contact/" className="underline">Contact support</Link>
+            <div className="border-t border-line mt-5 pt-5">
+              <p className="font-semibold text-sm">Payment methods (when available)</p>
+              <p className="text-xs leading-relaxed text-muted mt-1">Cash on delivery and Razorpay will be offered only after verification. No guest or prepaid order can be submitted here. We do not collect card or UPI details on this page.</p>
             </div>
-          </section>
-          <aside className="lg:sticky lg:top-28 bg-surface rounded-brand p-7 border border-line shadow-card space-y-6">
-            <h2 className="font-serif text-xl">Your bag · {cart.length} {cart.length===1?"item":"items"}</h2>
-            <ul className="space-y-4 max-h-[380px] overflow-y-auto pr-1">
-              {cart.map(item=>(
-                <li key={item.key} className="flex gap-4 items-center text-sm pb-3 border-b border-line/40">
-                  <div className="relative w-14 h-16 bg-canvas rounded-brand overflow-hidden shrink-0">
-                    {item.imageSrc && <Image src={item.imageSrc} alt="" fill sizes="56px" unoptimized className="object-cover"/>}
-                  </div>
-                  <div className="flex-1 min-w-0"><p className="text-ink font-medium truncate">{item.name}</p><p className="text-xs text-muted">Qty {item.qty} {item.color||item.size? "· "+[item.color,item.size].filter(Boolean).join(" · "):""}</p></div>
-                  <span className="font-sans tabular-nums text-xs whitespace-nowrap">{formatPrice(item.price*item.qty,item.currency)}</span>
-                </li>
-              ))}
-            </ul>
-            <dl className="space-y-3 text-sm">
-              <div className="flex justify-between"><dt>Bag subtotal</dt><dd>{formatPrice(safeSubtotal)}</dd></div>
-              <div className="flex justify-between"><dt>Estimated delivery</dt><dd>{shippingCost===0?"Free":formatPrice(shippingCost)}</dd></div>
-              <div className="flex justify-between border-t border-line pt-3"><dt>Estimated total</dt><dd>{formatPrice(total)}</dd></div>
-            </dl>
-            <p className="text-xs text-muted">Displayed amounts are estimates, not a verified order quote. GST is included in product prices. Free delivery above ₹999; ₹99 otherwise. 5% off prepaid orders once checkout is verified.</p>
-          </aside>
+            <button type="button" className={commercePrimary+" w-full mt-5"} disabled><Lock size={15} aria-hidden/>Checkout unavailable</button>
+          </div>
+          <CommercePolicyLinks/>
+        </section>
+        <div className="min-w-0 space-y-5 order-1 lg:order-2">
+          <div>
+            <h2 className="font-semibold text-lg mb-3">Your bag · {cartCount} {cartCount===1?"item":"items"}</h2>
+            <CartRows review={review}/>
+            <Link href="/cart/" className={commerceTextLink}>Edit bag</Link>
+          </div>
+          <CommerceSummary review={review}><Link href="/shop/" className={commerceSecondary+" w-full"}>Continue shopping</Link></CommerceSummary>
         </div>
       </div>
-    </div>
-  );
+    </>}
+  </div>;
 }

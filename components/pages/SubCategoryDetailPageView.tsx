@@ -57,6 +57,16 @@ export function SubCategoryDetailPageView({
         <Reveal>
           <ProductGrid products={productList} />
         </Reveal>
+        {category.slug === "jewellery" && (
+          <aside className="mt-10 rounded-brand border border-line bg-surface p-6 sm:p-8">
+            <h2 className="font-serif text-2xl">Choose the right earring silhouette</h2>
+            <p className="mt-3 text-sm leading-relaxed">Compare dimensions and closure options before choosing a pair. Our buying guides explain the difference between close-fitting huggies, classic round hoops and longer statement drops.</p>
+            <div className="mt-5 flex flex-wrap gap-4">
+              <a className="underline text-sm" href="/guide/huggie-vs-hoop-earrings/">Huggie vs hoop earrings: size and fit</a>
+              <a className="underline text-sm" href="/guide/earrings-for-office-and-evenings/">Everyday earrings for office and evenings</a>
+            </div>
+          </aside>
+        )}
       </Container>
     </div>
   );
