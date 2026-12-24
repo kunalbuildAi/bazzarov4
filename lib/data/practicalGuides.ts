@@ -1,3 +1,6 @@
+import { silverPracticalGuide } from "./silverPracticalGuide";
+import { weightPracticalGuide } from "./weightPracticalGuide";
+import { closurePracticalGuide } from "./closurePracticalGuide";
 import { travelPracticalGuide } from "./travelPracticalGuide";
 import { toteGiftPracticalGuide } from "./toteGiftPracticalGuide";
 import { eventQuantityPracticalGuide } from "./eventQuantityPracticalGuide";
@@ -256,5 +259,5 @@ export const practicalGuides: PracticalGuide[] = [
  },
  ...eveningPracticalGuides,
  ...latePracticalGuides,
- travelPracticalGuide, toteGiftPracticalGuide, eventQuantityPracticalGuide,
+ travelPracticalGuide, toteGiftPracticalGuide, eventQuantityPracticalGuide, weightPracticalGuide, closurePracticalGuide, silverPracticalGuide,
 ];
