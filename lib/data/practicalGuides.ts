@@ -1,3 +1,4 @@
+import { daybreakPracticalGuides } from "./daybreakPracticalGuides";
 import { morningPracticalGuides } from "./morningPracticalGuides";
 import { overnightAdditionalGuides } from "./overnightAdditionalGuides";
 import { overnightPracticalGuides } from "./overnightPracticalGuides";
@@ -264,6 +265,7 @@ export const practicalGuides: PracticalGuide[] = [
  ...overnightPracticalGuides,
  ...overnightAdditionalGuides,
  ...morningPracticalGuides,
+ ...daybreakPracticalGuides,
  ...latePracticalGuides,
  travelPracticalGuide, toteGiftPracticalGuide, eventQuantityPracticalGuide, weightPracticalGuide, closurePracticalGuide, silverPracticalGuide,
 ];
