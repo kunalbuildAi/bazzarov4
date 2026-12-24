@@ -1,3 +1,5 @@
+import { overnightAdditionalGuides } from "./overnightAdditionalGuides";
+import { overnightPracticalGuides } from "./overnightPracticalGuides";
 import { silverPracticalGuide } from "./silverPracticalGuide";
 import { weightPracticalGuide } from "./weightPracticalGuide";
 import { closurePracticalGuide } from "./closurePracticalGuide";
@@ -258,6 +260,8 @@ export const practicalGuides: PracticalGuide[] = [
   sources:[{href:"https://www.eternoindia.com/en-int/blogs/default-blog/earring-back-types-explained",label:"Eterno India: common earring fastenings"},{href:"https://www.mannajewellers.com/blogs/jewellery-guides/earring-back-types-explained-screw-push-butterfly",label:"Manna Jewellers: closure terminology"},{href:"https://ratniva.com/blogs/blog/types-of-earring-backs",label:"Ratniva: push backs, screw backs and hooks"}],
  },
  ...eveningPracticalGuides,
+ ...overnightPracticalGuides,
+ ...overnightAdditionalGuides,
  ...latePracticalGuides,
  travelPracticalGuide, toteGiftPracticalGuide, eventQuantityPracticalGuide, weightPracticalGuide, closurePracticalGuide, silverPracticalGuide,
 ];
