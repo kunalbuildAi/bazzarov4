@@ -1,3 +1,6 @@
+import { travelPracticalGuide } from "./travelPracticalGuide";
+import { toteGiftPracticalGuide } from "./toteGiftPracticalGuide";
+import { eventQuantityPracticalGuide } from "./eventQuantityPracticalGuide";
 import { latePracticalGuides } from "./latePracticalGuides";
 import { eveningPracticalGuides } from "./eveningPracticalGuides";
 export type PracticalGuide = {
@@ -253,4 +256,5 @@ export const practicalGuides: PracticalGuide[] = [
  },
  ...eveningPracticalGuides,
  ...latePracticalGuides,
+ travelPracticalGuide, toteGiftPracticalGuide, eventQuantityPracticalGuide,
 ];
