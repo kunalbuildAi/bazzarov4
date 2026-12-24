@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {readFileSync} from 'node:fs';
 const site=process.env.BASE_URL??'http://127.0.0.1:4878';
 const paths=[...readFileSync('dist/sitemap-0.xml','utf8').matchAll(/<loc>https:\/\/bazzaro\.in(.*?)<\/loc>/g)].map(m=>m[1]).filter(p=>/^\/(?:edit\/|edits\/|style-guides\/)/.test(p));
-assert.equal(paths.length,21);
+assert.equal(paths.length,23);
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??'/tmp/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try {
  for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
@@ -19,7 +19,7 @@ try {
    assert(await page.locator('main img').count()>0,'No images '+p);
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert(!overflow,'Horizontal overflow '+p+' '+viewport.width);
    assert.equal(await page.locator('main').count(),1);
-   if (['/edit/chunky-hoop-earrings/','/style-guides/how-to-choose-earrings-as-a-gift/','/style-guides/gold-tone-vs-gold-plated-vs-solid-gold/','/style-guides/earring-posts-and-backings-explained/','/edits/','/style-guides/how-to-measure-tote-handle-drop/','/style-guides/how-to-organise-a-canvas-tote/','/style-guides/how-to-compare-corporate-gift-quotes/','/style-guides/how-to-style-earrings-with-glasses/','/style-guides/how-to-read-earring-product-photographs/'].includes(p)) {
+   if (['/edit/chunky-hoop-earrings/','/style-guides/how-to-choose-earrings-as-a-gift/','/style-guides/gold-tone-vs-gold-plated-vs-solid-gold/','/style-guides/earring-posts-and-backings-explained/','/edits/','/style-guides/how-to-measure-tote-handle-drop/','/style-guides/how-to-organise-a-canvas-tote/','/style-guides/how-to-compare-corporate-gift-quotes/','/style-guides/how-to-style-earrings-with-glasses/','/style-guides/how-to-read-earring-product-photographs/','/style-guides/how-to-choose-earrings-for-a-saree/','/style-guides/employee-welcome-kit-checklist/'].includes(p)) {
      const result=await new AxeBuilder({page}).include('#main').analyze();const critical=result.violations.filter(x=>['serious','critical'].includes(x.impact));assert.equal(critical.length,0,p+' accessibility '+JSON.stringify(critical.map(x=>x.id)));}
    console.log(viewport.width,p,'OK');
   }

@@ -1,3 +1,4 @@
+import { latePracticalGuides } from "./latePracticalGuides";
 import { eveningPracticalGuides } from "./eveningPracticalGuides";
 export type PracticalGuide = {
   slug:string; title:string; seoTitle:string; description:string; date:string;
@@ -251,4 +252,5 @@ export const practicalGuides: PracticalGuide[] = [
   sources:[{href:"https://www.eternoindia.com/en-int/blogs/default-blog/earring-back-types-explained",label:"Eterno India: common earring fastenings"},{href:"https://www.mannajewellers.com/blogs/jewellery-guides/earring-back-types-explained-screw-push-butterfly",label:"Manna Jewellers: closure terminology"},{href:"https://ratniva.com/blogs/blog/types-of-earring-backs",label:"Ratniva: push backs, screw backs and hooks"}],
  },
  ...eveningPracticalGuides,
+ ...latePracticalGuides,
 ];
