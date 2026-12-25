@@ -1,0 +1,15 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import CatalogueDimensionComparison from "@/components/CatalogueDimensionComparison.astro";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+const breadcrumbs=breadcrumbJsonLd([{label:"Home",href:"/"},{label:"Practical buying guides",href:"/style-guides/"},{label:"Earring size comparison",href:"/earring-size-comparison/"}]);
+---
+<Layout title="Earring Size Comparison Chart: Shop by Listed Dimensions | BAZZARO" description="Compare reviewed BAZZARO hoop, huggie, stud and drop earring dimensions side by side. Filter by largest listed size and select designs for a focused comparison." jsonLd={breadcrumbs}>
+ <div class="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-8 md:pt-16">
+  <nav aria-label="Breadcrumb" class="text-xs text-muted"><a href="/" class="underline">Home</a> / <a href="/style-guides/" class="underline">Practical buying guides</a> / Earring size comparison</nav>
+  <header class="mt-8 max-w-4xl border-b border-line pb-8"><p class="text-xs font-bold uppercase tracking-widest text-cocoa">BAZZARO · Catalogue size chart</p><h1 class="mt-3 font-serif text-4xl leading-tight sm:text-6xl">Compare earring sizes side by side</h1><p class="mt-4 text-lg leading-relaxed text-ink/80">See the exact published dimensions of each reviewed earring in one place. Filter by approximate listed scale, then select the designs you want to compare.</p></header>
+  <CatalogueDimensionComparison kind="earrings"/>
+  <section class="mt-10 max-w-3xl border-t border-line pt-8"><h2 class="font-serif text-3xl">What the chart can and cannot tell you</h2><p class="mt-3 leading-relaxed">A diameter is the width across a circular outline; two dimensions may describe different aspects of a decorative shape. Different shape families are not directly interchangeable. For this reason, the filter uses the largest stated measurement only as a simple visual scale grouping. It does not establish actual hanging height, mass, inner clearance, closure, material or fit. The images are original catalogue references, not calibrated life-size diagrams.</p><p class="mt-3 leading-relaxed">Use the chart to narrow your shortlist and open individual listings for product details. Ask for the exact inside or attachment measurement if that matters to your intended use. Online checkout is temporarily paused.</p>
+  <ul class="mt-5 space-y-2 text-sm"><li><a class="text-cocoa underline" href="/hoop-diameter-calculator/">Hoop diameter calculator</a></li><li><a class="text-cocoa underline" href="/style-guides/earring-weight-vs-size/">Earring weight vs size</a></li><li><a class="text-cocoa underline" href="/style-guides/how-to-measure-drop-earrings/">Measuring drop earrings</a></li><li><a class="text-cocoa underline" href="/category/jewellery/earrings/">Browse all earrings</a></li></ul></section>
+ </div>
+</Layout>

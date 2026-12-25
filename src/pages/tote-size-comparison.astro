@@ -1,0 +1,15 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import CatalogueDimensionComparison from "@/components/CatalogueDimensionComparison.astro";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+const breadcrumbs=breadcrumbJsonLd([{label:"Home",href:"/"},{label:"Practical buying guides",href:"/style-guides/"},{label:"Canvas tote size comparison",href:"/tote-size-comparison/"}]);
+---
+<Layout title="Canvas Tote Bag Size Chart: Compare Catalogue Dimensions | BAZZARO" description="Compare the published exterior measurements and original photos of BAZZARO's reviewed canvas tote bags. Filter by size group and choose individual designs." jsonLd={breadcrumbs}>
+ <div class="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-8 md:pt-16">
+  <nav aria-label="Breadcrumb" class="text-xs text-muted"><a href="/" class="underline">Home</a> / <a href="/style-guides/" class="underline">Practical buying guides</a> / Canvas tote size comparison</nav>
+  <header class="mt-8 max-w-4xl border-b border-line pb-8"><p class="text-xs font-bold uppercase tracking-widest text-cocoa">BAZZARO · Catalogue size chart</p><h1 class="mt-3 font-serif text-4xl leading-tight sm:text-6xl">Compare canvas tote bag sizes and designs</h1><p class="mt-4 text-lg leading-relaxed text-ink/80">Start with the documented exterior measurements, then choose a print you like. Compare the reviewed totes at one glance or narrow the view by the published size group.</p></header>
+  <CatalogueDimensionComparison kind="totes"/>
+  <section class="mt-10 max-w-3xl border-t border-line pt-8"><h2 class="font-serif text-3xl">Choosing between size groups</h2><p class="mt-3 leading-relaxed">A listing such as 36 × 38 × 12 cm or 38 × 40 × 14 cm can help you compare outside proportions. Those numbers do not establish the usable opening, interior volume, closure, handle drop, protection or weight rating. Do not multiply them to advertise a bag's actual litre capacity, and do not use the original photographs as calibrated scale diagrams. Two bags with identical stated exterior dimensions may still need different fit checks.</p><p class="mt-3 leading-relaxed">Measure your actual object and obtain the inside bag and opening dimensions if fit is important. Compare the artwork and the confirmed listing details rather than assuming a particular print changes capacity. For enquiries about stock or corporate quantities, check the listing and contact the seller. Online checkout is temporarily paused.</p>
+  <ul class="mt-5 space-y-2 text-sm"><li><a class="text-cocoa underline" href="/tote-dimension-fit-calculator/">Tote fit calculator</a></li><li><a class="text-cocoa underline" href="/style-guides/will-an-a4-folder-fit-in-a-canvas-tote/">A4 folder fit guide</a></li><li><a class="text-cocoa underline" href="/guide/choosing-the-right-tote-size/">Choosing tote size</a></li><li><a class="text-cocoa underline" href="/category/canvas/">Browse canvas totes</a></li></ul></section>
+ </div>
+</Layout>
