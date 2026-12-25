@@ -1,0 +1,72 @@
+---
+import { getProductsAsync } from "@/lib/data/products";
+import { releasedPhoto, isCataloguePhotoReady } from "@/lib/productPhotos";
+import editorialCopy from "@/lib/data/productEditorialCopy.json";
+const { kind } = Astro.props as {kind:"earrings"|"totes"};
+const isEarrings=kind==="earrings";
+const products=await getProductsAsync();
+const copy=editorialCopy as Record<string,{primaryImagePath:string;primaryImageAlt:string;sourceDimensions:string}>;
+const items=products.flatMap(product=>{
+ const p=product;
+ const photo=releasedPhoto(p.slug),c=copy[p.slug];
+ if(!photo||!c||!isCataloguePhotoReady(p)||!p.dimensions||p.dimensions!==c.sourceDimensions||photo.original!==c.primaryImagePath)return [];
+ if(isEarrings?p.categorySlug!=="jewellery":!["botanical-floral","graphic-prints"].includes(p.categorySlug))return [];
+ // Keep exact reviewed wording and do not interpret the largest number as a confirmed height.
+ const values=p.dimensions.match(/\d+(?:\.\d+)?/g)?.map(Number)??[];
+ if(!values.length||!values.every(n=>Number.isFinite(n)&&n>0))return [];
+ const max=Math.max(...values);
+ const group=isEarrings?(max<=20?"compact":max<=30?"medium":max<=45?"large":"extended"):p.dimensions;
+ return [{slug:p.slug,name:p.name,dimensions:p.dimensions,image:photo.original,alt:c.primaryImageAlt,group,max}];
+}).sort((a,b)=>a.max-b.max||a.name.localeCompare(b.name));
+const groups=isEarrings?[{value:"compact",label:"20 mm or less"},{value:"medium",label:"Over 20 to 30 mm"},{value:"large",label:"Over 30 to 45 mm"},{value:"extended",label:"Over 45 mm"}]:[...new Set(items.map(x=>x.group))].map(value=>({value,label:value}));
+---
+<section class="mt-8" data-dimension-comparison aria-label={isEarrings?"Earring dimensions comparison":"Tote dimensions comparison"}>
+ <div class="rounded-brand border border-line bg-surface p-5 sm:p-7">
+  <h2 class="font-serif text-3xl">Compare documented catalogue sizes</h2>
+  <p class="mt-3 leading-relaxed text-sm">{isEarrings?"Filter by the largest number in the product's reviewed dimension wording. This is an approximate comparison of listed scale, not a measurement of how far a design hangs or its inside diameter.":"Filter by the complete listed exterior dimension wording. Products in the same size group have the same published outside figures; this does not establish identical usable interior space or handle length."}</p>
+  <div class="mt-5 flex flex-wrap gap-4 items-end">
+   <div class="w-full sm:w-auto"><label for="dimension-filter" class="mb-2 block text-sm font-semibold">{isEarrings?"Largest listed dimension":"Listed exterior size"}</label>
+    <select id="dimension-filter" data-dimension-filter class="w-full rounded-brand border border-line bg-white px-3 py-3 text-sm text-ink"><option value="all">All reviewed designs</option>{groups.map(g=><option value={g.value}>{g.label}</option>)}</select></div>
+   <button type="button" data-show-selected class="rounded-brand bg-ink px-5 py-3 text-sm font-semibold text-white">Show selected designs</button>
+   <button type="button" data-reset class="rounded-brand border border-line px-5 py-3 text-sm font-semibold">Reset comparison</button>
+  </div>
+  <p class="mt-4 text-sm text-muted">Select any designs below to see just those choices, or use the size filter. All designs are visible on initial load.</p>
+  <p role="status" aria-live="polite" data-dimension-status class="mt-2 text-sm font-semibold">{items.length} reviewed designs shown.</p>
+  <noscript><p class="mt-2 text-sm">All reviewed designs are listed below. JavaScript is needed for filters.</p></noscript>
+ </div>
+ <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {items.map(item=><article data-dimension-card data-group={item.group} data-slug={item.slug} class="rounded-brand border border-line overflow-hidden bg-surface">
+    <a href={"/product/"+item.slug+"/"}><img src={item.image} alt={item.alt} width="800" height="800" decoding="async" loading="lazy" class="aspect-square w-full h-auto object-contain"/></a>
+    <div class="p-4"><h3 class="font-serif text-xl"><a class="underline underline-offset-2" href={"/product/"+item.slug+"/"}>{item.name}</a></h3>
+      <p class="mt-3 text-sm font-semibold" data-dimension-text>{item.dimensions}</p>
+      <label class="mt-4 flex gap-3 items-center text-sm"><input type="checkbox" class="size-5" data-compare/><span>Select {item.name}</span></label>
+    </div>
+  </article>)}
+ </div>
+</section>
+<script>
+document.querySelectorAll<HTMLElement>("[data-dimension-comparison]").forEach(root=>{
+ const cards=Array.from(root.querySelectorAll<HTMLElement>("[data-dimension-card]"));
+ const filter=root.querySelector<HTMLSelectElement>("[data-dimension-filter]");
+ const status=root.querySelector<HTMLElement>("[data-dimension-status]");
+ let selectedOnly=false;
+ const countSelected=()=>cards.filter(card=>card.querySelector<HTMLInputElement>("[data-compare]")?.checked).length;
+ function apply(){
+  let count=0;
+  cards.forEach(card=>{
+   const groupMatch=!filter||filter.value==="all"||filter.value===card.dataset.group;
+   const selectedMatch=!selectedOnly||Boolean(card.querySelector<HTMLInputElement>("[data-compare]")?.checked);
+   card.hidden=!(groupMatch&&selectedMatch);
+   if(!card.hidden)count++;
+  });
+  if(status) status.textContent=count===0?"No designs match the current selection. Reset comparison to see all.":`${count} reviewed design${count===1?"":"s"} shown; ${countSelected()} selected.`;
+ }
+ filter?.addEventListener("change",()=>{selectedOnly=false;apply();});
+ root.querySelector("[data-show-selected]")?.addEventListener("click",()=>{
+  if(!countSelected()){if(status)status.textContent="Select one or more designs before choosing Show selected designs.";return;}
+  if(filter)filter.value="all";selectedOnly=true;apply();
+ });
+ root.querySelector("[data-reset]")?.addEventListener("click",()=>{selectedOnly=false;if(filter)filter.value="all";cards.forEach(card=>{const checkbox=card.querySelector<HTMLInputElement>("[data-compare]");if(checkbox)checkbox.checked=false;});apply();});
+ cards.forEach(card=>card.querySelector("[data-compare]")?.addEventListener("change",apply));
+});
+</script>
