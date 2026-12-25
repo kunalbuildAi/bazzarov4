@@ -14,7 +14,7 @@ const descriptions=new Set();
 const originalPhotos=JSON.parse(readFileSync('lib/data/releasedProductPhotos.json','utf8'));
 const photoSet=new Set(Object.values(originalPhotos).map(x=>x.original));
 assert.equal(edited.length,9,'All 9 validated commercial edits should build on released default catalogue');
-assert.equal(guideUrls.length,27);
+assert.equal(guideUrls.length,30);
 for(const url of [...edited,...guideUrls,...hubUrls]) {
  const path=url.slice(base.length); const html=read(path.slice(1)+'index.html');
  assert(html.includes('rel="canonical" href="'+url+'"'),'Missing canonical: '+url);
