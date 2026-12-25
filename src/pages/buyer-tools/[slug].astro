@@ -1,0 +1,54 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import {buyerWorkbooks} from "@/lib/data/buyerWorkbooks";
+import {buyerComparisons} from "@/lib/data/buyerComparisons";
+import {getProductsAsync} from "@/lib/data/products";
+import {isCataloguePhotoReady,releasedPhoto} from "@/lib/productPhotos";
+import {breadcrumbJsonLd} from "@/lib/jsonld";
+export async function getStaticPaths(){
+ const products=new Map((await getProductsAsync()).filter(isCataloguePhotoReady).map(p=>[p.slug,p]));
+ const workbooks=buyerWorkbooks.map(w=>({params:{slug:w.slug},props:{kind:"workbook",workbook:w,comparison:null,items:[]}}));
+ const comparisons=buyerComparisons.flatMap(c=>{
+  const left=products.get(c.left),right=products.get(c.right);
+  if(!left||!right)return [];
+  const items=[left,right].map(product=>({product,photo:releasedPhoto(product.slug)!}));
+  return [{params:{slug:c.slug},props:{kind:"comparison",comparison:c,workbook:null,items}}];});
+ return [...workbooks,...comparisons];
+}
+const {kind,workbook:w,comparison:c,items}=Astro.props;
+const page=w??c!;
+const path="/buyer-tools/"+page.slug+"/";
+const description=w?w.purpose:c!.difference;
+const breadcrumbs=breadcrumbJsonLd([{label:"Home",href:"/"},{label:"Buying workbooks and comparisons",href:"/buyer-tools/"},{label:page.title,href:path}]);
+---
+<Layout title={page.title+" | BAZZARO"} description={description} jsonLd={breadcrumbs} ogImage={items[0]?.photo.original}>
+<div class="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-8">
+<nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="underline">Home</a> / <a href="/buyer-tools/" class="underline">Buying workbooks and comparisons</a> / {page.title}</nav>
+<header class="my-8 border-b border-line pb-8"><p class="text-xs font-bold uppercase tracking-widest text-cocoa">BAZZARO · {kind==="workbook"?"Interactive planning worksheet":"Reviewed product comparison"}</p><h1 class="mt-3 font-serif text-4xl leading-tight sm:text-6xl">{page.title}</h1><p class="mt-4 text-lg leading-relaxed">{description}</p></header>
+{w&&<section data-workbook class="rounded-brand border border-line bg-surface p-5 sm:p-8" aria-label="Interactive worksheet">
+<h2 class="font-serif text-3xl">Your planning checklist</h2><p class="mt-3">{w.decision}</p>
+<p class="mt-3 text-sm text-muted">Check each item after reviewing it. All entries remain in this browser window only; avoid entering names, addresses, payment details or sensitive information.</p>
+<div class="mt-5 grid gap-3">{w.steps.map((step,i)=><label class="flex items-start gap-3 rounded-brand border border-line bg-white p-4 cursor-pointer"><input type="checkbox" class="mt-1 h-5 w-5 shrink-0 accent-black" data-step /><span><span class="block font-semibold">{i+1}. {step.label}</span><span class="mt-1 block text-sm">{step.why}</span></span></label>)}</div>
+<p data-progress role="status" aria-live="polite" class="mt-5 font-semibold">0 of {w.steps.length} checked.</p>
+<div class="mt-6 grid gap-4">{w.questions.map((q,i)=><div><label for={"answer-"+i} class="block font-semibold">{q}</label><textarea id={"answer-"+i} rows="3" data-answer class="mt-2 w-full rounded-brand border border-line bg-white p-3" placeholder="Your private planning note"></textarea></div>)}</div>
+<div class="mt-5 flex flex-wrap gap-3"><button type="button" data-download class="rounded-brand bg-ink px-5 py-3 text-sm font-semibold text-white">Download my checklist</button><button type="button" data-reset class="rounded-brand border border-line px-5 py-3 text-sm font-semibold">Reset worksheet</button></div><p class="mt-4 text-xs text-muted">Download creates a text file locally. Entries are not uploaded or retained by BAZZARO; download before closing the page if you want a copy.</p><noscript><p class="mt-3">You may still read and use this checklist manually. Download and progress counter require JavaScript.</p></noscript></section>}
+{c&&<><section class="grid gap-4 sm:grid-cols-2" aria-label="Compared products">{items.map(({product,photo})=><article class="overflow-hidden rounded-brand border border-line bg-surface"><img src={photo.original} alt={photo.alt} width="800" height="800" class="aspect-square h-auto w-full object-contain"/><div class="p-5"><h2 class="font-serif text-2xl">{product.name}</h2><p class="mt-3 text-sm">{product.description}</p><dl class="mt-4 space-y-2 text-sm"><div><dt class="font-semibold">Published dimensions</dt><dd>{product.dimensions??"Not specified; confirm with seller."}</dd></div><div><dt class="font-semibold">Catalogue price at build</dt><dd>{new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(product.price)}</dd></div></dl><a href={"/product/"+product.slug+"/"} class="mt-4 block text-sm text-cocoa underline">View listing and current details</a></div></article>)}</section>
+<section class="mt-8 rounded-brand border border-line bg-surface p-5 sm:p-8"><h2 class="font-serif text-3xl">Which design should you choose?</h2><p class="mt-3 leading-relaxed">{c.decision}</p><h3 class="mt-6 font-serif text-2xl">What to check before buying</h3><p class="mt-3 leading-relaxed">{c.check}</p><p class="mt-3 text-sm text-muted">Original catalogue photos show each design; they are not life-size measurement diagrams. Prices and availability may change. Online checkout is temporarily paused.</p></section></>}
+<section class="mt-8 border-t border-line pt-6"><h2 class="font-serif text-2xl">Keep exploring</h2><ul class="mt-4 space-y-2 text-sm"><li><a href={page.related} class="text-cocoa underline">Related in-depth buying guide or collection</a></li><li><a href="/buyer-tools/" class="text-cocoa underline">All buying workbooks and comparisons</a></li><li><a href="/style-guides/" class="text-cocoa underline">Read the practical buying guides</a></li></ul></section>
+</div>
+</Layout>
+<script>
+document.querySelectorAll<HTMLElement>("[data-workbook]").forEach(root=>{
+const steps=[...root.querySelectorAll<HTMLInputElement>("[data-step]")];
+const answers=[...root.querySelectorAll<HTMLTextAreaElement>("[data-answer]")];
+const progress=root.querySelector<HTMLElement>("[data-progress]");
+const update=()=>{if(progress)progress.textContent=`${steps.filter(s=>s.checked).length} of ${steps.length} checked.`;};
+steps.forEach(s=>s.addEventListener("change",update));
+root.querySelector("[data-reset]")?.addEventListener("click",()=>{steps.forEach(s=>s.checked=false);answers.forEach(a=>a.value="");update();});
+root.querySelector("[data-download]")?.addEventListener("click",()=>{
+ const title=document.querySelector("h1")?.textContent??"Buying worksheet";
+ const text=[title,"",...steps.map(s=>`${s.checked?"[x]":"[ ]"} ${s.closest("label")?.innerText??""}`),"",...answers.map(a=>`${a.labels?.[0]?.textContent??"Note"}\n${a.value}\n`)].join("\n");
+ const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=location.pathname.split("/").filter(Boolean).at(-1)+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+});
+</script>

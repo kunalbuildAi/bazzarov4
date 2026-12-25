@@ -1,0 +1,22 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import {buyerWorkbooks} from "@/lib/data/buyerWorkbooks";
+import {buyerComparisons} from "@/lib/data/buyerComparisons";
+import {getProductsAsync} from "@/lib/data/products";
+import {isCataloguePhotoReady} from "@/lib/productPhotos";
+import {breadcrumbJsonLd} from "@/lib/jsonld";
+const products=new Set((await getProductsAsync()).filter(isCataloguePhotoReady).map(p=>p.slug));
+const comparisons=buyerComparisons.filter(c=>products.has(c.left)&&products.has(c.right));
+const categories=["Jewellery","Canvas","Gifting"];
+const breadcrumbs=breadcrumbJsonLd([{label:"Home",href:"/"},{label:"Buying workbooks and comparisons",href:"/buyer-tools/"}]);
+---
+<Layout title="Buying Workbooks and Product Comparisons | BAZZARO" description="Free practical worksheets for planning earrings, canvas totes and gifts, plus guided side-by-side comparisons of reviewed BAZZARO catalogue products." jsonLd={breadcrumbs}>
+<div class="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-8">
+<nav aria-label="Breadcrumb" class="text-sm text-muted"><a href="/" class="underline">Home</a> / Buying workbooks and comparisons</nav>
+<header class="my-8 border-b border-line pb-8"><p class="text-xs font-bold uppercase tracking-widest text-cocoa">BAZZARO · Practical resources</p><h1 class="mt-3 font-serif text-4xl sm:text-6xl">Make the next choice easier</h1><p class="mt-4 max-w-3xl text-lg">Use interactive, printable worksheets to check your own requirements, and compare reviewed catalogue pairs with real photos and listed measurements. No personal information is requested, no order is created and online checkout is temporarily paused.</p></header>
+<nav aria-label="Resource groups" class="my-6 flex flex-wrap gap-4 text-sm">{categories.map(c=><a class="text-cocoa underline" href={"#"+c.toLowerCase()}>{c}</a>)}<a class="text-cocoa underline" href="#comparisons">Product comparisons</a></nav>
+{categories.map(category=><section id={category.toLowerCase()} class="mt-10"><h2 class="font-serif text-3xl">{category} workbooks</h2><div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{buyerWorkbooks.filter(w=>w.category===category).map(w=><a href={"/buyer-tools/"+w.slug+"/"} class="rounded-brand border border-line bg-surface p-4"><h3 class="font-serif text-xl">{w.title}</h3><p class="mt-2 text-sm">{w.purpose}</p><span class="mt-3 block text-sm text-cocoa underline">Open worksheet</span></a>)}</div></section>)}
+<section id="comparisons" class="mt-12"><h2 class="font-serif text-3xl">Curated catalogue comparisons</h2><p class="mt-3">Each comparison uses two reviewed products and one specific purchase decision.</p><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{comparisons.map(c=><a href={"/buyer-tools/"+c.slug+"/"} class="rounded-brand border border-line bg-surface p-4"><h3 class="font-serif text-xl">{c.title}</h3><p class="mt-2 text-sm">{c.difference}</p><span class="mt-3 block text-sm text-cocoa underline">Compare these designs</span></a>)}</div></section>
+<p class="mt-10 text-sm"><a href="/style-guides/" class="text-cocoa underline">Read all buying guides</a> · <a href="/shop/" class="text-cocoa underline">Visit the catalogue</a></p>
+</div>
+</Layout>
