@@ -1,0 +1,110 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+
+export function getStaticPaths(){
+  const pages=[
+    {
+      slug:"hoop-diameter-calculator",kind:"hoop",
+      title:"Hoop earring diameter calculator",
+      seoTitle:"Hoop Earring Diameter Calculator: Inner and Outer | BAZZARO",
+      description:"Calculate the inside diameter of a perfectly circular ring from its measured outside diameter and radial band thickness. An educational geometry tool, not a fit guarantee.",
+      fields:[{id:"outer",label:"Measured outside diameter (mm)",min:0.01,max:1000,step:0.01},{id:"thickness",label:"Measured radial band thickness (mm)",min:0.01,max:1000,step:0.01}],
+      note:"Use only measured numbers for an ideal circular ring with a uniform band. Do not calculate an unconfirmed BAZZARO product opening from its catalogue label.",
+      example:"Example: an outer diameter of 20 mm and a uniform radial band thickness of 2 mm give a calculated inner diameter of 16 mm.",
+      sections:[
+        {title:"Which measurement goes into the formula?",text:"The outside diameter is the maximum width across a circular ring. Radial band thickness means the width of the ring itself along a straight line from the centre outward, not its front-to-back depth. If the band is perfectly uniform, there is a thickness on each side of the diameter. Subtract twice that thickness from the outside diameter."},
+        {title:"When not to use the calculation",text:"A hoop with a sculpted outline, raised decorations, a taper or an inward-projecting clasp may have less usable space than the ideal circle described here. The formula is also unsuitable for a star, teardrop or other unverified shape. If a physical fit matters, use the seller's documented inside dimensions and attachment information."},
+        {title:"Use the result as a comparison, not an instruction to wear jewellery",text:"Compare measurements taken in the same way from two existing designs. The calculated inner diameter does not describe the shape of an individual ear or the location of a piercing. Never bend or alter jewellery to make the numbers match."}
+      ],
+      related:[{href:"/style-guides/hoop-earring-inner-vs-outer-diameter/",label:"Inner vs outer diameter guide"},{href:"/guide/huggie-vs-hoop-earrings/",label:"Huggies versus hoops"},{href:"/category/jewellery/hoop-earrings/",label:"Explore hoop earrings"}]
+    },
+    {
+      slug:"tote-dimension-fit-calculator",kind:"tote",
+      title:"Tote bag dimension fit calculator",
+      seoTitle:"Tote Bag Fit Calculator for Folders and Objects | BAZZARO",
+      description:"Check your measured object's dimensions against measured usable tote space and opening width in two orientations. Use this preliminary comparison before a physical fit test.",
+      fields:[{id:"itemWidth",label:"Object short-edge width (cm)",min:0.01,max:1000,step:0.01},{id:"itemHeight",label:"Object long-edge height (cm)",min:0.01,max:1000,step:0.01},{id:"itemDepth",label:"Object thickness (cm)",min:0.01,max:1000,step:0.01},{id:"insideWidth",label:"Usable inside bag width (cm)",min:0.01,max:1000,step:0.01},{id:"insideHeight",label:"Usable inside bag height (cm)",min:0.01,max:1000,step:0.01},{id:"insideDepth",label:"Usable inside bag depth (cm)",min:0.01,max:1000,step:0.01},{id:"openingWidth",label:"Clear opening width (cm)",min:0.01,max:1000,step:0.01},{id:"margin",label:"Extra total clearance per dimension (cm)",min:0,max:100,step:0.01,value:1}],
+      note:"Enter measured usable inside dimensions and the clear opening, NOT published exterior product dimensions. No fit estimate is possible without those measurements.",
+      example:"Example: for a 24 × 32 × 3 cm folder, a measured 32 × 38 × 10 cm usable interior and 30 cm opening, with 1 cm extra clearance, portrait passes the preliminary dimensional check but landscape does not.",
+      sections:[
+        {title:"What the tool compares",text:"It checks portrait and landscape against the measured width, height, depth and opening of a bag. The extra clearance is a total allowance per relevant dimension, not an amount added separately on each side. The result reports any remaining positive or negative clearance after that allowance."},
+        {title:"Why exterior dimensions are not enough",text:"A bag can have a narrower opening than its external body. Seams, folded fabric, fasteners, straps, padding and other items reduce useful space. Measure the actual opening and the usable inside space in the way you intend to carry the item. A rigid object also needs sufficient room to enter and leave, not merely space to rest inside."},
+        {title:"Treat this as a preliminary check",text:"This simple box comparison does not model the three-dimensional insertion path, an irregular opening, curved corners, a flexible bag's changing shape, a closure or a load rating. Even if every dimension passes, test the actual object in the bag without forcing or bending it, or ask the seller to verify the fit before buying."}
+      ],
+      related:[{href:"/style-guides/will-an-a4-folder-fit-in-a-canvas-tote/",label:"A4 folder fit guide"},{href:"/style-guides/how-to-check-tote-opening-and-closure/",label:"Check tote opening and closure"},{href:"/guide/choosing-the-right-tote-size/",label:"Choosing tote size"},{href:"/category/canvas/",label:"Explore canvas totes"}]
+    },
+    {
+      slug:"corporate-gift-budget-calculator",kind:"gift",
+      title:"Corporate gifting budget calculator",
+      seoTitle:"Corporate Gift Budget Calculator in INR | BAZZARO",
+      description:"Calculate a planning ceiling per gift from your total INR budget, recipient count, spare units and confirmed or estimated non-item costs. Not a store quotation.",
+      fields:[{id:"total",label:"Total gifting budget (₹)",min:0,max:10000000,step:0.01},{id:"recipients",label:"Confirmed recipients",min:1,max:100000,step:1},{id:"reserveUnits",label:"Extra spare units you choose",min:0,max:100000,step:1,value:0},{id:"nonItemCosts",label:"Total expected non-item costs (₹)",min:0,max:10000000,step:0.01,value:0}],
+      note:"Enter your own estimates or confirmed amounts for any delivery, wrapping, tax or other charges not included in the per-item price. No BAZZARO prices, stock, discounts or shipping charges are assumed.",
+      example:"Example: ₹20,000 total, 20 recipients, 2 spare units and ₹2,000 other costs leaves ₹18,000 for 22 gifts, or a maximum planning ceiling of ₹818.18 each.",
+      sections:[
+        {title:"How to use the result",text:"The calculator subtracts the entered non-item costs from the overall budget, then divides the remainder by recipients plus spare units. The per-item ceiling is rounded down to the nearest paise so multiplying by the planned quantity does not exceed your available budget. It also reports any unallocated remainder."},
+        {title:"Decide what belongs in other costs",text:"Ask the supplier whether quoted unit prices include applicable tax, packaging, a printed message and the actual delivery arrangement. Enter additional costs once only, and make sure they refer to the entire batch rather than an individual item. If costs vary by address, estimate and reconcile the actual amounts before approval."},
+        {title:"A planning figure is not a quote",text:"The result is a budget ceiling based on the numbers you entered. It does not verify product availability, bulk pricing, customisation, final tax or delivery timing. Obtain a written quote for the actual products, quantity and scope before making a commitment. If the non-item costs alone exceed your budget, reduce the scope or seek approval for a revised budget."}
+      ],
+      related:[{href:"/style-guides/event-gifting-quantity-planning/",label:"Event gifting quantity planning"},{href:"/style-guides/how-to-compare-corporate-gift-quotes/",label:"Compare corporate gift quotations"},{href:"/style-guides/corporate-gift-sample-approval-checklist/",label:"Sample approval checklist"},{href:"/corporate-gifting/",label:"Corporate gifting enquiries"}]
+    }
+  ];
+  return pages.map(page=>({params:{planningTool:page.slug},props:{page}}));
+}
+const {page}=Astro.props;
+const breadcrumbs=breadcrumbJsonLd([{label:"Home",href:"/"},{label:"Practical buying guides",href:"/style-guides/"},{label:page.title,href:"/"+page.slug+"/"}]);
+---
+<Layout title={page.seoTitle} description={page.description} jsonLd={breadcrumbs}>
+  <div class="mx-auto max-w-4xl px-4 pb-16 pt-10 sm:px-8 md:pt-16">
+    <nav aria-label="Breadcrumb" class="text-xs text-muted"><a href="/" class="underline">Home</a> / <a href="/style-guides/" class="underline">Practical buying guides</a> / <span>{page.title}</span></nav>
+    <header class="mt-8 border-b border-line pb-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-cocoa">BAZZARO · Free planning tool</p>
+      <h1 class="mt-3 font-serif text-4xl leading-tight sm:text-6xl">{page.title}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-ink/80">{page.description}</p>
+    </header>
+    <section class="mt-8 rounded-brand border border-line bg-surface p-5 sm:p-7" data-calculator={page.kind} aria-label="Calculator">
+      <h2 class="font-serif text-3xl">Enter your own measurements or figures</h2>
+      <p class="mt-3 text-sm leading-relaxed">{page.note}</p>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        {page.fields.map(field=><div><label for={field.id} class="mb-2 block text-sm font-semibold">{field.label}</label><input id={field.id} type="number" min={field.min} max={field.max} step={field.step} value={field.value} required class="w-full min-w-0 rounded-brand border border-line bg-white px-3 py-3 text-base text-ink" inputmode={field.step===1?"numeric":"decimal"}/></div>)}
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" data-calculate class="rounded-brand bg-ink px-5 py-3 text-sm font-semibold text-white">Calculate</button>
+        <button type="button" data-clear class="rounded-brand border border-line px-5 py-3 text-sm font-semibold">Clear inputs</button>
+      </div>
+      <p data-result role="status" aria-live="polite" class="mt-5 whitespace-pre-line break-words rounded-brand border border-line bg-white p-4 text-base leading-relaxed">Enter the required values and choose Calculate.</p>
+      <p class="mt-3 text-xs text-muted">This calculation runs locally in your browser. The numbers entered here are not submitted.</p>
+      <noscript><p class="mt-3 text-sm">JavaScript is required for the calculator. The example and method below can be used manually.</p></noscript>
+    </section>
+    <section class="mt-8 rounded-brand border border-line p-5"><h2 class="font-serif text-2xl">Worked example</h2><p class="mt-3 leading-relaxed">{page.example}</p></section>
+    <div class="mt-9 space-y-8">
+      {page.sections.map(section=><section><h2 class="font-serif text-3xl">{section.title}</h2><p class="mt-3 leading-relaxed">{section.text}</p></section>)}
+    </div>
+    <section class="mt-10 border-t border-line pt-6"><h2 class="font-serif text-2xl">Related guides</h2><ul class="mt-4 space-y-2 text-sm">{page.related.map(l=><li><a href={l.href} class="text-cocoa underline">{l.label}</a></li>)}</ul><p class="mt-4 text-sm text-muted">Online checkout is temporarily paused.</p></section>
+  </div>
+</Layout>
+<script>
+import {hoopGeometry,toteFit,giftingBudget} from "@/lib/planningCalculators";
+const currency=(n:number)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(n);
+document.querySelectorAll<HTMLElement>("[data-calculator]").forEach(root=>{
+  const result=root.querySelector<HTMLElement>("[data-result]");
+  const inputs=Array.from(root.querySelectorAll<HTMLInputElement>("input"));
+  const value=(id:string)=>inputs.find(input=>input.id===id)?.valueAsNumber??NaN;
+  const display=(message:string)=>{if(result)result.textContent=message;};
+  root.querySelector("[data-clear]")?.addEventListener("click",()=>{inputs.forEach(input=>{input.value=input.defaultValue;});display("Enter the required values and choose Calculate.");});
+  root.querySelector("[data-calculate]")?.addEventListener("click",()=>{
+    if(inputs.some(input=>!input.checkValidity()||!Number.isFinite(input.valueAsNumber))){display("Enter valid numbers in all fields, within the stated ranges.");return;}
+    if(root.dataset.calculator==="hoop"){
+      const data=hoopGeometry(value("outer"),value("thickness"));
+      display(data?`Ideal calculated inner diameter: ${data.inner.toFixed(2)} mm. This is not a confirmed product measurement or a fit guarantee.`:"Outside diameter must exceed twice the radial band thickness.");
+    }else if(root.dataset.calculator==="tote"){
+      const data=toteFit(value("itemWidth"),value("itemHeight"),value("itemDepth"),value("insideWidth"),value("insideHeight"),value("insideDepth"),value("openingWidth"),value("margin"));
+      display(data?data.map(o=>`${o.name}: ${o.passes?"passes preliminary dimensions":"does not pass preliminary dimensions"}; clearance after margin: width ${o.clearance.width} cm, height ${o.clearance.height} cm, depth ${o.clearance.depth} cm, opening ${o.clearance.opening} cm.`).join("\n")+"\nA passing check is not a fit guarantee. Verify the actual insertion and closure.":"Enter positive measured dimensions and a valid clearance amount.");
+    }else if(root.dataset.calculator==="gift"){
+      const data=giftingBudget(value("total"),value("recipients"),value("reserveUnits"),value("nonItemCosts"));
+      display(data?data.shortfall>0?`Non-item costs exceed the budget by ${currency(data.shortfall)}. No amount is available for gifts.`:`Planned gifts: ${data.units}. Available item budget: ${currency(data.available)}. Maximum per gift: ${currency(data.perItem)}. Unallocated rounding remainder: ${currency(data.leftover)}. Planning estimate, not a supplier quote.`:"Enter a valid budget, whole-number quantities and non-item costs.");
+    }
+  });
+});
+</script>
