@@ -34,15 +34,15 @@ export function ProductGallery({ product, images = [] }: { product: Product; ima
   const shot = shots[bounded];
   const arrowClass = "absolute top-1/2 -translate-y-1/2 z-10 grid size-10 place-items-center rounded-full border border-line bg-white/95 text-ink shadow-sm transition hover:bg-sand disabled:opacity-35 motion-reduce:transition-none";
   return <section aria-label="Product photo gallery" className="w-full min-w-0 self-start">
-    <div className="relative aspect-[4/5] sm:aspect-square rounded-brand overflow-hidden bg-white border border-line/60 shadow-[0_14px_60px_rgba(36,28,19,.05)]" onTouchStart={e=>{start.current=e.touches[0].clientX;}} onTouchEnd={e=>{if(start.current===null)return; const delta=e.changedTouches[0].clientX-start.current; if(Math.abs(delta)>45)select(bounded+(delta<0?1:-1));start.current=null;}}>
-      <button type="button" ref={expand} aria-label="Expand image" onClick={()=>setLightbox(true)} className="absolute inset-0 group cursor-zoom-in w-full h-full p-4 sm:p-6 focus-visible:ring-2 focus-visible:ring-brand">
+    <div className="relative aspect-square rounded-md overflow-hidden bg-white border border-line/60" onTouchStart={e=>{start.current=e.touches[0].clientX;}} onTouchEnd={e=>{if(start.current===null)return; const delta=e.changedTouches[0].clientX-start.current; if(Math.abs(delta)>45)select(bounded+(delta<0?1:-1));start.current=null;}}>
+      <button type="button" ref={expand} aria-label="Expand image" onClick={()=>setLightbox(true)} className="absolute inset-0 group cursor-zoom-in w-full h-full p-2 sm:p-3 focus-visible:ring-2 focus-visible:ring-brand">
         <img key={shot.src} src={shot.src} alt={shot.label} loading="eager" decoding="async" className="h-full w-full object-contain pdp-image-enter" />
         <span className="absolute right-4 bottom-4 grid size-10 place-items-center rounded-full border border-line bg-white/95 text-ink shadow-sm"><Maximize2 size={17}/></span>
       </button>
       {shots.length>1 && <><button type="button" onClick={()=>select(bounded-1)} disabled={bounded===0} aria-label="Previous image" className={cn(arrowClass,"left-3")}><ChevronLeft size={20}/></button><button type="button" onClick={()=>select(bounded+1)} disabled={bounded===shots.length-1} aria-label="Next image" className={cn(arrowClass,"right-3")}><ChevronRight size={20}/></button></>}
     </div>
     <div className="flex justify-between items-center gap-3 mt-3 text-xs text-muted" aria-live="polite"><span>{shot.caption}</span><span className="tabular-nums">{bounded+1} / {shots.length}</span></div>
-    <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 xl:grid-cols-6 gap-2 mt-4" aria-label="All product views">
+    <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 gap-2 mt-4" aria-label="All product views">
       {shots.map((item,i)=><button type="button" key={item.src} onClick={()=>select(i)} aria-label={`Go to slide ${i+1}: ${item.caption}`} aria-pressed={i===bounded} className={cn("relative aspect-square p-1 bg-white rounded-brand border-2 overflow-hidden transition-colors motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-brand",i===bounded?"border-brand-cocoa":"border-line/60 hover:border-brand-cocoa/50")}><img src={item.src} alt={item.label} loading="lazy" decoding="async" className="h-full w-full object-contain"/></button>)}
     </div>
     {lightbox&&<div role="dialog" aria-modal="true" aria-label="High-resolution image viewer" className="fixed inset-0 z-[120] flex flex-col bg-black/95 text-white p-4" onClick={dismiss}>

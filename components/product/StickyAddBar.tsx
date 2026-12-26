@@ -54,9 +54,9 @@ export function StickyAddBar({ product, image }: { product: Product; image?: str
         <button
           type="button"
           onClick={add}
-          className="border border-line bg-surface text-ink text-micro uppercase tracking-wider font-semibold rounded-brand px-3 py-2.5 active:scale-95 transition-all cursor-pointer"
+          className="border border-brand-cocoa bg-brand-cocoa text-white text-micro uppercase tracking-wider font-semibold rounded-md px-4 py-3 active:scale-95 transition-all cursor-pointer"
         >
-          Add
+          Add to Bag
         </button>
       </div>
     </div>

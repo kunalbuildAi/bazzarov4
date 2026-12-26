@@ -5,10 +5,10 @@ export function PdpSections({ product }: { product: Product }) {
 
 
   return (
-    <div className="mt-6 border-t border-ink/15">
-      <details className="group border-b border-ink/15 py-5" open>
+    <div className="border border-line/80 rounded-md bg-white px-4">
+      <details className="group border-b border-ink/15 py-4" open>
         <summary className="flex items-center justify-between cursor-pointer list-none">
-          <span className="text-[11px] uppercase tracking-widest-plus">Description</span>
+          <span className="text-[11px] uppercase tracking-wide font-bold">Product description</span>
           <span
             className="text-ink/60 group-open:rotate-45 transition-transform text-xl leading-none"
             aria-hidden="true"
@@ -21,9 +21,9 @@ export function PdpSections({ product }: { product: Product }) {
         </div>
       </details>
 
-      <details className="group border-b border-ink/15 py-5">
+      <details className="group border-b border-ink/15 py-4">
         <summary className="flex items-center justify-between cursor-pointer list-none">
-          <span className="text-[11px] uppercase tracking-widest-plus">Details & Care</span>
+          <span className="text-[11px] uppercase tracking-wide font-bold">Details & Care</span>
           <span
             className="text-ink/60 group-open:rotate-45 transition-transform text-xl leading-none"
             aria-hidden="true"
@@ -38,9 +38,9 @@ export function PdpSections({ product }: { product: Product }) {
         </ul>
       </details>
 
-      <details className="group border-b border-ink/15 py-5">
+      <details className="group border-b border-ink/15 py-4">
         <summary className="flex items-center justify-between cursor-pointer list-none">
-          <span className="text-[11px] uppercase tracking-widest-plus">Specs</span>
+          <span className="text-[11px] uppercase tracking-wide font-bold">Additional details</span>
           <span
             className="text-ink/60 group-open:rotate-45 transition-transform text-xl leading-none"
             aria-hidden="true"
@@ -77,9 +77,9 @@ export function PdpSections({ product }: { product: Product }) {
       </details>
 
       {/* AEO / Answer Engine Q&A Section */}
-      <details className="group border-b border-ink/15 py-5">
+      <details className="group border-b border-ink/15 py-4">
         <summary className="flex items-center justify-between cursor-pointer list-none">
-          <span className="text-[11px] uppercase tracking-widest-plus">Authenticity & Delivery FAQ</span>
+          <span className="text-[11px] uppercase tracking-wide font-bold">FAQs & Delivery</span>
           <span
             className="text-ink/60 group-open:rotate-45 transition-transform text-xl leading-none"
             aria-hidden="true"
