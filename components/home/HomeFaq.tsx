@@ -27,7 +27,7 @@ export const HOME_FAQ: HomeFaqItem[] = [
   },
   {
     q: "How do exchanges work?",
-    a: "Eligible items can be exchanged or returned for store credit within 7 days. Contact concierge@bazzaro.in with your order number and see Shipping & Returns for the full policy.",
+    a: "Eligible items can be exchanged or returned for store credit within 7 days. Contact hello@bazzaro.in with your order number and see Shipping & Returns for the full policy.",
   },
 ];
 

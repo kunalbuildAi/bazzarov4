@@ -20,6 +20,7 @@ import { NotifyMe } from "@/components/product/NotifyMe";
 import { formatPrice } from "@/lib/format";
 import { isInStock } from "@/lib/inventory";
 import { Product, Category, SubCategory, Brand, Collection } from "@/lib/types";
+import { galleryViewLabel } from "@/lib/productPhotos";
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
@@ -64,15 +65,15 @@ export function ProductPageView({
       <Container>
         <Breadcrumbs items={breadcrumbItems.slice(0, -1)} />
 
-        <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] gap-10 lg:gap-16 mt-6 md:mt-8">
+        <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] gap-8 lg:gap-12 mt-6 md:mt-8 pdp-enter">
           <ProductGallery product={product} images={galleryImages} />
 
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="border-y border-line/70 py-6">
+          <div className="lg:self-start bg-surface rounded-brand border border-line/60 px-5 sm:px-7 lg:px-9 pb-8">
+            <div className="border-b border-line/70 py-6">
               <div className="flex items-start justify-between gap-5">
                 <div>
                   <p className="mb-2 text-xs text-muted">
-                    {brand ? brand.name : category?.name ?? "BAZZARO"}
+                    BAZZARO
                   </p>
                   <h1 className="font-serif text-[clamp(2rem,3.2vw,3rem)] leading-[1.03] tracking-tight text-ink font-medium">
                     {product.name}
@@ -145,7 +146,7 @@ export function ProductPageView({
             <div className="my-6 p-4 bg-surface/40 border border-line/80 space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-line/50">
                 <span className="text-micro uppercase tracking-widest text-brand-cocoa font-semibold">
-                  Atelier Technical Specifications
+                  Product specifications
                 </span>
               </div>
 
@@ -185,36 +186,22 @@ export function ProductPageView({
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] gap-10 lg:gap-16 mt-16 md:mt-20">
-          <div className="border-t border-line/70 pt-6">
-            <p className="micro-label text-brand-cocoa">The Details</p>
-            <p className="mt-3 max-w-xl font-serif text-2xl md:text-3xl text-ink leading-snug font-normal">
-              Chosen for how it moves through a real day, not just how it looks on a shelf.
-            </p>
+        <div className="grid items-center lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] gap-8 lg:gap-14 mt-14 md:mt-20 border-y border-line/60 py-10 md:py-14">
+          <div className="grid grid-cols-2 gap-3">
+            {galleryImages.slice(1,3).map((src,index)=>(<figure key={src} className="bg-white p-3 rounded-brand border border-line/60 overflow-hidden"><div className="aspect-[4/5]"><img src={src} alt={`${product.name}, additional catalogue view ${index+2}`} loading="lazy" decoding="async" className="h-full w-full object-contain"/></div><figcaption className="text-xs text-muted mt-2">{galleryViewLabel(product.slug,src)}</figcaption></figure>))}
           </div>
-          <PdpSections product={product} />
+          <div>
+            <p className="micro-label text-brand-cocoa">BAZZARO · THE DETAILS</p>
+            <h2 className="mt-3 font-serif text-3xl md:text-4xl text-ink leading-tight">A closer look</h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">Explore the design, measurements and care information before choosing your piece.</p>
+            <PdpSections product={product} />
+          </div>
         </div>
 
-        {/* The maker card */}
         {brand && (
-          <div className="mt-16 md:mt-20">
-            <Reveal>
-              <div className="border border-line bg-surface p-6 md:p-10">
-                <span className="micro-label text-brand-cocoa">
-                  The Atelier Maker
-                </span>
-                <p className="font-serif text-2xl md:text-3xl mt-2 text-ink">{brand.tagline}</p>
-                <p className="text-sm text-muted font-light mt-3 max-w-[640px] leading-relaxed">
-                  {brand.description}
-                </p>
-                <Link
-                  href={`/brand/${brand.slug}/`}
-                  className="link-underline mt-5 inline-block micro-label text-brand-cocoa hover:text-ink transition-colors"
-                >
-                  Shop {brand.name} →
-                </Link>
-              </div>
-            </Reveal>
+          <div className="mt-12 grid md:grid-cols-[1fr_1fr] items-center gap-6 md:gap-12 bg-surface border border-line/60 rounded-brand overflow-hidden p-5 md:p-8">
+            <figure className="bg-white rounded-brand overflow-hidden p-3"><div className="aspect-[4/3]"><img src={galleryImages[galleryImages.length-1]} alt={`${product.name}, catalogue detail`} loading="lazy" decoding="async" className="h-full w-full object-contain"/></div><figcaption className="text-xs text-muted mt-2">{galleryViewLabel(product.slug,galleryImages[galleryImages.length-1])}</figcaption></figure>
+            <div><span className="micro-label text-brand-cocoa">BAZZARO</span><h2 className="font-serif text-3xl mt-3">Everyday style, thoughtfully chosen.</h2><p className="text-sm text-muted leading-relaxed mt-3">Explore our collection of jewellery and printed canvas carry. Consult each product's listed specifications and care information.</p><Link href={`/category/${product.categorySlug}/`} className="mt-5 inline-block micro-label text-brand-cocoa underline">Explore the collection →</Link></div>
           </div>
         )}
 
@@ -246,7 +233,7 @@ export function ProductPageView({
               <div className="flex items-center gap-2 mb-6">
                 
                 <h2 className="font-serif text-2xl sm:text-3xl text-ink font-light tracking-wide">
-                  COMPLEMENTARY OBJECTS
+                  You may also like
                 </h2>
               </div>
             </Reveal>

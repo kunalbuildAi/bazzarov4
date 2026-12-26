@@ -77,7 +77,7 @@ export function ShippingPageView() {
               We want you to treasure your BAZZARO edition for life. If a piece does not suit you, request an exchange or store credit within 7 days of delivery.
             </p>
             <p className="mt-2">
-              To request an exchange or store credit, email <a href="mailto:concierge@bazzaro.in" className="text-cocoa underline">concierge@bazzaro.in</a> or message our WhatsApp desk with your Order ID. Our team will confirm eligibility and pickup instructions.
+              To request an exchange or store credit, email <a href="mailto:hello@bazzaro.in" className="text-cocoa underline">hello@bazzaro.in</a> or message our WhatsApp desk with your Order ID. Our team will confirm eligibility and pickup instructions.
             </p>
           </section>
         </div>

@@ -36,7 +36,7 @@ export function CampaignHero({ fromPrice }: { fromPrice: number }) {
               </Link> : null;
             })}
           </div>
-          <span className="absolute bottom-3 left-3 rounded-brand bg-white/95 px-2.5 py-1 text-[10px] text-muted">AI-assisted studio views</span>
+          <span className="absolute bottom-3 left-3 rounded-brand bg-white/95 px-2.5 py-1 text-[10px] text-muted">Studio illustrations</span>
         </div>
       </div>
     </section>

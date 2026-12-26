@@ -97,7 +97,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: "How do I initiate a return?",
-        a: "Reach out to concierge@bazzaro.in or message our WhatsApp desk with your order number. We will arrange a complimentary insured courier pickup directly from your doorstep.",
+        a: "Reach out to hello@bazzaro.in or message our WhatsApp desk with your order number. We will arrange a complimentary insured courier pickup directly from your doorstep.",
       },
     ],
   },

@@ -528,3 +528,10 @@ h3,
   scrollbar-width: none;
 }
 
+
+/* Product detail: restrained, accessible motion; complete product framing. */
+@keyframes pdp-appear { from { opacity: .45; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pdp-photo { from { opacity: .55; } to { opacity: 1; } }
+.pdp-enter { animation: pdp-appear .45s ease-out both; }
+.pdp-image-enter { animation: pdp-photo .22s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .pdp-enter, .pdp-image-enter { animation: none; } }

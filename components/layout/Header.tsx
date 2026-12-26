@@ -297,7 +297,7 @@ export function Header({
 
         <div className="border-t border-white/10 pt-6 text-micro uppercase tracking-widest text-ivory/60 flex items-center justify-between">
           <span>Free delivery above ₹999</span>
-          <span>concierge@bazzaro.in</span>
+          <span>hello@bazzaro.in</span>
         </div>
       </aside>
 

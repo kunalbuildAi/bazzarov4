@@ -17,7 +17,7 @@ export function GiftingStrip() {
               return photo ? <img key={slug} src={photo.primary} alt={photo.alt} width="1120" height="1493" className="h-full max-h-[520px] w-full bg-white object-contain" loading="lazy" /> : null;
             })}
           </div>
-          <span className="absolute bottom-3 left-3 bg-white/90 rounded px-2 py-1 text-[10px] text-muted">AI-assisted studio views; packaging on enquiry</span>
+          <span className="absolute bottom-3 left-3 bg-white/90 rounded px-2 py-1 text-[10px] text-muted">Studio illustrations; packaging on enquiry</span>
         </div>
         <div className="px-4 sm:px-6 lg:px-14 py-12 md:py-16 flex flex-col justify-center">
           <h2 id="gifting-title" className="display mt-3 text-[clamp(2.2rem,5vw,4.25rem)]">
@@ -35,10 +35,10 @@ export function GiftingStrip() {
               Explore corporate gifting
             </Link>
             <a
-              href="mailto:concierge@bazzaro.in?subject=Corporate%20gifting%20enquiry"
+              href="mailto:hello@bazzaro.in?subject=Corporate%20gifting%20enquiry"
               className="font-sans text-sm text-canvas underline underline-offset-4 decoration-canvas/40 hover:decoration-canvas transition-colors"
             >
-              concierge@bazzaro.in
+              hello@bazzaro.in
             </a>
           </div>
         </div>

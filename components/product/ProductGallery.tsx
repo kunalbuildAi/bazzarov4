@@ -1,385 +1,53 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
-import Image from "next/image";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Maximize2,
-  X,
-  ZoomIn,
-  ZoomOut,
-} from "lucide-react";
-import { Product } from "@/lib/types";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
+import type { Product } from "@/lib/types";
 import { cn } from "@/lib/cn";
-import { isStudioPhoto } from "@/lib/productPhotos";
+import { galleryViewLabel } from "@/lib/productPhotos";
 
-export function ProductGallery({
-  product,
-  images = [],
-}: {
-  product: Product;
-  images?: string[];
-}) {
-  const shots = images.length
-    ? images.map((src, i) => ({
-        src,
-        label: src === product.primaryImagePath && product.primaryImageAlt ? product.primaryImageAlt : `Reference image ${i + 1} for ${product.name}`,
-        indexStr: String(i + 1).padStart(2, "0"),
-      }))
-    : [];
-
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
-  const [lightboxZoom, setLightboxZoom] = useState(1);
-
-  // Mobile carousel scroll tracker
-  const mobileSliderRef = useRef<HTMLDivElement>(null);
-
-  const openLightbox = (index: number) => {
-    setLightboxIndex(index);
-    setLightboxZoom(1);
-    setLightboxOpen(true);
-  };
-
-  const closeLightbox = useCallback(() => {
-    setLightboxOpen(false);
-    setLightboxZoom(1);
-  }, []);
-
-  // Keyboard navigation & body scroll lock for lightbox
+export function ProductGallery({ product, images = [] }: { product: Product; images?: string[] }) {
+  const shots = images.map((src, i) => ({ src, label: src === product.primaryImagePath && product.primaryImageAlt ? product.primaryImageAlt : `${product.name}, view ${i + 1}`, caption: galleryViewLabel(product.slug, src) }));
+  const [active, setActive] = useState(0);
+  const [lightbox, setLightbox] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  const start = useRef<number | null>(null);
+  const expand = useRef<HTMLButtonElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
+  const bounded = Math.min(active, Math.max(0, shots.length - 1));
+  const select = useCallback((index: number) => { setActive(Math.max(0, Math.min(shots.length - 1, index))); setZoom(1); }, [shots.length]);
+  const dismiss = useCallback(() => { setLightbox(false); setZoom(1); expand.current?.focus(); }, []);
   useEffect(() => {
-    if (!lightboxOpen) return;
-
-    const originalOverflow = document.body.style.overflow;
+    if (!lightbox) return;
+    const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") {
-        setLightboxIndex((i) => Math.max(0, i - 1));
-        setLightboxZoom(1);
-      }
-      if (e.key === "ArrowRight") {
-        setLightboxIndex((i) => Math.min(shots.length - 1, i + 1));
-        setLightboxZoom(1);
-      }
+    close.current?.focus();
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismiss();
+      if (event.key === "ArrowLeft") select(bounded - 1);
+      if (event.key === "ArrowRight") select(bounded + 1);
     };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [lightboxOpen, closeLightbox, shots.length]);
-
-  // Handle mobile horizontal scroll snapping updates
-  const handleMobileScroll = () => {
-    if (!mobileSliderRef.current) return;
-    const { scrollLeft, clientWidth } = mobileSliderRef.current;
-    if (clientWidth === 0) return;
-    const newIndex = Math.round(scrollLeft / clientWidth);
-    if (newIndex !== activeSlide && newIndex >= 0 && newIndex < shots.length) {
-      setActiveSlide(newIndex);
-    }
-  };
-
-  const scrollMobileTo = (index: number) => {
-    if (!mobileSliderRef.current) return;
-    mobileSliderRef.current.scrollTo({
-      left: index * mobileSliderRef.current.clientWidth,
-      behavior: "smooth",
-    });
-    setActiveSlide(index);
-  };
-
-  if (!shots.length || product.copyReviewStatus === "image-mismatch") return <div className="flex aspect-[4/5] items-center justify-center rounded-brand bg-sand p-8 text-center text-muted">Product imagery is being verified.</div>;
-
-  return (
-    <div className="w-full">
-      {/* ========================================================
-          1. DESKTOP VIEW (lg+): Zara Signature Continuous Editorial Stack
-          ======================================================== */}
-      <div className="hidden lg:flex flex-col gap-5">
-        {/* 2-Image Grid (Zara Signature 2-Column Desktop Architecture) */}
-        <div className={cn("grid gap-3.5 lg:gap-4", shots.length === 1 ? "grid-cols-1" : "grid-cols-2")}>
-          {shots.map((shot, i) => (
-            <div
-              key={`grid-${shot.label}-${i}`}
-              className={cn(
-                "group relative w-full aspect-[2/3] rounded-brand overflow-hidden bg-ink/5 border border-ink/10",
-                "shadow-[0_4px_24px_rgba(20,18,15,0.04)] cursor-zoom-in select-none"
-              )}
-              onClick={() => openLightbox(i)}
-            >
-              {/* Floating Micro Badge / Index */}
-              <div className="absolute top-3.5 inset-x-3.5 z-10 flex items-center justify-between pointer-events-none">
-                {i === 0 ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-brand bg-canvas/90 border border-ink/10 text-micro uppercase tracking-[0.18em] text-ink/80 font-medium">
-                    
-                    <span>{isStudioPhoto(shot.src) ? "AI-assisted studio view" : "Product reference"}</span>
-                  </span>
-                ) : (
-                  <span className="text-micro font-sans tabular-nums tracking-widest text-ink/60 bg-canvas/80 px-2 py-0.5 rounded-brand border border-ink/10">
-                    {shot.indexStr}
-                  </span>
-                )}
-
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openLightbox(i);
-                  }}
-                  aria-label={`Expand view ${i + 1}`}
-                  className="size-7 rounded-full bg-canvas/90 hover:bg-canvas text-ink hover:text-red border border-ink/10 flex items-center justify-center transition-all duration-200 group-hover:scale-110 pointer-events-auto opacity-0 group-hover:opacity-100"
-                >
-                  <Maximize2 size={11} strokeWidth={1.75} />
-                </button>
-              </div>
-
-              {/* Full-bleed Photo with subtle luxury hover scale */}
-              {shot.src ? (
-                <Image
-                  src={shot.src}
-                  alt={shot.label}
-                  fill
-                  priority={i < 2}
-                  sizes="(max-width: 1280px) 30vw, 380px"
-                  className="object-contain bg-white"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center text-ink/40 gap-2">
-                  <span className="font-serif text-xl">{product.name}</span>
-                  <span className="text-micro uppercase tracking-widest">
-                    View {i + 1}
-                  </span>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ========================================================
-          2. MOBILE VIEW (<lg): Zara Full-Bleed Swipe Carousel with Segmented Dash
-          ======================================================== */}
-      <div className="flex lg:hidden flex-col gap-3">
-        {/* Full-bleed Horizontal Swipe Reel */}
-        <div
-          ref={mobileSliderRef}
-          onScroll={handleMobileScroll}
-          className="relative w-full aspect-[4/5] rounded-brand overflow-hidden flex snap-x snap-mandatory overflow-x-auto scrollbar-none bg-ink/5 border border-ink/10 shadow-[0_4px_20px_rgba(20,18,15,0.06)]"
-        >
-          {shots.map((shot, i) => (
-            <div
-              key={`mob-slide-${i}`}
-              className="relative min-w-full h-full snap-center cursor-zoom-in"
-              onClick={() => openLightbox(i)}
-            >
-              {shot.src ? (
-                <Image
-                  src={shot.src}
-                  alt={shot.label}
-                  fill
-                  priority={i === 0}
-                  sizes="100vw"
-                  className="object-contain bg-white"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center text-ink/40 gap-2">
-                  <span className="font-serif text-2xl">{product.name}</span>
-                </div>
-              )}
-            </div>
-          ))}
-
-          {/* Top Overlays */}
-          <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between pointer-events-none">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-brand bg-canvas/90 border border-ink/10 text-micro uppercase tracking-[0.16em] text-ink/80 font-medium">
-              {isStudioPhoto(shots[activeSlide]?.src) ? "AI-assisted studio view" : "Product reference"}
-            </span>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                openLightbox(activeSlide);
-              }}
-              aria-label="Expand image"
-              className="size-8 rounded-full bg-canvas/90 text-ink border border-ink/10 flex items-center justify-center pointer-events-auto"
-            >
-              <Maximize2 size={12} />
-            </button>
-          </div>
-        </div>
-
-        {/* Zara Signature Segmented Dash Progress Bar */}
-        <div className="flex items-center justify-between gap-4 px-1 pt-1">
-          <div className="flex items-center gap-1.5 flex-1">
-            {shots.map((_, i) => (
-              <button
-                key={`mob-dash-${i}`}
-                type="button"
-                aria-label={`Go to slide ${i + 1}`}
-                onClick={() => scrollMobileTo(i)}
-                className={cn(
-                  "h-1 rounded-full transition-all duration-300 flex-1",
-                  activeSlide === i ? "bg-ink" : "bg-ink/20"
-                )}
-              />
-            ))}
-          </div>
-
-          <span className="text-micro font-sans tabular-nums tracking-widest text-ink/60 uppercase shrink-0">
-            {String(activeSlide + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}
-          </span>
-        </div>
-      </div>
-
-      {shots.some(shot => isStudioPhoto(shot.src)) && <p className="mt-3 text-xs text-muted">First photo uses an AI-assisted white-background studio visual. View the original reference beside it for product details.</p>}
-      {/* ========================================================
-          3. FULLSCREEN HIGH-RES LIGHTBOX
-          ======================================================== */}
-      {lightboxOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="High-resolution image viewer"
-          className="fixed inset-0 z-[120] flex flex-col bg-ink/95 text-ivory animate-in fade-in duration-200 select-none"
-          onClick={closeLightbox}
-        >
-          {/* Header Bar */}
-          <div
-            className="flex items-center justify-between px-6 py-4 border-b border-line/10 shrink-0"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-3">
-              <span className="font-serif text-lg tracking-wide">{product.name}</span>
-              <span className="text-[11px] font-sans tabular-nums tracking-widest text-ivory/50 uppercase">
-                [{String(lightboxIndex + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}]
-              </span>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="flex items-center rounded-full border border-line/20 bg-canvas/5 p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setLightboxZoom((z) => Math.max(1, z - 0.5))}
-                  disabled={lightboxZoom <= 1}
-                  aria-label="Zoom out"
-                  className="p-1.5 rounded-full text-ivory/70 hover:text-ivory disabled:opacity-30 transition-colors"
-                >
-                  <ZoomOut size={15} />
-                </button>
-                <span className="px-2 text-[11px] font-sans tabular-nums text-ivory/80">
-                  {Math.round(lightboxZoom * 100)}%
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setLightboxZoom((z) => Math.min(3, z + 0.5))}
-                  disabled={lightboxZoom >= 3}
-                  aria-label="Zoom in"
-                  className="p-1.5 rounded-full text-ivory/70 hover:text-ivory disabled:opacity-30 transition-colors"
-                >
-                  <ZoomIn size={15} />
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={closeLightbox}
-                aria-label="Close fullscreen lightbox"
-                className="size-9 rounded-full bg-canvas/10 hover:bg-canvas/20 flex items-center justify-center text-ivory transition-colors"
-              >
-                <X size={18} strokeWidth={1.75} />
-              </button>
-            </div>
-          </div>
-
-          {/* Main Inspection Stage */}
-          <div
-            className="relative flex-1 flex items-center justify-center p-4 md:p-10 overflow-hidden"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) closeLightbox();
-            }}
-          >
-            {shots[lightboxIndex].src && (
-              <div
-                className={cn(
-                  "relative max-h-[82vh] max-w-[85vw] transition-transform duration-200 ease-out",
-                  lightboxZoom > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
-                )}
-                style={{ transform: `scale(${lightboxZoom})` }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightboxZoom((z) => (z > 1 ? 1 : 2));
-                }}
-              >
-                <Image
-                  src={shots[lightboxIndex].src!}
-                  alt={shots[lightboxIndex].label}
-                  width={1400}
-                  height={2100}
-                  unoptimized
-                  priority
-                  className="max-h-[82vh] w-auto object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
-                />
-              </div>
-            )}
-
-            {/* Left / Right Navigation */}
-            {lightboxIndex > 0 && (
-              <button
-                type="button"
-                aria-label="Previous image"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightboxIndex((i) => Math.max(0, i - 1));
-                  setLightboxZoom(1);
-                }}
-                className="absolute left-6 top-1/2 -translate-y-1/2 size-12 rounded-full bg-canvas/10 hover:bg-canvas/25 flex items-center justify-center text-ivory transition-colors border border-line/10"
-              >
-                <ChevronLeft size={22} strokeWidth={1.5} />
-              </button>
-            )}
-
-            {lightboxIndex < shots.length - 1 && (
-              <button
-                type="button"
-                aria-label="Next image"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightboxIndex((i) => Math.min(shots.length - 1, i + 1));
-                  setLightboxZoom(1);
-                }}
-                className="absolute right-6 top-1/2 -translate-y-1/2 size-12 rounded-full bg-canvas/10 hover:bg-canvas/25 flex items-center justify-center text-ivory transition-colors border border-line/10"
-              >
-                <ChevronRight size={22} strokeWidth={1.5} />
-              </button>
-            )}
-          </div>
-
-          {/* Minimal Bottom Segment Indicator */}
-          <div className="flex justify-center items-center gap-2 py-4 border-t border-line/10 px-4 bg-ink/80 shrink-0">
-            {shots.map((_, i) => (
-              <button
-                key={`lb-dot-${i}`}
-                type="button"
-                aria-label={`Jump to image ${i + 1}`}
-                onClick={() => {
-                  setLightboxIndex(i);
-                  setLightboxZoom(1);
-                }}
-                className={cn(
-                  "h-1 rounded-full transition-all duration-200",
-                  lightboxIndex === i ? "w-8 bg-canvas" : "w-3 bg-canvas/25 hover:bg-canvas/50"
-                )}
-              />
-            ))}
-          </div>
-        </div>
-      )}
+    window.addEventListener("keydown", key);
+    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", key); };
+  }, [lightbox, bounded, select, dismiss]);
+  if (!shots.length || product.copyReviewStatus === "image-mismatch") return <div className="grid aspect-square place-items-center rounded-brand bg-sand p-8 text-center text-muted">Product imagery is being verified.</div>;
+  const shot = shots[bounded];
+  const arrowClass = "absolute top-1/2 -translate-y-1/2 z-10 grid size-10 place-items-center rounded-full border border-line bg-white/95 text-ink shadow-sm transition hover:bg-sand disabled:opacity-35 motion-reduce:transition-none";
+  return <section aria-label="Product photo gallery" className="w-full min-w-0 self-start">
+    <div className="relative aspect-[4/5] sm:aspect-square rounded-brand overflow-hidden bg-white border border-line/60 shadow-[0_14px_60px_rgba(36,28,19,.05)]" onTouchStart={e=>{start.current=e.touches[0].clientX;}} onTouchEnd={e=>{if(start.current===null)return; const delta=e.changedTouches[0].clientX-start.current; if(Math.abs(delta)>45)select(bounded+(delta<0?1:-1));start.current=null;}}>
+      <button type="button" ref={expand} aria-label="Expand image" onClick={()=>setLightbox(true)} className="absolute inset-0 group cursor-zoom-in w-full h-full p-4 sm:p-6 focus-visible:ring-2 focus-visible:ring-brand">
+        <img key={shot.src} src={shot.src} alt={shot.label} loading="eager" decoding="async" className="h-full w-full object-contain pdp-image-enter" />
+        <span className="absolute right-4 bottom-4 grid size-10 place-items-center rounded-full border border-line bg-white/95 text-ink shadow-sm"><Maximize2 size={17}/></span>
+      </button>
+      {shots.length>1 && <><button type="button" onClick={()=>select(bounded-1)} disabled={bounded===0} aria-label="Previous image" className={cn(arrowClass,"left-3")}><ChevronLeft size={20}/></button><button type="button" onClick={()=>select(bounded+1)} disabled={bounded===shots.length-1} aria-label="Next image" className={cn(arrowClass,"right-3")}><ChevronRight size={20}/></button></>}
     </div>
-  );
+    <div className="flex justify-between items-center gap-3 mt-3 text-xs text-muted" aria-live="polite"><span>{shot.caption}</span><span className="tabular-nums">{bounded+1} / {shots.length}</span></div>
+    <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 xl:grid-cols-6 gap-2 mt-4" aria-label="All product views">
+      {shots.map((item,i)=><button type="button" key={item.src} onClick={()=>select(i)} aria-label={`Go to slide ${i+1}: ${item.caption}`} aria-pressed={i===bounded} className={cn("relative aspect-square p-1 bg-white rounded-brand border-2 overflow-hidden transition-colors motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-brand",i===bounded?"border-brand-cocoa":"border-line/60 hover:border-brand-cocoa/50")}><img src={item.src} alt={item.label} loading="lazy" decoding="async" className="h-full w-full object-contain"/></button>)}
+    </div>
+    {lightbox&&<div role="dialog" aria-modal="true" aria-label="High-resolution image viewer" className="fixed inset-0 z-[120] flex flex-col bg-black/95 text-white p-4" onClick={dismiss}>
+      <div className="flex items-center justify-between gap-3 pb-4" onClick={e=>e.stopPropagation()}><span className="text-sm">{bounded+1} / {shots.length} · {shot.caption}</span><div className="flex items-center gap-3"><button type="button" aria-label="Zoom out" disabled={zoom<=1} onClick={()=>setZoom(z=>Math.max(1,z-.5))}><ZoomOut/></button><button type="button" aria-label="Zoom in" disabled={zoom>=3} onClick={()=>setZoom(z=>Math.min(3,z+.5))}><ZoomIn/></button><button type="button" ref={close} aria-label="Close fullscreen lightbox" onClick={dismiss}><X/></button></div></div>
+      <div className="relative flex-1 min-h-0 overflow-auto grid place-items-center" onClick={e=>e.stopPropagation()}><img src={shot.src} alt={shot.label} className="max-h-[80vh] max-w-full object-contain" style={{transform:`scale(${zoom})`}}/><button type="button" aria-label="Previous image" onClick={()=>select(bounded-1)} disabled={bounded===0} className="absolute left-1 top-1/2 rounded-full bg-black/50 p-3 disabled:opacity-30"><ChevronLeft/></button><button type="button" aria-label="Next image" onClick={()=>select(bounded+1)} disabled={bounded===shots.length-1} className="absolute right-1 top-1/2 rounded-full bg-black/50 p-3 disabled:opacity-30"><ChevronRight/></button></div>
+    </div>}
+  </section>;
 }

@@ -120,10 +120,10 @@ export function Footer() {
             <div className="mt-8 text-sm">
               <p className="font-sans text-[13px] font-extrabold uppercase tracking-[0.06em]">Contact us</p>
               <a
-                href="mailto:concierge@bazzaro.in"
+                href="mailto:hello@bazzaro.in"
                 className="mt-1.5 inline-block text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-brand"
               >
-                concierge@bazzaro.in
+                hello@bazzaro.in
               </a>
             </div>
           </div>

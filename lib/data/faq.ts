@@ -64,7 +64,7 @@ export const FAQ_DATA: FAQCategory[] = [
       },
       {
         q: "Are company monograms and custom foils available?",
-        a: "Yes. For corporate commissions, we offer custom hot-stamped metallic foil logos on our linen boxes and custom embroidery or screenprinting on tote silhouettes. Contact concierge@bazzaro.in for our editorial lookbook and tiers.",
+        a: "Yes. For corporate commissions, we offer custom hot-stamped metallic foil logos on our linen boxes and custom embroidery or screenprinting on tote silhouettes. Contact hello@bazzaro.in for our editorial lookbook and tiers.",
       },
     ],
   },
@@ -94,7 +94,7 @@ export const FAQ_DATA: FAQCategory[] = [
       },
       {
         q: "How do I request an exchange or store credit?",
-        a: "Reach out to concierge@bazzaro.in or message our WhatsApp desk with your order number. Our team will confirm eligibility and pickup instructions.",
+        a: "Reach out to hello@bazzaro.in or message our WhatsApp desk with your order number. Our team will confirm eligibility and pickup instructions.",
       },
     ],
   },

@@ -103,7 +103,7 @@ export function organizationJsonLd() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      email: "concierge@bazzaro.in",
+      email: "hello@bazzaro.in",
       availableLanguage: ["English", "Hindi"],
       areaServed: "IN",
     },

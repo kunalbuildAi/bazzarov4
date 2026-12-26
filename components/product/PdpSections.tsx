@@ -5,7 +5,7 @@ export function PdpSections({ product }: { product: Product }) {
 
 
   return (
-    <div className="mt-12 border-t border-ink/15">
+    <div className="mt-6 border-t border-ink/15">
       <details className="group border-b border-ink/15 py-5" open>
         <summary className="flex items-center justify-between cursor-pointer list-none">
           <span className="text-[11px] uppercase tracking-widest-plus">Description</span>

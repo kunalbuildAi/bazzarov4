@@ -63,7 +63,7 @@ export function PrivacyPageView() {
               Patrons maintain full rights to inspect, update, or request the irrevocable deletion of their profile and order history from our marketing ledger. For inquiries or data assistance, contact our Concierge Desk at:
             </p>
             <div className="mt-4 p-4 border border-line bg-surface rounded-none font-sans text-xs text-cocoa">
-              <p>Email: concierge@bazzaro.in</p>
+              <p>Email: hello@bazzaro.in</p>
               <p className="mt-1">Studio Coordinates: BAZZARO Atelier, Karnataka, India</p>
             </div>
           </section>

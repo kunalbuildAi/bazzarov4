@@ -112,7 +112,7 @@ export function ProductCard({
         <p className="line-clamp-2 min-h-[2.6em] font-sans text-[13px] leading-snug text-ink sm:text-sm">
           {product.name}
         </p>
-        {studio && <span className="mt-1 text-[10px] text-muted">AI-assisted studio view</span>}
+        {studio && <span className="mt-1 text-[10px] text-muted">Studio illustration</span>}
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-sans text-sm font-bold text-ink sm:text-[15px]">
             {formatPrice(product.price, product.currency)}

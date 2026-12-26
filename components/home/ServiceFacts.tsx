@@ -26,8 +26,8 @@ const FACTS = [
   {
     icon: Mail,
     title: "Real people",
-    body: "Questions about an order or a gift? Write to concierge@bazzaro.in.",
-    href: "mailto:concierge@bazzaro.in",
+    body: "Questions about an order or a gift? Write to hello@bazzaro.in.",
+    href: "mailto:hello@bazzaro.in",
     link: "Email us",
   },
 ];

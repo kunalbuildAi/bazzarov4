@@ -4,60 +4,176 @@
     "primary": "/images/studio-primary/croissant-dome-hoops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "24 \u00d7 10 mm",
-    "alt": "AI-assisted white-background studio view of Croissant D\u00f4me Chunky Hoop Earrings",
+    "sourceDimensions": "24 × 10 mm",
+    "alt": "Studio illustration of Gold-Tone Ribbed Chunky Hoop Earrings",
     "sourceSha256": "fe405d44176073689bf5b5e2680f55da3ee7a99cbf039f078af9418e122ddec8",
-    "optimizedSha256": "59aedab096bd33f59c7bac83a56dff837ae2233075dac010777c6e1982fd877d"
+    "optimizedSha256": "59aedab096bd33f59c7bac83a56dff837ae2233075dac010777c6e1982fd877d",
+    "gallery": [
+      {
+        "src": "/images/products/croissant-dome-hoops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/croissant-dome-hoops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/croissant-dome-hoops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/croissant-dome-hoops-5.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/croissant-dome-hoops-6.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/croissant-dome-hoops-7.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "corda-braided-rope-hoops": {
     "original": "/images/products/corda-braided-rope-hoops.jpg",
     "primary": "/images/studio-primary/corda-braided-rope-hoops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "22 \u00d7 5 mm",
-    "alt": "AI-assisted white-background studio view of Corda Braided Rope Hoop Earrings",
+    "sourceDimensions": "22 × 5 mm",
+    "alt": "Studio illustration of Gold-Tone Braided Rope Hoop Earrings",
     "sourceSha256": "0e6bc7650827bdcc1329d4fa39c6e84c062215df94fd808cc84a908fa2dc1ff0",
-    "optimizedSha256": "c7357e113714a9a4a32508a56c8e53403eb2db550bcbf01151252d4ebd1b5f27"
+    "optimizedSha256": "c7357e113714a9a4a32508a56c8e53403eb2db550bcbf01151252d4ebd1b5f27",
+    "gallery": [
+      {
+        "src": "/images/products/corda-braided-rope-hoops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/corda-braided-rope-hoops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/corda-braided-rope-hoops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/corda-braided-rope-hoops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "astraea-star-hoops": {
     "original": "/images/products/astraea-star-hoops.jpg",
     "primary": "/images/studio-primary/astraea-star-hoops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "26 \u00d7 26 mm",
-    "alt": "AI-assisted white-background studio view of Astraea Sculpted Star Hoop Earrings",
+    "sourceDimensions": "26 × 26 mm",
+    "alt": "Studio illustration of Gold-Tone Sculpted Star Hoop Earrings",
     "sourceSha256": "8d6e071e4c0ecae59e932a5f1527c7939517b707f2debba6e6ddccff9a2b4d97",
-    "optimizedSha256": "24b82348d2d889053fe2f9ec0c2351399fa9cfc14fc1eec358994eb8b709825f"
+    "optimizedSha256": "24b82348d2d889053fe2f9ec0c2351399fa9cfc14fc1eec358994eb8b709825f",
+    "gallery": [
+      {
+        "src": "/images/products/astraea-star-hoops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/astraea-star-hoops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/astraea-star-hoops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/astraea-star-hoops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "caviar-beaded-hoops": {
     "original": "/images/products/caviar-beaded-hoops.jpg",
     "primary": "/images/studio-primary/caviar-beaded-hoops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "20 \u00d7 4 mm",
-    "alt": "AI-assisted white-background studio view of Caviar Gold-Tone Beaded Hoop Earrings",
+    "sourceDimensions": "20 × 4 mm",
+    "alt": "Studio illustration of Gold-Tone Beaded Hoop Earrings",
     "sourceSha256": "2808c7b1410c3d32f41338db01b26224227c3913834c451565aa6dae9f864938",
-    "optimizedSha256": "ba7772031b588c6230ff3f4a10648e53dc46d3d852ec1a5f1cada2d30fe0a100"
+    "optimizedSha256": "ba7772031b588c6230ff3f4a10648e53dc46d3d852ec1a5f1cada2d30fe0a100",
+    "gallery": [
+      {
+        "src": "/images/products/caviar-beaded-hoops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/caviar-beaded-hoops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/caviar-beaded-hoops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/caviar-beaded-hoops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "goccia-teardrop-hoops": {
     "original": "/images/products/goccia-teardrop-hoops.jpg",
     "primary": "/images/studio-primary/goccia-teardrop-hoops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "30 \u00d7 16 mm",
-    "alt": "AI-assisted white-background studio view of Goccia Sculptural Teardrop Hoop Earrings",
+    "sourceDimensions": "30 × 16 mm",
+    "alt": "Studio illustration of Gold-Tone Sculptural Teardrop Hoop Earrings",
     "sourceSha256": "33e833195f7d2cd04817fba9ce12ae3e68dbba810e77ded54096c0df415c263f",
-    "optimizedSha256": "2495648c91c55d2486bde5f10b9bac09e9bbb4861a2add97e4eb7f3b318e090d"
+    "optimizedSha256": "2495648c91c55d2486bde5f10b9bac09e9bbb4861a2add97e4eb7f3b318e090d",
+    "gallery": [
+      {
+        "src": "/images/products/goccia-teardrop-hoops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/goccia-teardrop-hoops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/goccia-teardrop-hoops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/goccia-teardrop-hoops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "aurelia-tubular-hoops": {
     "original": "/images/products/aurelia-tubular-hoops.jpg",
     "primary": "/images/studio-primary/aurelia-tubular-hoops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "25 mm diameter \u00d7 3 mm tube",
-    "alt": "AI-assisted white-background studio view of Aurelia Medium Tubular Hoop Earrings",
+    "sourceDimensions": "25 mm diameter × 3 mm tube",
+    "alt": "Studio illustration of Gold-Tone Medium Tubular Hoop Earrings",
     "sourceSha256": "2cc2485737100d37175520071b26f87003d60beb52f9f55218b30e3443c8b929",
-    "optimizedSha256": "add64834abc33bcceb83e1dfea1a591c3ab42f67141c234d160a7d9eac91fb28"
+    "optimizedSha256": "add64834abc33bcceb83e1dfea1a591c3ab42f67141c234d160a7d9eac91fb28",
+    "gallery": [
+      {
+        "src": "/images/products/aurelia-tubular-hoops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/aurelia-tubular-hoops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/aurelia-tubular-hoops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/aurelia-tubular-hoops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "solis-station-hoops": {
     "original": "/images/products/solis-station-hoops.jpg",
@@ -65,162 +181,480 @@
     "isStudio": true,
     "sourceCategory": "jewellery",
     "sourceDimensions": "32 mm diameter",
-    "alt": "AI-assisted white-background studio view of Solis Orbit Bead Station Hoop Earrings",
+    "alt": "Studio illustration of Gold-Tone Bead Station Hoop Earrings",
     "sourceSha256": "4d94eb032d412714ee0f4b96698eabb774e4629836f547712ebb40a33b86e818",
-    "optimizedSha256": "d292365e1782fb6843ae43d1fdbcd914a52070345535e2d55b46f688f4ea6f14"
+    "optimizedSha256": "d292365e1782fb6843ae43d1fdbcd914a52070345535e2d55b46f688f4ea6f14",
+    "gallery": [
+      {
+        "src": "/images/products/solis-station-hoops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/solis-station-hoops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/solis-station-hoops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/solis-station-hoops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "riviera-ribbed-huggies": {
     "original": "/images/products/riviera-ribbed-huggies.jpg",
     "primary": "/images/studio-primary/riviera-ribbed-huggies.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "14 \u00d7 6 mm",
-    "alt": "AI-assisted white-background studio view of Riviera Mini Ribbed Huggie Earrings",
+    "sourceDimensions": "14 × 6 mm",
+    "alt": "Studio illustration of Gold-Tone Mini Ribbed Huggie Earrings",
     "sourceSha256": "7181546febbf95fbb3f5af0c419c44809867adbfad641a89c34cf00600db59a3",
-    "optimizedSha256": "fc89bf1fdcb72b2af778dbed07d71254c02cd4d2607a596be77f8f2bad0b5fa8"
+    "optimizedSha256": "fc89bf1fdcb72b2af778dbed07d71254c02cd4d2607a596be77f8f2bad0b5fa8",
+    "gallery": [
+      {
+        "src": "/images/products/riviera-ribbed-huggies-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/riviera-ribbed-huggies-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/riviera-ribbed-huggies-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/riviera-ribbed-huggies-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "quadra-hammered-studs": {
     "original": "/images/products/quadra-hammered-studs.jpg",
     "primary": "/images/studio-primary/quadra-hammered-studs.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "18 \u00d7 18 mm",
-    "alt": "AI-assisted white-background studio view of Quadra Sculpted Square Stud Earrings",
+    "sourceDimensions": "18 × 18 mm",
+    "alt": "Studio illustration of Gold-Tone Hammered Square Stud Earrings",
     "sourceSha256": "ffe7e85de2212c8a390bde1dfdb78a0a4c505bc67e33ac7d2cd38395812a7342",
-    "optimizedSha256": "93b4df98c3b2e6786674f76048f3155a1d0c0f6c4624f09bbe9da73166eb3fe4"
+    "optimizedSha256": "93b4df98c3b2e6786674f76048f3155a1d0c0f6c4624f09bbe9da73166eb3fe4",
+    "gallery": [
+      {
+        "src": "/images/products/quadra-hammered-studs-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/quadra-hammered-studs-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/quadra-hammered-studs-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/quadra-hammered-studs-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "solaris-fan-tassel-drops": {
     "original": "/images/products/solaris-fan-tassel-drops.jpg",
     "primary": "/images/studio-primary/solaris-fan-tassel-drops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "65 \u00d7 22 mm",
-    "alt": "AI-assisted white-background studio view of Solaris Fan & Tassel Drop Earrings",
+    "sourceDimensions": "65 × 22 mm",
+    "alt": "Studio illustration of Gold-Tone Fan and Tassel Drop Earrings",
     "sourceSha256": "d1aae117424d90b22a8f3e473ccb6e66d183cb05433133074c0d4c33f492f519",
-    "optimizedSha256": "abbbe8f80f482f4686b31202d83e9eaafbeb540c80f1f0be601d82cd307674be"
+    "optimizedSha256": "abbbe8f80f482f4686b31202d83e9eaafbeb540c80f1f0be601d82cd307674be",
+    "gallery": [
+      {
+        "src": "/images/products/solaris-fan-tassel-drops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/solaris-fan-tassel-drops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/solaris-fan-tassel-drops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/solaris-fan-tassel-drops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "fleur-baroque-pearl-drops": {
     "original": "/images/products/fleur-baroque-pearl-drops.jpg",
     "primary": "/images/studio-primary/fleur-baroque-pearl-drops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "52 \u00d7 24 mm",
-    "alt": "AI-assisted white-background studio view of Fleur Tiered Floral Drop Earrings",
+    "sourceDimensions": "52 × 24 mm",
+    "alt": "Studio illustration of Gold-Tone Tiered Floral Drop Earrings",
     "sourceSha256": "aa9b592a17cfaeec933c8f251ee139ffc0b04440347da85133f291f28b04b429",
-    "optimizedSha256": "bb9483680de118e397674e127ee4511b0b276a3a78f7004d06b8f6398143c98d"
+    "optimizedSha256": "bb9483680de118e397674e127ee4511b0b276a3a78f7004d06b8f6398143c98d",
+    "gallery": [
+      {
+        "src": "/images/products/fleur-baroque-pearl-drops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/fleur-baroque-pearl-drops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/fleur-baroque-pearl-drops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/fleur-baroque-pearl-drops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "nocturne-onyx-blossom-drops": {
     "original": "/images/products/nocturne-onyx-blossom-drops.jpg",
     "primary": "/images/studio-primary/nocturne-onyx-blossom-drops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "62 \u00d7 20 mm",
-    "alt": "AI-assisted white-background studio view of Nocturne Dark Blossom Fringe Drop Earrings",
+    "sourceDimensions": "62 × 20 mm",
+    "alt": "Studio illustration of Black and Gold-Tone Floral Fringe Drop Earrings",
     "sourceSha256": "78f5a0ae782710d12367412eada3fc91be1b48ce5d20a0c2f732739c440c59f6",
-    "optimizedSha256": "6dddf78a66b30cab5a021efaf1785354fc71ad9e8f6fef27fa2eddccbd809233"
+    "optimizedSha256": "6dddf78a66b30cab5a021efaf1785354fc71ad9e8f6fef27fa2eddccbd809233",
+    "gallery": [
+      {
+        "src": "/images/products/nocturne-onyx-blossom-drops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/nocturne-onyx-blossom-drops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/nocturne-onyx-blossom-drops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/nocturne-onyx-blossom-drops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "palma-monstera-drops": {
     "original": "/images/products/palma-monstera-drops.jpg",
     "primary": "/images/studio-primary/palma-monstera-drops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "48 \u00d7 22 mm",
-    "alt": "AI-assisted white-background studio view of Palma Monstera Leaf Drop Earrings",
+    "sourceDimensions": "48 × 22 mm",
+    "alt": "Studio illustration of Gold-Tone Monstera Leaf Drop Earrings",
     "sourceSha256": "e4bfc7c9c444d074d780192f67f83b982fbd050718fd27ccc04f0af5597bd79b",
-    "optimizedSha256": "127c3dfb3a01797ac03f788195045f5301978b7d851cd7c707f24298e14e6271"
+    "optimizedSha256": "127c3dfb3a01797ac03f788195045f5301978b7d851cd7c707f24298e14e6271",
+    "gallery": [
+      {
+        "src": "/images/products/palma-monstera-drops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/palma-monstera-drops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/palma-monstera-drops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/palma-monstera-drops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "helios-sunburst-drops": {
     "original": "/images/products/helios-sunburst-drops.jpg",
     "primary": "/images/studio-primary/helios-sunburst-drops.webp",
     "isStudio": true,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "45 \u00d7 30 mm",
-    "alt": "AI-assisted white-background studio view of Helios Sunburst Halo Drop Earrings",
+    "sourceDimensions": "45 × 30 mm",
+    "alt": "Studio illustration of Gold-Tone Sunburst Halo Drop Earrings",
     "sourceSha256": "c9597721c9963106eb874ee2e8f894f10eb7cb95ef82cd572a2ff185f02a4ed6",
-    "optimizedSha256": "59d5b15f2d757445e09d036202d5cedb046c1179e5a60fa3a795e21c94cbe557"
+    "optimizedSha256": "59d5b15f2d757445e09d036202d5cedb046c1179e5a60fa3a795e21c94cbe557",
+    "gallery": [
+      {
+        "src": "/images/products/helios-sunburst-drops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/helios-sunburst-drops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/helios-sunburst-drops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/helios-sunburst-drops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "lunaire-double-disc-drops": {
     "original": "/images/products/lunaire-double-disc-drops.jpg",
     "primary": "/images/products/lunaire-double-disc-drops.jpg",
     "isStudio": false,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "44 \u00d7 22 mm",
-    "alt": "Person wearing gold-tone double-disc earrings with hair swept back"
+    "sourceDimensions": "44 × 22 mm",
+    "alt": "Person wearing gold-tone double-disc earrings with hair swept back",
+    "gallery": [
+      {
+        "src": "/images/products/lunaire-double-disc-drops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/lunaire-double-disc-drops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/lunaire-double-disc-drops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/lunaire-double-disc-drops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "astral-solar-medallion-drops": {
     "original": "/images/products/astral-solar-medallion-drops.jpg",
     "primary": "/images/products/astral-solar-medallion-drops.jpg",
     "isStudio": false,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "46 \u00d7 26 mm",
-    "alt": "Person wearing a round gold-tone medallion drop earring"
+    "sourceDimensions": "46 × 26 mm",
+    "alt": "Person wearing a round gold-tone medallion drop earring",
+    "gallery": [
+      {
+        "src": "/images/products/astral-solar-medallion-drops-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/astral-solar-medallion-drops-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/astral-solar-medallion-drops-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/astral-solar-medallion-drops-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "bold-sculpted-oval-huggies": {
     "original": "/images/products/bold-sculpted-oval-huggies.jpg",
     "primary": "/images/products/bold-sculpted-oval-huggies.jpg",
     "isStudio": false,
     "sourceCategory": "jewellery",
-    "sourceDimensions": "28 \u00d7 18 mm",
-    "alt": "Person wearing a sculptural gold-tone oval earring"
+    "sourceDimensions": "28 × 18 mm",
+    "alt": "Person wearing a sculptural gold-tone oval earring",
+    "gallery": [
+      {
+        "src": "/images/products/bold-sculpted-oval-huggies-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/bold-sculpted-oval-huggies-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/bold-sculpted-oval-huggies-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/bold-sculpted-oval-huggies-5.jpg",
+        "kind": "reference"
+      }
+    ]
   },
   "rustic-bloom-tote": {
     "original": "/images/products/rustic-bloom-tote.jpg",
     "primary": "/images/studio-primary/rustic-bloom-tote.webp",
     "isStudio": true,
     "sourceCategory": "botanical-floral",
-    "sourceDimensions": "38 \u00d7 40 \u00d7 14 cm",
-    "alt": "AI-assisted white-background studio view of Rustic Bloom Floral Canvas Tote Bag",
+    "sourceDimensions": "38 × 40 × 14 cm",
+    "alt": "Studio illustration of Botanical Floral Print Canvas Tote Bag",
     "sourceSha256": "aef04c36eafd73283a6fa23cd8ef14df0ee31274ef9266994dc175449dc4aaeb",
-    "optimizedSha256": "b03e955d53d0ec6c6702e4b7885bc68370b47aeb0e7b20d92b51da0594443c90"
+    "optimizedSha256": "b03e955d53d0ec6c6702e4b7885bc68370b47aeb0e7b20d92b51da0594443c90",
+    "gallery": [
+      {
+        "src": "/images/products/rustic-bloom-tote-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/rustic-bloom-tote-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/rustic-bloom-tote-4.jpg",
+        "kind": "illustrative"
+      }
+    ]
   },
   "penguin-parade-tote": {
     "original": "/images/products/penguin-parade-tote.jpg",
     "primary": "/images/studio-primary/penguin-parade-tote.webp",
     "isStudio": true,
     "sourceCategory": "graphic-prints",
-    "sourceDimensions": "36 \u00d7 38 \u00d7 12 cm",
-    "alt": "AI-assisted white-background studio view of Penguin Parade Graphic Canvas Tote Bag",
+    "sourceDimensions": "36 × 38 × 12 cm",
+    "alt": "Studio illustration of Penguin Graphic Print Canvas Tote Bag",
     "sourceSha256": "8ce0662e7ea943e4d46d26189400b20f490507a6828356888e331f4713d25725",
-    "optimizedSha256": "5146c6e90776f46f69f48812db903f207e5c9abaf43eb519bf748ebc1b118a00"
+    "optimizedSha256": "5146c6e90776f46f69f48812db903f207e5c9abaf43eb519bf748ebc1b118a00",
+    "gallery": [
+      {
+        "src": "/images/products/penguin-parade-tote-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/penguin-parade-tote-3.jpg",
+        "kind": "illustrative"
+      }
+    ]
   },
   "be-kind-tote": {
     "original": "/images/products/be-kind-tote.jpg",
     "primary": "/images/studio-primary/be-kind-tote.webp",
     "isStudio": true,
     "sourceCategory": "graphic-prints",
-    "sourceDimensions": "36 \u00d7 38 \u00d7 12 cm",
-    "alt": "AI-assisted white-background studio view of Be Kind Lettering Canvas Tote Bag",
+    "sourceDimensions": "36 × 38 × 12 cm",
+    "alt": "Studio illustration of Be Kind Typography Canvas Tote Bag",
     "sourceSha256": "c7a2080c9ace15e04d8f99334166f01a2db7580f89e1487770ed9810ba09364b",
-    "optimizedSha256": "5da51e5025635543d520a935dbdc2edb40cbc679e020a2e4f5c477cc73a4bd69"
+    "optimizedSha256": "5da51e5025635543d520a935dbdc2edb40cbc679e020a2e4f5c477cc73a4bd69",
+    "gallery": [
+      {
+        "src": "/images/products/be-kind-tote-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/be-kind-tote-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/be-kind-tote-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/be-kind-tote-5.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/be-kind-tote-6.jpg",
+        "kind": "colour-concept"
+      },
+      {
+        "src": "/images/products/be-kind-tote-7.jpg",
+        "kind": "colour-concept"
+      }
+    ]
   },
   "garden-bloom-tote": {
     "original": "/images/products/garden-bloom-tote.jpg",
     "primary": "/images/studio-primary/garden-bloom-tote.webp",
     "isStudio": true,
     "sourceCategory": "botanical-floral",
-    "sourceDimensions": "38 \u00d7 40 \u00d7 14 cm",
-    "alt": "AI-assisted white-background studio view of Garden Bloom Botanical Canvas Tote",
+    "sourceDimensions": "38 × 40 × 14 cm",
+    "alt": "Studio illustration of Botanical Flower Line Art Canvas Tote Bag",
     "sourceSha256": "1b2b9c8482722f457c3a64c50939530e6685a852865a268868709eee73f14cf0",
-    "optimizedSha256": "54197419ba7273b121201337d5d436f6c8594c1cafd35b0314a4171f200be165"
+    "optimizedSha256": "54197419ba7273b121201337d5d436f6c8594c1cafd35b0314a4171f200be165",
+    "gallery": [
+      {
+        "src": "/images/products/garden-bloom-tote-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/garden-bloom-tote-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/garden-bloom-tote-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/garden-bloom-tote-5.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/garden-bloom-tote-6.jpg",
+        "kind": "colour-concept"
+      },
+      {
+        "src": "/images/products/garden-bloom-tote-7.jpg",
+        "kind": "colour-concept"
+      }
+    ]
   },
   "stay-safe-tote": {
     "original": "/images/products/stay-safe-tote.jpg",
     "primary": "/images/studio-primary/stay-safe-tote.webp",
     "isStudio": true,
     "sourceCategory": "graphic-prints",
-    "sourceDimensions": "36 \u00d7 38 \u00d7 12 cm",
-    "alt": "AI-assisted white-background studio view of Stay Safe Graphic Lettering Canvas Tote",
+    "sourceDimensions": "36 × 38 × 12 cm",
+    "alt": "Studio illustration of Stay Safe Graphic Print Canvas Tote Bag",
     "sourceSha256": "115e1ab3fc9d295f3d9b75ee73fafcc4e35ddda38ef30468bfa6d70d67a9459e",
-    "optimizedSha256": "4084ee209fbef86f4032ea1dfa38fe35325716c573c8bb11a9c9c09b8a6839fc"
+    "optimizedSha256": "4084ee209fbef86f4032ea1dfa38fe35325716c573c8bb11a9c9c09b8a6839fc",
+    "gallery": [
+      {
+        "src": "/images/products/stay-safe-tote-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/stay-safe-tote-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/stay-safe-tote-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/stay-safe-tote-5.jpg",
+        "kind": "illustrative"
+      }
+    ]
   },
   "we-are-all-won-tote": {
     "original": "/images/products/we-are-all-won-tote.jpg",
     "primary": "/images/studio-primary/we-are-all-won-tote.webp",
     "isStudio": true,
     "sourceCategory": "graphic-prints",
-    "sourceDimensions": "36 \u00d7 38 \u00d7 12 cm",
-    "alt": "AI-assisted white-background studio view of Wonderful Lettering Canvas Tote",
+    "sourceDimensions": "36 × 38 × 12 cm",
+    "alt": "Studio illustration of Wonderful Typography Canvas Tote Bag",
     "sourceSha256": "d484b2c218b511864dfabf67ad9d6eab2740da966e409bad87a73bef8222ef3b",
-    "optimizedSha256": "95f0a1a9bd925b889f17ad1d208b183e32117ea1213e23f65d978b2a490bc93d"
+    "optimizedSha256": "95f0a1a9bd925b889f17ad1d208b183e32117ea1213e23f65d978b2a490bc93d",
+    "gallery": [
+      {
+        "src": "/images/products/we-are-all-won-tote-2.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/we-are-all-won-tote-3.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/we-are-all-won-tote-4.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/we-are-all-won-tote-5.jpg",
+        "kind": "illustrative"
+      },
+      {
+        "src": "/images/products/we-are-all-won-tote-6.jpg",
+        "kind": "colour-concept"
+      },
+      {
+        "src": "/images/products/we-are-all-won-tote-7.jpg",
+        "kind": "colour-concept"
+      }
+    ]
   }
 }

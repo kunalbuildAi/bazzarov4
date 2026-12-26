@@ -41,7 +41,7 @@ export function CategoryBlock({
           </div>
           {images[shown[0].slug] && <figure className="relative m-0 flex min-h-[180px] items-center justify-center bg-white">
             <img src={images[shown[0].slug]} alt={shown[0].primaryImageAlt ?? shown[0].name} width="1120" height="1493" loading="lazy" className="max-h-[260px] w-full object-contain" />
-            {isStudioPhoto(images[shown[0].slug]) && <figcaption className="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-[10px] text-muted">AI-assisted studio view</figcaption>}
+            {isStudioPhoto(images[shown[0].slug]) && <figcaption className="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-[10px] text-muted">Studio illustration</figcaption>}
           </figure>}
         </div>
       </Link>

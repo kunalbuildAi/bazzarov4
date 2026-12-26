@@ -7,7 +7,7 @@ export const locations: StoreLocation[] = [
     country: "India",
     address: "Kala Ghoda Arts Precinct, Fort, Mumbai",
     postcode: "400001",
-    phone: "concierge@bazzaro.in",
+    phone: "hello@bazzaro.in",
     hours: "Mon–Sat 11:00–20:00, Sun 12:00–18:00 (By Appointment)",
   },
   {
@@ -16,7 +16,7 @@ export const locations: StoreLocation[] = [
     country: "India",
     address: "12th Main Road, Indiranagar, Bengaluru",
     postcode: "560038",
-    phone: "concierge@bazzaro.in",
+    phone: "hello@bazzaro.in",
     hours: "Mon–Sat 11:00–20:00, Sun 12:00–18:00",
   },
   {
@@ -25,7 +25,7 @@ export const locations: StoreLocation[] = [
     country: "India",
     address: "Hauz Khas Design Precinct, New Delhi",
     postcode: "110016",
-    phone: "concierge@bazzaro.in",
+    phone: "hello@bazzaro.in",
     hours: "Mon–Sat 11:00–20:00, Sun 12:00–18:00",
   },
   {
@@ -34,7 +34,7 @@ export const locations: StoreLocation[] = [
     country: "India & Worldwide",
     address: "Insured Air Express Delivery Pan-India & to 40+ Countries",
     postcode: "All Pincodes",
-    phone: "concierge@bazzaro.in",
+    phone: "hello@bazzaro.in",
     hours: "Digital Sanctuary 24/7",
   },
 ];

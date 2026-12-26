@@ -83,7 +83,7 @@ export function CorporateGifting() {
               </Link>
 
               <a
-                href="mailto:concierge@bazzaro.in?subject=Corporate%20Gifting%20Consultation"
+                href="mailto:hello@bazzaro.in?subject=Corporate%20Gifting%20Consultation"
                 className="inline-flex items-center justify-center px-6 py-3.5 border border-surface/25 hover:border-surface bg-transparent text-surface text-xs font-sans tracking-[0.18em] uppercase transition-all duration-300"
               >
                 <Mail size={13} className="mr-2 opacity-70" />

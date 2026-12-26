@@ -23,16 +23,19 @@ for(const [slug,d] of Object.entries(editorial)){
  assert.equal(d.reviewStatus,"reference-review");
  const path="product/"+slug+"/index.html";
  const p=photos[slug];assert(p);
- for(const url of new Set([p.primary,p.original])){
+ for(const url of new Set([p.primary,p.original,...p.gallery.map(x=>x.src)])){
   const local=join(root,url.slice(1));assert(existsSync(local),url);assert(statSync(local).size>5000,url);
  }
  const html=read(path);
+ for(const img of p.gallery) assert(html.includes(img.src),slug+" missing gallery image "+img.src);
+ assert(!html.includes("First photo uses an AI-assisted white-background studio visual"));
+ assert(html.includes("All product views"));
  const galleryFirst=html.indexOf('src="'+p.primary+'"');
  assert(galleryFirst>=0,slug+" primary not rendered");
  if(p.isStudio){
   const original=html.indexOf('src="'+p.original+'"');
   assert(original>galleryFirst,slug+" original precedes studio");
-  assert(html.includes("AI-assisted studio view"),slug+" missing disclosure");
+  assert(html.includes("Studio illustration"),slug+" missing disclosure");
   assert(p.primary.startsWith("/images/studio-primary/"));
  }
  assert(shop.includes(p.primary),slug+" missing primary in shop");
@@ -41,6 +44,6 @@ for(const [slug,d] of Object.entries(editorial)){
 }
 assert(home.includes('/images/studio-primary/goccia-teardrop-hoops.webp'));
 assert(home.includes('/images/studio-primary/rustic-bloom-tote.webp'));
-assert(home.includes('AI-assisted studio views'));
+assert(home.includes('Studio illustrations'));
 assert(home.includes('Online checkout temporarily paused'));
 console.log('23 liveable products; 20 new studio photos first, 3 original-only, 12 retired absent from shop/PDP/feed/sitemap. Homepage and file checks passed.');

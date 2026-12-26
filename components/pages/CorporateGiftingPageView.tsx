@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
-const CONTACT = "concierge@bazzaro.in";
+const CONTACT = "hello@bazzaro.in";
 const OPTIONS = [
   { value: "earrings", name: "Earrings", description: "Gold-tone stainless steel hoops and drop earrings. Choose a style from the current collection.", image: "/images/products/croissant-dome-hoops-2.jpg", alt: "Gold-tone Croissant Dôme hoop earrings on linen", width: 1376, height: 768, href: "/category/jewellery/", link: "Explore earrings" },
   { value: "totes", name: "Canvas totes", description: "Printed canvas bags for everyday use. Explore the designs available in the current collection.", image: "/images/products/garden-bloom-tote-4.jpg", alt: "Garden Bloom printed canvas tote", width: 667, height: 1000, href: "/category/canvas/", link: "Explore totes" },

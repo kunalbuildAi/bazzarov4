@@ -10,6 +10,7 @@ import { getCategory, getSubCategory } from "@/lib/data/categories";
 import { getBrand } from "@/lib/data/brands";
 import { collections } from "@/lib/data/collections";
 import { productImages } from "@/lib/images";
+import { releasedPhoto } from "@/lib/productPhotos";
 import { deriveBestFor } from "@/lib/bestFor";
 import { productJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { productFaqs } from "@/lib/productFaq";
@@ -70,7 +71,7 @@ const breadcrumbItems = [
   { label: product.name, href: `/product/${product.slug}/` },
 ];
 
-const productLd = productJsonLd({product,image:galleryImages.filter(src => !src.startsWith("/images/studio-primary/"))});
+const productLd = productJsonLd({product,image:galleryImages.filter(src => src === releasedPhoto(product.slug)?.original || releasedPhoto(product.slug)?.gallery?.some(asset => asset.src === src && asset.kind === "reference"))});
 const breadcrumbLd = breadcrumbJsonLd(breadcrumbItems);
 const faqLd = faqJsonLd(productFaqs(product));
 const pageTitle = product.seoTitle?.replace(/₹[\d,]+/g, "₹" + product.price.toLocaleString("en-IN")) || `${product.name} | BAZZARO`;

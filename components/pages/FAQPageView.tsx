@@ -81,7 +81,7 @@ export function FAQPageView() {
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
-                href="mailto:concierge@bazzaro.in"
+                href="mailto:hello@bazzaro.in"
                 className="px-6 py-3 bg-ink text-ivory text-xs uppercase tracking-widest rounded-brand hover:bg-ink/90 transition-colors"
               >
                 Email Concierge

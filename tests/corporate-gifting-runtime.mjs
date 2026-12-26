@@ -17,7 +17,7 @@ try {
  await page.locator('#g-name').fill('Test Buyer');await page.locator('#g-company').fill('Preview Business');await page.locator('#g-email').fill('test@example.invalid');await page.locator('#g-quantity').fill('25');await page.locator('#g-budget').fill('1500');
  await page.getByRole('button',{name:'Prepare enquiry email'}).click();
  const draft=await page.getByRole('link',{name:'Open email draft'}).getAttribute('href');
- assert.match(draft,/^mailto:concierge@bazzaro.in\?/);assert.match(decodeURIComponent(draft),/Quantity: 25/);assert.match(decodeURIComponent(draft),/Gifts: Canvas totes/);assert.match(decodeURIComponent(draft),/Budget per gift \(INR\): 1500/);
+ assert.match(draft,/^mailto:hello@bazzaro.in\?/);assert.match(decodeURIComponent(draft),/Quantity: 25/);assert.match(decodeURIComponent(draft),/Gifts: Canvas totes/);assert.match(decodeURIComponent(draft),/Budget per gift \(INR\): 1500/);
  assert(await page.getByText('Nothing has been sent yet.',{exact:false}).isVisible());
  await page.locator('#g-quantity').fill('30');assert.equal(await page.getByRole('link',{name:'Open email draft'}).count(),0);
  await page.locator('summary').filter({hasText:'Can I choose different products for my team?'}).click();assert(await page.getByText('Tell us which designs you like',{exact:false}).isVisible());
