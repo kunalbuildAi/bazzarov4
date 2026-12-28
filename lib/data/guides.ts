@@ -1,8 +1,10 @@
 import { Guide } from "@/lib/types";
 import { wordpressEnabled, fetchWordPressGuides } from "@/lib/wordpress";
 import { preferReviewedGuide } from "@/lib/guideSync";
+import { morningGuides } from "@/lib/data/journalMorning";
 
 export const guides: Guide[] = [
+  ...morningGuides,
   {
     slug: "huggie-vs-hoop-earrings",
     title: "Huggie vs Hoop Earrings: How to Choose the Right Size",
@@ -190,7 +192,7 @@ export async function getGuidesAsync(): Promise<Guide[]> {
   // This curated release has reviewed editorial pages independent of CMS sync.
   // Keep remote articles authoritative for matching slugs and retain only the
   // explicit new release guides when they are absent from the CMS.
-  const editorialRelease = new Set(["huggie-vs-hoop-earrings", "earrings-for-office-and-evenings", "choosing-the-right-tote-size"]);
+  const editorialRelease = new Set(["huggie-vs-hoop-earrings", "earrings-for-office-and-evenings", "choosing-the-right-tote-size", ...morningGuides.map(guide => guide.slug)]);
   const remoteSlugs = new Set(remote.map(guide => guide.slug));
   return [
     ...guides.filter(guide => editorialRelease.has(guide.slug) && !remoteSlugs.has(guide.slug)),

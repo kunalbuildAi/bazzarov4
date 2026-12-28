@@ -5,6 +5,17 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Clock, ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Guide } from "@/lib/types";
 import { releasedPhoto } from "@/lib/productPhotos";
+import { morningJournalMeta } from "@/lib/data/journalMorning";
+
+// Only the three reviewed pieces use this safe, limited inline format. React escapes text.
+function JournalInline({ text }: { text: string }) {
+  return <>{text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g).map((part,i) => {
+    const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (m && (/^\/(?!\/)[^\s\\]*$/.test(m[2]) || /^https:\/\/[^\s\\]+$/.test(m[2]))) return <a key={i} href={m[2]} className="text-cocoa underline underline-offset-4">{m[1]}</a>;
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i}>{part.slice(2,-2)}</strong>;
+    return <span key={i}>{m ? m[1] : part}</span>;
+  })}</>;
+}
 
 
 interface GuideDetailPageViewProps {
@@ -39,7 +50,8 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
       {url: "/product/penguin-parade-tote/", label: "Penguin Parade Tote"},
     ],
   };
-  const links = relatedLinks[guide.slug] ?? [relatedCategory];
+  const journal = morningJournalMeta[guide.slug];
+  const links = journal?.links ?? relatedLinks[guide.slug] ?? [relatedCategory];
 
   // These original catalogue views already passed the product identity review.
   // Do not use generated studio views, model simulations or extra image variants.
@@ -57,7 +69,7 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
       {slug: "be-kind-tote", label: "Be Kind Tote – 36 × 38 × 12 cm"},
     ],
   };
-  const photos = (originalGuidePhotos[guide.slug] ?? []).flatMap(item => {
+  const photos = (journal ? [{slug: journal.photoSlug, label: journal.caption}] : originalGuidePhotos[guide.slug] ?? []).flatMap(item => {
     const photo = releasedPhoto(item.slug);
     return photo?.original ? [{...item, src: photo.original}] : [];
   });
@@ -101,14 +113,15 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
       </section>
 
       <Container className="py-12 md:py-16 max-w-4xl">
+        {journal && <p data-guide-answer className="text-base sm:text-lg text-ink/85 font-sans leading-relaxed mb-8"><JournalInline text={guide.content[0]} /></p>}
         {/* Use the reviewed original product views for comparison guides. */}
         {photos.length ? (
-          <div className="grid grid-cols-2 gap-4 mb-12" aria-label="Catalogue comparison photos">
+          <div className={journal ? "grid grid-cols-1 gap-4 mb-12 max-w-xl mx-auto" : "grid grid-cols-2 gap-4 mb-12"} aria-label="Catalogue comparison photos">
             {photos.map(photo => (
               <figure key={photo.slug} className="m-0 overflow-hidden rounded-brand border border-line bg-surface">
                 <Link href={`/product/${photo.slug}/`} className="block">
                   <div className="aspect-[3/4] bg-surface">
-                    <img src={photo.src} alt={photo.label} className="h-full w-full object-contain" loading="lazy" />
+                    <img src={photo.src} alt={journal?.alt ?? photo.label} className="h-full w-full object-contain" loading={journal ? "eager" : "lazy"} decoding="async" />
                   </div>
                   <figcaption className="p-3 text-xs sm:text-sm font-medium leading-relaxed">{photo.label}</figcaption>
                 </Link>
@@ -122,14 +135,18 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
         )}
 
         {/* Lead Excerpt */}
-        <p className="font-serif text-2xl sm:text-3xl text-ink/85 italic leading-relaxed pb-8 border-b border-line">
+        {!journal && <p className="font-serif text-2xl sm:text-3xl text-ink/85 italic leading-relaxed pb-8 border-b border-line">
           “{guide.excerpt}”
-        </p>
+        </p>}
 
         {/* Article Body */}
         <article data-guide-copy className="mt-8 space-y-6 text-sm sm:text-base text-ink/80 font-sans leading-relaxed">
-          {guide.content.map((paragraph, i) =>
-            paragraph.startsWith("## ") && photos.length ? (
+          {(journal ? guide.content.slice(1) : guide.content).map((paragraph, i) =>
+            journal ? (
+              paragraph.startsWith("## ") ? <h2 key={i} className="pt-5 font-serif text-2xl sm:text-3xl leading-tight text-ink"><JournalInline text={paragraph.slice(3)} /></h2> :
+              paragraph.startsWith("### ") ? <h3 key={i} className="pt-3 font-serif text-xl sm:text-2xl text-ink"><JournalInline text={paragraph.slice(4)} /></h3> :
+              <p key={i}><JournalInline text={paragraph} /></p>
+            ) : paragraph.startsWith("## ") && photos.length ? (
               <h2 key={i} className="pt-5 font-serif text-2xl sm:text-3xl leading-tight text-ink">{paragraph.slice(3)}</h2>
             ) : (
               <p key={i}>{paragraph}</p>
