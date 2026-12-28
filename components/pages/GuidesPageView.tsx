@@ -5,6 +5,8 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
 import { guides as staticGuides } from "@/lib/data/guides";
 import type { Guide } from "@/lib/types";
+import { morningJournalMeta } from "@/lib/data/journalMorning";
+import { releasedPhoto } from "@/lib/productPhotos";
 import { Clock, ArrowUpRight } from "lucide-react";
 
 
@@ -32,6 +34,8 @@ export function GuidesPageView({ guides = staticGuides }: { guides?: Guide[] }) 
       <Container className="py-14 md:py-20">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {guides.map((guide, i) => {
+            const journal = morningJournalMeta[guide.slug];
+            const photo = journal ? releasedPhoto(journal.photoSlug)?.original : undefined;
 
             return (
               <Reveal key={guide.slug} delay={i * 70}>
@@ -40,7 +44,7 @@ export function GuidesPageView({ guides = staticGuides }: { guides?: Guide[] }) 
                   className="group block bg-surface rounded-brand overflow-hidden border border-line shadow-card hover:shadow-card-hover hover:border-caramel/40 transition-all duration-300 flex flex-col h-full"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-canvas">
-                    <EditorialPanel label="Journal" title={String(i + 1).padStart(2,"0")} tone="dark" />
+                    {photo ? <img src={photo} alt={journal.alt} loading="lazy" className="h-full w-full object-contain bg-surface" /> : <EditorialPanel label="Journal" title={String(i + 1).padStart(2,"0")} tone="dark" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
                     <span className="absolute bottom-3.5 left-4 text-ivory micro-label text-micro tracking-widest">
                       {guide.category}
