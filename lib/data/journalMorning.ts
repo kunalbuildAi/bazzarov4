@@ -2,6 +2,96 @@ import type { Guide } from "@/lib/types";
 
 // Reviewed editorial candidates. WordPress remains authoritative for matching slugs.
 export const morningGuides: Guide[] = [
+{
+  "slug": "upper-lobe-earrings",
+  "title": "Upper Lobe Earrings: How to Build a Balanced Ear Stack",
+  "excerpt": "Plan an ear stack for healed upper lobe piercings using practical clearance, shape and backing checks rather than guessing from product photos.",
+  "category": "Jewellery Guide",
+  "publishedAt": "2026-12-29",
+  "readTime": "7 min read",
+  "content": [
+    "Upper lobe earrings are worn in a piercing higher on the soft part of the earlobe, often alongside a first lobe piercing. For a healed piercing, start with a small, independently fitted design that leaves room around neighbouring jewellery. Compare the front outline, the usable clearance and the fastening; a stud or compact hoop may be visually suitable, but no pair fits every ear. An upper lobe piercing is not necessarily a cartilage piercing, and fashion earrings should not be chosen as initial jewellery for a new or healing piercing.",
+    "## Start with the two pieces, not just the upper one",
+    "A successful stack does not require a particular number of piercings, a matched set or three identical stones. It simply means the pieces work together without pressing one another or fighting for visual attention. Look at a first-lobe earring you already own. Is it long, broad, polished, textured or nearly invisible? The part above it can play a supporting role. If both fronts are large, they may touch even when each separately fits its own piercing.",
+    "If your first lobe has a sculptural square earring, a simpler upper accent can allow those square edges to remain the feature. Alternatively, deliberately repeat one element such as the metal colour and choose a different shape. Examine [Gold-Tone Hammered Square Stud Earrings](/product/quadra-hammered-studs/) as a photograph of a strong geometric foreground, not a recommended upper-lobe fitting. A broad stud is not automatically suitable just because it is called a stud. Use its shape as the larger visual anchor and select an independently verified upper piece elsewhere if necessary.",
+    "## Create a clearance map before shopping",
+    "There are three measurements worth obtaining rather than assuming. First, the distance between your healed piercing centres. Second, the width or height of the decorative fronts in the direction the two pieces will face one another. Third, the projection from the ear and how far the fastening extends behind it. These tell you more than labels such as mini or dainty.",
+    "For a simplified drawing on paper, place two dots the approximate distance apart and trace the front outlines of shapes you own. If, for example, two circular fronts each have a diameter of 6 mm, they occupy a combined width of 6 mm from one centre to the other along their touching direction. With centres 8 mm apart the drawing leaves an approximate 2 mm gap. This is an illustration of plane geometry only: actual tissue, orientation, posts, curved ears and movement change the fit. It does not establish a safe minimum distance.",
+    "Use our [two-piercing spacing notes](/buyer-tools/earring-two-piercing-spacing/) to record what you can check. Do not press a ruler against a new piercing; if unsure how your jewellery sits, visit a qualified professional.",
+    "## Compare the silhouettes",
+    "**Studs:** A front attached to a post can provide a simple focal point without a swinging element. Check the real diameter or width, the front profile and the backing. A flat-looking photograph may hide a long post or protruding clasp. A small motif may also be asymmetric, so it can overlap the lower piece when rotated.",
+    "**Compact hoops:** A loop can create a visual repetition of a larger lower hoop. Its inside gap and placement are separate from its outer diameter. [Gold-Tone Mini Ribbed Huggie Earrings](/product/riviera-ribbed-huggies/) provide a useful example of a ribbed small-hoop silhouette, but their appearance does not establish whether they fit your upper piercing. The [hoop diameter guide](/style-guides/hoop-earring-inner-vs-outer-diameter/) explains the difference between the two measurements.",
+    "**Drop designs:** A hanging element introduces direction and movement. In a two-piercing stack, a lower drop and an understated upper accent can give visual separation. When evaluating a drop above another piece, consider its moving path rather than its resting position. A design that looks separate while stationary might move against the other piece during ordinary activity.",
+    "**Cuffs and climbers:** These are often used to suggest a more elaborate stack, but the attachment and need for a piercing depend on the individual design. Never confuse a cuff with jewellery meant to pass through a piercing. Verify the fitting instructions before considering these styles. They are described here as general options, not as BAZZARO stock.",
+    "## Three stack recipes for different routines",
+    "For a workday with a structured shirt and a neat hairstyle, select one short geometric outline at the main lobe and one separately fitted quieter accent above it. Consider the ear's appearance from the side when choosing both. The visible front is not the only part that can meet an accessory. If your routine includes over-ear headphones or eyeglasses, look at where their contact points meet the ear before deciding.",
+    "For an evening look, try one textured curve and a smooth shape in the same colour family. Different textures can preserve visual interest without adding more volume. If a pendant necklace is the feature, leave a little visual space around the ear rather than choosing the most elaborate pair by default. Conversely, a plain neckline leaves room for one prominent lower earring.",
+    "For a casual everyday look, choose colours that already occur in your wardrobe. A neutral metal tone with a small motif may work across a printed shirt and simple jeans. To mix colours, make the difference intentional: two different finishes are an option, not a mistake. The practical fit and material requirements of each piece remain independent.",
+    "## The hidden half of an earring matters",
+    "The back of the ear is easy to forget when comparing catalogue pictures. A butterfly clutch, screw backing, hinged closure or other fastening takes up its own space. Even two visually separate fronts can feel crowded if their backs interfere. Read our [earring posts and backings guide](/style-guides/earring-posts-and-backings-explained/) for the distinctions. Do not infer the fastening from a front-facing image. Ask the seller if important dimensions are missing.",
+    "For a person with known material sensitivity, ask for the actual composition and finish, not just the colour description. Gold-tone is a visual description and does not establish solid gold, a plating method or hypoallergenic suitability. If you are unsure about jewellery for your piercing, seek advice from a qualified piercer. Do not modify jewellery, force a closure or change initial jewellery based on this fashion guide.",
+    "The [Association of Professional Piercers’ guide to jewellery for healed piercings](https://safepiercing.org/jewelry-for-healed-piercings/) distinguishes everyday jewellery considerations from the more stringent requirements of initial jewellery. Its [initial-piercing guidance](https://safepiercing.org/jewelry-for-initial-piercings/) explains why material, finish and construction need professional evaluation before a new piercing. The practical lesson here is to treat personal style and physical suitability as two separate decisions: the most attractive combination is not worth choosing if either piece has an uncertain fit.",
+    "## A five-minute shopping checklist",
+    "1. Identify the piece you already wear in the first lobe, including how far its front and backing extend.\n2. Decide on one dominant visual feature: shape, colour, texture or movement.\n3. Confirm the exact upper piece's dimensions, fastening and material rather than assuming.\n4. Assess the two pieces independently and together, including whether the shape can rotate or swing into the neighbouring area.\n5. If measurements are missing, pause rather than choosing by a photograph or a label. Get a professional fit assessment where needed.",
+    "For more general comparisons, browse [types of earrings](/guide/types-of-earrings/) and the [BAZZARO earrings collection](/category/jewellery/earrings/). If you already own compatible pieces, the checklist may help you find a new combination without buying anything. Online ordering is temporarily paused, so links are for browsing and comparison; there is no checkout or product-fit promise.",
+    "## Frequently asked questions",
+    "### What are upper lobe earrings?",
+    "They are earrings worn in a higher lobe placement, typically above the first piercing. The exact placement differs among people. The descriptive label does not determine jewellery dimensions or suitability.",
+    "### Can I wear a hoop in an upper lobe piercing?",
+    "An independently fitted hoop can be considered for a healed piercing if the inner clearance and fastening work for your placement. Do not assume a small hoop will fit or recommend it for a new piercing.",
+    "### Can I use normal studs in the second lobe?",
+    "For a healed placement, a stud may be considered if its dimensions, fastening and material are appropriate. A large stud can overlap the lower piece, so review both decorative fronts and backs.",
+    "### Does every ear stack need matching earrings?",
+    "No. You can coordinate colour or outline while choosing different shapes. Fit is more important than visual symmetry; your two ears may have different placements.",
+    "### How do I choose jewellery for a new piercing?",
+    "Ask a qualified professional. This guide compares fashion silhouettes for healed piercings; it does not recommend initial jewellery or aftercare."
+  ]
+},
+{
+  "slug": "new-year-gifts-for-friends",
+  "title": "New Year Gifts for Friends 2027: Practical, Personal and Thoughtful Ideas",
+  "excerpt": "Choose useful gifts for friends based on their routine, a shared budget and actual interests, with canvas tote and earring examples and a low-pressure gift exchange plan.",
+  "category": "Gifting",
+  "publishedAt": "2026-12-29",
+  "readTime": "7 min read",
+  "content": [
+    "The best New Year gifts for friends are things that match their routines and interests instead of a generic festive message: a printed tote for a friend who carries books, a pair of earrings for someone whose jewellery preferences you know, a notebook for a regular planner or time together for a friend who values experiences. Start with a comfortable spending cap and one detail you remember about the recipient. An inexpensive, well-chosen gift and a genuine note can mean more than an expensive gift bought in a hurry.",
+    "## Choose by what your friend actually does",
+    "Ask yourself what you regularly see your friend doing. Someone who visits cafés with a book might appreciate an everyday carry accessory; someone who has mentioned a small collection of accessories might enjoy jewellery that fits their established taste. A friend who is moving house may value a useful task or a shared meal more than a decorative item.",
+    "The important difference is between a gift that reflects the recipient and one that reflects your own taste. A large colourful slogan might make you smile, but a friend who uses monochrome accessories might prefer a quieter design. Start by remembering a specific detail: the colours they often choose, whether their bag is usually full or small, the way they dress for work, or whether they have ever mentioned needing something.",
+    "## Seven ideas by personality and routine",
+    "**1. The reader or creative student:** A tote with space for ordinary personal belongings can be useful if they already carry books or small supplies. Confirm the actual exterior and opening dimensions before choosing. A bag photo does not prove a particular laptop or stack of books will fit. If they commute a lot, ask whether they prefer a zip or open fastening and whether the handle length works with their usual layers. Then add a favourite bookmark separately if the recipient enjoys books.",
+    "**2. The friend who likes bold visual details:** The [Be Kind Typography Canvas Tote Bag](/product/be-kind-tote/) visually uses stacked, colourful lettering. Consider it as an example of an expressive everyday accessory for a friend who already wears similar bright motifs. It is one catalogue item, not an assembled gift hamper. If their style is more restrained, look at alternate prints in the [canvas tote collection](/guide/canvas-tote-bags-for-women-print-buying-guide/) before settling on a direction.",
+    "**3. The friend who loves animals or playful illustrations:** A graphic pattern may make the gift feel personal without needing custom text. The [Penguin Graphic Print Canvas Tote Bag](/product/penguin-parade-tote/) is an example of a distinctive illustrated motif. Choose by whether your friend would actually enjoy using that design rather than a claim that everyone likes cute prints. For a shared memory, include a note about a trip, a film, or an animal-themed joke that belongs to your friendship.",
+    "**4. The understated friend:** A floral or botanical image is an option if the recipient prefers quiet details. The [Botanical Flower Line Art Canvas Tote Bag](/product/garden-bloom-tote/) has a delicate illustrated motif in the catalogue. Before choosing it for a friend who carries specific belongings, compare measurements in the [tote sizing guide](/guide/choosing-the-right-tote-size/). A tote may serve a different role from their existing handbag and does not need to replace it.",
+    "**5. The jewellery enthusiast:** Earrings are personal, especially where fittings and materials are concerned. Notice whether your friend regularly chooses round hoops, compact studs or hanging forms; use the [types of earrings guide](/guide/types-of-earrings/) to understand the descriptions. A choice drawn from a silhouette they already enjoy is usually easier than an unfamiliar statement piece. Check whether their piercings and material preferences are known. If they are not, pick a different gift rather than guessing.",
+    "**6. The friend who keeps making plans:** A paper planner or notebook from a stationery seller can be thoughtful if your friend actually uses one. Add a short list of ideas for things you want to do together next year. If they prefer digital tools, consider a simple shared event plan or a useful experience instead. A notebook is suggested as a general idea, not a product offered in the BAZZARO catalogue.",
+    "**7. The friend who prefers experiences:** Sometimes the best gift is a small shared activity you can actually follow through on. Offer a café visit, a gallery trip or an afternoon together with a proposed date. Do not imply the gift must be expensive, and make it easy for your friend to decline or reschedule. Remembering something they told you about their interests can make an ordinary outing feel personal.",
+    "## How to set a group gift budget",
+    "For a small group of friends, decide on a common budget before anyone shops. If five people are exchanging gifts, a gift for each of the other four could multiply an apparently small spend. Another format is drawing one recipient, setting the same maximum for everyone and making individual participation optional. This avoids competitive spending while preserving a personal element.",
+    "For example, if each person decides on a maximum total of ₹800 and has four recipients, the average per-recipient budget is ₹200. This is a planning illustration, not a claimed BAZZARO price or promise of what a particular amount buys. If one gift costs ₹350, keep the remaining allocation within the original total. Include any wrapping, delivery or travel costs in the plan instead of calculating only marked product prices.",
+    "If the group has different budgets, set a low ceiling that everyone is comfortable with or agree to exchange handwritten notes or small shared experiences instead. A gift exchange should not become an obligation to exceed someone else's spending.",
+    "## Make a practical gift feel more personal",
+    "Do not rely on bulk wrapping or a generic New Year message to create a personal feeling. Tie the item to one real memory that only you and the recipient share. For a tote, fold a handwritten message with it, rather than assuming the brand provides personalization. For a small accessory, consider a short note that simply explains why the shape reminded you of your friend.",
+    "A note can be warm without being elaborate: “Here is something for all the little outings we still have to take together.” Or, “Thanks for making the last year easier; let's make time for a proper catch-up.” Use your own words and make the message specific to the recipient's friendship rather than copying a phrase wholesale.",
+    "When wrapping a tote, avoid compressing it into packaging that distorts the fabric or stresses its handles. Keep small jewellery pieces protected separately. If you plan to include a snack or drink, use a sealed separate container; a fabric bag is not necessarily waterproof.",
+    "## Plan for the actual date",
+    "A gift chosen late in December does not need to arrive exactly at midnight to be meaningful. If delivery timing is important, confirm the seller's current delivery estimate and actual ordering status before promising anything. If the gift cannot be obtained in time, send a note or arrange a later meeting and explain honestly.",
+    "BAZZARO online ordering is temporarily paused, so the catalogue examples are provided for browsing and comparison only. There is no offer of guaranteed delivery, custom gift packaging or stock availability here. You can still use the visual ideas to identify the kind of accessory your friend might appreciate, or adapt them to things you already have.",
+    "## Frequently asked questions",
+    "### What is a good New Year gift for a friend?",
+    "Choose something that suits their real routine or interests: a carry accessory, a stationery item, an accessory they already like, or a shared experience. Include a personal note.",
+    "### How much should I spend on a friend?",
+    "There is no required amount. Choose a cap you can comfortably afford after wrapping and delivery costs. In a group, agree on a common cap before shopping.",
+    "### Are earrings a suitable New Year gift?",
+    "They can be if you know the person's style, piercings, materials and fastening preferences. If those are uncertain, choose a different kind of gift.",
+    "### Can a tote bag be a meaningful gift?",
+    "Yes, if the recipient would use it and its design and practical dimensions match their routine. Check the actual closure and fit for their belongings rather than assuming features.",
+    "### What if I cannot buy or deliver a gift before New Year?",
+    "Write a personal message and suggest a later meeting or arrange a shared experience. Do not make an unverified delivery promise."
+  ]
+},
+
   {
     "slug": "types-of-earrings",
     "title": "Types of Earrings: Find the Shape That Suits Your Day",
@@ -197,6 +287,49 @@ export const morningGuides: Guide[] = [
 ];
 
 export const morningJournalMeta: Record<string, { seoTitle: string; seoDescription: string; photoSlug: string; alt: string; caption: string; links: {url: string; label: string}[] }> = {
+"upper-lobe-earrings": {
+  "seoTitle": "Upper Lobe Earrings: Fit, Backings & Ear Stack Guide",
+  "seoDescription": "Compare studs and hoops for healed upper lobe piercings, plan your stack using clearance checks, and avoid guessing from product photos.",
+  "photoSlug": "quadra-hammered-studs",
+  "alt": "Two gold-tone square hammered stud earrings on knitted fabric beside a coffee cup",
+  "caption": "BAZZARO square stud catalogue photograph; a visual example of a first-lobe statement shape, not an upper-lobe fit recommendation.",
+  "links": [
+    {
+      "url": "/buyer-tools/earring-two-piercing-spacing/",
+      "label": "Two-piercing spacing notes"
+    },
+    {
+      "url": "/guide/types-of-earrings/",
+      "label": "Types of earrings"
+    },
+    {
+      "url": "/product/riviera-ribbed-huggies/",
+      "label": "Mini ribbed huggie earrings"
+    }
+  ]
+},
+"new-year-gifts-for-friends": {
+  "seoTitle": "New Year Gifts for Friends 2027: Practical Gift Ideas",
+  "seoDescription": "Choose thoughtful New Year gift ideas for friends by their daily routine, budget and interests: printed totes, jewellery, handwritten notes and experiences.",
+  "photoSlug": "be-kind-tote",
+  "alt": "Cream canvas tote held by its handles with colourful Be Kind to All Kind lettering",
+  "caption": "The BAZZARO Be Kind Typography Canvas Tote Bag; one catalogue item, not a packaged gift set.",
+  "links": [
+    {
+      "url": "/product/be-kind-tote/",
+      "label": "Be Kind Typography Canvas Tote Bag"
+    },
+    {
+      "url": "/product/penguin-parade-tote/",
+      "label": "Penguin Graphic Print Canvas Tote Bag"
+    },
+    {
+      "url": "/guide/choosing-the-right-tote-size/",
+      "label": "Choosing the right tote size"
+    }
+  ]
+},
+
   "types-of-earrings": {
     "seoTitle": "Types of Earrings: Names, Shapes and How to Choose",
     "seoDescription": "Compare studs, hoops, huggies, drops, danglers, jhumkas, chandbalis and cuffs. Learn which earring shapes suit your wardrobe and what to check before buying.",
