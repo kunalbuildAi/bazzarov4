@@ -32,7 +32,7 @@ const COLUMNS: Array<{ heading: string; links: Array<{ label: string; href: stri
     links: [
       { label: "About BAZZARO", href: "/about/" },
       { label: "Corporate gifting", href: "/corporate-gifting/" },
-      { label: "Guides", href: "/guides/" },
+      { label: "Blog & Guides", href: "/guides/" },
       { label: "Practical buying guides", href: "/style-guides/" },
       { label: "Privacy policy", href: "/privacy/" },
       { label: "Terms of service", href: "/terms/" },

@@ -15,6 +15,7 @@ const primaryLinks = [
   { label: "Jewellery", href: "/category/jewellery/" },
   { label: "Tote Bags", href: "/category/canvas/" },
   { label: "Gifting", href: "/corporate-gifting" },
+  { label: "Blog", href: "/guides/" },
 ];
 
 
@@ -32,7 +33,7 @@ const mobileLinks = [
   { label: "Jewellery", href: "/category/jewellery/" },
   { label: "Canvas Tote Bags", href: "/category/canvas/" },
   { label: "Corporate Gifting", href: "/corporate-gifting" },
-  { label: "Blog & Guides", href: "/guides/" },
+  { label: "Blog", href: "/guides/" },
   { label: "About Us", href: "/about/" },
   { label: "Contact Us", href: "/contact/" },
   { label: "My Account", href: "/account/" },
@@ -153,12 +154,12 @@ export function Header({
           </div>
 
           {/* Navigation Left: Shopping Categories (Desktop only) */}
-          <nav aria-label="Collections" className="hidden md:flex items-center space-x-6 lg:space-x-8 justify-start min-w-0">
+          <nav aria-label="Collections" className="hidden md:flex items-center space-x-2 lg:space-x-4 xl:space-x-8 justify-start min-w-0">
             {primaryLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-[13px] uppercase tracking-[0.04em] font-bold transition-colors duration-200 whitespace-nowrap text-ink hover:text-brand"
+                className="text-[12px] lg:text-[13px] uppercase tracking-[0.04em] font-bold transition-colors duration-200 whitespace-nowrap text-ink hover:text-brand"
               >
                 {item.label}
               </Link>
