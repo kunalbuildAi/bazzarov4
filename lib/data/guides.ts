@@ -1,9 +1,10 @@
 import { Guide } from "@/lib/types";
 import { wordpressEnabled, fetchWordPressGuides } from "@/lib/wordpress";
 import { preferReviewedGuide } from "@/lib/guideSync";
+import { expandLegacyGuide, legacyGuideMeta } from "@/lib/data/legacyGuideExpansion";
 import { morningGuides } from "@/lib/data/journalMorning";
 
-export const guides: Guide[] = [
+const sourceGuides: Guide[] = [
   ...morningGuides,
   {
     slug: "huggie-vs-hoop-earrings",
@@ -181,6 +182,8 @@ export const guides: Guide[] = [
 
 ];
 
+export const guides = sourceGuides.map(expandLegacyGuide);
+
 export function getGuide(slug: string) {
   return guides.find((g) => g.slug === slug);
 }
@@ -192,10 +195,10 @@ export async function getGuidesAsync(): Promise<Guide[]> {
   // This curated release has reviewed editorial pages independent of CMS sync.
   // Keep remote articles authoritative for matching slugs and retain only the
   // explicit new release guides when they are absent from the CMS.
-  const editorialRelease = new Set(["huggie-vs-hoop-earrings", "earrings-for-office-and-evenings", "choosing-the-right-tote-size", ...morningGuides.map(guide => guide.slug)]);
+  const editorialRelease = new Set(["huggie-vs-hoop-earrings", "earrings-for-office-and-evenings", "choosing-the-right-tote-size", ...morningGuides.map(guide => guide.slug), ...Object.keys(legacyGuideMeta)]);
   const remoteSlugs = new Set(remote.map(guide => guide.slug));
   return [
     ...guides.filter(guide => editorialRelease.has(guide.slug) && !remoteSlugs.has(guide.slug)),
-    ...remote.map(guide => guide.slug === "choosing-the-right-tote-size" && guide.title === "Choosing the Right Canvas Carry Volume" ? { ...getGuide(guide.slug)!, publishedAt: guide.publishedAt } : preferReviewedGuide(guide, getGuide(guide.slug))),
+    ...remote.map(guide => Object.hasOwn(legacyGuideMeta,guide.slug) ? expandLegacyGuide(guide) : guide.slug === "choosing-the-right-tote-size" && guide.title === "Choosing the Right Canvas Carry Volume" ? { ...getGuide(guide.slug)!, publishedAt: guide.publishedAt } : preferReviewedGuide(guide, getGuide(guide.slug))),
   ];
 }

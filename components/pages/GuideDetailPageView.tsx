@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Clock, ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Guide } from "@/lib/types";
 import { releasedPhoto } from "@/lib/productPhotos";
+import { legacyGuideMeta } from "@/lib/data/legacyGuideExpansion";
 import { morningJournalMeta } from "@/lib/data/journalMorning";
 
 // Only the three reviewed pieces use this safe, limited inline format. React escapes text.
@@ -50,7 +51,8 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
       {url: "/product/penguin-parade-tote/", label: "Penguin Parade Tote"},
     ],
   };
-  const journal = morningJournalMeta[guide.slug];
+  const legacy = legacyGuideMeta[guide.slug];
+  const journal = morningJournalMeta[guide.slug] ?? legacy;
   const links = journal?.links ?? relatedLinks[guide.slug] ?? [relatedCategory];
 
   // These original catalogue views already passed the product identity review.
@@ -69,7 +71,7 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
       {slug: "be-kind-tote", label: "Be Kind Tote – 36 × 38 × 12 cm"},
     ],
   };
-  const photos = (journal ? [{slug: journal.photoSlug, label: journal.caption}] : originalGuidePhotos[guide.slug] ?? []).flatMap(item => {
+  const photos = (journal ? [{slug: journal.photoSlug, label: journal.caption}, ...(legacy ? [legacy.secondPhoto] : [])] : originalGuidePhotos[guide.slug] ?? []).flatMap(item => {
     const photo = releasedPhoto(item.slug);
     return photo?.original ? [{...item, src: photo.original}] : [];
   });
@@ -116,12 +118,12 @@ export function GuideDetailPageView({ guide }: GuideDetailPageViewProps) {
         {journal && <p data-guide-answer className="text-base sm:text-lg text-ink/85 font-sans leading-relaxed mb-8"><JournalInline text={guide.content[0]} /></p>}
         {/* Use the reviewed original product views for comparison guides. */}
         {photos.length ? (
-          <div className={journal ? "grid grid-cols-1 gap-4 mb-12 max-w-xl mx-auto" : "grid grid-cols-2 gap-4 mb-12"} aria-label="Catalogue comparison photos">
+          <div className={journal && !legacy ? "grid grid-cols-1 gap-4 mb-12 max-w-xl mx-auto" : "grid grid-cols-2 gap-4 mb-12"} aria-label="Catalogue comparison photos">
             {photos.map(photo => (
               <figure key={photo.slug} className="m-0 overflow-hidden rounded-brand border border-line bg-surface">
                 <Link href={`/product/${photo.slug}/`} className="block">
                   <div className="aspect-[3/4] bg-surface">
-                    <img src={photo.src} alt={journal?.alt ?? photo.label} className="h-full w-full object-contain" loading={journal ? "eager" : "lazy"} decoding="async" />
+                    <img src={photo.src} alt={legacy ? photo.label : journal?.alt ?? photo.label} className="h-full w-full object-contain" loading={journal ? "eager" : "lazy"} decoding="async" />
                   </div>
                   <figcaption className="p-3 text-xs sm:text-sm font-medium leading-relaxed">{photo.label}</figcaption>
                 </Link>
