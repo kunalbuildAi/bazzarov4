@@ -3,6 +3,176 @@ import type { Guide } from "@/lib/types";
 // Reviewed editorial candidates. WordPress remains authoritative for matching slugs.
 export const morningGuides: Guide[] = [
 {
+  "slug": "chandbali-vs-chandelier-earrings",
+  "title": "Chandbali vs Chandelier Earrings: How to Tell Them Apart",
+  "excerpt": "Compare a crescent with a tiered design, recognise pieces that combine both and check how the widest part will sit beside your face.",
+  "category": "Jewellery Guide",
+  "publishedAt": "2026-12-31",
+  "readTime": "4 min read",
+  "content": [
+    "Look for the crescent first. A chandbali has a moon-like curve that gives the piece its identity. A chandelier earring spreads into branches or tiers below the ear. A crescent with several graduated rows can be both. When deciding between two pairs, compare where each one is widest and how the lower edge moves.",
+    "## The missing detail in a search thumbnail",
+    "Imagine two pairs photographed against a white background. Both have a row of little hanging beads. One has a single sweeping arc above that row. The other has a narrow top that splits into several smaller sections, each with a separate line of beads. At the same thumbnail size they might look almost identical.",
+    "Cover the fringe on each photograph with the edge of a piece of paper. If a distinct crescent remains, you have a useful clue to the first design. If the outline is built from several connected levels, the second reads more like a chandelier. Uncover the fringe and look again. You can now tell how much of the apparent width comes from moving elements.",
+    "You may see chand baliyan, chaandbaali and chandbali in shopping results. Treat the spellings as search vocabulary rather than evidence of different construction. Look for the actual shape in the photograph.",
+    "## What if the design has both features?",
+    "A central crescent might carry three graduated chains. One shop may group the pair with chandbalis because of the curved centre. Another might put it beside chandeliers because of the descending layers. Neither description tells you whether the bottom section can swing freely.",
+    "A useful question for the seller is: “Could you show this pair hanging upright, first from the front and then from the side?” An upright view helps reveal whether a broad frame stays flat, whether the tiers fold into each other and whether the fringe extends beyond the main outline.",
+    "The [fan and tassel drops](/product/solaris-fan-tassel-drops/) show a third possibility. A fan can spread out below the ear and carry a fringe without forming a crescent. If it was the movement that caught your eye, compare the fringe before limiting your search to one style name.",
+    "## Compare the widest point, not only the length",
+    "Suppose two designs both extend 50 mm below the post. Pair A reaches its widest point 20 mm below the post and narrows towards the end. Pair B stays narrow until 40 mm down, then opens out. These are example measurements, not catalogue dimensions.",
+    "With a high embroidered collar, the widest part of B could sit against the decoration. A might leave more space at the bottom even though the two pieces are equally long. With hair tucked behind the ear, the broad upper section of A might instead meet a loose strand. The difference is easier to see with the actual outfit than with a list of rules about face shapes.",
+    "Try a paper comparison. Draw the two outlines using the seller’s measurements, mark the post position and cut around the edges. Hold each beside your ear in the mirror without attaching anything. Turn your head towards the shoulder. This checks proportion only; paper cannot show the weight or behaviour of the finished earrings.",
+    "## Three outfit decisions worth making before checkout",
+    "**A sari with a detailed border.** Arrange the pallu as you intend to wear it. If the border already draws a strong diagonal towards your shoulder, compare a single clear curve with a longer set of tiers. Look at the side closest to the border as well as the other side.",
+    "**A plain kurta and a necklace.** Put on the necklace first. If its centre is a crescent, a related curve at the ear can make the two feel intentional. To keep the necklace as the focal point, try a more compact drop and compare a photograph taken from across the room.",
+    "**An evening outfit with a scarf.** Put the scarf on and take it off while wearing a familiar pair you already own. Note where the fabric passes the ear. A long fringe may require extra care, especially if the scarf has an open weave. Ask for a close-up of projecting details before choosing.",
+    "## What to ask when the photographs look convincing",
+    "Ask for the width at the broadest point, the length measured from the post or hook, the weight of one earring and a photograph of the fastening. If the shop gives a weight for the pair, confirm the basis before comparing it with another seller’s figure.",
+    "A photograph can show a gold colour, but it cannot establish the underlying metal or fineness. Read the exact description and request clarification for any material that matters to you. Compare prices only after checking the quantity supplied and the stated construction.",
+    "Explore the [drop earring collection](/category/jewellery/drop-earrings/) for alternative outlines. The examples here explain shape rather than promising that a particular traditional design is stocked. Online checkout is currently paused.",
+    "## Frequently asked questions",
+    "### Are chandbali earrings always large?",
+    "No. A crescent can be small or broad. Compare the actual dimensions rather than the crop of a product photograph.",
+    "### Is every long earring a chandelier?",
+    "No. A single long strand can be a drop without branches or tiers. The arrangement of the parts is the useful distinction.",
+    "### Is a chandelier heavier than a chandbali?",
+    "Neither name establishes weight. A wide open frame and a solid compact piece can feel quite different. Ask for the weight per earring.",
+    "### What should I search for if I like the movement but not the width?",
+    "Try narrow tassel drops or linear danglers. Check where the strands start and how widely they separate when moving."
+  ]
+},
+{
+  "slug": "second-stud-earrings-single-pair-or-two-in-one",
+  "title": "Second Stud Earrings: Single, Pair or Two-in-One?",
+  "excerpt": "Check what one order contains, how many posts you need and whether a two-in-one design gives you two independent earrings.",
+  "category": "Jewellery Guide",
+  "publishedAt": "2026-12-31",
+  "readTime": "4 min read",
+  "content": [
+    "Buy a single second stud if you need one independent earring and the seller confirms it comes with the fastening you need. For a matching second stud on each ear, look for two complete earrings. A listing called two-in-one might describe one convertible design rather than two studs you can wear separately.",
+    "## Count the places you want to fill",
+    "“Second stud” describes a position in a look. It does not tell you how many earrings are in the box. Before comparing listings, put your everyday earrings on a clean cloth in two columns, left and right. Leave an empty space wherever you want to add something.",
+    "If both first positions are already filled and you only want a small detail on the left, you have one empty space. If you want matching accents above both first earrings, you have two. Starting from scratch with two independent studs on each side requires four complete earrings.",
+    "Write down what you actually need. “One left-facing accent with its own post and back” is a more useful shopping note than “second tops”. It also gives a shop a question it can answer without guessing at your styling plans.",
+    "## Four listings that can look alike",
+    "**A single stud.** One price buys one earring if the listing explicitly says so. Check whether the back is supplied, especially when the product is described as a top, end or attachment. A decorative front sold on its own may require a separate compatible post.",
+    "**A pair.** Look for confirmation that the package contains two wearable earrings. A photograph of two fronts might show two angles of one piece. Check whether the pair is identical, mirrored or intentionally mismatched.",
+    "**A multi-stud set.** Count complete earrings, not decorative pieces. A listing that mentions six pieces could be counting components differently from one advertising three pairs. Ask for the exact number of fronts, posts and fastenings and how they fit together.",
+    "**A two-in-one design.** A detachable jacket might transform a plain stud into a dressier earring using the same post. Another design might place two visible shapes on one bar. Neither arrangement necessarily provides a second independent stud. Ask to see the pieces separated.",
+    "## Compare the cost of finishing your look",
+    "Consider three fictional listings before shipping. A single stud costs ₹350, a matching pair costs ₹620 and a convertible pair costs ₹790. These are arithmetic examples, not BAZZARO prices.",
+    "For one empty position, the single costs ₹350 if it includes everything required. The ₹620 pair works out to ₹310 per earring, but you would spend ₹270 more today and have one left over. That may be worthwhile if you want a spare. Otherwise the lower unit price solves the wrong problem.",
+    "For one new stud on each side, two singles cost ₹700. The ₹620 pair saves ₹80 if both pieces are suitable and come with the required backs. The convertible design earns its extra cost only if you actually want the alternate look. Do not count the removable parts as two additional earrings without checking whether they can be worn independently.",
+    "Add delivery charges and any required components before comparing final totals. If you cannot confirm the pack contents, leave that listing unpriced in your comparison instead of assuming the most generous interpretation.",
+    "## A matching pair may face in different directions",
+    "A small leaf or a curved line can point towards the face on one side and away from it on the other. If you plan to split a pair between two people, both may want the same side. Ask for a straight-on view with the posts upright and the two earrings side by side.",
+    "For a geometric example, look at the [hammered square studs](/product/quadra-hammered-studs/). Decide whether you like the outline as a square or turned towards a diamond. The product name alone cannot tell you where the post sits behind the front. Ask for a back view before assuming it will sit at your preferred angle.",
+    "Once the quantity is right, check the [upper lobe fit guide](/guide/upper-lobe-earrings/) for spacing with your first pair. For separate fronts or unfamiliar closures, consult the [posts and backings guide](/style-guides/earring-posts-and-backings-explained/). Compatibility depends on the specific components.",
+    "## A message to send before buying",
+    "“Can you confirm how many complete earrings I receive at the displayed price? I need one independently wearable stud for each ear. Are both backs included? If any part detaches, can I see what remains wearable without it? Please also confirm the front dimensions and show the post position.”",
+    "Keep the reply with the listing details. If the pair is a gift, check the applicable jewellery exchange conditions before opening any sealed packaging. Online checkout at BAZZARO is currently paused; use the catalogue for comparison.",
+    "## Frequently asked questions",
+    "### What is a second top?",
+    "Shoppers often use this phrase for an earring worn in a second piercing. In a parts listing, top can also refer to the decorative front alone. Confirm what is supplied.",
+    "### Is there a standard size for a second stud?",
+    "No single size works for everyone. Check the front dimensions and where the post attaches, then compare with a familiar stud.",
+    "### Can a two-in-one earring create two visible details with one piercing?",
+    "Some designs can. Ask how many posts go through the ear and whether the second detail is attached to the front or the backing.",
+    "### Can I mix two singles instead of buying a pair?",
+    "Yes, provided each is complete and suitable for the intended side. Compare their dimensions and orientation rather than relying on equally sized thumbnails."
+  ]
+},
+{
+  "slug": "jhumka-vs-drop-earrings",
+  "title": "Jhumka vs Drop Earrings: How to Choose for Your Outfit",
+  "excerpt": "Compare the bell silhouette of jhumkas with other drop and dangler styles using movement, neckline, shape and practical fit checks.",
+  "category": "Jewellery Guide",
+  "publishedAt": "2026-12-31",
+  "readTime": "6 min read",
+  "content": [
+    "A jhumka is a recognisable bell-shaped hanging earring often associated with Indian jewellery, while drop earrings are a broader family of earrings that extend below the lobe. A dangler usually has a visible hanging or swinging part. These labels overlap: a bell-shaped jhumka can also be a drop or dangler. Choose by the actual silhouette, how it moves, its visible scale and the way it works with your outfit rather than treating the names as separate rules.",
+    "## Recognise the three silhouettes before choosing",
+    "A traditional jhumka has a dome or bell-like shape, sometimes finished with small decorations around the rim. Some versions have a small stud above the bell, while others pair the dome with a decorative disc or longer element. That architectural outline is the feature, not a promise of a particular material, weight or fastening. A simplified modern bell shape may still be recognisable as a jhumka without the ornamentation of a ceremonial design.",
+    "A drop earring has a decorative element below the lobe. It may be a rigid extension or a component suspended from a join; it can be short and quiet or long and conspicuous. A dangler often emphasises movement through a link, chain or articulated join. Retailers use the labels differently, so a product may appear in more than one category. A crescent-shaped chandbali is identified by its curved silhouette and should not be assumed to be a jhumka merely because it hangs. [Types of earrings](/guide/types-of-earrings/) offers a wider visual vocabulary.",
+    "## Start with the outfit's focal point",
+    "An outfit with a decorated collar, dense embroidery or a large necklace already has a focal point near the face. Try either a compact bell or a narrow drop, rather than assuming a festive outfit needs the largest possible earring. A plain kurta or an understated blouse leaves more visual room for a sculptural bell or a wider hanging shape. Compare the earring's outline with your neckline at a distance in a mirror; the two may look balanced individually but crowded together.",
+    "A jhumka can repeat the curves in a traditional print or embroidered border, while a simple geometric drop can contrast with the same pattern. Neither choice is inherently more formal. For sarees, the blouse neckline, drape and other accessories matter as much as the occasion, so see the [earrings for a saree guide](/style-guides/how-to-choose-earrings-for-a-saree/) rather than assuming one silhouette suits every saree.",
+    "## Three ways to select the same outfit differently",
+    "**One family celebration:** If your kurta has a restrained neckline, a bell-shaped earring can supply a single distinctive detail. A longer geometric drop is an alternative if you prefer a less traditional outline. Keep other jewellery simple enough to allow the chosen feature to read clearly in a photograph.",
+    "**An evening event after work:** Choose a shape that also makes sense earlier in the day if you do not want to carry a change of jewellery. A compact drop may offer visible movement without a wide outline. A small bell with restrained ornamentation could serve the same role. If you use headphones, wear high collars or carry a shoulder bag, check where these items sit near the earring.",
+    "**A simple dinner or exhibition:** A spare outfit can benefit from the contrast of a larger sculptural drop. Look at the [Helios sunburst drops](/product/helios-sunburst-drops/) as an example of a gold-tone ornamental outline. The flower-like shape is not a jhumka. That distinction makes it useful for comparing an open, decorative silhouette with the rounded volume of a bell, not for claiming the two are interchangeable.",
+    "## Compare movement and weight rather than length alone",
+    "The length shown in a photograph is not enough to tell you how an earring behaves. A bell-shaped design may project outward; a narrow drop may extend downward; a joined piece can rotate or sway as you walk. Check the distance from the piercing to the lowest point, the maximum width and the projection from the side. When styling, the width affects how the piece reads beside the cheek and the length affects how much room exists above the neckline.",
+    "A tiny-looking shape may have a substantial fastening or a solid decorative element. A larger piece may be constructed differently and feel less bulky, but neither result can be assumed from a catalogue image. Ask the seller for measured dimensions and weight where available, and consult [earring weight vs size](/style-guides/earring-weight-vs-size/) and [how to measure drop earrings](/style-guides/how-to-measure-drop-earrings/) for separate checks. Do not choose jewellery for a new piercing using fashion references; speak with a qualified piercer.",
+    "## The closure and composition are separate decisions",
+    "Look at the back or fastening before selecting a style. A post, hook, hinge or other closure changes the way the piece is supported. A full product description should establish the specific composition and finish rather than using colour as a substitute. Gold-tone describes appearance, not solid gold, coating thickness, wear duration or suitability for sensitive ears. If you have a material sensitivity, ask for the exact composition and get appropriate advice rather than relying on a visual comparison.",
+    "## A comparison you can make at home",
+    "1. Choose your completed outfit first, including the necklace and hairstyle.\n2. Compare one bell-shaped outline and one non-bell drop silhouette against it.\n3. Note the widest point, overall hanging length and visible movement.\n4. Check the actual closure, materials and any missing product measurements.\n5. Select the design you would comfortably choose for the real event, not just the most striking photograph.",
+    "If no catalogue detail answers an important fit question, stop and ask instead of estimating from scale in a styled photograph. The BAZZARO [drop earrings collection](/category/jewellery/drop-earrings/) includes non-bell shapes that can help illustrate the comparison. Jhumkas are not offered as a verified catalogue category here; they are included as a general design reference. Online checkout is temporarily paused, so the links are for browsing and comparison rather than purchases.",
+    "## How to assess earrings using product photographs",
+    "Look for at least three separate views before making a purchase decision: a straight-on photograph showing the outline, a side angle showing how far the main element projects, and a view of the reverse or fastening. A photograph of a single earring resting on a fabric surface can communicate its decorative shape but not reliably how it will hang on your ear. If a pair has several moving parts, a short video of those parts moving is more useful than an additional photograph from nearly the same angle.",
+    "Make a shortlist using the actual numerical measurements rather than the category name. For instance, compare a bell shape that has a stated length and width with a narrow drop of the same length. Draw these two outlines on paper at actual size and hold the drawings beside your outfit, without inserting or attaching anything to your ear. The different widths help predict visual presence, not comfort or fit. If the listing gives only a scale picture or a generic adjective such as lightweight, request the missing fact before deciding.",
+    "Take one photograph of your finished outfit from a normal conversational distance, instead of making a close-up the only comparison. A detail that is striking in a jewellery close-up may look much subtler against a busy fabric. Conversely, a broad outline may attract more attention than you intended. If the occasion involves dancing or a scarf, check the likely room available around the earring before committing. These checks help assess practical suitability without assuming that every wearer, piercing or style behaves the same.",
+    "## When you are choosing a gift",
+    "Start with the recipient’s existing preferences. If they regularly wear delicate drops, a large bell is not automatically a better gift because the next event is traditional. If you know that they collect jhumkas, note whether they prefer a simple bell or more detailed ornamentation. Do not buy unfamiliar fastening styles or guess at a known sensitivity. A discussion with the recipient can be more thoughtful than a surprise that is uncomfortable or unsuitable.",
+    "## Frequently asked questions",
+    "### Is a jhumka a drop earring?",
+    "It can be. The narrower term names a particular bell-shaped silhouette, and the broader term describes earrings that hang below the lobe. Product naming varies.",
+    "### Are danglers and drop earrings always different?",
+    "No. Danglers commonly have visible moving elements; drop earrings can also move. Look for the actual structure and joins.",
+    "### Which is better for a saree?",
+    "Either can work. Consider the blouse neckline, drape, embroidery, necklace and your own preferences rather than following an absolute rule.",
+    "### Are jhumkas always heavier than drops?",
+    "No. Weight depends on actual size, materials and construction. Ask for measured weight when it matters, regardless of category."
+  ]
+},
+{
+  "slug": "work-tote-bags-for-women",
+  "title": "Work Tote Bags for Women: One Bag or a Separate Laptop Bag?",
+  "excerpt": "Plan a workday carry setup by checking laptop protection, real opening dimensions, shoulder comfort and separation of liquids before choosing a tote.",
+  "category": "Buying Guide",
+  "publishedAt": "2026-12-31",
+  "readTime": "6 min read",
+  "content": [
+    "A work tote can be useful for documents, personal items and everyday accessories, but a regular canvas tote does not automatically replace a laptop bag. Choose a bag for what you carry on your busiest normal workday. If you carry a computer, make independent protection and fit checks; if you carry mainly papers and small personal items, a simpler tote may be sufficient. A second bag might be the better choice if your essentials have incompatible protection needs.",
+    "## Decide what needs its own protection",
+    "Before looking at bag photos, write down the items you actually take to work. Separate them into three groups: flat belongings such as papers, books or a laptop; bulky items such as lunch and a water bottle; and small things that disappear easily, like keys or earphones. Think about which of them can safely touch each other. For example, a water bottle and an unprotected computer should not share an arrangement where a leak can reach the computer.",
+    "A structured work bag may have compartments, a secure closure or a padded laptop sleeve. Those are product-specific features, not things the term work tote guarantees. A printed canvas tote can be a usable secondary carry bag for suitable items, but without verified protection or a load rating you should not assume it meets a computer manufacturer's carrying recommendations. The distinction is especially useful if you work at different locations on different days.",
+    "## Choose between three carry setups",
+    "**One light tote for a desk day.** If you mainly take a notebook, small pouch and dry personal items, a simple open or closed tote may suit you after checking its dimensions and closure. Choose a setup that allows you to reach your transit card or keys without putting down all your belongings in public. Bring a separate protective holder for items that need it.",
+    "**A work bag plus a secondary canvas tote.** When you have a computer in its own suitable bag, a lighter canvas tote can carry compatible extras such as a book, wrapped dry accessories or a compact lunch container. This keeps the work equipment in the bag chosen specifically for it. You may still prefer a single properly equipped bag if carrying two bags creates inconvenience.",
+    "**One verified laptop tote for a long commute.** Look for specific evidence that the bag and its internal compartment accommodate your exact device, including any protective sleeve, and that the fastening can close without forcing the contents. Verify the bag's capacity, cushioning and care information with the actual seller. These requirements are not implied by a generic label or by an image of a bag beside a laptop.",
+    "## Check the opening, not only the outer dimensions",
+    "An advertised exterior width does not tell you the usable width at the opening. Seams, tapering, a fastening and the shape of the base can all reduce the available interior space. Measure the largest rigid object and include its case. Compare against the usable opening and interior dimensions in the orientation in which you plan to carry it. A local paper mock-up is an easy way to see whether a wide item can pass through an existing bag without pressure.",
+    "For ordinary papers, A4 measures 210 × 297 mm, but a folder or protective envelope can be larger than the sheet it contains. Use the actual object's size rather than the paper standard. Our [A4 folder fit guide](/style-guides/will-an-a4-folder-fit-in-a-canvas-tote/) and [tote opening and closure checklist](/style-guides/how-to-check-tote-opening-and-closure/) explain why a nominal dimension and usable space differ. No online measurement estimate can replace the missing physical dimensions of a bag.",
+    "## Walk through your busiest commute",
+    "A short walk from a car to a desk and a long journey involving changes on the Metro have different practical needs. Consider how many times you will open the bag, whether your coat changes the shoulder fit and where your bags sit when you stand. If you need space for a lunch container, place the contained item in the plan before checking whether papers still have a separate place. Choose bottle and food containers designed to seal; do not assume a textile bag resists leaks or rain.",
+    "Test comfort with the belongings you realistically carry in an existing suitable bag. Handles should be comfortable with the clothing you wear to work. If a setup is awkward, revise what you carry or choose a different bag rather than assuming heavier loads are fine. The [workday load list](/buyer-tools/tote-bag-workday-load-list/), [handle comfort log](/buyer-tools/tote-bag-handle-comfort-log/) and [Metro commute guide](/style-guides/tote-bag-for-metro-commute/) provide practical ways to organise those checks.",
+    "## Choose the look after the function",
+    "Once the required carry setup is clear, decide which colours and patterns you already wear repeatedly. The [Garden Bloom tote](/product/garden-bloom-tote/) is a catalogue example of a light fabric background with an understated botanical print. A shape and palette can coordinate with a work wardrobe without making claims about laptop fit, waterproofing, washable finishes or internal pockets. If the plant-inspired image is the focal point, choose quieter accessories rather than buying a new outfit just to match the bag.",
+    "Another option is an expressive print carried as a companion to an already suitable work bag. That separates visual choice from equipment protection. See the [canvas tote collection](/category/canvas/) for designs and the [print buying guide](/guide/canvas-tote-bags-for-women-print-buying-guide/) to compare graphics. Availability and product specifications are not inferred from the photographs. Online checkout is temporarily paused.",
+    "## Use a 10-minute purchase decision",
+    "1. Empty the bag you use on your busiest day and write down everything you need.\n2. Set aside equipment that needs independent protection, medical items and liquids.\n3. Measure large objects including their cases, then find the candidate bag's actual usable opening and dimensions.\n4. Confirm closure, compartments, applicable care guidance and any needed load information.\n5. Choose one-bag or two-bag carry, then compare print, colour and budget. If essential information is unavailable, delay the purchase rather than guessing.",
+    "## Worked example: a bag label can hide a fit problem",
+    "Imagine planning a work bag around a rigid folder that measures 325 by 240 mm including its cover. An advertised exterior width of 350 mm might appear sufficient, but a hypothetical opening that narrows to 315 mm would not admit that folder flat in its wide orientation. The 10 mm difference is enough to change how you would carry it. These are illustrative measurements, not measurements of a BAZZARO tote or any named product. Compare both orientations against the actual opening, and never force a rigid item through a narrow closure.",
+    "A laptop marked as 14 inches describes a diagonal screen measurement, not the exterior dimensions of the laptop or its protective case. Two devices with the same screen size may have different outer dimensions. Check the actual device and sleeve rather than comparing a bag's outside width to the screen diagonal. If a bag has a separate sleeve, its interior dimensions and closure matter independently from the main body. Where they are not published, request them from the seller and wait for a clear answer.",
+    "## Make a weekly carry plan before buying",
+    "Compare three ordinary days: a laptop day, a meeting day involving papers or a folder, and a day when you work at your usual desk and only need small personal items. Note the heaviest or bulkiest item for each day and whether any liquid container needs a separate space. You may discover that your existing computer bag already serves the demanding days, while a simple secondary tote would make the other days easier. That is a clearer buying reason than treating one accessory as a universal work bag.",
+    "For the final check, make sure the arrangement is easy to use when you stand or walk, that necessary closures can be used without pressure and that items requiring protection are not exposed. Do not use unverified weight capacities to determine a safe load. If carrying two bags is inconvenient, investigate a properly specified all-in-one option rather than making unsupported assumptions about a lightweight everyday tote.",
+    "## Frequently asked questions",
+    "### Can a canvas tote replace a laptop bag?",
+    "Only if the particular setup has appropriate device protection and verified fit. A standard fabric tote should not be assumed to provide either.",
+    "### What size work tote fits A4 papers?",
+    "A4 paper is 210 × 297 mm. Measure your own folder or envelope and check the usable opening as well as the interior.",
+    "### How do I choose a work tote for a Metro commute?",
+    "Plan access to essentials, closure, comfort with your expected load and protection of important items. Your actual routine is more useful than a generic size label.",
+    "### Should I buy a neutral or printed work tote?",
+    "Either may work if it fits your clothing and workplace. Choose the practical setup first; a print changes appearance rather than equipment protection."
+  ]
+},
+
+{
   "slug": "upper-lobe-earrings",
   "title": "Upper Lobe Earrings: How to Build a Balanced Ear Stack",
   "excerpt": "Plan an ear stack for healed upper lobe piercings using practical clearance, shape and backing checks rather than guessing from product photos.",
@@ -287,6 +457,90 @@ export const morningGuides: Guide[] = [
 ];
 
 export const morningJournalMeta: Record<string, { seoTitle: string; seoDescription: string; photoSlug: string; alt: string; caption: string; links: {url: string; label: string}[] }> = {
+"chandbali-vs-chandelier-earrings": {
+    "seoTitle": "Chandbali vs Chandelier Earrings: How to Tell Them Apart",
+    "seoDescription": "Compare a crescent with a tiered design, recognise pieces that combine both and check how the widest part will sit beside your face.",
+    "photoSlug": "solaris-fan-tassel-drops",
+    "alt": "Gold-tone fan-shaped drop earrings with a fringe of hanging tassels",
+    "caption": "BAZZARO fan and tassel drops illustrate how a fringe changes the outline. This is a comparison piece, not a chandbali listing.",
+    "links": [
+      {
+        "url": "/product/solaris-fan-tassel-drops/",
+        "label": "Fan and tassel drops"
+      },
+      {
+        "url": "/category/jewellery/drop-earrings/",
+        "label": "Drop earrings"
+      },
+      {
+        "url": "/guide/types-of-earrings/",
+        "label": "Earring shapes"
+      }
+    ]
+  },
+  "second-stud-earrings-single-pair-or-two-in-one": {
+    "seoTitle": "Second Stud Earrings: Single, Pair or Two-in-One?",
+    "seoDescription": "Check what one order contains, how many posts you need and whether a two-in-one design gives you two independent earrings.",
+    "photoSlug": "quadra-hammered-studs",
+    "alt": "Gold-tone square stud earrings with a hammered surface",
+    "caption": "BAZZARO hammered square studs, shown for shape. A photograph alone does not confirm pack quantity or suitability for a second piercing.",
+    "links": [
+      {
+        "url": "/product/quadra-hammered-studs/",
+        "label": "Square studs"
+      },
+      {
+        "url": "/guide/upper-lobe-earrings/",
+        "label": "Upper lobe fit guide"
+      },
+      {
+        "url": "/style-guides/earring-posts-and-backings-explained/",
+        "label": "Posts and backings"
+      }
+    ]
+  },
+  "jhumka-vs-drop-earrings": {
+    "seoTitle": "Jhumka vs Drop Earrings: Shape, Movement & Outfit Guide",
+    "seoDescription": "Understand how bell-shaped jhumkas compare with drop and dangler earrings; choose by silhouette, movement, neckline and verified fitting details.",
+    "photoSlug": "helios-sunburst-drops",
+    "alt": "Gold-tone decorative sunburst drop earrings on a marble dish near flowers",
+    "caption": "BAZZARO Helios sunburst drops, a non-bell decorative outline for comparison; not a jhumka.",
+    "links": [
+      {
+        "url": "/guide/types-of-earrings/",
+        "label": "Types of earrings"
+      },
+      {
+        "url": "/style-guides/how-to-choose-earrings-for-a-saree/",
+        "label": "Earrings for a saree"
+      },
+      {
+        "url": "/category/jewellery/drop-earrings/",
+        "label": "Compare drop earrings"
+      }
+    ]
+  },
+  "work-tote-bags-for-women": {
+    "seoTitle": "Work Tote Bags for Women: Fit, Laptop & Carry Guide",
+    "seoDescription": "Choose a work tote by your real workday load, actual opening dimensions, carry comfort and device protection rather than relying on product photos.",
+    "photoSlug": "garden-bloom-tote",
+    "alt": "Cream tote with a botanical print held by its handles beside a sunlit wall",
+    "caption": "BAZZARO Garden Bloom tote photograph; a visual print example, not evidence of laptop protection or capacity.",
+    "links": [
+      {
+        "url": "/buyer-tools/tote-bag-workday-load-list/",
+        "label": "Workday load list"
+      },
+      {
+        "url": "/style-guides/will-an-a4-folder-fit-in-a-canvas-tote/",
+        "label": "A4 folder fit guide"
+      },
+      {
+        "url": "/guide/canvas-tote-bags-for-women-print-buying-guide/",
+        "label": "Printed canvas tote buying guide"
+      }
+    ]
+  },
 "upper-lobe-earrings": {
   "seoTitle": "Upper Lobe Earrings: Fit, Backings & Ear Stack Guide",
   "seoDescription": "Compare studs and hoops for healed upper lobe piercings, plan your stack using clearance checks, and avoid guessing from product photos.",
