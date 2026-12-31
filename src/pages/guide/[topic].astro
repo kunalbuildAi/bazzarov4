@@ -3,6 +3,7 @@ import Layout from "@/src/layouts/Layout.astro";
 import { getGuidesAsync } from "@/lib/data/guides";
 import { GuideDetailPageView } from "@/components/pages/GuideDetailPageView";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { legacyGuideMeta } from "@/lib/data/legacyGuideExpansion";
 import { morningJournalMeta } from "@/lib/data/journalMorning";
 import { journalMorningFaq } from "@/lib/journalMorningRender";
 import { releasedPhoto } from "@/lib/productPhotos";
@@ -18,7 +19,7 @@ export async function getStaticPaths() {
 const { topic } = Astro.params;
 const { guide } = Astro.props;
 
-const journal = morningJournalMeta[guide.slug];
+const journal = morningJournalMeta[guide.slug] ?? legacyGuideMeta[guide.slug];
 const photo = journal ? releasedPhoto(journal.photoSlug)?.original : undefined;
 const articleSchema = journal ? { ...articleJsonLd(guide), "@type": "BlogPosting", ...(photo ? {image: "https://bazzaro.in" + photo} : {}) } : articleJsonLd(guide);
 const faq = journalMorningFaq(guide);
