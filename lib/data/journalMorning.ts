@@ -3,6 +3,97 @@ import type { Guide } from "@/lib/types";
 // Reviewed editorial candidates. WordPress remains authoritative for matching slugs.
 export const morningGuides: Guide[] = [
 {
+  "slug": "ear-stack-earrings",
+  "title": "Ear Stack Earrings: Plan a Balanced Set Before You Buy",
+  "excerpt": "Lay out a left and right ear on paper, try a few combinations from your jewellery box and see what a new pair would actually add.",
+  "category": "Jewellery Guide",
+  "publishedAt": "2027-01-01",
+  "readTime": "6 min read",
+  "content": [
+    "To choose ear stack earrings, start with one piece you want people to notice. Lay out the rest in two groups, one for each ear, and look at the groups together from a step away. If the main piece already stands out and you like the balance, you may have a complete set in your jewellery box. If something feels off, change one detail at a time before buying another pair.",
+    "An ear stack is a group of earrings worn together on one ear. A photograph of a single ear tells only half the story. When someone looks at you across a table, they see two sides of a face, often with more hair covering one than the other. That is the view worth designing for.",
+    "## Make a two-sided tray",
+    "Take a sheet of plain paper and fold it down the middle. Mark the halves Left and Right as you would wear them. Lay the paper flat on a tray. Put a small dish nearby for the pieces you decide to leave out.",
+    "Choose a pair you wear most weeks. Put one earring on each half of the paper, close to the fold, as a stand-in for the position nearest your face. Lay any additional pieces further out in the order you would wear them. Use only positions you already wear jewellery in. Leave an empty spot if you like the breathing room.",
+    "Now try three arrangements and take a quick photograph of each. Keep the phone at the same height and use the same patch of daylight. Moving a polished hoop closer to a window between shots can make it seem like a much stronger feature.",
+    "**First photograph: a mirror.** Match the two sides exactly wherever you can. This gives you a reference. Notice which shape you see first, even if the answer surprises you.",
+    "**Second photograph: a subtraction.** Remove the outermost piece on one side. If you suddenly notice the curve of the hoop beside it, that curve was getting lost. Try the same subtraction on the other side before deciding which version to keep.",
+    "**Third photograph: a single change.** Bring back one detail in a different form. For example, replace a round stud on one side with a small square one from another pair. Keep everything else in place. You can now tell whether you like a change of shape without also judging a new colour and a different number of pieces.",
+    "## What makes one side look heavier?",
+    "Visual weight means where your attention goes. It says nothing about how many grams the earring weighs. A small textured surface can catch your eye before a larger open shape.",
+    "Look at the [Caviar beaded hoops](/product/caviar-beaded-hoops/). The little points around the curve break the outline into a string of highlights. Compare that with the continuous line on the [Aurelia tubular hoops](/product/aurelia-tubular-hoops/). Both have a round outline, but the first gives you a repeated pattern and the second gives you a smooth sweep.",
+    "Imagine placing a patterned stud next to each. On the beaded side you might notice two clusters of detail. On the smooth side the pattern on the stud gets more attention. Neither is a mistake. Choose the first if you want a rich band of texture, or the second if the stud is the piece you want to show off.",
+    "If you find the comparison difficult, shrink the photos on your phone until they sit side by side. At that scale, tiny engraving disappears and you can see the broad areas of light and dark. Pick the outline you prefer, then zoom in to judge the details.",
+    "## A worked example: two positions on the left, one on the right",
+    "Suppose you have a pair of plain hoops and a pair of textured studs. You usually tuck your hair behind your left ear. Your aim is a little extra detail there while keeping the right side connected to it.",
+    "**Version A: repeat the hoop.** Put a plain hoop on each half of the tray and one textured stud outside the left hoop. Put its partner in the dish. The repeated curve makes a pair across the face, while the visible left side gets a punctuation mark.",
+    "**Version B: repeat the texture.** Put a textured stud on each side. Add a single plain hoop to the left layout, moving the left stud outwards so the hoop stays nearest the face. The left arrangement has barely changed. On the right, the smaller textured shape now echoes the outer piece on the left.",
+    "Compare the photos. If you like A because both hoops show below your hair, a new set of three tiny studs probably will not improve this particular look. If you like B but want a stronger echo, try a stud with a more distinct outline. The square face on the [Quadra hammered studs](/product/quadra-hammered-studs/) illustrates how a corner can stand out among curves.",
+    "The arrangement on paper is a styling exercise. It cannot tell you whether an individual fastening will fit. Before wearing a combination, check that your own pieces sit independently and that their backs do not push against each other. For a closer look at spacing, see the [upper lobe guide](/guide/upper-lobe-earrings/).",
+    "## Give a ready-made set a fair comparison",
+    "A shop photograph may show six pieces beautifully lined up from large to small. Look again with your own layout beside it. Which piece would replace the plain hoop? Which would sit beside it? Which ones would stay in the dish?",
+    "Write a short note for each possible purchase: “I would wear this with ___ on the left, ___ on the right, and on its own with ___.” A missing answer is useful information. Perhaps the piece works only with one specific outfit. That can be a good reason to buy it for a celebration, but a poor reason to choose it as your everyday set.",
+    "Ask for a photograph of the complete contents laid flat if the listing shows only a styled ear. Check whether decorative parts are connected, whether a curved design has a left and right orientation and whether the fastenings shown are included. The [single, pair and two-in-one comparison](/guide/second-stud-earrings-single-pair-or-two-in-one/) explains why several visible details can belong to one piece.",
+    "## Try the look with your hair both ways",
+    "Wear a familiar combination and look straight ahead in a mirror. Then turn as if speaking to someone beside you. A long drop that was hidden behind a hoop in the front view may become the most visible part in profile. Repeat with your hair up and down.",
+    "If you still want a new piece, save one sentence describing the gap. “A smooth curve beside my hammered stud” gives you a much shorter shortlist in the [hoop collection](/category/jewellery/hoop-earrings/) than “something to finish my stack”. You can compare the outline first and request exact measurements before deciding.",
+    "## Frequently asked questions",
+    "### Do ear stacks have to match on both sides?",
+    "No. Repeating a shape, a surface pattern or a colour can connect the two sides even if each ear has a different number of pieces.",
+    "### Can I make a stacked look with one piercing per ear?",
+    "A single earring with several fixed decorative elements can give a layered effect. Ask to see the back so you know how many posts the design actually uses.",
+    "### How many earrings should I buy for a first stack?",
+    "Start with your existing pieces. If a single addition solves the gap in your layout, compare that option with buying a full set. Check what is included before comparing prices.",
+    "### Where should the biggest earring go?",
+    "Try it nearest the face first and compare the outline with a smaller alternative. A textured piece or a moving drop can attract more attention than the largest hoop, so judge the whole arrangement."
+  ]
+},
+{
+  "slug": "ear-cuff-vs-hoop-earrings",
+  "title": "Ear Cuff vs Hoop Earrings: Check the Closure First",
+  "excerpt": "Compare slip-on cuffs, pierced hoops and clip-ons. Learn to read a side photograph, check the inner dimensions and spot a hidden post in a connected design.",
+  "category": "Jewellery Guide",
+  "publishedAt": "2027-01-01",
+  "readTime": "6 min read",
+  "content": [
+    "Choose a post-free ear cuff if you want a band around the rim of your ear without using a piercing. Choose a pierced hoop if you want a loop suspended from an existing piercing. If you like the loop but have no piercing, look for a clip-on hoop. The quickest way to tell the three apart online is to ask for a photograph of the back with the fastening open.",
+    "## Why a front photograph can be misleading",
+    "Imagine looking at a small gold-coloured crescent against a white background. There is a gap at the top. It could be a band designed to grip the outer ear. It could also be an open hoop with a straight post pointing towards the camera. In that view the post might look like a dot, or disappear behind the wider front.",
+    "Turn the piece a quarter turn and the difference becomes easier to see. A thin wire may project from one end towards a catch on the other. A straight post may stick out behind the decorative face. Or the band might end in two rounded tips with nothing crossing the opening.",
+    "Try this with the [Aurelia tubular hoops](/product/aurelia-tubular-hoops/). First describe only the outline and colour you can see. Then look for a view that shows how the piece attaches. If you can describe the curve but cannot explain what holds it in place, you still have a question for the seller.",
+    "## Read the hardware from one end to the other",
+    "**A fixed gap with two smooth ends.** On a slip-on cuff, the gap allows the piece to sit around part of the ear. Ask where the designer intends it to sit. A photograph taken midway up the ear is useful if that is where you want to wear it. A picture of the same design resting on a table tells you much less about placement.",
+    "**A thin bar crossing the opening.** Follow it to the opposite edge. If the seller shows the bar passing through a piercing and clicking into the other side, you are looking at a pierced closure. The click tells you how the bar locks. It says nothing about whether the inner curve will clear your lobe.",
+    "**A projecting post with a separate back.** Some hoops stop short behind the ear. A small removable back secures the post while the decorative arc stays open. This is why searching for an open hoop can bring up plenty of earrings that still require a piercing.",
+    "**A padded arm or hinged plate.** A clip may hold the ear between two surfaces. Ask for a side view of those surfaces together. Some hinged mechanisms also include a post, so the presence of a spring or lever alone does not settle the question.",
+    "## The hybrid that catches gift buyers out",
+    "Consider a photograph showing a slim upper band connected by a chain to a small flower at the lobe. A shop might call the whole piece an ear cuff. The upper band may slip on, while the flower has a post and a butterfly back. Someone without a piercing could wear the band alone only if the parts separate and the band is designed to work independently.",
+    "For a gift, ask a very literal question: “Can the recipient wear the complete design exactly as pictured with no ear piercings?” If the answer is yes, ask which components grip the ear and whether the pictured side matters. A decorative chain cut for the left ear may hang differently when reversed.",
+    "If the recipient wants a plain circle at the lobe, a clip-on hoop might be closer to the intended look than an upper-ear cuff. Ask where they want to see the circle in a photograph. That single detail can save a surprisingly long discussion about product names.",
+    "## Match the measurement to the way it fastens",
+    "A hoop and a cuff both advertised as 12 mm can describe quite different spaces. Start by checking whether the number runs across the outside edges or across the empty space inside. On a chunky design the difference is easy to overlook.",
+    "For example, picture a round hoop with an outside diameter of 12 mm and a uniform tube 2 mm thick on each side. That leaves 8 mm across the centre. A second hoop listed as 12 mm inside has 4 mm more space across that line. These are illustrative measurements. A raised catch or a post set below the top edge can reduce usable room further.",
+    "For a pierced hoop, compare the distance from the closed post to the lowest inside edge with a hoop you already wear comfortably. Lay your own piece flat beside a millimetre ruler. Ask the seller for a photograph taken from the same angle with the clasp shut. The [hoop collection](/category/jewellery/hoop-earrings/) is a useful place to compare silhouettes before requesting dimensions.",
+    "For an open cuff, ask for the gap between the tips as well as the inside width at the widest point. The first tells you about the entrance and the second describes the space beyond it. A narrow gap does not automatically mean a secure fit. The curve and the intended position matter too. Do not assume you can bend a fixed band to compensate for a poor fit.",
+    "## Three photographs to request before you decide",
+    "**One view from behind, open.** Ask to see every separate part laid alongside the piece. A loose back can be more informative than a close-up of the decoration. For a connected design, ask to see both ends of the chain in the same frame.",
+    "**One side view, closed.** Look for the space that remains after the clasp is in position. If you wear glasses, note where the arm of your frames touches your ear. A band that looks discreet from the front may still occupy the exact spot where the arm rests.",
+    "**One view worn in the intended position.** Look at where the bottom edge lands and which way the decoration faces. A model photograph is a placement reference, not a fit guarantee. If a listing mixes several sizes, confirm the size shown before comparing the image with your own earrings.",
+    "## A short message you can send to a shop",
+    "“I'm looking at the smaller version in the first photo. Does any part pass through a piercing? Could you show the back open and closed beside a ruler, and confirm where it is meant to sit? Please let me know whether the price covers one side or both, and whether I can exchange it if the fit is wrong.”",
+    "Keep the answer with the exact variant you selected. If you change sizes or switch from a plain finish to a decorated version, check whether the fitting is the same. BAZZARO’s hoop photographs here illustrate shape only. They are not listings for non-pierced cuffs. Online checkout is currently paused.",
+    "## Frequently asked questions",
+    "### Does an ear cuff always mean no piercing?",
+    "No. A slip-on band can work without one, but a connected stud may need a piercing. Check each attachment point in the complete design.",
+    "### Can a hoop sit on an unpierced lobe?",
+    "A clip-on hoop designed for that purpose can. Confirm that the clip works without a post and that the seller shows it worn on the lobe.",
+    "### Do cuffs stay on as well as pierced hoops?",
+    "A cuff relies on its fit at a particular position. A pierced hoop has a different anchor. If a cuff slips during ordinary movement or feels painful, remove it rather than squeezing it tighter.",
+    "### What if the seller gives only the outside diameter?",
+    "Request the inside width and a side photograph with a ruler. For a cuff, also request the tip gap. If those measurements are unavailable, treat the fit as unknown."
+  ]
+},
+{
   "slug": "chandbali-vs-chandelier-earrings",
   "title": "Chandbali vs Chandelier Earrings: How to Tell Them Apart",
   "excerpt": "Compare a crescent with a tiered design, recognise pieces that combine both and check how the widest part will sit beside your face.",
@@ -457,6 +548,48 @@ export const morningGuides: Guide[] = [
 ];
 
 export const morningJournalMeta: Record<string, { seoTitle: string; seoDescription: string; photoSlug: string; alt: string; caption: string; links: {url: string; label: string}[] }> = {
+"ear-stack-earrings": {
+  "seoTitle": "Ear Stack Earrings: Plan a Balanced Set Before You Buy",
+  "seoDescription": "Compare a ready-made earring set with pairs you own. Try three layouts and a worked example for two positions on the left and one on the right.",
+  "photoSlug": "caviar-beaded-hoops",
+  "alt": "Two gold-tone hoops with small rounded beads along the outer curves on a textured knit surface",
+  "caption": "The beaded edge on the Caviar hoops repeats a small round shape. Try pairing that detail with a smooth surface first.",
+  "links": [
+    {
+      "url": "/product/caviar-beaded-hoops/",
+      "label": "Caviar beaded hoops"
+    },
+    {
+      "url": "/product/aurelia-tubular-hoops/",
+      "label": "Aurelia tubular hoops"
+    },
+    {
+      "url": "/category/jewellery/hoop-earrings/",
+      "label": "Compare hoop earrings"
+    }
+  ]
+},
+"ear-cuff-vs-hoop-earrings": {
+  "seoTitle": "Ear Cuff vs Hoop Earrings: Check the Closure First",
+  "seoDescription": "Compare slip-on cuffs, pierced hoops and clip-ons. Learn to read a side photograph, check the inner dimensions and spot a hidden post in a connected design.",
+  "photoSlug": "aurelia-tubular-hoops",
+  "alt": "Gold-coloured round hoops on a BAZZARO display card beside a cup",
+  "caption": "The rounded outline of the Aurelia hoops is visible from the front. Ask for a side view to inspect the fastening.",
+  "links": [
+    {
+      "url": "/product/aurelia-tubular-hoops/",
+      "label": "Aurelia tubular hoops"
+    },
+    {
+      "url": "/category/jewellery/hoop-earrings/",
+      "label": "Hoop earrings"
+    },
+    {
+      "url": "/guide/types-of-earrings/",
+      "label": "Earring shapes"
+    }
+  ]
+},
 "chandbali-vs-chandelier-earrings": {
     "seoTitle": "Chandbali vs Chandelier Earrings: How to Tell Them Apart",
     "seoDescription": "Compare a crescent with a tiered design, recognise pieces that combine both and check how the widest part will sit beside your face.",
