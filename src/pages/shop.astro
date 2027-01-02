@@ -16,7 +16,7 @@ const imageSrcBySlug = Object.fromEntries(products.map((product) => [product.slu
 const shopCollectionLd = collectionPageJsonLd({
   name: "Shop All BAZZARO Products",
   description:
-    "Shop BAZZARO’s stainless steel hoop earrings, huggies, statement drops and printed cotton canvas tote bags in India.",
+    "Browse BAZZARO’s gold-tone hoop earrings, huggies, statement drops and printed canvas tote bags. Check each item for listed specifications.",
   url: "/shop/",
   products,
 });
@@ -29,7 +29,7 @@ const breadcrumbs = breadcrumbJsonLd([
 
 <Layout
   title="Shop Earrings & Printed Canvas Tote Bags | BAZZARO"
-  description="Shop BAZZARO’s stainless steel hoop earrings, huggies, statement drops and printed cotton canvas tote bags in India."
+  description="Browse BAZZARO’s gold-tone hoop earrings, huggies, statement drops and printed canvas tote bags. Check each item for listed specifications."
   jsonLd={[shopCollectionLd, breadcrumbs]}
 >
   <ShopPageView client:load categories={categories} products={products} imageSrcBySlug={imageSrcBySlug} />

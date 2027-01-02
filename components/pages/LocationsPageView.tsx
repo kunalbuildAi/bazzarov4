@@ -3,25 +3,25 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
-import { Location } from "@/lib/types";
+import type { StoreLocation } from "@/lib/types";
 import { MapPin, Clock, ArrowUpRight } from "lucide-react";
 
-export function LocationsPageView({ locations }: { locations: Location[] }) {
+export function LocationsPageView({ locations }: { locations: StoreLocation[] }) {
   return (
     <div className="bg-canvas min-h-screen text-ink">
       <section className="relative overflow-hidden border-b border-line bg-surface/40 pt-10 pb-12 md:pt-16 md:pb-16">
         <Container>
-          <Breadcrumbs items={[{ label: "Salons & Locations" }]} />
+          <Breadcrumbs items={[{ label: "Location information" }]} />
 
           <div className="mt-8 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-brand bg-caramel/10 border border-caramel/25 text-cocoa micro-label">
-                            <span>Private Salons</span>
+                            <span>Location enquiries</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl mt-4 leading-tight">
-              Atelier Salons
+              Location information
             </h1>
             <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Experience the weight of lost-wax cast 316L stainless steel and structured archival canvas in person.
+              Physical store locations, viewing availability and opening hours are not currently confirmed here. Email before planning a visit.
             </p>
           </div>
         </Container>
@@ -39,7 +39,7 @@ export function LocationsPageView({ locations }: { locations: Location[] }) {
                       {loc.country}
                     </span>
                     <span className="text-micro font-sans px-2 py-0.5 rounded bg-caramel/15 text-cocoa">
-                      Atelier Salon
+                      Enquiry
                     </span>
                   </div>
 
@@ -47,7 +47,7 @@ export function LocationsPageView({ locations }: { locations: Location[] }) {
                   <p className="font-sans text-sm text-ink/75 mt-2 leading-relaxed">
                     {loc.address}
                   </p>
-                  <p className="font-sans tabular-nums text-xs text-cocoa mt-1">{loc.postcode}</p>
+
 
                   <div className="mt-5 pt-4 border-t border-line/60 flex items-center gap-2 text-xs text-ink/70">
                     <Clock size={13} className="text-caramel shrink-0" />
@@ -56,12 +56,12 @@ export function LocationsPageView({ locations }: { locations: Location[] }) {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-line flex items-center justify-between">
-                  <span className="text-xs text-cocoa">{loc.phone}</span>
+                  <a href={`mailto:${loc.phone}`} className="text-xs text-cocoa underline">{loc.phone}</a>
                   <Link
                     href={`/location/${loc.slug}/`}
                     className="inline-flex items-center gap-1.5 micro-label text-espresso hover:text-caramel transition-colors"
                   >
-                    <span>View Salon</span>
+                    <span>View details</span>
                     <ArrowUpRight size={13} />
                   </Link>
                 </div>

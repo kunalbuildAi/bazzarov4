@@ -123,7 +123,7 @@ export function ShopPageView({
         <SectionHeading
           eyebrow={`${filtered.length} Products`}
           title="ALL PRODUCTS"
-          description="Explore handcrafted fine jewellery in 316L surgical stainless steel and heavyweight organic canvas tote bags."
+          description="Explore gold-tone earrings and printed canvas tote bags in everyday and statement styles. Check each item for listed specifications."
           level="h1"
           className="mt-6 mb-10"
         />

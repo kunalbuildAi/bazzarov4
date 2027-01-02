@@ -6,10 +6,10 @@ import { Gift, ArrowUpRight, ShieldCheck, Gem, Package, RotateCcw } from "lucide
 import { FAQ_DATA } from "@/lib/data/faq";
 
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
-  "Fine Jewellery & waterproof 316L stainless steel": Gem,
-  "Archival 18oz Canvas Carry": Package,
+  "Jewellery & Material Care": Gem,
+  "Canvas Tote Bags": Package,
   "Corporate & Custom Gifting": Gift,
-  "Insured Transit & Deliveries": ShieldCheck,
+  "Delivery & Order Updates": ShieldCheck,
   "Returns & Exchanges": RotateCcw,
 };
 
@@ -28,7 +28,7 @@ export function FAQPageView() {
               The Compendium
             </h1>
             <p className="font-serif text-xl sm:text-2xl text-ink/75 mt-4 leading-relaxed">
-              Clear answers on metallurgical standards, anti-tarnish stainless steel preservation, custom gifting suites, and worldwide insured transit.
+              Answers on product information, jewellery and tote care, gifting enquiries, delivery and exchange eligibility.
             </p>
           </div>
         </Container>
@@ -77,7 +77,7 @@ export function FAQPageView() {
               Have a Specific Inquiry?
             </h3>
             <p className="text-sm text-ink/70 mt-3 font-light leading-relaxed">
-              Our concierge team is available via WhatsApp or email to assist with orders, corporate gifting, or styling guidance.
+              Email BAZZARO about product details, existing orders or corporate gifting enquiries.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
@@ -90,7 +90,7 @@ export function FAQPageView() {
                 href="/contact/"
                 className="px-6 py-3 border border-line text-ink text-xs uppercase tracking-widest rounded-brand hover:border-ink transition-colors"
               >
-                Contact Salon
+                Contact BAZZARO
               </Link>
             </div>
           </div>
