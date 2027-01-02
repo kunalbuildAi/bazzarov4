@@ -1,41 +1,29 @@
-import { StoreLocation } from "@/lib/types";
+import type { StoreLocation } from "@/lib/types";
+
+const locationEnquiries = [
+  { slug: "mumbai", city: "Mumbai" },
+  { slug: "bengaluru", city: "Bengaluru" },
+  { slug: "new-delhi", city: "New Delhi" },
+];
 
 export const locations: StoreLocation[] = [
-  {
-    slug: "mumbai",
-    city: "Mumbai Private Salon",
+  ...locationEnquiries.map(({ slug, city }) => ({
+    slug,
+    city,
     country: "India",
-    address: "Kala Ghoda Arts Precinct, Fort, Mumbai",
-    postcode: "400001",
+    address: "Viewing location and address not currently confirmed.",
+    postcode: "",
     phone: "hello@bazzaro.in",
-    hours: "Mon–Sat 11:00–20:00, Sun 12:00–18:00 (By Appointment)",
-  },
-  {
-    slug: "bengaluru",
-    city: "Bengaluru Salon",
-    country: "India",
-    address: "12th Main Road, Indiranagar, Bengaluru",
-    postcode: "560038",
-    phone: "hello@bazzaro.in",
-    hours: "Mon–Sat 11:00–20:00, Sun 12:00–18:00",
-  },
-  {
-    slug: "new-delhi",
-    city: "New Delhi Atelier Gallery",
-    country: "India",
-    address: "Hauz Khas Design Precinct, New Delhi",
-    postcode: "110016",
-    phone: "hello@bazzaro.in",
-    hours: "Mon–Sat 11:00–20:00, Sun 12:00–18:00",
-  },
+    hours: "Appointment availability and hours require confirmation.",
+  })),
   {
     slug: "online-flagship",
-    city: "Global Digital Flagship",
-    country: "India & Worldwide",
-    address: "Insured Air Express Delivery Pan-India & to 40+ Countries",
-    postcode: "All Pincodes",
+    city: "Online store",
+    country: "India",
+    address: "Browse BAZZARO online. Delivery coverage and timing require confirmation.",
+    postcode: "",
     phone: "hello@bazzaro.in",
-    hours: "Digital Sanctuary 24/7",
+    hours: "Online checkout temporarily paused.",
   },
 ];
 

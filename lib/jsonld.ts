@@ -89,7 +89,7 @@ export function organizationJsonLd() {
     "@id": `${SITE}/#organization`,
     url: SITE,
     logo: `${SITE}/images/bazzaro_logo_dark_v2.png`,
-    description: "Indian online store offering stainless steel earrings and canvas tote bags.",
+    description: "Indian online store with gold-tone earrings and printed canvas tote bags.",
     slogan: "Beyond Ordinary. Craft as Devotion.",
     currenciesAccepted: "INR",
     areaServed: "IN",

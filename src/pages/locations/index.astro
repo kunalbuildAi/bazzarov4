@@ -6,13 +6,13 @@ import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 const breadcrumbs = breadcrumbJsonLd([
   { label: "Home", href: "/" },
-  { label: "Atelier Salons", href: "/locations/" },
+  { label: "Location information", href: "/locations/" },
 ]);
 ---
 
 <Layout
-  title="Atelier Salons & Showrooms : Mumbai, Bengaluru, New Delhi | BAZZARO"
-  description="Visit the BAZZARO private salons, flagship spaces, and gallery viewings in Kala Ghoda (Mumbai), Indiranagar (Bengaluru), and Hauz Khas (New Delhi)."
+  title="Location Information & Enquiries | BAZZARO"
+  description="Find information for BAZZARO location enquiries and online browsing. Confirm physical viewing availability before travelling."
   jsonLd={[breadcrumbs]}
 >
   <LocationsPageView locations={locations} client:load />

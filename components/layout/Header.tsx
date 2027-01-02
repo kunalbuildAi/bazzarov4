@@ -23,7 +23,7 @@ const primaryLinks = [
 const OFFERS = [
   "Free delivery on orders above ₹999",
   "Online checkout temporarily paused",
-  "Gold-tone stainless steel earrings",
+  "Gold-tone earrings",
   "Printed canvas tote bags",
 ];
 
@@ -37,7 +37,7 @@ const mobileLinks = [
   { label: "About Us", href: "/about/" },
   { label: "Contact Us", href: "/contact/" },
   { label: "My Account", href: "/account/" },
-  { label: "Store Locations", href: "/locations/" },
+  { label: "Location information", href: "/locations/" },
 ];
 
 export function Header({

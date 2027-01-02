@@ -2,8 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { ContactForm } from "@/components/contact/ContactForm";
-import { MessageSquare, Mail, Clock, MapPin, Gift } from "lucide-react";
+import { Mail, MapPin, Gift } from "lucide-react";
 
 export function ContactPageView() {
   return (
@@ -20,7 +19,7 @@ export function ContactPageView() {
               Concierge &amp; Contact
             </h1>
             <p className="font-serif text-xl sm:text-2xl text-ink/80 mt-4 leading-relaxed">
-              Have a question about ring sizing, product care, or custom gifting? Our team is here to assist you.
+              Have a question about a product, care instructions, an order or gifting? Contact us by email.
             </p>
           </div>
         </Container>
@@ -30,90 +29,63 @@ export function ContactPageView() {
         <Container>
           <div className="grid lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-16 items-start">
             <div className="space-y-6">
-              <div className="bg-surface rounded-brand p-7 border border-line shadow-card hover:border-brand-cocoa/40 transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
-                    <MessageSquare size={13} />
-                    INSTANT ASSISTANCE
-                  </span>
-                  <span className="text-micro uppercase font-sans px-2.5 py-0.5 rounded-brand bg-brand-caramel/20 text-brand-cocoa font-semibold">
-                    Fastest
-                  </span>
-                </div>
-                <h3 className="font-serif text-xl text-ink mt-3">WhatsApp Concierge</h3>
-                <p className="text-xs sm:text-sm text-ink/75 mt-2 font-sans leading-relaxed">
-                  Direct styling advice, gift packaging previews, and fast order updates directly via WhatsApp.
-                </p>
-                <a
-                  href="https://wa.me/919999999999?text=Hello%20BAZZARO%2C%20I%20would%20like%20assistance%20with%20an%20order."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-brand bg-brand-cocoa text-white text-xs uppercase tracking-widest-plus hover:bg-ink transition-colors font-medium"
-                >
-                  Start WhatsApp Chat
-                </a>
-              </div>
-
               <div className="bg-surface rounded-brand p-7 border border-line shadow-card space-y-6">
                 <div>
                   <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
                     <Mail size={12} />
                     CUSTOMER CARE &amp; ORDERS
                   </span>
-                  <p className="font-sans font-medium text-sm text-ink mt-1">
-                    <a href="mailto:hello@bazzaro.in" className="hover:text-brand-cocoa transition-colors">
-                      hello@bazzaro.in
-                    </a>
+                  <h3 className="font-serif text-xl text-ink mt-3">Email BAZZARO</h3>
+                  <p className="text-xs sm:text-sm text-ink/75 mt-2 font-sans leading-relaxed">
+                    Ask about product details, delivery availability, existing orders or exchange eligibility.
                   </p>
-                  <p className="text-xs text-ink/70 mt-0.5">Order modifications, tracking, product care questions.</p>
+                  <a
+                    href="mailto:hello@bazzaro.in"
+                    className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-brand bg-brand-cocoa text-white text-xs uppercase tracking-widest-plus hover:bg-ink transition-colors font-medium"
+                  >
+                    hello@bazzaro.in
+                  </a>
                 </div>
-
                 <div className="pt-4 border-t border-line/60">
                   <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
                     <Gift size={12} />
                     CORPORATE &amp; WEDDING GIFTING
                   </span>
-                  <p className="font-sans font-medium text-sm text-ink mt-1">
-                    <a href="mailto:gifting@bazzaro.in" className="hover:text-brand-cocoa transition-colors">
-                      gifting@bazzaro.in
-                    </a>
-                  </p>
-                  <p className="text-xs text-ink/70 mt-0.5">Custom gift boxes, personalized notes, bulk orders.</p>
-                </div>
-
-                <div className="pt-4 border-t border-line/60">
-                  <span className="micro-label text-brand-cocoa flex items-center gap-1.5 font-semibold">
-                    <Clock size={12} />
-                    OPERATING HOURS
-                  </span>
-                  <p className="font-sans text-xs sm:text-sm text-ink font-medium mt-1">
-                    Monday to Saturday · 10:00 to 19:00 IST
-                  </p>
-                  <p className="text-xs text-ink/70 mt-0.5">Orders dispatched daily with insured express delivery.</p>
+                  <p className="text-xs text-ink/70 mt-2">Ask about available products, quantities and customisation before making plans.</p>
                 </div>
               </div>
 
-              {/* High Contrast Dark Salon Card */}
+              {/* Location enquiry card */}
               <div className="bg-ink text-ivory rounded-brand p-7 border border-ink shadow-card">
                 <span className="micro-label text-brand-caramel flex items-center gap-1.5 font-semibold">
                   <MapPin size={12} />
-                  SALON APPOINTMENTS
+                  LOCATION ENQUIRIES
                 </span>
-                <h4 className="font-serif text-xl text-ivory mt-2">Private Salons by Appointment</h4>
+                <h4 className="font-serif text-xl text-ivory mt-2">Confirm visit availability</h4>
                 <p className="text-xs text-ivory/85 mt-2 font-sans leading-relaxed">
-                  Private viewings of fine jewellery and bridal suites available at our partner boutique salons in Mumbai and New Delhi.
+                  Physical viewing locations and appointment availability are not currently confirmed on this site. Please email before travelling.
                 </p>
                 <Link
                   href="/locations/"
                   className="mt-4 inline-block text-xs uppercase tracking-widest-plus text-brand-caramel hover:text-white underline underline-offset-4 font-medium transition-colors"
                 >
-                  View Salon Locations →
+                  View location information →
                 </Link>
               </div>
             </div>
 
             <div>
-              <ContactForm />
+              <div className="bg-surface rounded-brand p-7 sm:p-10 border border-line shadow-card">
+                <span className="micro-label text-brand-cocoa font-semibold">DIRECT INQUIRY</span>
+                <h2 className="font-serif text-2xl text-ink mt-2">What to include in your email</h2>
+                <ul className="list-disc pl-5 mt-5 space-y-3 text-sm text-ink/80 font-sans">
+                  <li>Product questions: include the item name or link and the detail you would like to confirm.</li>
+                  <li>Existing orders: include your order reference and describe the issue. Do not send payment card details, passwords or one-time codes.</li>
+                  <li>Gifting: include an indicative quantity, destination, budget and desired date.</li>
+                </ul>
+                <p className="text-xs text-ink/70 mt-6">Online checkout is temporarily paused. Opening an email draft does not place an order or submit a payment.</p>
+                <Link href="/shipping/" className="inline-block text-xs text-cocoa underline mt-4">Read the delivery and exchange policy</Link>
+              </div>
             </div>
           </div>
         </Container>
